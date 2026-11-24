@@ -190,6 +190,23 @@ export function App({ children }: { children: React.ReactNode }) {
 
 The application owns the relationship between Catalog paths and files or bundles. It may use static imports, dynamic imports, HTTP requests, or bundler features such as Vite's `import.meta.glob`. The package itself does not depend on a bundler or filesystem layout.
 
+### Package defaults without a provider
+
+Reusable components that author English copy can opt in with `allowMissingProvider` on `Translation` or in the options for `useTextTranslation`. Without an `I18nProvider`, these calls render the authored source using English locale rules. With a provider, they use the configured locale, Catalog lookup, and source registration as usual. Supply a stable Catalog address so the same message can be translated when a provider is present.
+
+```tsx
+const placeholder = useTextTranslation({
+	folder: ['inputs'],
+	catalog: 'basic',
+	group: 'integer',
+	id: 'placeholder',
+	source: 'Enter an integer',
+	allowMissingProvider: true,
+})
+```
+
+By default, both APIs require an `I18nProvider`.
+
 
 ### Registering authored sources
 

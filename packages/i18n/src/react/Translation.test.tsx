@@ -13,6 +13,33 @@ import { TranslationGroup } from './scoping/TranslationGroup.tsx'
 import { Translation, useTextTranslation } from './Translation.tsx'
 
 describe('Translation', () => {
+	it('renders opted-in rich source content without a provider', () => {
+		render(<Translation allowMissingProvider>
+			<strong>Inbox</strong>
+			<Plural value={0}>
+				<Plural.One>One message</Plural.One>
+				<Plural.Other>No messages</Plural.Other>
+			</Plural>
+		</Translation>)
+
+		expect(screen.getByText('Inbox').tagName).toBe('STRONG')
+		expect(screen.getByText('No messages')).toBeTruthy()
+	})
+
+	it('returns opted-in source text for a string prop without a provider', () => {
+		function Example() {
+			const placeholder = useTextTranslation({ source: 'Enter an integer', allowMissingProvider: true })
+			return <input placeholder={placeholder} />
+		}
+
+		render(<Example />)
+		expect(screen.getByPlaceholderText('Enter an integer')).toBeTruthy()
+	})
+
+	it('requires a provider by default', () => {
+		expect(() => render(<Translation>Required provider</Translation>)).toThrow('must be used within an I18nProvider')
+	})
+
 	it('reads the plural locale from the i18n context', () => {
 		const source = <Plural value={0}>
 			<Plural.One>Singular</Plural.One>
@@ -74,7 +101,7 @@ describe('Translation', () => {
 
 		render(<I18nProvider locale="nl" sourceLocale="en" loadCatalog={loadCatalog}>
 			<TranslationCatalog name="test">
-				<TranslationGroup path="greetings"><Translation id="welcome">Hello</Translation></TranslationGroup>
+				<TranslationGroup path="greetings"><Translation id="welcome" allowMissingProvider>Hello</Translation></TranslationGroup>
 			</TranslationCatalog>
 		</I18nProvider>)
 

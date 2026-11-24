@@ -1,4 +1,4 @@
-import { type ReactNode, Fragment, useEffect, useMemo } from 'react'
+import { type ReactNode, Fragment, useContext, useEffect, useMemo } from 'react'
 
 import { findCatalogUnit, getCatalogUnitStatus } from '../catalog/index.ts'
 import { compareSourceMessages, getMessageContentSignature } from '../message/index.ts'
@@ -7,29 +7,38 @@ import { withTranslation } from './authoring/withTranslation.tsx'
 import { type TranslatableReactNode } from './authoring/variable.ts'
 import { messageToReact } from './conversion/messageToReact.tsx'
 import { reactToMessage } from './conversion/reactToMessage.ts'
-import { useI18n } from './context/hooks.ts'
+import { I18nContext } from './context/context.ts'
+import { useCatalogSnapshot } from './context/hooks.ts'
 import { type CatalogUnitAddressInput } from './scoping/types.ts'
-import { useCatalogUnitAddress, useScopedCatalog, useTranslationAreaRegistration } from './scoping/hooks.ts'
+import { useCatalogUnitAddress, useTranslationAreaRegistration } from './scoping/hooks.ts'
 
-export type TranslationProps = CatalogUnitAddressInput & {
+type TranslationOptions = CatalogUnitAddressInput & {
+	allowMissingProvider?: boolean
+}
+
+export type TranslationProps = TranslationOptions & {
 	children: TranslatableReactNode
 }
 
-export type TextTranslationInput = CatalogUnitAddressInput & {
+export type TextTranslationInput = TranslationOptions & {
 	source: string
 }
 
 // Load and render a translated Catalog unit, falling back to its authored source when necessary.
-function useTranslatedNode(sourceNode: TranslatableReactNode, addressInput: CatalogUnitAddressInput): ReactNode {
-	const { locale, sourceLocale, registerSource } = useI18n()
+function useTranslatedNode(sourceNode: TranslatableReactNode, { allowMissingProvider = false, ...addressInput }: TranslationOptions): ReactNode {
+	// Get the I18n runtime context. (Use defaults when missing, if allowed.)
+	const runtime = useContext(I18nContext)
+	if (!runtime && !allowMissingProvider) throw new Error('useI18n must be used within an I18nProvider.')
+	const { locale = 'en', sourceLocale, registerSource } = runtime ?? {}
+	const activeAddressInput = runtime ? addressInput : undefined
 
 	// Register the Translation to any potential surrounding TranslationArea.
-	useTranslationAreaRegistration(addressInput)
+	useTranslationAreaRegistration(activeAddressInput)
 
 	// Load in the catalog's respective unit.
-	const address = useCatalogUnitAddress(addressInput)
-	const { catalog } = useScopedCatalog(address)
-	const unit = catalog && findCatalogUnit(catalog, address.group, address.id)
+	const address = useCatalogUnitAddress(activeAddressInput)
+	const { catalog } = useCatalogSnapshot(runtime, address)
+	const unit = catalog && address && findCatalogUnit(catalog, address.group, address.id)
 
 	// Check the source and see if the translation is still valid.
 	const source = useMemo(() => reactToMessage(sourceNode), [sourceNode])
@@ -37,7 +46,9 @@ function useTranslatedNode(sourceNode: TranslatableReactNode, addressInput: Cata
 	const targetIsCurrent = unit && getCatalogUnitStatus(unit) === 'current' && compareSourceMessages(unit.source, source) === 'current'
 
 	// Register the authored source for potential updating.
-	useEffect(() => { registerSource?.({ source, ...address }) }, [address, registerSource, sourceSignature])
+	useEffect(() => {
+		if (address) registerSource?.({ source, ...address })
+	}, [address, registerSource, sourceSignature])
 
 	// Determine the message that should be rendered, and apply it to the contents.
 	const message = locale !== sourceLocale && targetIsCurrent ? unit.target!.message : source

@@ -26,19 +26,22 @@ export function useCatalogAddress(input: CatalogAddressInput = {}): CatalogAddre
 	return useMemo(() => resolveCatalogAddress(scope, input), [scope, folder, catalog])
 }
 
-export function useCatalogUnitAddress(input: CatalogUnitAddressInput): CatalogUnitAddress {
+export function useCatalogUnitAddress(input: CatalogUnitAddressInput): CatalogUnitAddress
+export function useCatalogUnitAddress(input: CatalogUnitAddressInput | undefined): CatalogUnitAddress | undefined
+export function useCatalogUnitAddress(input: CatalogUnitAddressInput | undefined): CatalogUnitAddress | undefined {
 	const scope = useTranslationScope()
 	const area = useTranslationArea()
-	const { folder, catalog, group, extendGroup, id } = input
-	return useMemo(() => resolveCatalogUnitAddress(scope, input, area), [scope, area, folder, catalog, group, extendGroup, id])
+	const { folder, catalog, group, extendGroup, id } = input ?? {}
+	const enabled = input !== undefined
+	return useMemo(() => input ? resolveCatalogUnitAddress(scope, input, area) : undefined, [scope, area, enabled, folder, catalog, group, extendGroup, id])
 }
 
 // Register translations that use a TranslationArea: they're in such an area and don't overwrite the catalog.
-export function useTranslationAreaRegistration(input: CatalogUnitAddressInput): void {
+export function useTranslationAreaRegistration(input: CatalogUnitAddressInput | undefined): void {
 	const area = useTranslationArea()
 	const token = useRef(Symbol('translation-area-unit'))
-	const { catalog, group, id } = input
-	const usesArea = area !== undefined && catalog === undefined && group === undefined
+	const { catalog, group, id } = input ?? {}
+	const usesArea = input !== undefined && area !== undefined && catalog === undefined && group === undefined
 	useEffect(() => usesArea ? area.register(token.current, id) : undefined, [area, id, usesArea])
 }
 
