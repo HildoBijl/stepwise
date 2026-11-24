@@ -1,6 +1,6 @@
 # @step-wise/input-components
 
-`@step-wise/input-components` provides React primitives for building form inputs. It connects editors to `@step-wise/form` and provides local focus handling for custom controls. The application supplies the markup, styling, labels, and input behavior.
+`@step-wise/input-components` provides React primitives for building form inputs. It connects editors to `@step-wise/form` and provides local focus handling and a shared virtual keyboard. The application supplies the markup, styling, labels, and input behavior.
 
 
 ## Installation
@@ -55,6 +55,45 @@ Apply `readOnly` and `disabled` to the editor's interaction handlers or DOM prop
 Use native focus behavior for controls such as `input` and `button`. For a custom focus target, spread `focusProps` from `useFocusableInput<HTMLDivElement>()` onto the target. Provide the control's role, accessible name, and editing handlers according to its behavior.
 
 The hook provides `isFocused`, which includes focus on descendants, and imperative `focus()` and `blur()`. Its default tab stop follows DOM order. `tabbable: false` allows imperative focus outside the tab order. `disabled: true` removes the root tab stop and disables the hook's `focus()` call. Apply disabled semantics to interactive descendants and guard custom interactions separately.
+
+
+## Virtual keyboard
+
+Place a `VirtualKeyboardProvider` around the editors and one keyboard panel. Each eligible editor calls `useVirtualKeyboardTarget` with its layout and a callback that interprets key strings. Spread the returned handlers onto the editor's focus target. Pass `disabled: true` to opt out for a disabled or read-only editor. When combining this hook with `useFocusableInput`, call both hooks' focus and blur handlers on the same element.
+
+```tsx
+import { useState } from 'react'
+
+import { VirtualKeyboardKey, VirtualKeyboardProvider, useVirtualKeyboard, useVirtualKeyboardTarget } from '@step-wise/input-components'
+
+function DigitEditor() {
+	const [value, setValue] = useState('')
+	const targetProps = useVirtualKeyboardTarget<HTMLInputElement>({
+		layout: <VirtualKeyboardKey keyValue="1">1</VirtualKeyboardKey>,
+		onKeyPress: key => setValue(current => current + key),
+	})
+	return <input {...targetProps} aria-label="Digits" inputMode="none" value={value} onChange={event => setValue(event.target.value)} />
+}
+
+function KeyboardPanel() {
+	const { anchor, isOpen, layout, panelProps, setOpen } = useVirtualKeyboard()
+	return <div {...panelProps} hidden={!anchor}>
+		<button type="button" aria-expanded={isOpen} onClick={() => setOpen(!isOpen)}>Keyboard</button>
+		{isOpen && layout}
+	</div>
+}
+
+export function Example() {
+	return <VirtualKeyboardProvider defaultOpen>
+		<DigitEditor />
+		<KeyboardPanel />
+	</VirtualKeyboardProvider>
+}
+```
+
+The provider remembers the open preference as focus moves between editors. The panel and its toggle share a focus region, so keyboard users can tab to the keys. Pointer presses on `VirtualKeyboardKey` retain editor focus, and the button can also be activated through native keyboard interaction. Pass `disabled` on individual keys as needed.
+
+Use `anchor` for an editor-relative panel or style the panel as a bottom-docked keyboard. The panel can be rendered in a portal within the same document. The application decides when to suppress the system keyboard using `inputMode`, which layouts and layout tabs to offer, and how to handle editing actions such as inserting text, moving the caret, or deleting. For a component that is both a target and a consumer of `useVirtualKeyboard`, stabilize its layout and key callback with `useMemo` and `useCallback` so publishing the target configuration does not trigger another update.
 
 
 ## Related packages
