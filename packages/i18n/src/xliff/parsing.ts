@@ -1,4 +1,4 @@
-import { type SaxesAttributeNS, type SaxesTagNS, SaxesParser } from 'saxes'
+import { type SaxesTagNS, SaxesParser } from 'saxes'
 
 import { type Catalog, type CatalogEntry, type CatalogGroup, type CatalogUnit } from '../catalog/types.ts'
 import { validateCatalog } from '../catalog/validation.ts'

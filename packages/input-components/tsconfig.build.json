@@ -1,0 +1,14 @@
+{
+	"extends": "../../tsconfig.base.json",
+	"compilerOptions": {
+		"composite": true,
+		"outDir": "dist",
+		"declaration": true,
+		"declarationMap": true,
+		"rootDir": "src",
+		"tsBuildInfoFile": "tsconfig.tsbuildinfo",
+		"jsx": "react-jsx"
+	},
+	"references": [{ "path": "../form/tsconfig.build.json" }],
+	"include": ["src/**/*.ts", "src/**/*.tsx"]
+}

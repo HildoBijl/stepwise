@@ -1,0 +1,33 @@
+import { type ReactNode, useMemo } from 'react'
+
+import type { FormDomainValues, FormInputValue, FormInputValues } from '@step-wise/form'
+
+import type { InputFieldController, InputFieldOptions } from './types.ts'
+import { useInputField } from './useInputField.ts'
+import { InputFieldContext } from './context.ts'
+
+type InputFieldProps<
+	TInputState,
+	TInputValue extends FormInputValue,
+	TDomainValue,
+	TInputValues extends FormInputValues,
+	TDomainValues extends FormDomainValues,
+> = InputFieldOptions<TInputState, TInputValue, TDomainValue, TInputValues, TDomainValues> & {
+	children: ReactNode | ((field: InputFieldController<TInputState, TInputValue>) => ReactNode)
+}
+
+export function InputField<
+	TInputState,
+	TInputValue extends FormInputValue,
+	TDomainValue = unknown,
+	TInputValues extends FormInputValues = FormInputValues,
+	TDomainValues extends FormDomainValues = FormDomainValues,
+>({ children, ...options }: InputFieldProps<TInputState, TInputValue, TDomainValue, TInputValues, TDomainValues>) {
+	const field = useInputField(options)
+	const { fieldId, readOnly, disabled, validationState } = field
+	const presentation = useMemo(() => ({ fieldId, readOnly, disabled, validationState }), [fieldId, readOnly, disabled, validationState])
+
+	return <InputFieldContext value={presentation}>
+		{typeof children === 'function' ? children(field) : children}
+	</InputFieldContext>
+}
