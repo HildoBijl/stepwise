@@ -42,6 +42,39 @@ export function WideTable() {
 The component observes both its container and contents, so the scrollbar automatically appears, disappears, and resizes when their dimensions change.
 
 
+## InputFrame
+
+`InputFrame` gives native and custom editors the same themed border, padding, and focus styles. The editing area has a shared minimum height and grows with its contents, so single-line inputs and taller expression editors can use the same frame. A composite editor can place several controls inside one frame.
+
+```tsx
+import { InputFrame } from '@step-wise/react-components'
+
+<InputFrame
+	label="Answer"
+	htmlFor="answer"
+	filled={value !== ''}
+	invalid={invalid}
+	disabled={disabled}
+	feedback={feedback}
+	feedbackId="answer-feedback"
+>
+	<input
+		id="answer"
+		value={value}
+		onChange={onChange}
+		aria-invalid={invalid}
+		aria-describedby={feedback ? 'answer-feedback' : undefined}
+		disabled={disabled}
+		style={{ border: 0, background: 'transparent', color: 'inherit' }}
+	/>
+</InputFrame>
+```
+
+The label sits inside an empty, unfocused field and floats into the outline when focus enters the editing area or `filled` is true. The editor supplies `filled` based on its own value. When the label rests inside the frame, native input and textarea placeholders are hidden to prevent overlap.
+
+Use `htmlFor` to associate the label with a native control. For a custom control or group, pass `labelId` and reference it with `aria-labelledby` on the editor. Use `feedback` for a message below the field and link it to the control via `feedbackId` and `aria-describedby`. An invalid frame uses the theme's error color for both the border and feedback. `feedbackTone` can also style both with a theme status color. The editor applies disabled behavior and accessibility attributes. Use `sx` to customize the outer layout, for example to set the width.
+
+
 ## Related packages
 
 - `@step-wise/browser-utils` contains framework-independent browser and DOM primitives.
