@@ -1,0 +1,58 @@
+{
+	"name": "@step-wise/basic-inputs",
+	"version": "0.1.0",
+	"private": true,
+	"description": "Basic React input fields for Step-Wise forms.",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/HildoBijl/stepwise.git",
+		"directory": "packages/basic-inputs"
+	},
+	"bugs": {
+		"url": "https://github.com/HildoBijl/stepwise/issues"
+	},
+	"homepage": "https://github.com/HildoBijl/stepwise/tree/main/packages/basic-inputs#readme",
+	"engines": {
+		"node": ">=24.15.0"
+	},
+	"type": "module",
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"development": "./src/index.ts",
+			"import": "./dist/index.js"
+		}
+	},
+	"files": [
+		"dist",
+		"README.md"
+	],
+	"scripts": {
+		"build": "tsc -b tsconfig.build.json",
+		"watch": "tsc -b tsconfig.build.json --watch",
+		"test": "vitest run",
+		"test:watch": "vitest"
+	},
+	"dependencies": {
+		"@step-wise/form": "^0.1.0",
+		"@step-wise/i18n": "^0.1.0",
+		"@step-wise/input-components": "^0.1.0",
+		"@step-wise/react-components": "^0.1.0",
+		"@step-wise/value-types": "^0.1.0"
+	},
+	"peerDependencies": {
+		"react": "^19.2.0"
+	},
+	"devDependencies": {
+		"@testing-library/react": "^16.3.3",
+		"@types/react": "19.2.18",
+		"@types/react-dom": "19.2.7",
+		"jsdom": "^30.0.0",
+		"react": "19.2.8",
+		"react-dom": "19.2.8",
+		"vitest": "^5.0.0"
+	}
+}

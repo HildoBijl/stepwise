@@ -1,0 +1,42 @@
+# @step-wise/basic-inputs
+
+`@step-wise/basic-inputs` provides basic React inputs that register with `@step-wise/form` and use the shared Step-Wise input components.
+
+
+## Workspace usage
+
+This workspace package depends on the private `@step-wise/i18n` package. Run the repository's npm install from the workspace root and import from `@step-wise/basic-inputs` in consumers that declare it as a dependency.
+
+
+## IntegerInput
+
+`IntegerInput` renders a native text editor inside `InputFrame`. It stores the existing `IntegerInputValue` format, such as `{ type: 'Integer', value: '-42' }`. Use the integer adapter in the Form interpreter to produce a JavaScript safe integer.
+
+```tsx
+import { Form } from '@step-wise/form'
+import { type IntegerInputValue, integerInputValueAdapter } from '@step-wise/value-types'
+import { IntegerInput } from '@step-wise/basic-inputs'
+
+type InputValues = { answer: IntegerInputValue }
+const interpretInput = ({ answer }: InputValues) => ({ answer: integerInputValueAdapter.interpret(answer) })
+
+export function Example() {
+	return <Form interpretInput={interpretInput} onSubmit={({ domainValues }) => console.log(domainValues.answer)}>
+		<IntegerInput fieldId="answer" label="Answer" />
+		<button type="submit">Submit</button>
+	</Form>
+}
+```
+
+Use `positive` to allow only non-negative integers, including zero. `readOnly` and `disabled` control interaction. To opt in to the on-screen integer keypad, pass `virtualKeyboard` and place the field under a `VirtualKeyboardProvider` with an application-rendered keyboard panel. The native keyboard is requested by default. In virtual keyboard mode, the field uses `inputMode="none"` to request suppression of the system keyboard.
+
+Provide a plain-text `placeholder` to override the default, and a `label` or `aria-label` to name the editor. The default placeholder, validation messages, and keypad accessibility labels render in English without an `I18nProvider`. With a provider, applications can translate them in their `inputs/basic` catalog under the `integer` group.
+
+Inside a surrounding `Translation`, the `label` is a translatable slot. To translate a custom placeholder, supply a string from `useTextTranslation`.
+
+
+## Related packages
+
+- [`@step-wise/form`](../form/README.md) owns registration and validation.
+- [`@step-wise/input-components`](../input-components/README.md) provides the optional virtual keyboard.
+- [`@step-wise/react-components`](../react-components/README.md) provides the themed input frame.

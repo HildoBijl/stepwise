@@ -1,6 +1,7 @@
 {
 	"files": [],
 	"references": [
+		{ "path": "./packages/basic-inputs/tsconfig.build.json" },
 		{ "path": "./packages/bernstein-polynomials/tsconfig.build.json" },
 		{ "path": "./packages/browser-utils/tsconfig.build.json" },
 		{ "path": "./packages/cas/tsconfig.build.json" },

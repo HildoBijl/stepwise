@@ -15,10 +15,7 @@ export interface InputFrameProps {
 	readonly sx?: SxProps<Theme>
 }
 
-export function InputFrame({
-	children, label, htmlFor, labelId, filled = false, disabled = false, invalid = false,
-	feedback, feedbackId, feedbackTone, sx,
-}: InputFrameProps) {
+export function InputFrame({ children, label, htmlFor, labelId, filled = false, disabled = false, invalid = false, feedback, feedbackId, feedbackTone, sx }: InputFrameProps) {
 	const hasLabel = label != null && label !== ''
 	const hasFeedback = feedback != null && feedback !== false && feedback !== ''
 	const tone = invalid ? 'error' : feedbackTone
