@@ -12,6 +12,8 @@ import { useUser } from 'api'
 import { apiAddress } from 'settings'
 import { Par, Head } from 'ui/components'
 
+import { FormTest } from './FormTest.tsx'
+
 window.c = c
 window.m = m
 window.asExpression = c.asExpression
@@ -46,6 +48,9 @@ function TestContents() {
 			<BM>x=\frac(-b\pm\sqrt[2](b^2-4ac))(2a).</BM>
 			<BM>{eq}</BM>
 			<Par>This note shows the CI scripts are using the main branch. Currently we're also using workspaces. And Vite is used as a bundler.</Par>
+
+			<Head>Form Test</Head>
+			<FormTest />
 
 			<Head>Target bounds drawing</Head>
 			<TargetBoundsDrawingFigure margin={20} targets={['first-box', 'second-box']}>

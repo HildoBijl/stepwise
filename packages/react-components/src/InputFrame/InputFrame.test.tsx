@@ -1,11 +1,14 @@
 // @vitest-environment jsdom
 
 import { cleanup, render, screen } from '@testing-library/react'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { InputFrame } from '../index.ts'
 
-afterEach(cleanup)
+afterEach(() => {
+	cleanup()
+	vi.restoreAllMocks()
+})
 
 describe('InputFrame', () => {
 	it('associates the label with a native control', () => {
@@ -14,6 +17,7 @@ describe('InputFrame', () => {
 		</InputFrame>)
 
 		expect(screen.getByRole('textbox', { name: 'Answer' }).id).toBe('answer')
+		expect(getComputedStyle(screen.getByText('Answer').closest('label')!).cursor).toBe('text')
 	})
 
 	it('labels a custom editor and leaves room for taller contents', () => {
@@ -22,33 +26,86 @@ describe('InputFrame', () => {
 		</InputFrame>)
 
 		const editor = screen.getByRole('textbox', { name: 'Expression' })
-		const style = getComputedStyle(editor.parentElement!)
-		expect(style.minHeight).toBe('40px')
+		const style = getComputedStyle(editor.closest('.InputFrame-editor')!)
+		expect(style.minHeight).toBe('44.8px')
 		expect(style.height).toBe('auto')
 	})
 
-	it('floats a filled editor’s label into the outline legend', () => {
+	it('places the prefix beside the editor and keeps feedback in the editor column', () => {
+		render(<InputFrame prefix={<strong>x =</strong>} fullWidth label="Answer" htmlFor="answer" feedback="Enter an integer">
+			<input id="answer" />
+		</InputFrame>)
+
+		const prefix = screen.getByText('x =').parentElement!
+		const editor = screen.getByRole('textbox', { name: 'Answer' }).closest('.InputFrame-editor')!.parentElement!
+		const feedback = screen.getByText('Enter an integer')
+		expect(getComputedStyle(prefix.parentElement!).width).toBe('100%')
+		expect(prefix.nextElementSibling).toBe(editor)
+		expect(getComputedStyle(prefix).gridColumn).toBe('1')
+		expect(getComputedStyle(editor).gridColumn).toBe('2')
+		expect(getComputedStyle(feedback).gridColumn).toBe('2')
+	})
+
+	it('keeps the same label element and animates its transform when the editor is filled', () => {
 		const { rerender } = render(<InputFrame label="Answer" htmlFor="answer">
 			<input id="answer" />
 		</InputFrame>)
-		const label = screen.getByText('Answer')
-		expect(label.closest('legend')).toBeTruthy()
-		expect(getComputedStyle(label).position).toBe('absolute')
+		const label = screen.getByText('Answer').closest('label')!
+		expect(getComputedStyle(label).transform).toBe('translateY(-50%) scale(1)')
 
 		rerender(<InputFrame label="Answer" htmlFor="answer" filled>
 			<input id="answer" defaultValue="42" />
 		</InputFrame>)
-		expect(getComputedStyle(label).position).toBe('static')
+		expect(screen.getByText('Answer').closest('label')).toBe(label)
+		expect(getComputedStyle(label).transform).toBe('translateY(-50%) scale(0.75)')
+		expect(getComputedStyle(label).transition).toContain('transform 200ms')
 	})
 
-	it('uses the same error color for the outline and the described feedback', () => {
-		const { container } = render(<InputFrame invalid feedback="Enter an integer" feedbackId="answer-feedback">
-			<input aria-label="Answer" aria-invalid="true" aria-describedby="answer-feedback" />
+	it('places a wrapped label above the editor', () => {
+		vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(function (this: HTMLElement) {
+			return this.parentElement?.tagName === 'LABEL' ? 48 : 0
+		})
+		render(<InputFrame label="A very long label" htmlFor="answer" filled>
+			<input id="answer" />
 		</InputFrame>)
 
-		const outline = container.querySelector('fieldset')!
+		const label = screen.getByText('A very long label').closest('label')!
+		const slot = label.parentElement!.parentElement!
+		expect(getComputedStyle(slot).position).toBe('relative')
+		expect(slot.nextElementSibling?.contains(screen.getByRole('textbox', { name: 'A very long label' }))).toBe(true)
+	})
+
+	it('uses a neutral outline and colors the outline and feedback together when a tone is provided', () => {
+		const { container, rerender } = render(<InputFrame label="Answer" htmlFor="answer">
+			<input id="answer" />
+		</InputFrame>)
+		const input = screen.getByRole('textbox', { name: 'Answer' })
+		const outline = container.querySelector('.InputFrame-outline')!
+		const label = screen.getByText('Answer').closest('label')!
+		const neutralColor = getComputedStyle(outline).borderTopColor
+		const restingLabelColor = getComputedStyle(label).color
+		expect(neutralColor).toBe('rgba(0, 0, 0, 0.6)')
+
+		rerender(<InputFrame label="Answer" htmlFor="answer" feedbackTone="warning" feedback="Enter an integer" feedbackId="answer-feedback">
+			<input id="answer" aria-invalid="true" aria-describedby="answer-feedback" />
+		</InputFrame>)
 		const feedback = screen.getByText('Enter an integer')
-		expect(screen.getByRole('textbox', { description: 'Enter an integer' })).toBeTruthy()
-		expect(getComputedStyle(outline).borderTopColor).toBe(getComputedStyle(feedback).color)
+		expect(screen.getByRole('textbox', { description: 'Enter an integer' })).toBe(input)
+		const warningColor = getComputedStyle(feedback).color
+		expect(warningColor).not.toBe(neutralColor)
+		expect(getComputedStyle(outline).borderTopColor).toBe(warningColor)
+		expect(getComputedStyle(outline).color).toBe(warningColor)
+		expect(getComputedStyle(label).color).toBe(restingLabelColor)
+		expect(getComputedStyle(label).opacity).toBe('0.3')
+		const icon = input.parentElement!.nextElementSibling!
+		expect(icon.tagName).toBe('svg')
+		expect(getComputedStyle(icon).color).toBe(warningColor)
+		expect(getComputedStyle(icon).fontSize).toBe('22.4px')
+
+		rerender(<InputFrame label="Answer" htmlFor="answer" filled feedbackTone="warning">
+			<input id="answer" defaultValue="1" />
+		</InputFrame>)
+		expect(getComputedStyle(label).color).toBe(warningColor)
+		expect(getComputedStyle(label).opacity).toBe('1')
 	})
 })

@@ -4,16 +4,28 @@ import type { FormFieldId, FormSectionId } from '@step-wise/form'
 import { withTranslation } from '@step-wise/i18n'
 import { useInputField, useVirtualKeyboardTarget } from '@step-wise/input-components'
 import { InputFrame } from '@step-wise/react-components'
+import type { IntegerInputValue } from '@step-wise/value-types'
 
 import { editInteger, isAllowedIntegerInputState } from './editing.ts'
 import { useIntegerInputText } from './messages.tsx'
 import { getIntegerFieldDefinition } from './fieldDefinition.ts'
 import { IntegerKeyboard } from './IntegerKeyboard.tsx'
 
+const mathematicalMinus = '−'
+const editorClass = 'IntegerInput-editor'
+
+export interface IntegerGradingFeedback {
+	readonly inputValue: IntegerInputValue
+	readonly correct: boolean
+	readonly message?: ReactNode
+}
+
 export interface IntegerInputProps {
 	readonly fieldId: FormFieldId
 	readonly sectionId?: FormSectionId
 	readonly id?: string
+	readonly prefix?: ReactNode
+	readonly fullWidth?: boolean
 	readonly label?: ReactNode
 	readonly placeholder?: string
 	readonly 'aria-label'?: string
@@ -23,9 +35,14 @@ export interface IntegerInputProps {
 	readonly disabled?: boolean
 	readonly autoFocus?: boolean
 	readonly virtualKeyboard?: boolean
+	readonly gradingFeedback?: IntegerGradingFeedback | undefined
 }
 
-function IntegerInputBase({ fieldId, sectionId, id, label, placeholder, 'aria-label': ariaLabel, 'aria-describedby': describedBy, positive = false, readOnly = false, disabled = false, autoFocus, virtualKeyboard = false }: IntegerInputProps) {
+function IntegerInputBase({
+	fieldId, sectionId, id, prefix, fullWidth = false, label, placeholder,
+	'aria-label': ariaLabel, 'aria-describedby': describedBy, positive = false,
+	readOnly = false, disabled = false, autoFocus, virtualKeyboard = false, gradingFeedback,
+}: IntegerInputProps) {
 	// Generate a unique ID for the input if none is provided.
 	const generatedId = useId()
 	const inputId = id ?? generatedId
@@ -33,15 +50,17 @@ function IntegerInputBase({ fieldId, sectionId, id, label, placeholder, 'aria-la
 
 	// Get the input field state and validation from the form.
 	const field = useInputField({ fieldId, sectionId, definition: getIntegerFieldDefinition(positive), readOnly, disabled })
-	const { inputState: text, setInputState, validationState } = field
+	const { inputState: text, inputValue, setInputState, validationState } = field
 	const invalid = validationState.status === 'invalid'
-	const feedback = invalid ? validationState.feedback : undefined
+	const currentGrade = gradingFeedback?.inputValue.value === inputValue.value ? gradingFeedback : undefined
+	const feedback = invalid ? validationState.feedback : currentGrade?.message
+	const feedbackTone = invalid ? 'warning' : currentGrade && (currentGrade.correct ? 'success' : 'error')
 
 	// Create refs to the input element and the pending edit state.
 	const inputRef = useRef<HTMLInputElement>(null)
 	const pendingEdit = useRef<ReturnType<typeof editInteger>>(undefined)
 
-	// Apply virtual caret changes after React commits the new value to the input.
+	// Restore the selection after React commits an edit that changes the displayed value.
 	useLayoutEffect(() => {
 		const edit = pendingEdit.current
 		pendingEdit.current = undefined
@@ -67,9 +86,11 @@ function IntegerInputBase({ fieldId, sectionId, id, label, placeholder, 'aria-la
 	const inputProps: ComponentPropsWithRef<'input'> = {
 		id: inputId,
 		ref: inputRef,
+		className: editorClass,
 		type: 'text',
 		inputMode: virtualKeyboard ? 'none' : positive ? 'numeric' : 'text',
-		value: text,
+		// Keep the stored minus sign ASCII and render the wider mathematical glyph in the editor.
+		value: text.replace('-', mathematicalMinus),
 		placeholder: placeholder ?? defaultPlaceholder,
 		'aria-label': ariaLabel ?? (label == null || label === '' ? defaultPlaceholder : undefined),
 		'aria-invalid': invalid || undefined,
@@ -78,9 +99,20 @@ function IntegerInputBase({ fieldId, sectionId, id, label, placeholder, 'aria-la
 		disabled,
 		autoFocus,
 		spellCheck: false,
-		style: { minWidth: 0, width: '100%', border: 0, outline: 0, padding: 0, background: 'transparent', color: 'inherit', font: 'inherit' },
+		style: {
+			minWidth: 0, width: '100%', border: 0, outline: 0, padding: 0, background: 'transparent', color: 'inherit',
+			font: 'inherit', fontFamily: 'KaTeX_Main, "Times New Roman", serif', fontSize: '1.1em',
+		},
 		onChange: event => {
-			if (!disabled && !readOnly && isAllowedIntegerInputState(event.target.value, positive)) setInputState(event.target.value)
+			const input = event.currentTarget
+			const nextText = input.value.replaceAll(mathematicalMinus, '-')
+			if (disabled || readOnly || !isAllowedIntegerInputState(nextText, positive)) return
+
+			const displayText = nextText.replace('-', mathematicalMinus)
+			if (displayText !== input.value && nextText !== text) {
+				pendingEdit.current = { text: nextText, start: input.selectionStart ?? nextText.length, end: input.selectionEnd ?? nextText.length }
+			}
+			setInputState(nextText)
 		},
 		onKeyDown: event => {
 			if (event.key !== '-' || event.ctrlKey || event.altKey || event.metaKey || event.nativeEvent.isComposing || readOnly || disabled) return
@@ -90,7 +122,15 @@ function IntegerInputBase({ fieldId, sectionId, id, label, placeholder, 'aria-la
 	}
 
 	// Render the input field with the label and feedback.
-	return <InputFrame label={label} htmlFor={inputId} filled={text !== ''} disabled={disabled} invalid={invalid} feedback={feedback} feedbackId={feedbackId}>
+	return <InputFrame prefix={prefix} fullWidth={fullWidth} label={label} htmlFor={inputId} filled={text !== ''} disabled={disabled}
+		feedbackTone={feedbackTone} feedback={feedback} feedbackId={feedbackId}
+		sx={theme => ({
+			[`& .${editorClass}::placeholder`]: {
+				fontFamily: theme.typography.fontFamily,
+				fontSize: theme.typography.body1.fontSize,
+			},
+		})}
+	>
 		{virtualKeyboard
 			? <IntegerKeyboardTarget inputProps={inputProps} onKeyPress={onKeyPress} positive={positive} disabled={disabled || readOnly} />
 			: <input {...inputProps} />}
@@ -100,7 +140,7 @@ function IntegerInputBase({ fieldId, sectionId, id, label, placeholder, 'aria-la
 // Wrap the input in a translation HOC to provide translated props.
 export const IntegerInput = withTranslation(IntegerInputBase, {
 	tag: 'integer-input',
-	translatedProps: ['label'],
+	translatedProps: ['label', 'prefix'],
 	canCopy: false,
 	canDelete: false,
 })

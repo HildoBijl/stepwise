@@ -12,6 +12,8 @@ This workspace package depends on the private `@step-wise/i18n` package. Run the
 
 `IntegerInput` renders a native text editor inside `InputFrame`. It stores the existing `IntegerInputValue` format, such as `{ type: 'Integer', value: '-42' }`. Use the integer adapter in the Form interpreter to produce a JavaScript safe integer.
 
+The entered number uses `KaTeX_Main` when the application loads the KaTeX stylesheet, with a serif fallback. The placeholder uses the theme's regular font. The editor displays a mathematical minus sign and stores it as an ASCII hyphen.
+
 ```tsx
 import { Form } from '@step-wise/form'
 import { type IntegerInputValue, integerInputValueAdapter } from '@step-wise/value-types'
@@ -32,7 +34,11 @@ Use `positive` to allow only non-negative integers, including zero. `readOnly` a
 
 Provide a plain-text `placeholder` to override the default, and a `label` or `aria-label` to name the editor. The default placeholder, validation messages, and keypad accessibility labels render in English without an `I18nProvider`. With a provider, applications can translate them in their `inputs/basic` catalog under the `integer` group.
 
-Inside a surrounding `Translation`, the `label` is a translatable slot. To translate a custom placeholder, supply a string from `useTextTranslation`.
+Use `prefix` for content outside the border, such as `x =`. Inside a surrounding `Translation`, `label` and `prefix` are translatable slots. To translate a custom placeholder, supply a string from `useTextTranslation`.
+
+The field is 300 px wide by default, including its prefix, and fills the available width below the theme's `sm` breakpoint. Use `fullWidth` to fill the available width on larger screens too.
+
+After grading, pass `gradingFeedback` with the submitted `inputValue`, a `correct` flag, and an optional message. The field shows the grading feedback when its current normalized value matches that submission. Form validation feedback takes precedence.
 
 
 ## Related packages

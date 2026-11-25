@@ -24,11 +24,14 @@ describe('IntegerInput', () => {
 	it('uses English defaults outside i18n and submits the existing integer envelope', async () => {
 		const onSubmit = vi.fn()
 		render(<Form interpretInput={interpretInput} onSubmit={onSubmit}>
-			<IntegerInput fieldId="answer" label="Answer" />
+			<IntegerInput fieldId="answer" label="Answer" prefix={<strong>x =</strong>} />
 			<button type="submit">Submit</button>
 		</Form>)
 
 		const input = screen.getByRole<HTMLInputElement>('textbox', { name: 'Answer' })
+		expect(input.style.fontFamily).toContain('KaTeX_Main')
+		expect(input.style.fontSize).toBe('1.1em')
+		expect(screen.getByText('x =')).toBeTruthy()
 		expect(input.placeholder).toBe('Enter an integer')
 		const submit = screen.getByRole('button', { name: 'Submit' })
 		fireEvent.click(submit)
@@ -38,12 +41,14 @@ describe('IntegerInput', () => {
 		fireEvent.change(input, { target: { value: '3.5' } })
 		expect(input.value).toBe('')
 		fireEvent.change(input, { target: { value: '-42' } })
-		expect(input.value).toBe('-42')
+		expect(input.value).toBe('−42')
+		fireEvent.change(input, { target: { value: '−43' } })
+		expect(input.value).toBe('−43')
 		expect(screen.queryByText('Enter a valid integer.')).toBeNull()
 		fireEvent.click(submit)
 		await waitFor(() => expect(onSubmit).toHaveBeenCalledWith(expect.objectContaining({
-			inputValues: { answer: { type: 'Integer', value: '-42' } },
-			domainValues: { answer: -42 },
+			inputValues: { answer: { type: 'Integer', value: '-43' } },
+			domainValues: { answer: -43 },
 		})))
 	})
 
@@ -60,7 +65,7 @@ describe('IntegerInput', () => {
 
 		const input = screen.getByRole<HTMLInputElement>('textbox', { name: 'Answer' })
 		expect(input.placeholder).toBe('Whole number')
-		expect(input.value).toBe('-4')
+		expect(input.value).toBe('−4')
 		fireEvent.click(screen.getByRole('button', { name: 'Submit' }))
 		await screen.findByText('Enter zero or a positive integer.')
 		expect(onSubmit).not.toHaveBeenCalled()
@@ -93,7 +98,7 @@ describe('IntegerInput', () => {
 		expect(input.value).toBe('13')
 		expect(input.selectionStart).toBe(1)
 		fireEvent.keyDown(input, { key: '-' })
-		expect(input.value).toBe('-13')
+		expect(input.value).toBe('−13')
 		expect(input.selectionStart).toBe(2)
 	})
 })
