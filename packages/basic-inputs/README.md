@@ -16,6 +16,7 @@ The entered number uses `KaTeX_Main` when the application loads the KaTeX styles
 
 ```tsx
 import { Form } from '@step-wise/form'
+import { VirtualKeyboardProvider, useVirtualKeyboard } from '@step-wise/input-components'
 import { type IntegerInputValue, integerInputValueAdapter } from '@step-wise/value-types'
 import { IntegerInput } from '@step-wise/basic-inputs'
 
@@ -23,16 +24,30 @@ type InputValues = { answer: IntegerInputValue }
 type DomainValues = { answer: number }
 
 export function Example() {
-	return <Form<InputValues, DomainValues> interpretInputValue={integerInputValueAdapter.interpret} onSubmit={({ domainValues }) => console.log(domainValues.answer)}>
-		<IntegerInput fieldId="answer" label="Answer" />
-		<button type="submit">Submit</button>
-	</Form>
+	return <VirtualKeyboardProvider>
+		<Form<InputValues, DomainValues> interpretInputValue={integerInputValueAdapter.interpret} onSubmit={({ domainValues }) => console.log(domainValues.answer)}>
+			<IntegerInput fieldId="answer" label="Answer" />
+			<button type="submit">Submit</button>
+		</Form>
+		<KeyboardPanel />
+	</VirtualKeyboardProvider>
+}
+
+function KeyboardPanel() {
+	const { anchor, isOpen, layout, panelProps, setOpen } = useVirtualKeyboard()
+	if (!anchor) return null
+	return <div {...panelProps}>
+		<button type="button" aria-expanded={isOpen} onClick={() => setOpen(!isOpen)}>Keyboard</button>
+		{isOpen && layout}
+	</div>
 }
 ```
 
-Use `positive` to allow only non-negative integers, including zero. `readOnly` and `disabled` control interaction. To opt in to the on-screen integer keypad, pass `virtualKeyboard` and place the field under a `VirtualKeyboardProvider` with an application-rendered keyboard panel. The native keyboard is requested by default. In virtual keyboard mode, the field uses `inputMode="none"` to request suppression of the system keyboard.
+Use `positive` to allow only non-negative integers, including zero. Place `IntegerInput` under a `VirtualKeyboardProvider` with an application-rendered panel. Editable fields activate the integer keypad on focus and use `inputMode="none"` to request suppression of the system keyboard. Physical keyboard input still works. Read-only and disabled fields leave the keypad inactive. The keypad uses one row from the Material UI theme's `sm` breakpoint and two rows on narrower screens.
 
-Provide a plain-text `placeholder` to override the default, and a `label` or `aria-label` to name the editor. The default placeholder, validation messages, and keypad accessibility labels render in English without an `I18nProvider`. With a provider, applications can translate them in their `inputs/basic` catalog under the `integer` group.
+Provide a plain-text `placeholder` to override the default, and a `label` or `aria-label` to name the editor. The default placeholder and validation messages use the `integer` group of the `inputs/basic` catalog. The icon-only keys take their accessible names from the shared `inputs/keyboard` catalog. All of these strings fall back to English without an `I18nProvider`.
+
+The keypad disables keys when they cannot change the text or selection. For example, at the start of the input, Backspace stays disabled until the caret moves right or text is selected.
 
 Use `prefix` for content outside the border, such as `x =`. Inside a surrounding `Translation`, `label` and `prefix` are translatable slots. To translate a custom placeholder, supply a string from `useTextTranslation`.
 

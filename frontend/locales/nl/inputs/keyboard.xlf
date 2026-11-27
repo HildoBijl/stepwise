@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" xmlns:swi18n="https://step-wise.com/ns/i18n" version="2.1" srcLang="en" trgLang="nl">
+	<file id="catalog">
+		<unit id="toggle">
+			<segment>
+				<source>Keyboard</source>
+				<target swi18n:sourceContentFingerprint="4af68240cdad255f" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Toetsenbord</target>
+			</segment>
+		</unit>
+		<unit id="minusKey">
+			<segment>
+				<source>Toggle minus sign</source>
+				<target swi18n:sourceContentFingerprint="dc97ee93b4acac47" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Minteken omschakelen</target>
+			</segment>
+		</unit>
+		<unit id="leftKey">
+			<segment>
+				<source>Move caret left</source>
+				<target swi18n:sourceContentFingerprint="d9faac65cff313c9" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Cursor naar links verplaatsen</target>
+			</segment>
+		</unit>
+		<unit id="rightKey">
+			<segment>
+				<source>Move caret right</source>
+				<target swi18n:sourceContentFingerprint="6d59b270c681e464" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Cursor naar rechts verplaatsen</target>
+			</segment>
+		</unit>
+		<unit id="backspaceKey">
+			<segment>
+				<source>Backspace</source>
+				<target swi18n:sourceContentFingerprint="0d38ed57a0e36f49" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Backspace</target>
+			</segment>
+		</unit>
+	</file>
+</xliff>

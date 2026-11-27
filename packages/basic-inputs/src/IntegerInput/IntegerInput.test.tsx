@@ -17,6 +17,13 @@ function Panel() {
 	return <div {...panelProps}>{isOpen && layout}</div>
 }
 
+function KeyboardExample({ children }: { children: ReactNode }) {
+	return <VirtualKeyboardProvider defaultOpen>
+		<Form<InputValues> interpretInputValue={integerInputValueAdapter.interpret} onSubmit={() => {}}>{children}</Form>
+		<Panel />
+	</VirtualKeyboardProvider>
+}
+
 afterEach(cleanup)
 
 describe('IntegerInput', () => {
@@ -25,7 +32,7 @@ describe('IntegerInput', () => {
 		render(<Form<InputValues> interpretInputValue={integerInputValueAdapter.interpret} onSubmit={onSubmit}>
 			<IntegerInput fieldId="answer" label="Answer" prefix={<strong>x =</strong>} />
 			<button type="submit">Submit</button>
-		</Form>)
+		</Form>, { wrapper: VirtualKeyboardProvider })
 
 		const input = screen.getByRole<HTMLInputElement>('textbox', { name: 'Answer' })
 		expect(input.style.fontFamily).toContain('KaTeX_Main')
@@ -60,7 +67,7 @@ describe('IntegerInput', () => {
 		>
 			<IntegerInput fieldId="answer" label="Answer" placeholder="Whole number" positive />
 			<button type="submit">Submit</button>
-		</Form>)
+		</Form>, { wrapper: VirtualKeyboardProvider })
 
 		const input = screen.getByRole<HTMLInputElement>('textbox', { name: 'Answer' })
 		expect(input.placeholder).toBe('Whole number')
@@ -85,7 +92,7 @@ describe('IntegerInput', () => {
 				return new Promise(resolve => { finishValidation = resolve })
 			}} />
 			<button type="submit">Submit</button>
-		</Form>)
+		</Form>, { wrapper: VirtualKeyboardProvider })
 
 		const input = screen.getByRole('textbox', { name: 'Answer' })
 		const submit = screen.getByRole('button', { name: 'Submit' })
@@ -109,16 +116,12 @@ describe('IntegerInput', () => {
 	})
 
 	it('replaces a selection from the virtual keyboard and restores the caret', () => {
-		function Example({ children }: { children: ReactNode }) {
-			return <VirtualKeyboardProvider defaultOpen>
-				<Form<InputValues> interpretInputValue={integerInputValueAdapter.interpret} onSubmit={() => {}}>{children}</Form>
-				<Panel />
-			</VirtualKeyboardProvider>
-		}
-		render(<Example><IntegerInput fieldId="answer" label="Answer" virtualKeyboard /></Example>)
+		render(<KeyboardExample><IntegerInput fieldId="answer" label="Answer" /></KeyboardExample>)
 
 		const input = screen.getByRole<HTMLInputElement>('textbox', { name: 'Answer' })
 		act(() => input.focus())
+		expect(input.inputMode).toBe('none')
+		expect(screen.queryByRole('button', { name: 'Decimal separator' })).toBeNull()
 		fireEvent.change(input, { target: { value: '123' } })
 		input.setSelectionRange(1, 2)
 
@@ -131,5 +134,93 @@ describe('IntegerInput', () => {
 		fireEvent.keyDown(input, { key: '-' })
 		expect(input.value).toBe('−13')
 		expect(input.selectionStart).toBe(2)
+	})
+
+	it.each(['physical', 'virtual'])('inserts a digit after the minus sign from the far left with the %s keyboard', keyboard => {
+		render(<KeyboardExample><IntegerInput fieldId="answer" label="Answer" /></KeyboardExample>)
+		const input = screen.getByRole<HTMLInputElement>('textbox', { name: 'Answer' })
+		act(() => input.focus())
+		fireEvent.change(input, { target: { value: '-23' } })
+		input.setSelectionRange(0, 0)
+		fireEvent.keyUp(input, { key: 'Home' })
+
+		if (keyboard === 'physical') {
+			expect(fireEvent.keyDown(input, { key: '7' })).toBe(false)
+		} else {
+			const seven = screen.getByRole<HTMLButtonElement>('button', { name: '7' })
+			expect(seven.disabled).toBe(false)
+			fireEvent.click(seven)
+		}
+		expect(input.value).toBe('−723')
+		expect(input.selectionStart).toBe(2)
+		expect(input.selectionEnd).toBe(2)
+	})
+
+	it('updates key availability after native and virtual selection changes', () => {
+		render(<KeyboardExample><IntegerInput fieldId="answer" label="Answer" positive /></KeyboardExample>)
+		const input = screen.getByRole<HTMLInputElement>('textbox', { name: 'Answer' })
+		act(() => input.focus())
+		const left = screen.getByRole<HTMLButtonElement>('button', { name: 'Move caret left' })
+		const right = screen.getByRole<HTMLButtonElement>('button', { name: 'Move caret right' })
+		const backspace = screen.getByRole<HTMLButtonElement>('button', { name: 'Backspace' })
+		expect(left.disabled).toBe(true)
+		expect(right.disabled).toBe(true)
+		expect(backspace.disabled).toBe(true)
+		expect(screen.getByRole<HTMLButtonElement>('button', { name: 'Toggle minus sign' }).disabled).toBe(true)
+
+		fireEvent.change(input, { target: { value: '12' } })
+		expect(left.disabled).toBe(false)
+		expect(right.disabled).toBe(true)
+		expect(backspace.disabled).toBe(false)
+
+		input.setSelectionRange(0, 0)
+		fireEvent.keyUp(input, { key: 'Home' })
+		expect(left.disabled).toBe(true)
+		expect(right.disabled).toBe(false)
+		expect(backspace.disabled).toBe(true)
+
+		fireEvent.click(right)
+		expect(input.value).toBe('12')
+		expect(input.selectionStart).toBe(1)
+		expect(left.disabled).toBe(false)
+		expect(backspace.disabled).toBe(false)
+
+		input.setSelectionRange(0, 2)
+		fireEvent.keyUp(input, { key: 'a', ctrlKey: true })
+		expect(left.disabled).toBe(false)
+		expect(right.disabled).toBe(false)
+		expect(backspace.disabled).toBe(false)
+		fireEvent.click(backspace)
+		expect(input.value).toBe('')
+		expect(backspace.disabled).toBe(true)
+	})
+
+	it('reads the settled native selection after focus without waiting for mouse-up', () => {
+		render(<KeyboardExample><IntegerInput fieldId="answer" label="Answer" /></KeyboardExample>)
+		const input = screen.getByRole<HTMLInputElement>('textbox', { name: 'Answer' })
+		fireEvent.change(input, { target: { value: '12' } })
+		input.setSelectionRange(0, 0)
+
+		let readAfterFocus!: FrameRequestCallback
+		const requestFrame = vi.spyOn(window, 'requestAnimationFrame').mockImplementationOnce(callback => {
+			readAfterFocus = callback
+			return 1
+		})
+		try {
+			fireEvent.mouseDown(input)
+			act(() => input.focus())
+			const left = screen.getByRole<HTMLButtonElement>('button', { name: 'Move caret left' })
+			const right = screen.getByRole<HTMLButtonElement>('button', { name: 'Move caret right' })
+			expect(left.disabled).toBe(true)
+
+			input.setSelectionRange(2, 2)
+			act(() => readAfterFocus(0))
+			expect(left.disabled).toBe(false)
+			expect(right.disabled).toBe(true)
+			expect(input.selectionStart).toBe(2)
+		} finally {
+			requestFrame.mockRestore()
+			fireEvent.mouseUp(input)
+		}
 	})
 })

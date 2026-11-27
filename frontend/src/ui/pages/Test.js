@@ -11,6 +11,7 @@ import { M, BM } from '@step-wise/math-display'
 import { useUser } from 'api'
 import { apiAddress } from 'settings'
 import { Par, Head } from 'ui/components'
+import { PageVirtualKeyboard } from 'ui/layout/VirtualKeyboard/PageVirtualKeyboard.tsx'
 
 import { FormTest } from './FormTest.tsx'
 
@@ -24,7 +25,7 @@ window.PrecisionNumber = PrecisionNumber
 window.Quantity = Quantity
 
 export function Test() {
-	return <TestContents />
+	return <PageVirtualKeyboard><TestContents /></PageVirtualKeyboard>
 }
 
 function TestContents() {

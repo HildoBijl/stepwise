@@ -6,7 +6,7 @@ import type { VirtualKeyboardTargetOptions, VirtualKeyboardTargetProps } from '.
 import { KeyboardTargetContext } from './context.ts'
 
 // The hook that returns the props that should be spread onto a virtual keyboard target element.
-export function useVirtualKeyboardTarget<TElement extends HTMLElement = HTMLElement>({ layout, onKeyPress, disabled = false }: VirtualKeyboardTargetOptions): VirtualKeyboardTargetProps<TElement> {
+export function useVirtualKeyboardTarget<TElement extends HTMLElement = HTMLElement>({ layout, tabs, onKeyPress, disabled = false }: VirtualKeyboardTargetOptions): VirtualKeyboardTargetProps<TElement> {
 	const id = useId()
 
 	// Get the actions from the KeyboardTargetContext, which provides methods to activate, update, and deactivate virtual keyboard targets.
@@ -21,14 +21,14 @@ export function useVirtualKeyboardTarget<TElement extends HTMLElement = HTMLElem
 
 	// On becoming enabled or upon changing the layout or onKeyPress callback, update the virtual keyboard target.
 	useLayoutEffect(() => {
-		if (!disabled) actions.update(id, { layout, onKeyPress })
-	}, [actions, disabled, id, layout, onKeyPress])
+		if (!disabled) actions.update(id, { layout, tabs, onKeyPress })
+	}, [actions, disabled, id, layout, tabs, onKeyPress])
 
 	// Return the focus and blur event handlers that should be spread onto the virtual keyboard target element.
 	return {
 		onFocus: event => {
 			if (disabled || containsFocusTarget(event.currentTarget, event.relatedTarget)) return
-			actions.activate({ id, anchor: event.currentTarget, layout, onKeyPress })
+			actions.activate({ id, anchor: event.currentTarget, layout, tabs, onKeyPress })
 		},
 		onBlur: event => {
 			if (containsFocusTarget(event.currentTarget, event.relatedTarget) || actions.containsPanelTarget(event.relatedTarget)) return

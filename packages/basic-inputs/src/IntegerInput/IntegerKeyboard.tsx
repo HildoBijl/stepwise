@@ -1,19 +1,34 @@
+import { Box } from '@mui/material'
+
+import { useTextTranslation } from '@step-wise/i18n'
 import { VirtualKeyboardKey } from '@step-wise/input-components'
 
-import { useIntegerInputText } from './messages.tsx'
+import { IntegerKeyIcon } from './IntegerKeyIcon.tsx'
 
-export function IntegerKeyboard({ positive }: { positive: boolean }) {
-	const minus = useIntegerInputText('minusKey', 'Toggle minus sign')
-	const left = useIntegerInputText('leftKey', 'Move caret left')
-	const right = useIntegerInputText('rightKey', 'Move caret right')
-	const backspace = useIntegerInputText('backspaceKey', 'Backspace')
+export function IntegerKeyboard({ isKeyDisabled }: { isKeyDisabled: (key: string) => boolean }) {
+	const minus = useKeyboardKeyLabel('minusKey', 'Toggle minus sign')
+	const left = useKeyboardKeyLabel('leftKey', 'Move caret left')
+	const right = useKeyboardKeyLabel('rightKey', 'Move caret right')
+	const backspace = useKeyboardKeyLabel('backspaceKey', 'Backspace')
 
-	return <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, minmax(0, 1fr))' }}>
-		{['1', '2', '3', '4', '5'].map(digit => <VirtualKeyboardKey key={digit} keyValue={digit}>{digit}</VirtualKeyboardKey>)}
-		<VirtualKeyboardKey keyValue="-" aria-label={minus} disabled={positive}>−</VirtualKeyboardKey>
-		<VirtualKeyboardKey keyValue="Backspace" aria-label={backspace}>⌫</VirtualKeyboardKey>
-		{['6', '7', '8', '9', '0'].map(digit => <VirtualKeyboardKey key={digit} keyValue={digit}>{digit}</VirtualKeyboardKey>)}
-		<VirtualKeyboardKey keyValue="ArrowLeft" aria-label={left}>←</VirtualKeyboardKey>
-		<VirtualKeyboardKey keyValue="ArrowRight" aria-label={right}>→</VirtualKeyboardKey>
-	</div>
+	const keys = [
+		...Array.from('1234567890', digit => ({ value: digit, label: digit })),
+		{ value: '-', label: minus },
+		{ value: 'ArrowLeft', label: left },
+		{ value: 'ArrowRight', label: right },
+		{ value: 'Backspace', label: backspace },
+	]
+	return <Box sx={{
+		display: 'grid',
+		gridTemplateColumns: { xs: 'repeat(7, minmax(0, 1fr))', sm: 'repeat(14, minmax(0, 1fr))' },
+		gap: 1,
+	}}>
+		{keys.map(({ value, label }) => <VirtualKeyboardKey key={value} keyValue={value} aria-label={label} disabled={isKeyDisabled(value)}>
+			<IntegerKeyIcon keyValue={value} />
+		</VirtualKeyboardKey>)}
+	</Box>
+}
+
+function useKeyboardKeyLabel(id: string, source: string): string {
+	return useTextTranslation({ folder: ['inputs'], catalog: 'keyboard', group: [], id, source, allowMissingProvider: true })
 }

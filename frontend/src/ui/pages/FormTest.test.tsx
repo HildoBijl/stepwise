@@ -1,14 +1,27 @@
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
-import { afterEach, expect, it } from 'vitest'
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { afterEach, expect, it, vi } from 'vitest'
+
+import { PageVirtualKeyboard } from '../layout/VirtualKeyboard/PageVirtualKeyboard.tsx'
 
 import { FormTest } from './FormTest.tsx'
 
-afterEach(cleanup)
+afterEach(() => {
+	cleanup()
+	window.localStorage.removeItem('keyboardStatus')
+	vi.restoreAllMocks()
+})
+
+function renderForm() {
+	return render(<PageVirtualKeyboard>
+		<FormTest />
+		<div>End of page</div>
+	</PageVirtualKeyboard>)
+}
 
 const feedbackText = (input: HTMLElement) => document.getElementById(input.getAttribute('aria-describedby') ?? '')?.textContent
 
 it('marks only the invalid factor and grades after both factors are valid', async () => {
-	render(<FormTest />)
+	renderForm()
 
 	const first = screen.getByRole('textbox', { name: 'First number' })
 	const second = screen.getByRole('textbox', { name: 'Second number' })
@@ -27,7 +40,7 @@ it('marks only the invalid factor and grades after both factors are valid', asyn
 })
 
 it('shows grading for the last submitted value of each field', async () => {
-	render(<FormTest />)
+	renderForm()
 
 	const first = screen.getByRole('textbox', { name: 'First number' })
 	const second = screen.getByRole('textbox', { name: 'Second number' })
@@ -47,7 +60,7 @@ it('shows grading for the last submitted value of each field', async () => {
 })
 
 it('validates the prime field live and fades the warning during a new check', async () => {
-	render(<FormTest />)
+	renderForm()
 	const first = screen.getByRole('textbox', { name: 'First number' })
 	expect(screen.queryByText('Enter a prime number.')).toBeNull()
 
@@ -67,4 +80,95 @@ it('validates the prime field live and fades the warning during a new check', as
 	expect(iconStyle.color).toBe(neutralColor)
 	expect(iconStyle.opacity).toBe('0.3')
 	await waitFor(() => expect(screen.queryByText('Enter a prime number.')).toBeNull())
+})
+
+it('toggles the dock, reserves space after the page contents, and sends keys to the active input', () => {
+	vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(function (this: HTMLElement) {
+		const expanded = this.firstElementChild?.firstElementChild?.getAttribute('aria-expanded')
+		return expanded === 'true' ? 128 : expanded === 'false' ? 35 : 0
+	})
+	const { container } = renderForm()
+	const first = screen.getByRole<HTMLInputElement>('textbox', { name: 'First number' })
+	const second = screen.getByRole<HTMLInputElement>('textbox', { name: 'Second number' })
+	expect(screen.queryByRole('button', { name: 'Keyboard' })).toBeNull()
+	const dock = screen.getByText('End of page').nextElementSibling!
+	expect(getComputedStyle(dock).transform).toBe('translateY(100%)')
+	expect(getComputedStyle(dock).transition).toContain('transform')
+
+	act(() => first.focus())
+	const toggle = screen.getByRole('button', { name: 'Keyboard' })
+	expect(toggle.getAttribute('aria-expanded')).toBe('false')
+	expect(getComputedStyle(dock).transform).toBe('translateY(0)')
+	const keypad = document.getElementById(toggle.getAttribute('aria-controls')!)!
+	expect(getComputedStyle(keypad).gridTemplateRows).toBe('0fr')
+	expect(getComputedStyle(keypad).transition).toContain('grid-template-rows')
+	const spacer = container.lastElementChild!
+	expect(getComputedStyle(spacer).height).toBe('35px')
+	expect(screen.getByText('End of page').nextElementSibling?.nextElementSibling).toBe(spacer)
+
+	expect(fireEvent.mouseDown(toggle, { button: 0 })).toBe(false)
+	fireEvent.click(toggle)
+	expect(toggle.getAttribute('aria-expanded')).toBe('true')
+	expect(getComputedStyle(keypad).gridTemplateRows).toBe('1fr')
+	expect(getComputedStyle(spacer).height).toBe('128px')
+	expect(document.activeElement).toBe(first)
+	expect(fireEvent.mouseDown(keypad, { button: 0 })).toBe(false)
+	const digitKey = screen.getByRole('button', { name: '3' })
+	expect(getComputedStyle(digitKey).aspectRatio.replaceAll(' ', '')).toBe('1/1')
+	expect(fireEvent.mouseDown(digitKey.parentElement!, { button: 0 })).toBe(false)
+	expect(document.activeElement).toBe(first)
+	expect(first.value).toBe('')
+	fireEvent.click(digitKey)
+	act(() => second.focus())
+	fireEvent.click(screen.getByRole('button', { name: '6' }))
+	expect(first.value).toBe('3')
+	expect(second.value).toBe('6')
+
+	fireEvent.click(toggle)
+	expect(toggle.getAttribute('aria-expanded')).toBe('false')
+	expect(screen.queryByRole('button', { name: '6' })).toBeNull()
+	expect(getComputedStyle(spacer).height).toBe('35px')
+	expect(window.localStorage.getItem('keyboardStatus')).toBe('false')
+	fireEvent.click(toggle)
+	act(() => screen.getByRole('button', { name: 'Multiply' }).focus())
+	expect(screen.queryByRole('button', { name: 'Keyboard' })).toBeNull()
+	expect(getComputedStyle(dock).transform).toBe('translateY(100%)')
+	expect(getComputedStyle(keypad).gridTemplateRows).toBe('1fr')
+	expect(getComputedStyle(spacer).height).toBe('0px')
+})
+
+it('falls back to the default for a saved string and stores the next toggle as a boolean', () => {
+	window.localStorage.setItem('keyboardStatus', 'open')
+	renderForm()
+	act(() => screen.getByRole('textbox', { name: 'First number' }).focus())
+	const toggle = screen.getByRole('button', { name: 'Keyboard' })
+	expect(toggle.getAttribute('aria-expanded')).toBe('false')
+	fireEvent.click(toggle)
+	expect(toggle.getAttribute('aria-expanded')).toBe('true')
+	expect(window.localStorage.getItem('keyboardStatus')).toBe('true')
+})
+
+it('defaults to open on narrow screens and restores an explicit choice after remounting', () => {
+	const matchMedia = Object.getOwnPropertyDescriptor(window, 'matchMedia')
+	Object.defineProperty(window, 'matchMedia', {
+		configurable: true,
+		value: (query: string) => ({ matches: query === '(max-width:800px)', addEventListener: vi.fn(), removeEventListener: vi.fn() }),
+	})
+	try {
+		const page = renderForm()
+		act(() => screen.getByRole('textbox', { name: 'First number' }).focus())
+		const toggle = screen.getByRole('button', { name: 'Keyboard' })
+		expect(toggle.getAttribute('aria-expanded')).toBe('true')
+		expect(window.localStorage.getItem('keyboardStatus')).toBeNull()
+		fireEvent.click(toggle)
+		page.unmount()
+
+		renderForm()
+		act(() => screen.getByRole('textbox', { name: 'First number' }).focus())
+		expect(screen.getByRole('button', { name: 'Keyboard' }).getAttribute('aria-expanded')).toBe('false')
+	} finally {
+		cleanup()
+		if (matchMedia) Object.defineProperty(window, 'matchMedia', matchMedia)
+		else Reflect.deleteProperty(window, 'matchMedia')
+	}
 })

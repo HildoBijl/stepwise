@@ -19,8 +19,9 @@ function Editor({ name, onKeyPress, disabled = false }: {
 }
 
 function Panel() {
-	const { anchor, isOpen, layout, panelProps, setOpen } = useVirtualKeyboard()
+	const { anchor, isOpen, layout, tabs, activeTabId, panelProps, selectTab, setOpen } = useVirtualKeyboard()
 	return <div {...panelProps} hidden={!anchor}>
+		{tabs?.map(tab => <button key={tab.id} type="button" aria-label={tab.label} aria-expanded={isOpen && activeTabId === tab.id} onClick={() => selectTab(tab.id)}>{tab.icon}</button>)}
 		<button type="button" onClick={() => setOpen(!isOpen)}>Toggle keyboard</button>
 		{isOpen && layout}
 	</div>
@@ -29,6 +30,33 @@ function Panel() {
 afterEach(cleanup)
 
 describe('virtual keyboard', () => {
+	it('selects each target’s tab layout and opens it from a collapsed panel', () => {
+		const onKeyPress = vi.fn()
+		function TabbedEditor() {
+			const target = useVirtualKeyboardTarget<HTMLInputElement>({
+				tabs: [
+					{ id: 'number', label: 'Number', icon: '123', layout: <VirtualKeyboardKey keyValue="1">1</VirtualKeyboardKey> },
+					{ id: 'unit', label: 'Unit', icon: 'm/s', layout: <VirtualKeyboardKey keyValue="m">m</VirtualKeyboardKey> },
+				],
+				onKeyPress,
+			})
+			return <input {...target} aria-label="Quantity" />
+		}
+		render(<VirtualKeyboardProvider><TabbedEditor /><Panel /></VirtualKeyboardProvider>)
+		act(() => screen.getByRole('textbox', { name: 'Quantity' }).focus())
+		const numberTab = screen.getByRole('button', { name: 'Number' })
+		const unitTab = screen.getByRole('button', { name: 'Unit' })
+		expect(unitTab.textContent).toBe('m/s')
+		expect(screen.queryByRole('button', { name: 'm' })).toBeNull()
+		fireEvent.click(unitTab)
+		expect(unitTab.getAttribute('aria-expanded')).toBe('true')
+		fireEvent.click(screen.getByRole('button', { name: 'm' }))
+		fireEvent.click(numberTab)
+		expect(screen.queryByRole('button', { name: 'm' })).toBeNull()
+		fireEvent.click(screen.getByRole('button', { name: '1' }))
+		expect(onKeyPress.mock.calls).toEqual([['m'], ['1']])
+	})
+
 	it('routes button presses to the focused editor and follows changes to its layout and handler', () => {
 		const first = vi.fn()
 		const second = vi.fn()

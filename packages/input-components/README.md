@@ -93,6 +93,10 @@ export function Example() {
 
 The provider remembers the open preference as focus moves between editors. The panel and its toggle share a focus region, so keyboard users can tab to the keys. Pointer presses on `VirtualKeyboardKey` retain editor focus, and the button can also be activated through native keyboard interaction. Pass `disabled` on individual keys as needed.
 
+Pass `defaultOpen` to set the initial preference, or pass `open` and `onOpenChange` to control it from the application. For example, the application can restore a saved preference and fall back to the viewport width. The panel opens only while an editor is active.
+
+For an editor with several keyboards, pass `tabs` to `useVirtualKeyboardTarget`. Each tab supplies an `id`, accessible `label`, `icon`, and `layout`. The panel can render those icons as buttons and call `selectTab(id)` to open the selected layout. Use `activeTabId` to style the selected tab.
+
 Use `anchor` for an editor-relative panel or style the panel as a bottom-docked keyboard. The panel can be rendered in a portal within the same document. The application decides when to suppress the system keyboard using `inputMode`, which layouts and layout tabs to offer, and how to handle editing actions such as inserting text, moving the caret, or deleting. For a component that is both a target and a consumer of `useVirtualKeyboard`, stabilize its layout and key callback with `useMemo` and `useCallback` so publishing the target configuration does not trigger another update.
 
 

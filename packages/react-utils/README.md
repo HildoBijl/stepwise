@@ -156,6 +156,8 @@ Updates are synchronized between hook instances in the same document through an 
 
 Web storage is an untyped persistence boundary. Supply a parser when the stored value's shape matters.
 
+When storage cannot be read, the hook uses the supplied initial value. A failed write keeps the new value in memory for that hook instance and gives it precedence over older stored data. A later successful write resumes persistence and synchronization.
+
 
 ## Related packages
 

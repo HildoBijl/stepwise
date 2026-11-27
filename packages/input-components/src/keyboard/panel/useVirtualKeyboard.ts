@@ -1,8 +1,13 @@
 import { type FocusEventHandler, type ReactNode, type RefObject, createContext, useContext } from 'react'
 
+import type { VirtualKeyboardTab } from '../target/types.ts'
+
 export type VirtualKeyboard = {
 	anchor: HTMLElement | undefined
 	layout: ReactNode
+	tabs: readonly VirtualKeyboardTab[] | undefined
+	activeTabId: string | undefined
+	selectTab: (id: string) => void
 	isOpen: boolean
 	setOpen: (open: boolean) => void
 	pressKey: (key: string) => void

@@ -1,4 +1,4 @@
-type IntegerEdit = {
+export type IntegerEditState = {
 	text: string
 	start: number
 	end: number
@@ -8,18 +8,23 @@ export function isAllowedIntegerInputState(text: string, positive: boolean): boo
 	return (positive ? /^\d*$/ : /^-?\d*$/).test(text)
 }
 
-export function editInteger(text: string, start: number, end: number, key: string, positive: boolean): IntegerEdit | undefined {
+export function isCaretBeforeMinus({ text, start, end }: IntegerEditState): boolean {
+	return start === 0 && end === 0 && text.startsWith('-')
+}
+
+export function editInteger(state: IntegerEditState, key: string, positive: boolean): IntegerEditState {
+	const { text, start, end } = state
 	// Handle arrow keys.
 	if (key === 'ArrowLeft' || key === 'ArrowRight') {
 		const caret = key === 'ArrowLeft'
 			? (start === end ? Math.max(0, start - 1) : start)
 			: (start === end ? Math.min(text.length, end + 1) : end)
-		return { text, start: caret, end: caret }
+		return caret === start && caret === end ? state : { text, start: caret, end: caret }
 	}
 
 	// Add/remove a negative sign.
 	if (key === '-') {
-		if (positive) return
+		if (positive) return state
 		const negative = text.startsWith('-')
 		const offset = negative ? -1 : 1
 		return {
@@ -31,17 +36,21 @@ export function editInteger(text: string, start: number, end: number, key: strin
 
 	// Handle backspace.
 	if (key === 'Backspace') {
+		if (end === 0) return state
 		const from = start === end ? Math.max(0, start - 1) : start
 		const nextText = text.slice(0, from) + text.slice(end)
-		if (!isAllowedIntegerInputState(nextText, positive)) return
+		if (!isAllowedIntegerInputState(nextText, positive)) return state
 		return { text: nextText, start: from, end: from }
 	}
 
 	// Handle digits.
 	if (/^\d$/.test(key)) {
-		const nextText = text.slice(0, start) + key + text.slice(end)
-	if (!isAllowedIntegerInputState(nextText, positive)) return
-		const caret = start + key.length
+		const insertionPoint = isCaretBeforeMinus(state) ? 1 : start
+		const nextText = text.slice(0, insertionPoint) + key + text.slice(Math.max(insertionPoint, end))
+		if (!isAllowedIntegerInputState(nextText, positive)) return state
+		const caret = insertionPoint + key.length
 		return { text: nextText, start: caret, end: caret }
 	}
+
+	return state
 }

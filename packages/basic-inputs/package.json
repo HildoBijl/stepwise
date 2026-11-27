@@ -44,6 +44,7 @@
 		"@step-wise/value-types": "^0.1.0"
 	},
 	"peerDependencies": {
+		"@mui/material": "^9.0.0",
 		"react": "^19.2.0"
 	},
 	"devDependencies": {

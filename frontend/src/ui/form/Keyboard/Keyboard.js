@@ -5,9 +5,10 @@ import { Keyboard as KeyboardIcon } from '@mui/icons-material'
 import { useLastDefinedValue, usePrevious } from '@step-wise/react-utils'
 
 import { Arrow } from 'ui/components'
+import { useKeyboardOpenPreference } from 'ui/layout/VirtualKeyboard/useKeyboardOpenPreference.ts'
 
 import { keyboards } from './keyboards'
-import { useKeyboardOpening, useKeyboardTabbing, useKeyboardPositioning } from './handlers'
+import { useKeyboardTabbing, useKeyboardPositioning } from './handlers'
 import { Tab } from './Tab'
 
 export const Keyboard = forwardRef(({ settings, keyFunction }, ref) => {
@@ -23,7 +24,7 @@ export const Keyboard = forwardRef(({ settings, keyFunction }, ref) => {
 	const fillerRef = useRef()
 
 	// Use handlers to arrange opening/closing of the keyboard, tabbing and vertical positioning.
-	const [open, setOpen] = useKeyboardOpening()
+	const [open, setOpen] = useKeyboardOpenPreference()
 	const [tab, setTab, activeTabs] = useKeyboardTabbing(settings)
 	useKeyboardPositioning(tab, barRef, tabsRef, keyboardRef, fillerRef, active, open)
 

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" xmlns:swi18n="https://step-wise.com/ns/i18n" version="2.1" srcLang="en" trgLang="nl">
+	<file id="catalog">
+		<group id="integer">
+			<unit id="placeholder">
+				<segment>
+					<source>Enter an integer</source>
+					<target swi18n:sourceContentFingerprint="9f65c269f08470d1" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Voer een geheel getal in</target>
+				</segment>
+			</unit>
+			<unit id="invalid">
+				<segment>
+					<source>Enter a valid integer.</source>
+					<target swi18n:sourceContentFingerprint="fa85c9cb89b5185b" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Voer een geldig geheel getal in.</target>
+				</segment>
+			</unit>
+		</group>
+	</file>
+</xliff>

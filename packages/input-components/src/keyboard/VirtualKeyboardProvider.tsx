@@ -6,23 +6,28 @@ import { containsFocusTarget } from './containsFocusTarget.ts'
 
 type VirtualKeyboardProviderProps = PropsWithChildren<{
 	defaultOpen?: boolean
+	open?: boolean
+	onOpenChange?: (open: boolean) => void
 }>
 
-export function VirtualKeyboardProvider({ children, defaultOpen = false }: VirtualKeyboardProviderProps) {
+export function VirtualKeyboardProvider({ children, defaultOpen = false, open, onOpenChange }: VirtualKeyboardProviderProps) {
 	// Set up storage for the current virtual keyboard target.
 	const [target, setTarget] = useState<KeyboardTarget>()
+	const [selection, setSelection] = useState<{ targetId: string, tabId: string }>()
 	const panelRef = useRef<HTMLDivElement>(null)
 
 	// Track whether the virtual keyboard panel is open.
-	const [open, setOpenPreference] = useState(defaultOpen)
-	const isOpen = open && target !== undefined
+	const [openPreference, setOpenPreference] = useState(defaultOpen)
+	const isOpen = (open ?? openPreference) && target !== undefined
+	const tabs = target?.tabs
+	const activeTab = (selection?.targetId === target?.id ? tabs?.find(tab => tab.id === selection?.tabId) : undefined) ?? tabs?.[0]
 
 	// Set up the actions that can be performed on a keyboard target, such as activating, updating, and deactivating it.
 	const actions = useMemo<KeyboardTargetActions>(() => ({
 		activate: setTarget,
 		update: (id, options) => setTarget(current => {
 			if (current?.id !== id) return current
-			if (current.layout === options.layout && current.onKeyPress === options.onKeyPress) return current
+			if (current.layout === options.layout && current.tabs === options.tabs && current.onKeyPress === options.onKeyPress) return current
 			return { ...current, ...options }
 		}),
 		deactivate: id => setTarget(current => current?.id === id ? undefined : current),
@@ -39,20 +44,28 @@ export function VirtualKeyboardProvider({ children, defaultOpen = false }: Virtu
 	// Open or close the virtual keyboard panel, and if closing, return focus to the target element if it is still focused.
 	const setOpen = useCallback((nextOpen: boolean) => {
 		if (!nextOpen && target && containsFocusTarget(panelRef.current, target.anchor.ownerDocument.activeElement)) target.anchor.focus({ preventScroll: true })
-		setOpenPreference(nextOpen)
-	}, [target])
+		if (open === undefined) setOpenPreference(nextOpen)
+		onOpenChange?.(nextOpen)
+	}, [open, onOpenChange, target])
 
 	// Set up the virtual keyboard context, which provides the current keyboard target and methods to open/close the virtual keyboard panel and press keys.
 	const keyboard = useMemo<VirtualKeyboard>(() => ({
 		anchor: target?.anchor,
-		layout: target?.layout,
+		layout: activeTab ? activeTab.layout : target?.layout,
+		tabs,
+		activeTabId: activeTab?.id,
+		selectTab: tabId => {
+			if (!target || !tabs?.some(tab => tab.id === tabId)) return
+			setSelection({ targetId: target.id, tabId })
+			if (!isOpen) setOpen(true)
+		},
 		isOpen,
 		setOpen,
 		pressKey: key => {
 			if (isOpen) target.onKeyPress(key)
 		},
 		panelProps: { ref: panelRef, onBlur: onPanelBlur },
-	}), [isOpen, onPanelBlur, setOpen, target])
+	}), [activeTab, isOpen, onPanelBlur, setOpen, tabs, target])
 
 	// Return the provider components that wrap the children, providing the keyboard target and virtual keyboard contexts.
 	return <KeyboardTargetContext value={actions}>

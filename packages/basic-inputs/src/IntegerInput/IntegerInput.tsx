@@ -1,4 +1,4 @@
-import { type ComponentPropsWithRef, type ReactNode, useId, useLayoutEffect, useMemo, useRef } from 'react'
+import { type ComponentPropsWithRef, type ReactNode, useCallback, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 
 import type { FormFieldId, FormSectionId, LiveValidationOptions } from '@step-wise/form'
 import { withTranslation } from '@step-wise/i18n'
@@ -6,7 +6,7 @@ import { useInputField, useVirtualKeyboardTarget } from '@step-wise/input-compon
 import { type InputFrameProps, InputFrame } from '@step-wise/react-components'
 import type { IntegerInputValue } from '@step-wise/value-types'
 
-import { editInteger, isAllowedIntegerInputState } from './editing.ts'
+import { type IntegerEditState, editInteger, isAllowedIntegerInputState, isCaretBeforeMinus } from './editing.ts'
 import { useIntegerInputText } from './messages.tsx'
 import { type IntegerDomainValidator, getIntegerFieldDefinition } from './fieldDefinition.ts'
 import { IntegerKeyboard } from './IntegerKeyboard.tsx'
@@ -37,7 +37,6 @@ export interface IntegerInputProps {
 	readonly disabled?: boolean
 	readonly autoFocus?: boolean
 
-	readonly virtualKeyboard?: boolean
 	readonly gradingFeedback?: IntegerGradingFeedback | undefined
 	readonly liveValidation?: boolean | LiveValidationOptions
 	readonly staleFeedback?: InputFrameProps['staleFeedback']
@@ -49,7 +48,7 @@ function IntegerInputBase({
 	label, prefix, placeholder,
 	fullWidth = false, 'aria-label': ariaLabel, 'aria-describedby': describedBy,
 	positive = false, readOnly = false, disabled = false, autoFocus,
-	virtualKeyboard = false, gradingFeedback, liveValidation = false, staleFeedback, validateDomainValue,
+	gradingFeedback, liveValidation = false, staleFeedback, validateDomainValue,
 }: IntegerInputProps) {
 	// Generate a unique ID for the input if none is provided.
 	const generatedId = useId()
@@ -68,39 +67,58 @@ function IntegerInputBase({
 	const feedback = invalid ? validationState.feedback : staleValidation ? staleValidation.feedback : currentGradingFeedback?.message
 	const feedbackTone = invalid || staleValidation ? 'warning' : currentGradingFeedback && (currentGradingFeedback.correct ? 'success' : 'error')
 
-	// Create refs to the input element and the pending edit state.
+	// Track the native selection separately from the form's normalized value.
 	const inputRef = useRef<HTMLInputElement>(null)
-	const pendingEdit = useRef<ReturnType<typeof editInteger>>(undefined)
+	const pendingEdit = useRef<IntegerEditState>(undefined)
+	const [selection, setSelection] = useState({ start: 0, end: 0 })
+	const syncSelection = useCallback((input: HTMLInputElement) => {
+		const { start, end } = readSelection(input)
+		setSelection(current => current.start === start && current.end === end ? current : { start, end })
+	}, [])
 
 	// Restore the selection after React commits an edit that changes the displayed value.
 	useLayoutEffect(() => {
+		const input = inputRef.current
 		const edit = pendingEdit.current
 		pendingEdit.current = undefined
-		if (edit?.text === text) inputRef.current?.setSelectionRange(edit.start, edit.end)
-	}, [text])
+		if (!input) return
+		if (edit?.text === text) input.setSelectionRange(edit.start, edit.end)
+		syncSelection(input)
+	}, [text, syncSelection])
 
 	// Handle key presses to edit the input value.
 	const onKeyPress = (key: string) => {
 		const input = inputRef.current
 		if (!input || disabled || readOnly) return
-		const edit = editInteger(text, input.selectionStart ?? text.length, input.selectionEnd ?? text.length, key, positive)
-		if (!edit) return
+		const current = { text, ...readSelection(input) }
+		const edit = editInteger(current, key, positive)
+		if (edit === current) return
 		if (edit.text === text) {
 			input.setSelectionRange(edit.start, edit.end)
+			syncSelection(input)
 		} else {
 			pendingEdit.current = edit
 			setInputState(edit.text)
 		}
 	}
 
+	// Connect the input to the page's virtual keyboard.
+	const editorState = { text, ...selection }
+	const keyboardProps = useVirtualKeyboardTarget<HTMLInputElement>({
+		layout: <IntegerKeyboard isKeyDisabled={key => editInteger(editorState, key, positive) === editorState} />,
+		onKeyPress,
+		disabled: disabled || readOnly,
+	})
+
 	// Set up the properties for the input element.
 	const defaultPlaceholder = useIntegerInputText('placeholder', 'Enter an integer')
 	const inputProps: ComponentPropsWithRef<'input'> = {
+		...keyboardProps,
 		id: inputId,
 		ref: inputRef,
 		className: editorClass,
 		type: 'text',
-		inputMode: virtualKeyboard ? 'none' : positive ? 'numeric' : 'text',
+		inputMode: 'none',
 		// Keep the stored minus sign ASCII and render the wider mathematical glyph in the editor.
 		value: text.replace('-', mathematicalMinus),
 		placeholder: placeholder ?? defaultPlaceholder,
@@ -116,6 +134,16 @@ function IntegerInputBase({
 			minWidth: 0, width: '100%', border: 0, outline: 0, padding: 0, background: 'transparent', color: 'inherit',
 			font: 'inherit', fontFamily: 'KaTeX_Main, "Times New Roman", serif', fontSize: '1.1em',
 		},
+		onFocus: event => {
+			const input = event.currentTarget
+			syncSelection(input)
+			keyboardProps.onFocus(event)
+			// Native focus or mouse placement can adjust the selection after the focus event.
+			input.ownerDocument.defaultView?.requestAnimationFrame(() => {
+				if (inputRef.current === input && input.ownerDocument.activeElement === input) syncSelection(input)
+			})
+		},
+		onSelect: event => syncSelection(event.currentTarget),
 		onChange: event => {
 			const input = event.currentTarget
 			const nextText = input.value.replaceAll(mathematicalMinus, '-')
@@ -123,14 +151,18 @@ function IntegerInputBase({
 
 			const displayText = nextText.replace('-', mathematicalMinus)
 			if (displayText !== input.value && nextText !== text) {
-				pendingEdit.current = { text: nextText, start: input.selectionStart ?? nextText.length, end: input.selectionEnd ?? nextText.length }
+				pendingEdit.current = { text: nextText, ...readSelection(input) }
 			}
+			syncSelection(input)
 			setInputState(nextText)
 		},
 		onKeyDown: event => {
-			if (event.key !== '-' || event.ctrlKey || event.altKey || event.metaKey || event.nativeEvent.isComposing || readOnly || disabled) return
+			if (event.ctrlKey || event.altKey || event.metaKey || event.nativeEvent.isComposing || readOnly || disabled) return
+			const { key, currentTarget } = event
+			const digitBeforeMinus = /^\d$/.test(key) && isCaretBeforeMinus({ text, ...readSelection(currentTarget) })
+			if (key !== '-' && !digitBeforeMinus) return
 			event.preventDefault()
-			onKeyPress('-')
+			onKeyPress(key)
 		},
 	}
 
@@ -143,10 +175,12 @@ function IntegerInputBase({
 			},
 		})}
 	>
-		{virtualKeyboard
-			? <IntegerKeyboardTarget inputProps={inputProps} onKeyPress={onKeyPress} positive={positive} disabled={disabled || readOnly} />
-			: <input {...inputProps} />}
+		<input {...inputProps} />
 	</InputFrame>
+}
+
+function readSelection(input: HTMLInputElement) {
+	return { start: input.selectionStart ?? input.value.length, end: input.selectionEnd ?? input.value.length }
 }
 
 // Wrap the input in a translation HOC to provide translated props.
@@ -156,14 +190,3 @@ export const IntegerInput = withTranslation(IntegerInputBase, {
 	canCopy: false,
 	canDelete: false,
 })
-
-// A wrapper for the input that handles virtual keyboard input.
-function IntegerKeyboardTarget({ inputProps, onKeyPress, positive, disabled }: {
-	inputProps: ComponentPropsWithRef<'input'>
-	onKeyPress: (key: string) => void
-	positive: boolean
-	disabled: boolean
-}) {
-	const keyboardProps = useVirtualKeyboardTarget<HTMLInputElement>({ layout: <IntegerKeyboard positive={positive} />, onKeyPress, disabled })
-	return <input {...inputProps} {...keyboardProps} />
-}
