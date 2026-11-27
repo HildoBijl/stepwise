@@ -1,10 +1,10 @@
-import type { AnyFormFieldDefinition, FormFieldId, FormInputValue } from '../fields/index.ts'
-import { createFieldRegistry } from '../fields/index.ts'
-import type { FieldInputUpdate, FormInputValues, InitialInputUpdatePolicy, InputStateUpdater } from '../input/index.ts'
-import { createInputManager } from '../input/index.ts'
+import { shallowEqualObjects } from '@step-wise/js-utils'
+
+import { type AnyFormFieldDefinition, type FormFieldId, type FormInputValue, createFieldRegistry } from '../fields/index.ts'
+import { type FieldInputUpdate, type FormInputValues, type InitialInputUpdatePolicy, type InputStateUpdater, createInputManager } from '../input/index.ts'
+import { type FormDomainValues, type InterpretInputValue, createInterpretationManager } from '../interpretation/index.ts'
+import { type FormValidationResult, createValidationManager } from '../validation/index.ts'
 import { createSubmissionManager } from '../submission/index.ts'
-import type { FormDomainValues, FormValidationResult, InterpretInput } from '../validation/index.ts'
-import { createValidationManager } from '../validation/index.ts'
 
 import type { FormStore, FormStoreOptions, FormStoreSnapshot } from './types.ts'
 
@@ -12,14 +12,15 @@ export function createFormStore<
 	TInputValues extends FormInputValues = FormInputValues,
 	TDomainValues extends FormDomainValues = FormDomainValues,
 	TResult = void,
->({ initialInputValues, interpretInput, onSubmit }: FormStoreOptions<TInputValues, TDomainValues, TResult>): FormStore<TInputValues, TDomainValues, TResult> {
+>({ initialInputValues, interpretInputValue, onSubmit }: FormStoreOptions<TInputValues, TDomainValues, TResult>): FormStore<TInputValues, TDomainValues, TResult> {
 	/*
 	 * Set up the field registry and managers.
 	 */
 
 	const registry = createFieldRegistry()
 	const inputManager = createInputManager({ registry, initialInputValues })
-	const validationManager = createValidationManager({ registry, inputManager, interpretInput: interpretInput as InterpretInput, onValidationChange: () => emit() })
+	const interpretationManager = createInterpretationManager(registry, interpretInputValue as InterpretInputValue)
+	const validationManager = createValidationManager({ registry, inputManager, interpretationManager, onValidationChange: () => emit() })
 	const submissionManager = createSubmissionManager({ validateForm: () => validateForm(), onSubmit })
 
 	/*
@@ -64,10 +65,12 @@ export function createFormStore<
 	// Create a snapshot of the current state of the form store, including field IDs, input states, input values, validation states, and submission status. This snapshot is used to provide a consistent view of the form's state to external components.
 	const createSnapshot = (): FormStoreSnapshot => {
 		const fieldIds = registry.getFieldIds()
+		const inputValues = inputManager.getInputValues()
+		const previousInputValues = snapshot?.inputValues
 		return Object.freeze({
 			fieldIds: Object.freeze(fieldIds),
 			inputStates: Object.freeze(inputManager.getInputStates()),
-			inputValues: Object.freeze(inputManager.getInputValues()),
+			inputValues: previousInputValues && shallowEqualObjects(previousInputValues, inputValues) ? previousInputValues : Object.freeze(inputValues),
 			validationStates: Object.freeze(Object.fromEntries(fieldIds.map(fieldId => [fieldId, validationManager.getFieldValidationState(fieldId)]))),
 			isSubmitting: submissionManager.getIsSubmitting(),
 		})
@@ -82,6 +85,20 @@ export function createFormStore<
 
 	// Return the current snapshot of the form store, providing a read-only view of the form's state.
 	const getSnapshot = (): FormStoreSnapshot => snapshot
+
+	/*
+	 * Domain value reads.
+	 */
+
+	// Get the domain value for a specific field.
+	const getFieldDomainValue: FormStore<TInputValues, TDomainValues, TResult>['getFieldDomainValue'] = (fieldId, inputValue) => {
+		if (!registry.getField(fieldId)?.registrationCount) return undefined
+		const interpretation = interpretationManager.interpretField(fieldId, inputValue === undefined ? inputManager.getFieldInputValue(fieldId) : inputValue)
+		return interpretation.valid ? interpretation.domainValue as TDomainValues[typeof fieldId] : undefined
+	}
+
+	// Get the domain values for the entire form.
+	const getFormDomainValues = (inputValues = inputManager.getInputValues()): Partial<TDomainValues> => interpretationManager.interpretFields(inputValues).domainValues as Partial<TDomainValues>
 
 	/*
 	 * Input modifications.
@@ -144,6 +161,8 @@ export function createFormStore<
 	return {
 		registerField,
 		getSnapshot,
+		getFieldDomainValue,
+		getFormDomainValues,
 		subscribe,
 		setFieldInputState,
 		setFieldInputValue,

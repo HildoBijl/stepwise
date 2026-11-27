@@ -1,5 +1,5 @@
 import type { FormInputValues } from '../input/index.ts'
-import type { FormDomainValues } from '../validation/index.ts'
+import type { FormDomainValues } from '../interpretation/index.ts'
 
 import type { FormSubmission, FormSubmissionManager, FormSubmissionManagerOptions } from './types.ts'
 

@@ -11,7 +11,7 @@ import { useFormSnapshot } from './useFormSnapshot.ts'
 
 function createStore() {
 	return createFormStore({
-		interpretInput: inputValues => inputValues,
+		interpretInputValue: inputValue => inputValue,
 		onSubmit: () => undefined,
 	})
 }

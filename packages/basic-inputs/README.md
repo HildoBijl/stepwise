@@ -20,10 +20,10 @@ import { type IntegerInputValue, integerInputValueAdapter } from '@step-wise/val
 import { IntegerInput } from '@step-wise/basic-inputs'
 
 type InputValues = { answer: IntegerInputValue }
-const interpretInput = ({ answer }: InputValues) => ({ answer: integerInputValueAdapter.interpret(answer) })
+type DomainValues = { answer: number }
 
 export function Example() {
-	return <Form interpretInput={interpretInput} onSubmit={({ domainValues }) => console.log(domainValues.answer)}>
+	return <Form<InputValues, DomainValues> interpretInputValue={integerInputValueAdapter.interpret} onSubmit={({ domainValues }) => console.log(domainValues.answer)}>
 		<IntegerInput fieldId="answer" label="Answer" />
 		<button type="submit">Submit</button>
 	</Form>

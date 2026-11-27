@@ -1,18 +1,18 @@
 import { describe, expectTypeOf, it } from 'vitest'
 
-import type { FormValidationResult, InterpretInput } from './types.ts'
+import type { InterpretInputValue } from '../interpretation/index.ts'
+
+import type { FormValidationResult } from './types.ts'
 
 type IntegerInputValue = { type: 'Integer', value: string }
 type InputValues = { answer: IntegerInputValue }
 type DomainValues = { answer: number }
 
 describe('validation contracts', () => {
-	it('types interpretation across a complete form', () => {
-		const interpretInput: InterpretInput<InputValues, DomainValues> = inputValues => ({
-			answer: Number(inputValues.answer.value),
-		})
-
-		expectTypeOf(interpretInput).returns.toEqualTypeOf<DomainValues>()
+	it('types interpretation of a single input value', () => {
+		const interpretInputValue: InterpretInputValue<IntegerInputValue, number> = inputValue => Number(inputValue.value)
+		expectTypeOf(interpretInputValue).parameters.toEqualTypeOf<[IntegerInputValue]>()
+		expectTypeOf(interpretInputValue).returns.toEqualTypeOf<number>()
 	})
 
 	it('discriminates validation results', () => {

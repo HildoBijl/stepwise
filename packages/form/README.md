@@ -17,7 +17,7 @@ React is a peer dependency. The package currently supports React 19.
 Every field distinguishes its temporary editor state from its serializable input value and interpreted domain value.
 
 ```text
-InputState --normalizeInput--> InputValue --interpretInput--> DomainValue
+InputState --normalizeInput--> InputValue --interpretInputValue--> DomainValue
 InputState <--hydrateInput---- InputValue
 ```
 
@@ -65,9 +65,7 @@ import { Form, useFormField } from '@step-wise/form'
 type InputValues = { answer: IntegerInputValue }
 type DomainValues = { answer: number }
 
-const interpretFormInput = (inputValues: InputValues): DomainValues => ({
-	answer: Number(inputValues.answer.value),
-})
+const interpretInteger = (inputValue: IntegerInputValue) => Number(inputValue.value)
 
 function AnswerField() {
 	const field = useFormField('answer', integerFieldDefinition)
@@ -88,7 +86,7 @@ export function ExampleForm() {
 	return (
 		<Form<InputValues, DomainValues>
 			initialInputValues={{ answer: { type: 'Integer', value: '2' } }}
-			interpretInput={interpretFormInput}
+			interpretInputValue={interpretInteger}
 			onSubmit={submission => console.log(submission)}
 		>
 			<AnswerField />
@@ -98,16 +96,9 @@ export function ExampleForm() {
 }
 ```
 
-Keep `interpretInput` referentially stable. Define constant interpreters outside components, as above. When interpretation depends on component data, wrap it in `useCallback` with every semantic dependency:
+The interpreter receives one `InputValue` and returns its `DomainValue`. Throw an error when the input cannot be interpreted. Include any setting that affects interpretation in the `InputValue`. For example, an expression input can store its angle unit alongside its text. A field's custom equality function must account for those settings so the interpretation cache can detect changes.
 
-```ts
-const interpretFormInput = useCallback(
-	inputValues => interpretInput(inputValues, { angleUnit }),
-	[angleUnit],
-)
-```
-
-Changing the interpreter reference invalidates cached DomainValues and validation results. This ensures changed settings are applied, but an unnecessarily recreated inline callback would also clear the cache after every parent render.
+Keep the `interpretInputValue` callback stable to avoid clearing validation results on parent renders.
 
 When `initialInputValues` changes after mounting, `initialInputUpdatePolicy` controls how it is applied:
 
@@ -124,6 +115,17 @@ useFormField('answer', integerFieldDefinition, { sectionId: 'step-1' })
 ```
 
 
+## Reading live domain values
+
+Use `useFieldDomainValue<number>('answer')` to read one interpreted field or `useFormDomainValues<DomainValues>()` to read all active fields. Both hooks read existing fields through the form provider. The single-field hook returns `undefined` for an absent or uninterpretable field. The form-wide hook returns a partial record that omits such fields.
+
+Use `useFieldInputValue<IntegerInputValue>('answer')` to read a field's normalized InputValue. It returns `undefined` when the field is absent. Both single-field hooks subscribe to that field's InputValue, so editing another field does not trigger a render through those hooks.
+
+These hooks follow normalized InputValues, so cursor and selection changes leave the interpretation intact. They share successful and failed interpretations with validation. A live preview can therefore show an interpreted value before submission even if a domain validator would reject it. Reading a value leaves validation state and feedback alone. Keep `interpretInputValue` synchronous and free of side effects because a preview can call it during render.
+
+Outside React, use `store.getFieldDomainValue(fieldId)` or `store.getFormDomainValues()`. Call `store.invalidateFormValidation()` when validation rules change. This clears validation results and preserves cached interpretations.
+
+
 ## Advanced store usage
 
 Use `createFormStore` and `FormProvider` directly when the store must be owned outside the rendered form, shared with non-React code, or integrated without a native form element.
@@ -135,7 +137,7 @@ import { FormProvider, createFormStore } from '@step-wise/form'
 
 function CustomFormOwner({ children }) {
 	const [store] = useState(() => createFormStore<InputValues, DomainValues>({
-		interpretInput: interpretFormInput,
+		interpretInputValue: interpretInteger,
 		onSubmit: submission => console.log(submission),
 	}))
 
@@ -150,7 +152,7 @@ Keep a manually created store stable for the lifetime of one form. `Form` alread
 
 Validation consists of two stages:
 
-1. The store applies `interpretInput` to obtain DomainValues. Interpretation failures are converted with the field's optional `getInterpretationErrorFeedback`.
+1. The store applies `interpretInputValue` to each field's InputValue to obtain DomainValues. Interpretation failures are converted with the field's optional `getInterpretationErrorFeedback`.
 2. A successfully interpreted value is passed to the field's optional `validateDomainValue` callback.
 
 Domain validators may be asynchronous. They receive an `AbortSignal` so obsolete work can stop when the InputValue changes or validation is otherwise invalidated.
@@ -215,11 +217,12 @@ The main high-level exports are:
 | `useFormStore` | Retrieves the current store without subscribing to its state. |
 | `useFormSnapshot` | Subscribes to complete form snapshots. |
 | `useFormField` | Registers and controls one typed field. |
+| `useFieldInputValue` | Subscribes to one field's normalized input value. |
 | `FormFieldDefinition` | Defines field conversion, equality, and validation behavior. |
 
-The field registry, input manager, validation manager, and submission manager are also exported for advanced composition. Most React applications should use `Form`; nonstandard integrations should use `createFormStore`, which preserves the lower-level coordination invariants automatically.
+The field registry, input manager, interpretation manager, validation manager, and submission manager are also exported for advanced composition. Most React applications should use `Form`. Use `createFormStore` for nonstandard integrations that still need the form to coordinate these pieces automatically.
 
-When composing the managers directly, call the validation manager's `handleInputValueChange(fieldId)` after a normalized value changes. Its `getFieldValidationState(fieldId)` includes queued checks, and the optional `onValidationChange` callback runs when checks start or settle. The Form store calls these automatically and publishes snapshots.
+When composing the managers directly, pass an `interpretationManager` created with `createInterpretationManager(registry, interpretInputValue)` to `createValidationManager`. Call the validation manager's `handleInputValueChange(fieldId)` after a normalized value changes. Its `getFieldValidationState(fieldId)` includes queued checks, and the optional `onValidationChange` callback runs when checks start or settle. The Form store calls these automatically and publishes snapshots.
 
 
 ## Package boundary

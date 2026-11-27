@@ -27,7 +27,7 @@ const definition: FormFieldDefinition<TestInputState, TestInputValue, number, In
 function createStore() {
 	return createFormStore<InputValues, DomainValues>({
 		initialInputValues: { answer: { type: 'Test', value: '2' } },
-		interpretInput: inputValues => ({ answer: Number(inputValues.answer.value) }),
+		interpretInputValue: inputValue => Number(inputValue.value),
 		onSubmit: () => undefined,
 	})
 }

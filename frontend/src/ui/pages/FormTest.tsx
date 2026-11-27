@@ -12,10 +12,7 @@ type FactorInputValues = {
 	secondFactor: IntegerInputValue
 }
 
-function interpretFactors(inputValues: Partial<FactorInputValues>) {
-	// Form calls the interpreter with one field at a time during validation.
-	return Object.fromEntries(Object.entries(inputValues).map(([fieldId, value]) => [fieldId, integerInputValueAdapter.interpret(value)]))
-}
+type FactorDomainValues = Record<keyof FactorInputValues, number>
 
 function validatePrime({ domainValue }: { domainValue: number }) {
 	// Keep the demo responsive even when testing the largest accepted integer inputs.
@@ -27,7 +24,7 @@ function validatePrime({ domainValue }: { domainValue: number }) {
 export function FormTest() {
 	const [grades, setGrades] = useState<Partial<Record<keyof FactorInputValues, IntegerGradingFeedback>>>({})
 
-	return <Form interpretInput={interpretFactors} onSubmit={({ domainValues, inputValues }) => {
+	return <Form<FactorInputValues, FactorDomainValues> interpretInputValue={integerInputValueAdapter.interpret} onSubmit={({ domainValues, inputValues }) => {
 		const { firstFactor, secondFactor } = domainValues
 		if (firstFactor === undefined || secondFactor === undefined || !inputValues.firstFactor || !inputValues.secondFactor) return
 

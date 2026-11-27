@@ -2,17 +2,7 @@ import type { ReactNode } from 'react'
 
 import type { FormFieldId, FormSectionId, FormInputValue, FormFieldRegistry } from '../fields/index.ts'
 import type { FormInputManager, FormInputValues } from '../input/index.ts'
-
-/*
- * Fundamental validation types.
- */
-
-export type FormDomainValues = Record<FormFieldId, unknown>
-
-export type InterpretInput<
-	TInputValues extends FormInputValues = FormInputValues,
-	TDomainValues extends FormDomainValues = FormDomainValues,
-> = (inputValues: TInputValues) => TDomainValues
+import type { FormDomainValues, FormInterpretationManager } from '../interpretation/index.ts'
 
 /*
  * Field validation state types.
@@ -68,7 +58,7 @@ export type FormValidationResult<
 export type FormValidationManagerOptions = {
 	registry: FormFieldRegistry
 	inputManager: FormInputManager
-	interpretInput: InterpretInput
+	interpretationManager: FormInterpretationManager
 	onValidationChange?: () => void
 }
 

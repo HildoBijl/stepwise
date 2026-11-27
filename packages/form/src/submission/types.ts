@@ -1,7 +1,8 @@
 import type { Awaitable } from '@step-wise/js-utils'
 
 import type { FormInputValues } from '../input/index.ts'
-import type { FormDomainValues, FormValidationReports, FormValidationResult, InvalidFormValidationResult } from '../validation/index.ts'
+import type { FormDomainValues } from '../interpretation/index.ts'
+import type { FormValidationReports, FormValidationResult, InvalidFormValidationResult } from '../validation/index.ts'
 
 /*
  * Form submission data.

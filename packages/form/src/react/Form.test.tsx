@@ -24,7 +24,7 @@ function AnswerField() {
 	return <input aria-label="Answer" value={field.inputState.value} onChange={event => field.setInputState({ value: event.target.value })} />
 }
 
-const interpretInput = (inputValues: InputValues): DomainValues => ({ answer: Number(inputValues.answer.value) })
+const interpretInputValue = (inputValue: TestInputValue) => Number(inputValue.value)
 
 afterEach(cleanup)
 
@@ -34,7 +34,7 @@ describe('Form', () => {
 		render(
 			<Form<InputValues, DomainValues>
 				initialInputValues={{ answer: { type: 'Test', value: '2' } }}
-				interpretInput={interpretInput}
+				interpretInputValue={interpretInputValue}
 				onSubmit={onSubmit}
 			>
 				<AnswerField />
@@ -56,7 +56,7 @@ describe('Form', () => {
 		const { rerender } = render(
 			<Form<InputValues, DomainValues>
 				initialInputValues={{ answer: { type: 'Test', value: '1' } }}
-				interpretInput={interpretInput}
+				interpretInputValue={interpretInputValue}
 				onSubmit={onSubmit}
 			>
 				<AnswerField />
@@ -67,7 +67,7 @@ describe('Form', () => {
 		rerender(
 			<Form<InputValues, DomainValues>
 				initialInputValues={{ answer: { type: 'Test', value: '2' } }}
-				interpretInput={interpretInput}
+				interpretInputValue={interpretInputValue}
 				onSubmit={onSubmit}
 			>
 				<AnswerField />
@@ -79,7 +79,7 @@ describe('Form', () => {
 		rerender(
 			<Form<InputValues, DomainValues>
 				initialInputValues={{ answer: { type: 'Test', value: '3' } }}
-				interpretInput={interpretInput}
+				interpretInputValue={interpretInputValue}
 				onSubmit={onSubmit}
 			>
 				<AnswerField />
@@ -92,14 +92,14 @@ describe('Form', () => {
 		const firstSubmit = vi.fn()
 		const secondSubmit = vi.fn()
 		const { rerender } = render(
-			<Form<InputValues, DomainValues> interpretInput={interpretInput} onSubmit={firstSubmit}>
+			<Form<InputValues, DomainValues> interpretInputValue={interpretInputValue} onSubmit={firstSubmit}>
 				<AnswerField />
 				<button type="submit">Submit</button>
 			</Form>,
 		)
 
 		rerender(
-			<Form<InputValues, DomainValues> interpretInput={interpretInput} onSubmit={secondSubmit}>
+			<Form<InputValues, DomainValues> interpretInputValue={interpretInputValue} onSubmit={secondSubmit}>
 				<AnswerField />
 				<button type="submit">Submit</button>
 			</Form>,

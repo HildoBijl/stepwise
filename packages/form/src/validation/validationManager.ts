@@ -1,18 +1,12 @@
-import type { ReactNode } from 'react'
-
 import { deduplicate } from '@step-wise/js-utils'
 
 import { type FieldValidationResult, type FormFieldId, type FormInputValue, areFieldInputValuesEqual } from '../fields/index.ts'
 import type { FormInputValues } from '../input/index.ts'
+import type { FormDomainValues, ValidInterpretation } from '../interpretation/index.ts'
 
-import type { CompletedFieldValidationState, FieldValidationState, FormDomainValues, FormValidationManager, FormValidationManagerOptions, FormValidationResult } from './types.ts'
+import type { CompletedFieldValidationState, FieldValidationState, FormValidationManager, FormValidationManagerOptions, FormValidationResult } from './types.ts'
 
 const DEFAULT_LIVE_VALIDATION_DEBOUNCE_MS = 250
-
-// Define types for field value interpretation results.
-type ValidInterpretation = { valid: true, inputValue: FormInputValue, domainValue: unknown }
-type InvalidInterpretation = { valid: false, inputValue: FormInputValue, feedback?: ReactNode }
-type Interpretation = ValidInterpretation | InvalidInterpretation
 
 // Define a record type to store the validation state and associated data for each field.
 type ValidationRecord = {
@@ -21,12 +15,11 @@ type ValidationRecord = {
 	promise?: Promise<FieldValidationState>
 }
 
-export function createValidationManager({ registry, inputManager, interpretInput, onValidationChange }: FormValidationManagerOptions): FormValidationManager {
+export function createValidationManager({ registry, inputManager, interpretationManager, onValidationChange }: FormValidationManagerOptions): FormValidationManager {
 	/*
-	 * Maps to store the latest interpretation and validation state for each field.
+	 * Maps to store validation state for each field.
 	 */
 
-	const interpretations = new Map<FormFieldId, Interpretation>()
 	const validations = new Map<FormFieldId, ValidationRecord>()
 	const completed = new Map<FormFieldId, CompletedFieldValidationState>()
 	const liveValidationTimers = new Map<FormFieldId, ReturnType<typeof setTimeout>>()
@@ -52,7 +45,7 @@ export function createValidationManager({ registry, inputManager, interpretInput
 	const invalidateField: FormValidationManager['invalidateField'] = fieldId => {
 		cancelFieldValidation(fieldId)
 		completed.delete(fieldId)
-		interpretations.delete(fieldId)
+		interpretationManager.invalidateField(fieldId)
 	}
 
 	// Invalidate all fields, aborting any ongoing validations and clearing the validation records.
@@ -62,32 +55,11 @@ export function createValidationManager({ registry, inputManager, interpretInput
 		validations.forEach(validation => validation.controller.abort())
 		validations.clear()
 		completed.clear()
-		interpretations.clear()
 	}
 
 	/*
-	 * Internal interpretation and validation handlers.
+	 * Internal validation handlers.
 	 */
-
-	// Internal helper to interpret the input value of a field, caching the result to avoid redundant interpretations for the same input value.
-	const interpretField = (fieldId: FormFieldId, inputValue: FormInputValue): Interpretation => {
-		// If the field's input value has already been interpreted and cached, return the cached interpretation.
-		const { definition } = registry.requireField(fieldId)
-		const cached = interpretations.get(fieldId)
-		if (cached && areFieldInputValuesEqual(definition, cached.inputValue, inputValue)) return cached
-
-		// Attempt to interpret the field's input value using the provided interpretInput function, handling any errors that may occur during interpretation.
-		let interpretation: Interpretation
-		try {
-			const domainValues = interpretInput({ [fieldId]: inputValue })
-			if (!Object.hasOwn(domainValues, fieldId)) throw new Error(`Input interpretation did not return a DomainValue for form field "${fieldId}".`)
-			interpretation = { valid: true, inputValue, domainValue: domainValues[fieldId] }
-		} catch (error) {
-			interpretation = { valid: false, inputValue, feedback: definition.getInterpretationErrorFeedback?.(error) }
-		}
-		interpretations.set(fieldId, interpretation)
-		return interpretation
-	}
 
 	// Internal helper to validate a field that has already been successfully interpreted, performing domain value validation if applicable and updating the validation state accordingly.
 	const validateInterpretedField = (fieldId: FormFieldId, interpretation: ValidInterpretation, inputValues: FormInputValues, domainValues: FormDomainValues): Promise<FieldValidationState> => {
@@ -165,15 +137,15 @@ export function createValidationManager({ registry, inputManager, interpretInput
 
 		// Get the input and domain values for all active fields, to pass along with the domain validation functions.
 		const inputValues = inputManager.getInputValues()
-		const interpretationsByField = new Map(Object.entries(inputValues).map(([fieldId, inputValue]) => [fieldId, interpretField(fieldId, inputValue)]))
-		const domainValues = Object.fromEntries([...interpretationsByField].flatMap(([fieldId, interpretation]) => interpretation.valid ? [[fieldId, interpretation.domainValue]] : []))
+		const { interpretations, domainValues } = interpretationManager.interpretFields(inputValues)
 
 		// Validate each field, either performing domain value validation for valid interpretations or marking the field as invalid for failed interpretations.
 		const states = await Promise.all(uniqueFieldIds.map(fieldId => {
-			const interpretation = interpretationsByField.get(fieldId)!
+			const interpretation = interpretations.get(fieldId)!
 			if (interpretation.valid) return validateInterpretedField(fieldId, interpretation, inputValues, domainValues)
 			cancelFieldValidation(fieldId)
-			const state = { status: 'invalid', inputValue: interpretation.inputValue, feedback: interpretation.feedback } as const
+			const { definition } = registry.requireField(fieldId)
+			const state = { status: 'invalid', inputValue: interpretation.inputValue, feedback: definition.getInterpretationErrorFeedback?.(interpretation.error) } as const
 			completed.set(fieldId, state)
 			return state
 		}))

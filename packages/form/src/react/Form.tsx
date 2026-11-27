@@ -4,9 +4,9 @@ import { deepEqual } from '@step-wise/js-utils'
 import { useLatestRef } from '@step-wise/react-utils'
 
 import type { FormInputValues, InitialInputUpdatePolicy } from '../input/index.ts'
+import type { FormDomainValues } from '../interpretation/index.ts'
 import type { FormSubmitHandler } from '../submission/index.ts'
-import { createFormStore } from '../store/index.ts'
-import type { FormDomainValues, InterpretInput } from '../validation/index.ts'
+import { type FormStoreOptions, createFormStore } from '../store/index.ts'
 
 import { FormProvider } from './context.tsx'
 
@@ -14,10 +14,9 @@ export type FormProps<
 	TInputValues extends FormInputValues = FormInputValues,
 	TDomainValues extends FormDomainValues = FormDomainValues,
 	TResult = void,
-> = PropsWithChildren<Omit<ComponentPropsWithoutRef<'form'>, 'children' | 'onSubmit'> & {
+> = PropsWithChildren<Omit<ComponentPropsWithoutRef<'form'>, 'children' | 'onSubmit'> & Pick<FormStoreOptions<TInputValues, TDomainValues, TResult>, 'interpretInputValue'> & {
 	initialInputValues?: TInputValues
 	initialInputUpdatePolicy?: InitialInputUpdatePolicy
-	interpretInput: InterpretInput<TInputValues, TDomainValues>
 	onSubmit: FormSubmitHandler<TInputValues, TDomainValues, TResult>
 }>
 
@@ -29,23 +28,23 @@ export function Form<
 >({
 	initialInputValues,
 	initialInputUpdatePolicy = 'untouched',
-	interpretInput,
+	interpretInputValue,
 	onSubmit,
 	children,
 	...formProps
 }: FormProps<TInputValues, TDomainValues, TResult>) {
-	// Create refs for the interpretInput and onSubmit functions to ensure they are always up-to-date.
-	const interpretInputRef = useLatestRef(interpretInput)
+	// Keep the callbacks up to date for the stable store.
+	const interpretInputValueRef = useLatestRef(interpretInputValue)
 	const onSubmitRef = useLatestRef(onSubmit)
 
 	// Create the form store and manage its lifecycle.
 	const [store] = useState(() => createFormStore<TInputValues, TDomainValues, TResult>({
 		initialInputValues,
-		interpretInput: inputValues => interpretInputRef.current(inputValues),
+		interpretInputValue: inputValue => interpretInputValueRef.current(inputValue),
 		onSubmit: submission => onSubmitRef.current(submission),
 	}))
 	const previousInitialInputValuesRef = useRef(initialInputValues)
-	const previousInterpretInputRef = useRef(interpretInput)
+	const previousInterpretInputValueRef = useRef(interpretInputValue)
 
 	// Update the form store when the initial input values change.
 	useEffect(() => {
@@ -54,12 +53,12 @@ export function Form<
 		store.updateInitialInputValues(initialInputValues ?? {}, initialInputUpdatePolicy)
 	}, [store, initialInputValues, initialInputUpdatePolicy])
 
-	// Invalidate the form validation when the interpretInput function changes.
+	// Invalidate validation results when the interpreter callback changes.
 	useEffect(() => {
-		if (Object.is(previousInterpretInputRef.current, interpretInput)) return
-		previousInterpretInputRef.current = interpretInput
+		if (Object.is(previousInterpretInputValueRef.current, interpretInputValue)) return
+		previousInterpretInputValueRef.current = interpretInputValue
 		store.invalidateFormValidation()
-	}, [store, interpretInput])
+	}, [store, interpretInputValue])
 
 	// Handle form submission by preventing the default behavior and calling the store's submit method.
 	const handleSubmit = (event: SubmitEvent<HTMLFormElement>): void => {

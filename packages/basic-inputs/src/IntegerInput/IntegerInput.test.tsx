@@ -11,7 +11,6 @@ import { type IntegerInputValue, integerInputValueAdapter } from '@step-wise/val
 import { IntegerInput } from '../index.ts'
 
 type InputValues = { answer: IntegerInputValue }
-const interpretInput = ({ answer }: InputValues) => ({ answer: integerInputValueAdapter.interpret(answer) })
 
 function Panel() {
 	const { isOpen, layout, panelProps } = useVirtualKeyboard()
@@ -23,7 +22,7 @@ afterEach(cleanup)
 describe('IntegerInput', () => {
 	it('uses English defaults outside i18n and submits the existing integer envelope', async () => {
 		const onSubmit = vi.fn()
-		render(<Form interpretInput={interpretInput} onSubmit={onSubmit}>
+		render(<Form<InputValues> interpretInputValue={integerInputValueAdapter.interpret} onSubmit={onSubmit}>
 			<IntegerInput fieldId="answer" label="Answer" prefix={<strong>x =</strong>} />
 			<button type="submit">Submit</button>
 		</Form>)
@@ -56,7 +55,7 @@ describe('IntegerInput', () => {
 		const onSubmit = vi.fn()
 		render(<Form<InputValues>
 			initialInputValues={{ answer: { type: 'Integer', value: '-4' } }}
-			interpretInput={interpretInput}
+			interpretInputValue={integerInputValueAdapter.interpret}
 			onSubmit={onSubmit}
 		>
 			<IntegerInput fieldId="answer" label="Answer" placeholder="Whole number" positive />
@@ -80,7 +79,7 @@ describe('IntegerInput', () => {
 	it('can hide a stale warning while still waiting for validation on submit', async () => {
 		let finishValidation!: (result: FieldValidationResult) => void
 		const onSubmit = vi.fn()
-		render(<Form interpretInput={interpretInput} onSubmit={onSubmit}>
+		render(<Form<InputValues> interpretInputValue={integerInputValueAdapter.interpret} onSubmit={onSubmit}>
 			<IntegerInput fieldId="answer" label="Answer" liveValidation staleFeedback="hide" validateDomainValue={({ domainValue }) => {
 				if (domainValue === 4) return { valid: false, feedback: 'Four is invalid.' }
 				return new Promise(resolve => { finishValidation = resolve })
@@ -112,7 +111,7 @@ describe('IntegerInput', () => {
 	it('replaces a selection from the virtual keyboard and restores the caret', () => {
 		function Example({ children }: { children: ReactNode }) {
 			return <VirtualKeyboardProvider defaultOpen>
-				<Form interpretInput={interpretInput} onSubmit={() => {}}>{children}</Form>
+				<Form<InputValues> interpretInputValue={integerInputValueAdapter.interpret} onSubmit={() => {}}>{children}</Form>
 				<Panel />
 			</VirtualKeyboardProvider>
 		}

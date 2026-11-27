@@ -1,6 +1,7 @@
 import type { FormFieldDefinition, FormFieldId, FormInputValue, FormSectionId } from '../fields/index.ts'
 import type { FormInputStates, FormInputValues, InitialInputUpdatePolicy, InputStateUpdater } from '../input/index.ts'
-import type { FieldValidationState, FormDomainValues, FormValidationResult, InterpretInput } from '../validation/index.ts'
+import type { FormDomainValues, InterpretInputValue } from '../interpretation/index.ts'
+import type { FieldValidationState, FormValidationResult } from '../validation/index.ts'
 import type { FormSubmissionManagerOptions, FormSubmissionResult } from '../submission/index.ts'
 
 /*
@@ -25,7 +26,7 @@ export type FormStoreOptions<
 	TResult = void,
 > = Pick<FormSubmissionManagerOptions<TInputValues, TDomainValues, TResult>, 'onSubmit'> & {
 	initialInputValues?: TInputValues
-	interpretInput: InterpretInput<TInputValues, TDomainValues>
+	interpretInputValue: InterpretInputValue<TInputValues[keyof TInputValues], TDomainValues[keyof TDomainValues]>
 }
 
 export type FormStore<
@@ -39,6 +40,8 @@ export type FormStore<
 		sectionId?: FormSectionId,
 	) => () => void
 	getSnapshot: () => FormStoreSnapshot
+	getFieldDomainValue: <TFieldId extends keyof TDomainValues & FormFieldId>(fieldId: TFieldId, inputValue?: FormInputValue) => TDomainValues[TFieldId] | undefined
+	getFormDomainValues: (inputValues?: FormInputValues) => Partial<TDomainValues>
 	subscribe: (listener: () => void) => () => void
 	setFieldInputState: (fieldId: FormFieldId, update: InputStateUpdater) => void
 	setFieldInputValue: (fieldId: FormFieldId, inputValue: FormInputValue) => void

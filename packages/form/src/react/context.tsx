@@ -1,7 +1,7 @@
 import { type PropsWithChildren, createContext, useContext } from 'react'
 
 import type { FormInputValues } from '../input/index.ts'
-import type { FormDomainValues } from '../validation/index.ts'
+import type { FormDomainValues } from '../interpretation/index.ts'
 import type { FormStore } from '../store/index.ts'
 
 // The context for the form store.

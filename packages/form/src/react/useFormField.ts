@@ -2,7 +2,8 @@ import { useCallback, useEffect, useMemo } from 'react'
 
 import type { FormFieldDefinition, FormFieldId, FormInputValue, FormSectionId } from '../fields/index.ts'
 import type { FormInputValues } from '../input/index.ts'
-import type { FieldValidationState, FormDomainValues } from '../validation/index.ts'
+import type { FormDomainValues } from '../interpretation/index.ts'
+import type { FieldValidationState } from '../validation/index.ts'
 
 import { useFormStore } from './context.tsx'
 import { useFormSnapshot } from './useFormSnapshot.ts'

@@ -1,7 +1,8 @@
 import { describe, expect, it, vi } from 'vitest'
 
 import { type FieldValidationResult, type FormFieldDefinition, createFieldRegistry } from '../fields/index.ts'
-import { type FormInputValues, createInputManager } from '../input/index.ts'
+import { createInputManager } from '../input/index.ts'
+import { type InterpretInputValue, createInterpretationManager } from '../interpretation/index.ts'
 
 import { createValidationManager } from './validationManager.ts'
 
@@ -21,21 +22,22 @@ function createDefinition(options: Partial<FormFieldDefinition<TestInputState, T
 function createSetup({
 	definition = createDefinition(),
 	onValidationChange,
-	interpretInput = vi.fn(inputValues => Object.fromEntries(Object.entries(inputValues).map(([fieldId, inputValue]) => {
+	interpretInputValue = vi.fn(inputValue => {
 		const value = Number((inputValue as TestInputValue).value)
 		if (Number.isNaN(value)) throw new Error('Enter a number.')
-		return [fieldId, value]
-	}))),
+		return value
+	}),
 }: {
 	definition?: FormFieldDefinition<TestInputState, TestInputValue, number>
 	onValidationChange?: () => void
-	interpretInput?: (inputValues: FormInputValues) => Record<string, unknown>
+	interpretInputValue?: InterpretInputValue
 } = {}) {
 	const registry = createFieldRegistry()
 	registry.registerField('answer', definition, 'main')
 	const inputManager = createInputManager({ registry })
-	const validationManager = createValidationManager({ registry, inputManager, interpretInput, onValidationChange })
-	return { registry, inputManager, validationManager, interpretInput }
+	const interpretationManager = createInterpretationManager(registry, interpretInputValue)
+	const validationManager = createValidationManager({ registry, inputManager, interpretationManager, onValidationChange })
+	return { registry, inputManager, validationManager, interpretInputValue }
 }
 
 describe('validation manager', () => {
@@ -71,14 +73,14 @@ describe('validation manager', () => {
 
 	it('interprets and validates fields while caching results for unchanged InputValues', async () => {
 		const validateDomainValue = vi.fn((): FieldValidationResult => ({ valid: true, report: 'accepted' }))
-		const { inputManager, validationManager, interpretInput } = createSetup({
+		const { inputManager, validationManager, interpretInputValue } = createSetup({
 			definition: createDefinition({ validateDomainValue }),
 		})
 
 		expect(await validationManager.validateField('answer')).toMatchObject({ status: 'valid', report: 'accepted' })
 		inputManager.setFieldInputState('answer', { value: '1', cursor: 1 })
 		expect(await validationManager.validateField('answer')).toMatchObject({ status: 'valid', report: 'accepted' })
-		expect(interpretInput).toHaveBeenCalledTimes(1)
+		expect(interpretInputValue).toHaveBeenCalledExactlyOnceWith({ type: 'Test', value: '1' })
 		expect(validateDomainValue).toHaveBeenCalledTimes(1)
 	})
 

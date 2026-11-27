@@ -27,7 +27,7 @@ afterEach(cleanup)
 describe('InputField', () => {
 	it('connects the editor and validation feedback to the form', async () => {
 		const onSubmit = vi.fn()
-		render(<Form interpretInput={values => values} onSubmit={onSubmit}>
+		render(<Form interpretInputValue={inputValue => inputValue} onSubmit={onSubmit}>
 			<InputField fieldId="answer" definition={definition}>
 				{field => <>
 					<input aria-label="Answer" value={field.inputState} onChange={event => field.setInputState(event.target.value)} />
@@ -53,7 +53,7 @@ describe('InputField', () => {
 			return <span>{fieldId} {String(readOnly)} {String(disabled)}</span>
 		}
 
-		render(<Form interpretInput={values => values} onSubmit={() => {}}>
+		render(<Form interpretInputValue={inputValue => inputValue} onSubmit={() => {}}>
 			<InputField fieldId="answer" definition={definition} readOnly disabled>
 				<Status />
 			</InputField>

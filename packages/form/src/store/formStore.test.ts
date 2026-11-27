@@ -24,7 +24,7 @@ function createStore(options: {
 } = {}) {
 	return createFormStore<InputValues, DomainValues, unknown>({
 		initialInputValues: options.initialInputValues,
-		interpretInput: inputValues => ({ answer: Number(inputValues.answer.value) }),
+		interpretInputValue: inputValue => Number(inputValue.value),
 		onSubmit: options.onSubmit ?? (() => undefined),
 	})
 }
