@@ -2,6 +2,7 @@ import { type FocusEvent, useCallback, useRef, useState } from 'react'
 
 import type { FocusableInput, FocusableInputOptions } from './types.ts'
 
+// Allow an input field to be focused, by providing focusProps to be added to a DOM element.
 export function useFocusableInput<TElement extends HTMLElement = HTMLElement>({ disabled = false, tabbable = true }: FocusableInputOptions = {}): FocusableInput<TElement> {
 	const ref = useRef<TElement>(null)
 

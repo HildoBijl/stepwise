@@ -2,6 +2,7 @@ import { type FormDomainValues, type FormInputValue, type FormInputValues, useFo
 
 import type { InputFieldController, InputFieldOptions } from './types.ts'
 
+// Register a field with the form, with given readOnly/disabled settings.
 export function useInputField<
 	TInputState,
 	TInputValue extends FormInputValue,

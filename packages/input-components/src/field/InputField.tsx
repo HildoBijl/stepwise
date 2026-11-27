@@ -16,6 +16,7 @@ type InputFieldProps<
 	children: ReactNode | ((field: InputFieldController<TInputState, TInputValue>) => ReactNode)
 }
 
+// Set up a context with presentation info about the field. The fieldId can be used within other hooks to retrieve further data from the form.
 export function InputField<
 	TInputState,
 	TInputValue extends FormInputValue,

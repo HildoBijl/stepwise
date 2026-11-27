@@ -3,13 +3,17 @@ import { type FormFieldId, type FormFieldRegistry, areFieldInputValuesEqual } fr
 import type { FieldInterpretation, FormDomainValues, FormInterpretationManager, InterpretInputValue } from './types.ts'
 
 export function createInterpretationManager(registry: FormFieldRegistry, interpretInputValue: InterpretInputValue): FormInterpretationManager {
+	// Set up memory to store the interpretations.
 	const interpretations = new Map<FormFieldId, FieldInterpretation>()
 
+	// Interpret a single field.
 	const interpretField: FormInterpretationManager['interpretField'] = (fieldId, inputValue) => {
+		// If the input value matches the last interpretation, return the last result.
 		const { definition } = registry.requireField(fieldId)
 		const cached = interpretations.get(fieldId)
 		if (cached && areFieldInputValuesEqual(definition, cached.inputValue, inputValue)) return cached
 
+		// Start the interpretation and track any potential error.
 		let interpretation: FieldInterpretation
 		try {
 			interpretation = { valid: true, inputValue, domainValue: interpretInputValue(inputValue) }
@@ -20,6 +24,7 @@ export function createInterpretationManager(registry: FormFieldRegistry, interpr
 		return interpretation
 	}
 
+	// Interpret multiple fields at the same time, and bundle the resulting domain values.
 	const interpretFields: FormInterpretationManager['interpretFields'] = inputValues => {
 		const results = new Map<FormFieldId, FieldInterpretation>()
 		const domainEntries: [FormFieldId, unknown][] = []
@@ -33,8 +38,10 @@ export function createInterpretationManager(registry: FormFieldRegistry, interpr
 		return { interpretations: results, domainValues }
 	}
 
+	// Invalidate the interpretation of one or all fields.
 	const invalidateField: FormInterpretationManager['invalidateField'] = fieldId => { interpretations.delete(fieldId) }
 	const invalidateAll: FormInterpretationManager['invalidateAll'] = () => interpretations.clear()
 
+	// Return all defined functions as InterpretationManager.
 	return { interpretField, interpretFields, invalidateField, invalidateAll }
 }

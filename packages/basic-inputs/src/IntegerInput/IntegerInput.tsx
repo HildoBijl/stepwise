@@ -24,16 +24,19 @@ export interface IntegerInputProps {
 	readonly fieldId: FormFieldId
 	readonly sectionId?: FormSectionId
 	readonly id?: string
-	readonly prefix?: ReactNode
-	readonly fullWidth?: boolean
+
 	readonly label?: ReactNode
+	readonly prefix?: ReactNode
 	readonly placeholder?: string
+
+	readonly fullWidth?: boolean
 	readonly 'aria-label'?: string
 	readonly 'aria-describedby'?: string
 	readonly positive?: boolean
 	readonly readOnly?: boolean
 	readonly disabled?: boolean
 	readonly autoFocus?: boolean
+
 	readonly virtualKeyboard?: boolean
 	readonly gradingFeedback?: IntegerGradingFeedback | undefined
 	readonly liveValidation?: boolean | LiveValidationOptions
@@ -42,10 +45,11 @@ export interface IntegerInputProps {
 }
 
 function IntegerInputBase({
-	fieldId, sectionId, id, prefix, fullWidth = false, label, placeholder,
-	'aria-label': ariaLabel, 'aria-describedby': describedBy, positive = false,
-	readOnly = false, disabled = false, autoFocus, virtualKeyboard = false, gradingFeedback,
-	liveValidation = false, staleFeedback, validateDomainValue,
+	fieldId, sectionId, id,
+	label, prefix, placeholder,
+	fullWidth = false, 'aria-label': ariaLabel, 'aria-describedby': describedBy,
+	positive = false, readOnly = false, disabled = false, autoFocus,
+	virtualKeyboard = false, gradingFeedback, liveValidation = false, staleFeedback, validateDomainValue,
 }: IntegerInputProps) {
 	// Generate a unique ID for the input if none is provided.
 	const generatedId = useId()
@@ -60,9 +64,9 @@ function IntegerInputBase({
 	const { inputState: text, inputValue, setInputState, validationState } = field
 	const invalid = validationState.status === 'invalid'
 	const staleValidation = validationState.status === 'validating' ? validationState.previousInvalid : undefined
-	const currentGrade = gradingFeedback?.inputValue.value === inputValue.value ? gradingFeedback : undefined
-	const feedback = invalid ? validationState.feedback : staleValidation ? staleValidation.feedback : currentGrade?.message
-	const feedbackTone = invalid || staleValidation ? 'warning' : currentGrade && (currentGrade.correct ? 'success' : 'error')
+	const currentGradingFeedback = gradingFeedback?.inputValue.value === inputValue.value ? gradingFeedback : undefined
+	const feedback = invalid ? validationState.feedback : staleValidation ? staleValidation.feedback : currentGradingFeedback?.message
+	const feedbackTone = invalid || staleValidation ? 'warning' : currentGradingFeedback && (currentGradingFeedback.correct ? 'success' : 'error')
 
 	// Create refs to the input element and the pending edit state.
 	const inputRef = useRef<HTMLInputElement>(null)
@@ -131,8 +135,7 @@ function IntegerInputBase({
 	}
 
 	// Render the input field with the label and feedback.
-	return <InputFrame prefix={prefix} fullWidth={fullWidth} label={label} htmlFor={inputId} filled={text !== ''} disabled={disabled}
-		feedbackTone={feedbackTone} feedback={feedback} feedbackId={feedbackId} feedbackStale={!!staleValidation} staleFeedback={staleFeedback}
+	return <InputFrame prefix={prefix} fullWidth={fullWidth} label={label} htmlFor={inputId} filled={text !== ''} disabled={disabled} feedbackTone={feedbackTone} feedback={feedback} feedbackId={feedbackId} feedbackStale={!!staleValidation} staleFeedback={staleFeedback}
 		sx={theme => ({
 			[`& .${editorClass}::placeholder`]: {
 				fontFamily: theme.typography.fontFamily,
