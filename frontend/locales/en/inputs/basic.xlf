@@ -13,5 +13,32 @@
 				</segment>
 			</unit>
 		</group>
+		<group id="multipleChoice">
+			<unit id="groupLabel">
+				<segment>
+					<source>Answer choices</source>
+				</segment>
+			</unit>
+			<unit id="required">
+				<segment>
+					<source>Select an option.</source>
+				</segment>
+			</unit>
+			<unit id="invalid">
+				<segment>
+					<source>Select from the available options.</source>
+				</segment>
+			</unit>
+			<unit id="correct">
+				<segment>
+					<source>Correct option</source>
+				</segment>
+			</unit>
+			<unit id="incorrect">
+				<segment>
+					<source>Incorrect option</source>
+				</segment>
+			</unit>
+		</group>
 	</file>
 </xliff>

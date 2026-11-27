@@ -15,5 +15,37 @@
 				</segment>
 			</unit>
 		</group>
+		<group id="multipleChoice">
+			<unit id="groupLabel">
+				<segment>
+					<source>Answer choices</source>
+					<target swi18n:sourceContentFingerprint="e9887f13daf0a11e" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Antwortoptionen</target>
+				</segment>
+			</unit>
+			<unit id="required">
+				<segment>
+					<source>Select an option.</source>
+					<target swi18n:sourceContentFingerprint="6fea53c5cf7341d2" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Wähle eine Option aus.</target>
+				</segment>
+			</unit>
+			<unit id="invalid">
+				<segment>
+					<source>Select from the available options.</source>
+					<target swi18n:sourceContentFingerprint="e0ba75e6be9f2df8" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Wähle aus den verfügbaren Optionen.</target>
+				</segment>
+			</unit>
+			<unit id="correct">
+				<segment>
+					<source>Correct option</source>
+					<target swi18n:sourceContentFingerprint="92c7ac93f34a8ed1" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Richtige Option</target>
+				</segment>
+			</unit>
+			<unit id="incorrect">
+				<segment>
+					<source>Incorrect option</source>
+					<target swi18n:sourceContentFingerprint="ab05c41b3bd1923c" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Falsche Option</target>
+				</segment>
+			</unit>
+		</group>
 	</file>
 </xliff>

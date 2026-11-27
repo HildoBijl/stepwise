@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react'
 import { Box } from '@mui/material'
 
-import { type FeedbackTone, FeedbackIcon } from './FeedbackIcon.tsx'
+import { type FeedbackTone, FeedbackIcon } from '../FeedbackIcon.tsx'
+
 import { outlineClass } from './styles.ts'
 
 type InputFrameEditorProps = {
@@ -22,6 +23,6 @@ export function InputFrameEditor({ children, filled, disabled, feedbackTone, fee
 	}}>
 		<span className={outlineClass} aria-hidden="true" />
 		<Box sx={{ display: 'flex', alignItems: 'center', flex: '1 1 0', minWidth: 0, position: 'relative', top: filled ? '1px' : 0 }}>{children}</Box>
-		{feedbackTone && <FeedbackIcon tone={feedbackTone} color={feedbackColor} opacity={feedbackOpacity} />}
+		{feedbackTone && <FeedbackIcon tone={feedbackTone} sx={{ color: feedbackColor, flexShrink: 0, fontSize: '1.4rem', opacity: feedbackOpacity }} />}
 	</Box>
 }

@@ -42,6 +42,11 @@ export function WideTable() {
 The component observes both its container and contents, so the scrollbar automatically appears, disappears, and resizes when their dimensions change.
 
 
+## FeedbackIcon
+
+`FeedbackIcon` renders a filled Material UI icon for the `success`, `error`, `warning`, or `info` tone. Use `sx` to set the color, size, and spacing for the surrounding component. Pass `titleAccess` when the icon conveys information that a screen reader should announce.
+
+
 ## InputFrame
 
 `InputFrame` gives native and custom editors the same themed border, padding, and focus styles. The editing area has a shared minimum height of `2.8rem` (about 45 px at the default root font size) and grows with its contents, so single-line inputs and taller expression editors can use the same frame. A composite editor can place several controls inside one frame.

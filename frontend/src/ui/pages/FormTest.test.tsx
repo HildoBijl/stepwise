@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 
 import { PageVirtualKeyboard } from '../layout/VirtualKeyboard/PageVirtualKeyboard.tsx'
@@ -20,22 +20,86 @@ function renderForm() {
 
 const feedbackText = (input: HTMLElement) => document.getElementById(input.getAttribute('aria-describedby') ?? '')?.textContent
 
+it('previews the selected operation live once both numbers are present', () => {
+	renderForm()
+	const first = screen.getByRole('textbox', { name: 'First number' })
+	const second = screen.getByRole('textbox', { name: 'Second number' })
+	expect(screen.queryByRole('status')).toBeNull()
+
+	fireEvent.change(first, { target: { value: '2' } })
+	fireEvent.change(second, { target: { value: '3' } })
+	expect(screen.queryByRole('status')).toBeNull()
+	fireEvent.click(screen.getByRole('radio', { name: 'Multiplication' }))
+	expect(screen.getByRole('status').textContent).toBe('The multiplication of 2 and 3 is 6.')
+	fireEvent.click(screen.getByRole('radio', { name: 'Multiplication' }))
+	expect(screen.queryByRole('status')).toBeNull()
+	fireEvent.click(screen.getByRole('radio', { name: 'Addition' }))
+	expect(screen.getByRole('status').textContent).toBe('The addition of 2 and 3 is 5.')
+	fireEvent.click(screen.getByRole('radio', { name: 'Subtraction' }))
+	expect(screen.getByRole('status').textContent).toBe('The subtraction of 2 and 3 is -1.')
+	fireEvent.change(second, { target: { value: '2' } })
+	fireEvent.click(screen.getByRole('radio', { name: 'Division' }))
+	expect(screen.getByRole('status').textContent).toBe('The division of 2 and 2 is 1.')
+	fireEvent.change(second, { target: { value: '0' } })
+	expect(screen.getByRole('status').textContent).toBe('Cannot divide 2 by zero.')
+	fireEvent.change(first, { target: { value: '' } })
+	expect(screen.queryByRole('status')).toBeNull()
+})
+
+it('shows a validation message for an empty operation after submitting the empty form', async () => {
+	renderForm()
+	fireEvent.click(screen.getByRole('button', { name: 'Check answers' }))
+	await screen.findByText('Select an option.')
+	const operation = screen.getByRole('radiogroup', { name: 'Operation', description: 'Select an option.' })
+	expect(operation.getAttribute('aria-invalid')).toBe('true')
+
+	fireEvent.click(screen.getByRole('radio', { name: 'Multiplication' }))
+	expect(screen.queryByText('Select an option.')).toBeNull()
+})
+
+it('marks a submitted operation and reveals Multiplication without a message when it was not selected', async () => {
+	renderForm()
+	fireEvent.change(screen.getByRole('textbox', { name: 'First number' }), { target: { value: '2' } })
+	fireEvent.change(screen.getByRole('textbox', { name: 'Second number' }), { target: { value: '3' } })
+	const addition = screen.getByRole<HTMLInputElement>('radio', { name: 'Addition' })
+	const multiplication = screen.getByRole<HTMLInputElement>('radio', { name: 'Multiplication' })
+	const submit = screen.getByRole('button', { name: 'Check answers' })
+	const additionOption = within(addition.closest('li')!)
+	const multiplicationOption = within(multiplication.closest('li')!)
+
+	fireEvent.click(addition)
+	expect(additionOption.queryByRole('img', { name: 'Incorrect option' })).toBeNull()
+	fireEvent.click(submit)
+	await additionOption.findByText('No, addition is not the right option.')
+	expect(additionOption.getByRole('img', { name: 'Incorrect option' })).toBeTruthy()
+	expect(multiplicationOption.getByRole('img', { name: 'Correct option' })).toBeTruthy()
+	expect(multiplication.checked).toBe(false)
+	expect(feedbackText(multiplication)).toBeUndefined()
+
+	fireEvent.click(multiplication)
+	expect(additionOption.queryByRole('img', { name: 'Incorrect option' })).toBeNull()
+	fireEvent.click(submit)
+	await multiplicationOption.findByText('Yes, this is the right option.')
+	expect(multiplicationOption.getByRole('img', { name: 'Correct option' })).toBeTruthy()
+})
+
 it('marks only the invalid factor and grades after both factors are valid', async () => {
 	renderForm()
 
 	const first = screen.getByRole('textbox', { name: 'First number' })
 	const second = screen.getByRole('textbox', { name: 'Second number' })
-	const multiply = screen.getByRole('button', { name: 'Multiply' })
+	const submit = screen.getByRole('button', { name: 'Check answers' })
 
+	fireEvent.click(screen.getByRole('radio', { name: 'Multiplication' }))
 	fireEvent.change(first, { target: { value: '3' } })
-	fireEvent.click(multiply)
+	fireEvent.click(submit)
 	await screen.findByText('Enter a valid integer.')
 	expect(first.hasAttribute('aria-invalid')).toBe(false)
 	expect(second.getAttribute('aria-invalid')).toBe('true')
 	expect(feedbackText(first)).toBeUndefined()
 
 	fireEvent.change(second, { target: { value: '7' } })
-	fireEvent.click(multiply)
+	fireEvent.click(submit)
 	await waitFor(() => expect(feedbackText(second)).toContain('must be divisible by'))
 })
 
@@ -46,9 +110,10 @@ it('shows grading for the last submitted value of each field', async () => {
 	const second = screen.getByRole('textbox', { name: 'Second number' })
 	fireEvent.change(first, { target: { value: '3' } })
 	fireEvent.change(second, { target: { value: '6' } })
+	fireEvent.click(screen.getByRole('radio', { name: 'Multiplication' }))
 	expect(feedbackText(first)).toBeUndefined()
 
-	fireEvent.click(screen.getByRole('button', { name: 'Multiply' }))
+	fireEvent.click(screen.getByRole('button', { name: 'Check answers' }))
 	await waitFor(() => expect(feedbackText(first)).toContain('must be even.'))
 	expect(feedbackText(second)).toContain('is divisible by')
 
@@ -130,7 +195,7 @@ it('toggles the dock, reserves space after the page contents, and sends keys to 
 	expect(getComputedStyle(spacer).height).toBe('35px')
 	expect(window.localStorage.getItem('keyboardStatus')).toBe('false')
 	fireEvent.click(toggle)
-	act(() => screen.getByRole('button', { name: 'Multiply' }).focus())
+	act(() => screen.getByRole('button', { name: 'Check answers' }).focus())
 	expect(screen.queryByRole('button', { name: 'Keyboard' })).toBeNull()
 	expect(getComputedStyle(dock).transform).toBe('translateY(100%)')
 	expect(getComputedStyle(keypad).gridTemplateRows).toBe('1fr')

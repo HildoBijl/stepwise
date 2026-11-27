@@ -3,7 +3,8 @@ import { type SxProps, type Theme, Box } from '@mui/material'
 
 import { useElementMeasurement } from '@step-wise/react-utils'
 
-import type { FeedbackTone } from './FeedbackIcon.tsx'
+import type { FeedbackTone } from '../FeedbackIcon.tsx'
+
 import { createInputFrameFieldStyles, labelOverhang, wrappedLabelGap } from './styles.ts'
 import { InputFrameEditor } from './InputFrameEditor.tsx'
 import { InputFrameFeedback } from './InputFrameFeedback.tsx'
