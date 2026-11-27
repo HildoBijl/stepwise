@@ -4,7 +4,7 @@ import type { ReactNode } from 'react'
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { Form } from '@step-wise/form'
+import { type FieldValidationResult, Form } from '@step-wise/form'
 import { VirtualKeyboardProvider, useVirtualKeyboard } from '@step-wise/input-components'
 import { type IntegerInputValue, integerInputValueAdapter } from '@step-wise/value-types'
 
@@ -75,6 +75,38 @@ describe('IntegerInput', () => {
 		expect(input.value).toBe('0')
 		fireEvent.click(screen.getByRole('button', { name: 'Submit' }))
 		await waitFor(() => expect(onSubmit).toHaveBeenCalledWith(expect.objectContaining({ domainValues: { answer: 0 } })))
+	})
+
+	it('can hide a stale warning while still waiting for validation on submit', async () => {
+		let finishValidation!: (result: FieldValidationResult) => void
+		const onSubmit = vi.fn()
+		render(<Form interpretInput={interpretInput} onSubmit={onSubmit}>
+			<IntegerInput fieldId="answer" label="Answer" liveValidation staleFeedback="hide" validateDomainValue={({ domainValue }) => {
+				if (domainValue === 4) return { valid: false, feedback: 'Four is invalid.' }
+				return new Promise(resolve => { finishValidation = resolve })
+			}} />
+			<button type="submit">Submit</button>
+		</Form>)
+
+		const input = screen.getByRole('textbox', { name: 'Answer' })
+		const submit = screen.getByRole('button', { name: 'Submit' })
+		fireEvent.change(input, { target: { value: '4' } })
+		fireEvent.click(submit)
+		await screen.findByText('Four is invalid.')
+		const editor = input.closest('.InputFrame-editor')!
+		expect(editor.querySelector('svg')).toBeTruthy()
+
+		fireEvent.change(input, { target: { value: '6' } })
+		expect(input.getAttribute('aria-busy')).toBe('true')
+		expect(screen.queryByText('Four is invalid.')).toBeNull()
+		expect(editor.querySelector('svg')).toBeNull()
+
+		fireEvent.click(submit)
+		expect(onSubmit).not.toHaveBeenCalled()
+		finishValidation({ valid: false, feedback: 'Six is invalid.' })
+		await screen.findByText('Six is invalid.')
+		expect(editor.querySelector('svg')).toBeTruthy()
+		expect(onSubmit).not.toHaveBeenCalled()
 	})
 
 	it('replaces a selection from the virtual keyboard and restores the caret', () => {

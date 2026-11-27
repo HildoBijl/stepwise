@@ -76,6 +76,8 @@ Pass a `prefix` such as `x =` to display content before the outlined editor. The
 
 The frame width includes the prefix and its gap. It defaults to 300 px from the theme's `sm` breakpoint up and fills the available width below it. Pass `fullWidth` to fill the available width at every breakpoint.
 
+Set `feedbackStale` when the feedback refers to a previous value. By default, `staleFeedback="keep"` keeps the icon and message visible but faded. The border, glow, icon, and message use the neutral color while the feedback is stale. Pass `staleFeedback="hide"` to hide the icon and message until fresh feedback arrives.
+
 Use `htmlFor` to associate the label with a native control. For a custom control or group, pass `labelId` and reference it with `aria-labelledby` on the editor. Use `feedback` for a message below the field and link it to the control via `feedbackId` and `aria-describedby`. The outline is neutral by default and gains a glow on focus. `feedbackTone` adds a trailing status icon and colors the outline, glow, floated label, and feedback together. The label keeps its neutral color while inside the field. Use `warning` for invalid input, `error` for incorrect answers, and `success` for correct answers. The editor applies disabled behavior and accessibility attributes. Use `sx` to customize the outer layout, for example to set the width.
 
 

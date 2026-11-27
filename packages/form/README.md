@@ -155,6 +155,12 @@ Validation consists of two stages:
 
 Domain validators may be asynchronous. They receive an `AbortSignal` so obsolete work can stop when the InputValue changes or validation is otherwise invalidated.
 
+Field validators receive the same form context for manual, live, section, and submit checks. `inputValues` contains the normalized values of active fields, and `domainValues` contains the values that could be interpreted. A successfully interpreted value may still fail its own validator. Both maps are typed as partial because fields may be absent or uninterpretable. A validation result includes only the requested active fields. Fields retained after unmount keep their values for remounting and cannot be validated while inactive. Cached validation still follows the field's own normalized value, so changing another field does not invalidate that result.
+
+Fields validate on explicit requests and submission by default. Set `liveValidation: true` on a field definition to also check after normalized InputValue changes, with a 250 ms debounce. Use `liveValidation: { debounceMs: 500 }` to override the delay. A field can define `isInputValueEmpty` to skip live checks for empty values, for example `isInputValueEmpty: value => value === ''` for a string InputValue. Explicit validation and submission skip the delay and still check empty fields. Use live validation for checks whose outcome depends on the edited field's value.
+
+Form retains the latest completed result per field and exposes it again when the normalized value matches. During live validation, the `validating` state can include `previousInvalid` for display as stale feedback. A stale result never blocks submission. Returning to an empty value explicitly validated earlier can restore that result too.
+
 ```ts
 validateDomainValue: async ({ domainValue, signal }) => {
 	const response = await fetch(`/api/check/${domainValue}`, { signal })
@@ -212,6 +218,8 @@ The main high-level exports are:
 | `FormFieldDefinition` | Defines field conversion, equality, and validation behavior. |
 
 The field registry, input manager, validation manager, and submission manager are also exported for advanced composition. Most React applications should use `Form`; nonstandard integrations should use `createFormStore`, which preserves the lower-level coordination invariants automatically.
+
+When composing the managers directly, call the validation manager's `handleInputValueChange(fieldId)` after a normalized value changes. Its `getFieldValidationState(fieldId)` includes queued checks, and the optional `onValidationChange` callback runs when checks start or settle. The Form store calls these automatically and publishes snapshots.
 
 
 ## Package boundary

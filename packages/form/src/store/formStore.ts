@@ -1,9 +1,9 @@
-import type { AnyFormFieldDefinition, FormFieldId, FormInputValue, FormSectionId } from '../fields/index.ts'
+import type { AnyFormFieldDefinition, FormFieldId, FormInputValue } from '../fields/index.ts'
 import { createFieldRegistry } from '../fields/index.ts'
 import type { FieldInputUpdate, FormInputValues, InitialInputUpdatePolicy, InputStateUpdater } from '../input/index.ts'
 import { createInputManager } from '../input/index.ts'
 import { createSubmissionManager } from '../submission/index.ts'
-import type { FieldValidationState, FormDomainValues, FormValidationResult, InterpretInput } from '../validation/index.ts'
+import type { FormDomainValues, FormValidationResult, InterpretInput } from '../validation/index.ts'
 import { createValidationManager } from '../validation/index.ts'
 
 import type { FormStore, FormStoreOptions, FormStoreSnapshot } from './types.ts'
@@ -13,10 +13,14 @@ export function createFormStore<
 	TDomainValues extends FormDomainValues = FormDomainValues,
 	TResult = void,
 >({ initialInputValues, interpretInput, onSubmit }: FormStoreOptions<TInputValues, TDomainValues, TResult>): FormStore<TInputValues, TDomainValues, TResult> {
-	// Set up the field registry, input manager and validation manager.
+	/*
+	 * Set up the field registry and managers.
+	 */
+
 	const registry = createFieldRegistry()
 	const inputManager = createInputManager({ registry, initialInputValues })
-	const validationManager = createValidationManager({ registry, inputManager, interpretInput: interpretInput as InterpretInput })
+	const validationManager = createValidationManager({ registry, inputManager, interpretInput: interpretInput as InterpretInput, onValidationChange: () => emit() })
+	const submissionManager = createSubmissionManager({ validateForm: () => validateForm(), onSubmit })
 
 	/*
 	 * Subscription management.
@@ -42,9 +46,12 @@ export function createFormStore<
 			if (!registered) return
 			registered = false
 			unregister()
-			if (!registry.getField(fieldId)) {
+			const field = registry.getField(fieldId)
+			if (!field) {
 				validationManager.invalidateField(fieldId)
 				inputManager.removeFieldInput(fieldId)
+			} else if (field.registrationCount === 0) {
+				validationManager.cancelFieldValidation(fieldId)
 			}
 			emit()
 		}
@@ -80,23 +87,17 @@ export function createFormStore<
 	 * Input modifications.
 	 */
 
-	// Internal helper function to apply a single input update.
-	const applyInputUpdate = (update: FieldInputUpdate): void => {
-		if (update.inputValueChanged) validationManager.invalidateField(update.fieldId)
-		if (update.inputStateChanged || update.inputValueChanged) emit()
-	}
-
 	// Internal helper function to apply multiple input updates.
 	const applyInputUpdates = (updates: FieldInputUpdate[]): void => {
 		updates.forEach(update => {
-			if (update.inputValueChanged) validationManager.invalidateField(update.fieldId)
+			if (update.inputValueChanged) validationManager.handleInputValueChange(update.fieldId)
 		})
 		if (updates.some(update => update.inputStateChanged || update.inputValueChanged)) emit()
 	}
 
 	// Set the input state or value of a specific field, or set/patch/reset the input values of the form, while managing validation and emitting state changes as necessary.
-	const setFieldInputState = (fieldId: FormFieldId, update: InputStateUpdater): void => applyInputUpdate(inputManager.setFieldInputState(fieldId, update))
-	const setFieldInputValue = (fieldId: FormFieldId, inputValue: FormInputValue): void => applyInputUpdate(inputManager.setFieldInputValue(fieldId, inputValue))
+	const setFieldInputState = (fieldId: FormFieldId, update: InputStateUpdater): void => applyInputUpdates([inputManager.setFieldInputState(fieldId, update)])
+	const setFieldInputValue = (fieldId: FormFieldId, inputValue: FormInputValue): void => applyInputUpdates([inputManager.setFieldInputValue(fieldId, inputValue)])
 	const setInputValues = (inputValues: FormInputValues): void => applyInputUpdates(inputManager.setInputValues(inputValues))
 	const patchInputValues = (inputValues: FormInputValues): void => applyInputUpdates(inputManager.patchInputValues(inputValues))
 	const resetInputValues = (inputValues?: FormInputValues): void => applyInputUpdates(inputManager.resetInputValues(inputValues))
@@ -106,21 +107,12 @@ export function createFormStore<
 	 * Validation operations.
 	 */
 
-	// Internal helper function to run a validation operation, emitting state changes before and after the operation to ensure that any changes in validation state are reflected in the form store's snapshot.
-	const runValidation = async <T>(validate: () => Promise<T>): Promise<T> => {
-		const validation = validate()
-		emit()
-		try {
-			return await validation
-		} finally {
-			emit()
-		}
-	}
+	const { validateField, validateSection } = validationManager
 
-	// Validate a specific field, a section of fields, or the entire form, while managing validation state and emitting state changes as necessary.
-	const validateField = (fieldId: FormFieldId): Promise<FieldValidationState> => runValidation(() => validationManager.validateField(fieldId))
-	const validateSection = (sectionId: FormSectionId): Promise<FormValidationResult> => runValidation(() => validationManager.validateSection(sectionId))
-	const validateForm = (): Promise<FormValidationResult<TInputValues, TDomainValues>> => runValidation(() => validationManager.validateForm()) as Promise<FormValidationResult<TInputValues, TDomainValues>>
+	// Make sure the whole form is validated.
+	const validateForm = (): Promise<FormValidationResult<TInputValues, TDomainValues>> => validationManager.validateForm() as Promise<FormValidationResult<TInputValues, TDomainValues>>
+
+	// Remove all validation info from the form.
 	const invalidateFormValidation = (): void => {
 		validationManager.invalidateAll()
 		emit()
@@ -129,9 +121,6 @@ export function createFormStore<
 	/*
 	 * Submission operations.
 	 */
-
-	// Create the submission manager. It's only created now since it needs a validate function.
-	const submissionManager = createSubmissionManager({ validateForm, onSubmit })
 
 	// Submit the form through the submission manager.
 	const submit: FormStore<TInputValues, TDomainValues, TResult>['submit'] = async () => {

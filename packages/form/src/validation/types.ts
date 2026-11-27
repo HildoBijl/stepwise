@@ -14,11 +14,21 @@ export type InterpretInput<
 	TDomainValues extends FormDomainValues = FormDomainValues,
 > = (inputValues: TInputValues) => TDomainValues
 
+/*
+ * Field validation state types.
+ */
+
+export type InvalidFieldValidationState<TInputValue extends FormInputValue = FormInputValue> =
+	{ status: 'invalid', inputValue: TInputValue, feedback?: ReactNode }
+
+export type CompletedFieldValidationState<TInputValue extends FormInputValue = FormInputValue> =
+	| { status: 'valid', inputValue: TInputValue, report?: unknown }
+	| InvalidFieldValidationState<TInputValue>
+
 export type FieldValidationState<TInputValue extends FormInputValue = FormInputValue> =
 	| { status: 'unvalidated' }
-	| { status: 'validating', inputValue: TInputValue }
-	| { status: 'valid', inputValue: TInputValue, report?: unknown }
-	| { status: 'invalid', inputValue: TInputValue, feedback?: ReactNode }
+	| { status: 'validating', inputValue: TInputValue, previousInvalid?: InvalidFieldValidationState<TInputValue> }
+	| CompletedFieldValidationState<TInputValue>
 
 /*
  * Form validation result types.
@@ -59,14 +69,17 @@ export type FormValidationManagerOptions = {
 	registry: FormFieldRegistry
 	inputManager: FormInputManager
 	interpretInput: InterpretInput
+	onValidationChange?: () => void
 }
 
 export type FormValidationManager = {
 	getFieldValidationState: (fieldId: FormFieldId) => FieldValidationState
+	handleInputValueChange: (fieldId: FormFieldId) => void
 	validateField: (fieldId: FormFieldId) => Promise<FieldValidationState>
 	validateFields: (fieldIds: readonly FormFieldId[]) => Promise<FormValidationResult>
 	validateSection: (sectionId: FormSectionId) => Promise<FormValidationResult>
 	validateForm: () => Promise<FormValidationResult>
+	cancelFieldValidation: (fieldId: FormFieldId) => void
 	invalidateField: (fieldId: FormFieldId) => void
 	invalidateAll: () => void
 }

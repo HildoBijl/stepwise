@@ -73,7 +73,9 @@ function areFieldDefinitionsCompatible(first: AnyFormFieldDefinition, second: An
 		&& first.normalizeInput === second.normalizeInput
 		&& first.hydrateInput === second.hydrateInput
 		&& first.areInputValuesEqual === second.areInputValuesEqual
+		&& first.isInputValueEmpty === second.isInputValueEmpty
 		&& first.getInterpretationErrorFeedback === second.getInterpretationErrorFeedback
+		&& deepEqual(first.liveValidation, second.liveValidation)
 		&& first.validateDomainValue === second.validateDomainValue
 		&& first.retainOnUnmount === second.retainOnUnmount
 }

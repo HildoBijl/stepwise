@@ -10,8 +10,8 @@ const symbols = {
 
 export type FeedbackTone = keyof typeof symbols
 
-export function FeedbackIcon({ tone, disabled }: { tone: FeedbackTone, disabled: boolean }) {
-	return <SvgIcon sx={{ color: disabled ? 'action.disabled' : `${tone}.main`, flexShrink: 0, fontSize: '1.4rem' }}>
+export function FeedbackIcon({ tone, color, opacity }: { tone: FeedbackTone, color: string, opacity: number }) {
+	return <SvgIcon sx={{ color, flexShrink: 0, fontSize: '1.4rem', opacity }}>
 		<path d={symbols[tone]} fillRule="evenodd" />
 	</SvgIcon>
 }

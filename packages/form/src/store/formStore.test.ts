@@ -52,17 +52,82 @@ describe('form store', () => {
 		expect(listener).toHaveBeenCalledTimes(2)
 	})
 
-	it('preserves validation for editor-only changes and invalidates it for InputValue changes', async () => {
-		const validateDomainValue = vi.fn((): FieldValidationResult => ({ valid: true, report: 'accepted' }))
+	it('restores the latest result when editing returns to its validated InputValue', async () => {
+		const validateDomainValue = vi.fn((): FieldValidationResult => ({ valid: false, feedback: 'Try again.' }))
 		const store = createStore()
 		store.registerField('answer', createDefinition({ validateDomainValue }))
 		await store.validateField('answer')
-		expect(store.getSnapshot().validationStates.answer).toMatchObject({ status: 'valid', report: 'accepted' })
+		expect(store.getSnapshot().validationStates.answer).toMatchObject({ status: 'invalid', feedback: 'Try again.' })
 
 		store.setFieldInputState('answer', { value: '1', cursor: 2 })
-		expect(store.getSnapshot().validationStates.answer).toMatchObject({ status: 'valid' })
+		expect(store.getSnapshot().validationStates.answer).toMatchObject({ status: 'invalid' })
 		store.setFieldInputState('answer', { value: '2', cursor: 2 })
 		expect(store.getSnapshot().validationStates.answer).toEqual({ status: 'unvalidated' })
+		store.setFieldInputState('answer', { value: '1' })
+		expect(store.getSnapshot().validationStates.answer).toMatchObject({ status: 'invalid', feedback: 'Try again.' })
+		expect(validateDomainValue).toHaveBeenCalledTimes(1)
+	})
+
+	it('debounces live checks, exposes stale feedback and ignores a late result after the value changes', async () => {
+		vi.useFakeTimers()
+		try {
+			let finish!: (result: FieldValidationResult) => void
+			let runningSignal!: AbortSignal
+			const validateDomainValue = vi.fn(({ domainValue, signal }: { domainValue: number, signal: AbortSignal }): FieldValidationResult | Promise<FieldValidationResult> => {
+				if (domainValue === 1) return { valid: false, feedback: 'Use a larger number.' }
+				runningSignal = signal
+				return new Promise(resolve => { finish = resolve })
+			})
+			const store = createStore()
+			store.registerField('answer', createDefinition({
+				liveValidation: { debounceMs: 50 },
+				isInputValueEmpty: value => value.value === '',
+				validateDomainValue,
+			}))
+			await store.validateField('answer')
+			store.setFieldInputState('answer', { value: '2' })
+			store.setFieldInputState('answer', { value: '3' })
+			expect(store.getSnapshot().validationStates.answer).toMatchObject({
+				status: 'validating', previousInvalid: { feedback: 'Use a larger number.' },
+			})
+			await vi.advanceTimersByTimeAsync(49)
+			expect(validateDomainValue).toHaveBeenCalledTimes(1)
+			await vi.advanceTimersByTimeAsync(1)
+			expect(validateDomainValue).toHaveBeenLastCalledWith(expect.objectContaining({ domainValue: 3 }))
+
+			store.setFieldInputState('answer', { value: '' })
+			expect(runningSignal.aborted).toBe(true)
+			finish({ valid: true })
+			await vi.advanceTimersByTimeAsync(50)
+			expect(store.getSnapshot().validationStates.answer).toEqual({ status: 'unvalidated' })
+			expect(validateDomainValue).toHaveBeenCalledTimes(2)
+			store.setFieldInputState('answer', { value: '1' })
+			expect(store.getSnapshot().validationStates.answer).toMatchObject({ status: 'invalid', feedback: 'Use a larger number.' })
+		} finally {
+			vi.useRealTimers()
+		}
+	})
+
+	it('skips the live debounce on submit and waits for the current check', async () => {
+		vi.useFakeTimers()
+		try {
+			let finish!: (result: FieldValidationResult) => void
+			const validateDomainValue = vi.fn(() => new Promise<FieldValidationResult>(resolve => { finish = resolve }))
+			const onSubmit = vi.fn()
+			const store = createStore({ onSubmit })
+			store.registerField('answer', createDefinition({ liveValidation: true, validateDomainValue }))
+			store.setFieldInputState('answer', { value: '3' })
+			const submit = store.submit()
+			expect(validateDomainValue).toHaveBeenCalledTimes(1)
+			expect(onSubmit).not.toHaveBeenCalled()
+			finish({ valid: true })
+			await expect(submit).resolves.toMatchObject({ submitted: true })
+			await vi.runAllTimersAsync()
+			expect(validateDomainValue).toHaveBeenCalledTimes(1)
+			expect(onSubmit).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ domainValues: { answer: 3 } }))
+		} finally {
+			vi.useRealTimers()
+		}
 	})
 
 	it('publishes validating and completed states for asynchronous validation', async () => {

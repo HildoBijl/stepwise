@@ -14,7 +14,9 @@ describe('form store contracts', () => {
 		type Definition = FormFieldDefinition<{ value: string }, IntegerInputValue, number, InputValues, DomainValues>
 
 		expectTypeOf<Store['registerField']>().toBeFunction()
-		expectTypeOf<Parameters<NonNullable<Definition['validateDomainValue']>>[0]['domainValues']>().toEqualTypeOf<DomainValues>()
+		type ValidationData = Parameters<NonNullable<Definition['validateDomainValue']>>[0]
+		expectTypeOf<ValidationData['inputValues']>().toEqualTypeOf<Partial<InputValues>>()
+		expectTypeOf<ValidationData['domainValues']>().toEqualTypeOf<Partial<DomainValues>>()
 		expectTypeOf<Awaited<ReturnType<Store['submit']>>>().toMatchTypeOf<{ submitted: boolean }>()
 	})
 })

@@ -20,6 +20,7 @@ function createDefinition(options: Partial<FormFieldDefinition<TestInputState, T
 
 function createSetup({
 	definition = createDefinition(),
+	onValidationChange,
 	interpretInput = vi.fn(inputValues => Object.fromEntries(Object.entries(inputValues).map(([fieldId, inputValue]) => {
 		const value = Number((inputValue as TestInputValue).value)
 		if (Number.isNaN(value)) throw new Error('Enter a number.')
@@ -27,16 +28,47 @@ function createSetup({
 	}))),
 }: {
 	definition?: FormFieldDefinition<TestInputState, TestInputValue, number>
+	onValidationChange?: () => void
 	interpretInput?: (inputValues: FormInputValues) => Record<string, unknown>
 } = {}) {
 	const registry = createFieldRegistry()
 	registry.registerField('answer', definition, 'main')
 	const inputManager = createInputManager({ registry })
-	const validationManager = createValidationManager({ registry, inputManager, interpretInput })
+	const validationManager = createValidationManager({ registry, inputManager, interpretInput, onValidationChange })
 	return { registry, inputManager, validationManager, interpretInput }
 }
 
 describe('validation manager', () => {
+	it('uses the default debounce and notifies consumers when queued checks run', async () => {
+		vi.useFakeTimers()
+		try {
+			const onValidationChange = vi.fn()
+			const { inputManager, validationManager } = createSetup({
+				definition: createDefinition({ liveValidation: true }),
+				onValidationChange,
+			})
+
+			inputManager.setFieldInputValue('answer', { type: 'Test', value: '2' })
+			validationManager.handleInputValueChange('answer')
+			expect(validationManager.getFieldValidationState('answer').status).toBe('validating')
+			expect(onValidationChange).not.toHaveBeenCalled()
+			await vi.advanceTimersByTimeAsync(249)
+			expect(onValidationChange).not.toHaveBeenCalled()
+			await vi.advanceTimersByTimeAsync(1)
+			expect(validationManager.getFieldValidationState('answer').status).toBe('valid')
+			expect(onValidationChange).toHaveBeenCalledTimes(2)
+
+			inputManager.setFieldInputValue('answer', { type: 'Test', value: '3' })
+			validationManager.handleInputValueChange('answer')
+			validationManager.invalidateAll()
+			await vi.runAllTimersAsync()
+			expect(validationManager.getFieldValidationState('answer').status).toBe('unvalidated')
+			expect(onValidationChange).toHaveBeenCalledTimes(2)
+		} finally {
+			vi.useRealTimers()
+		}
+	})
+
 	it('interprets and validates fields while caching results for unchanged InputValues', async () => {
 		const validateDomainValue = vi.fn((): FieldValidationResult => ({ valid: true, report: 'accepted' }))
 		const { inputManager, validationManager, interpretInput } = createSetup({
@@ -96,8 +128,58 @@ describe('validation manager', () => {
 		expect(await validationManager.validateSection('main')).toMatchObject({
 			valid: true,
 			inputValues: { answer: { type: 'Test', value: '1' } },
+			domainValues: { answer: 1 },
 		})
 		expect(await validationManager.validateForm()).toMatchObject({ valid: false, invalidFieldIds: ['outside'] })
+	})
+
+	it.each(['field', 'section'] as const)('gives %s validators all active values without validating the other fields', async scope => {
+		const validateDomainValue = vi.fn((): FieldValidationResult => ({ valid: true }))
+		const validateOtherField = vi.fn((): FieldValidationResult => ({ valid: true }))
+		const { registry, inputManager, validationManager } = createSetup({ definition: createDefinition({ validateDomainValue }) })
+		registry.registerField('other', createDefinition({ validateDomainValue: validateOtherField }), 'other')
+		registry.registerField('uninterpretable', createDefinition(), 'other')
+		inputManager.setFieldInputValue('other', { type: 'Test', value: '2' })
+		inputManager.setFieldInputValue('uninterpretable', { type: 'Test', value: '?' })
+
+		if (scope === 'field') await validationManager.validateField('answer')
+		else expect(await validationManager.validateSection('main')).toMatchObject({
+			inputValues: { answer: { type: 'Test', value: '1' } },
+			domainValues: { answer: 1 },
+		})
+
+		expect(validateDomainValue).toHaveBeenCalledWith(expect.objectContaining({
+			inputValues: {
+				answer: { type: 'Test', value: '1' },
+				other: { type: 'Test', value: '2' },
+				uninterpretable: { type: 'Test', value: '?' },
+			},
+			domainValues: { answer: 1, other: 2 },
+		}))
+		expect(validateOtherField).not.toHaveBeenCalled()
+		expect(validationManager.getFieldValidationState('uninterpretable')).toEqual({ status: 'unvalidated' })
+	})
+
+	it('excludes retained inactive fields from the validator context and form result', async () => {
+		const validateDomainValue = vi.fn((): FieldValidationResult => ({ valid: true }))
+		const { registry, inputManager, validationManager } = createSetup({ definition: createDefinition({ validateDomainValue }) })
+		const unregister = registry.registerField('retained', createDefinition({ retainOnUnmount: true }))
+		const retainedValue = { type: 'Test', value: '?' }
+		inputManager.setFieldInputValue('retained', retainedValue)
+		unregister()
+
+		expect(inputManager.getFieldInputValue('retained')).toEqual(retainedValue)
+		await expect(validationManager.validateField('retained')).rejects.toThrow('Cannot validate inactive form field "retained".')
+		expect(await validationManager.validateForm()).toEqual({
+			valid: true,
+			inputValues: { answer: { type: 'Test', value: '1' } },
+			domainValues: { answer: 1 },
+			reports: {},
+		})
+		expect(validateDomainValue).toHaveBeenCalledWith(expect.objectContaining({
+			inputValues: { answer: { type: 'Test', value: '1' } },
+			domainValues: { answer: 1 },
+		}))
 	})
 
 	it('aborts and ignores asynchronous validation after invalidation', async () => {

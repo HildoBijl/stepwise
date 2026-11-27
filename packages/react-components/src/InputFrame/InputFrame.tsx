@@ -17,14 +17,21 @@ export interface InputFrameProps {
 	readonly feedback?: ReactNode
 	readonly feedbackId?: string
 	readonly feedbackTone?: FeedbackTone
+	readonly feedbackStale?: boolean
+	readonly staleFeedback?: 'keep' | 'hide'
 	readonly sx?: SxProps<Theme>
 }
 
-export function InputFrame({ children, prefix, fullWidth = false, label, htmlFor, labelId, filled = false, disabled = false, feedback, feedbackId, feedbackTone, sx }: InputFrameProps) {
+export function InputFrame({
+	children, prefix, fullWidth = false, label, htmlFor, labelId, filled = false, disabled = false,
+	feedback, feedbackId, feedbackTone, feedbackStale = false, staleFeedback = 'keep', sx,
+}: InputFrameProps) {
 	const hasPrefix = prefix != null && typeof prefix !== 'boolean' && prefix !== ''
 	const hasLabel = label != null && label !== ''
-	const hasFeedback = feedback != null && feedback !== false && feedback !== ''
-	const toneColor = feedbackTone && `${feedbackTone}.main`
+	const showFeedback = !feedbackStale || staleFeedback === 'keep'
+	const hasFeedback = showFeedback && feedback != null && feedback !== false && feedback !== ''
+	const feedbackColor = feedbackTone && !feedbackStale ? `${feedbackTone}.main` : 'text.secondary'
+	const feedbackOpacity = feedbackStale ? 0.3 : 1
 	const labelRef = useRef<HTMLSpanElement>(null)
 	const wrappedLabelHeight = useElementMeasurement(labelRef, measureWrappedLabelHeight) ?? 0
 	const labelWraps = wrappedLabelHeight > 0
@@ -38,7 +45,7 @@ export function InputFrame({ children, prefix, fullWidth = false, label, htmlFor
 	const floatingLabel = {
 		top: 0,
 		transform: 'translateY(-50%) scale(0.75)',
-		color: disabled ? 'text.disabled' : toneColor ?? 'text.secondary',
+		color: disabled ? 'text.disabled' : feedbackColor,
 		opacity: 1,
 	}
 
@@ -58,7 +65,7 @@ export function InputFrame({ children, prefix, fullWidth = false, label, htmlFor
 		<Box sx={theme => {
 			const motion = { duration: 200, easing: theme.transitions.easing.easeInOut }
 			const surface = disabled ? theme.palette.action.disabledBackground : theme.palette.background.paper
-			const outlineColor = disabled ? 'action.disabled' : toneColor ?? 'text.secondary'
+			const outlineColor = disabled ? 'action.disabled' : feedbackColor
 			return {
 				...(hasPrefix && { gridColumn: 2, gridRow: 1 }),
 				minWidth: 0,
@@ -158,13 +165,14 @@ export function InputFrame({ children, prefix, fullWidth = false, label, htmlFor
 			}}>
 				<span className={outlineClass} aria-hidden="true" />
 				<Box sx={{ display: 'flex', alignItems: 'center', flex: '1 1 0', minWidth: 0, position: 'relative', top: filled ? '1px' : 0 }}>{children}</Box>
-				{feedbackTone && <FeedbackIcon tone={feedbackTone} disabled={disabled} />}
+				{showFeedback && feedbackTone && <FeedbackIcon tone={feedbackTone} color={disabled ? 'action.disabled' : feedbackColor} opacity={feedbackOpacity} />}
 			</Box>
 		</Box>
-		{hasFeedback && <Box id={feedbackId} sx={{
+		{hasFeedback && <Box id={feedbackId} aria-hidden={feedbackStale || undefined} sx={{
 			...(hasPrefix && { gridColumn: 2 }),
-			fontSize: '0.75em', lineHeight: 1.2, letterSpacing: '0.03em', padding: '0.05em 0.6em 0',
-			color: disabled ? 'text.disabled' : toneColor ?? 'text.secondary',
+			fontSize: '0.75em', lineHeight: 1.2, letterSpacing: '0.03em', padding: '0.1em 0.6em 0',
+			color: disabled ? 'text.disabled' : feedbackColor,
+			opacity: feedbackOpacity,
 		}}>
 			{feedback}
 		</Box>}

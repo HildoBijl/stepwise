@@ -40,6 +40,8 @@ The field is 300 px wide by default, including its prefix, and fills the availab
 
 After grading, pass `gradingFeedback` with the submitted `inputValue`, a `correct` flag, and an optional message. The field shows the grading feedback when its current normalized value matches that submission. Form validation feedback takes precedence.
 
+Set `liveValidation` to check edits as they happen, or pass `liveValidation={{ debounceMs: 250 }}` to tune the delay. Empty edits are skipped during live validation and checked on submit. `IntegerInput` forwards the `InputFrame` option `staleFeedback`. The default `"keep"` fades the previous warning while a check is pending, and `"hide"` clears the message and icon immediately. Both options still validate the current value on submit. Supply a stable `validateDomainValue` callback for additional checks, such as a prime-number requirement. When `positive` is set, the non-negative check runs first.
+
 
 ## Related packages
 

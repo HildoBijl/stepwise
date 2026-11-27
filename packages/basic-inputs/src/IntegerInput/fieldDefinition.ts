@@ -8,6 +8,7 @@ const integerFieldDefinition: FormFieldDefinition<string, IntegerInputValue, num
 	defaultInputValue: { type: IntegerType, value: '' },
 	normalizeInput: value => ({ type: IntegerType, value }),
 	hydrateInput: ({ value }) => value,
+	isInputValueEmpty: ({ value }) => value === '',
 	getInterpretationErrorFeedback: () => invalidIntegerFeedback,
 }
 
@@ -19,7 +20,21 @@ const nonNegativeIntegerFieldDefinition: FormFieldDefinition<string, IntegerInpu
 		: { valid: true },
 }
 
-// Get the field definition for the given integer type.
-export function getIntegerFieldDefinition(positive: boolean): FormFieldDefinition<string, IntegerInputValue, number> {
-	return positive ? nonNegativeIntegerFieldDefinition : integerFieldDefinition
+type IntegerFieldDefinition = FormFieldDefinition<string, IntegerInputValue, number>
+export type IntegerDomainValidator = NonNullable<IntegerFieldDefinition['validateDomainValue']>
+
+export function getIntegerFieldDefinition(positive: boolean, liveValidation: boolean, debounceMs: number | undefined, validateDomainValue?: IntegerDomainValidator): IntegerFieldDefinition {
+	const base = positive ? nonNegativeIntegerFieldDefinition : integerFieldDefinition
+	if (!liveValidation && !validateDomainValue) return base
+
+	return {
+		...base,
+		...(liveValidation && { liveValidation: { debounceMs } }),
+		...(validateDomainValue && {
+			validateDomainValue: data => {
+				if (positive && data.domainValue < 0) return { valid: false, feedback: nonNegativeIntegerFeedback }
+				return validateDomainValue(data)
+			},
+		}),
+	}
 }

@@ -108,4 +108,19 @@ describe('InputFrame', () => {
 		expect(getComputedStyle(label).color).toBe(warningColor)
 		expect(getComputedStyle(label).opacity).toBe('1')
 	})
+
+	it('hides stale feedback while continuing to show current feedback', () => {
+		function Frame({ stale }: { stale: boolean }) {
+			return <InputFrame feedbackTone="warning" feedback="Try again" feedbackStale={stale} staleFeedback="hide">
+				<input aria-label="Answer" />
+			</InputFrame>
+		}
+		const { container, rerender } = render(<Frame stale />)
+		expect(screen.queryByText('Try again')).toBeNull()
+		expect(container.querySelector('svg')).toBeNull()
+
+		rerender(<Frame stale={false} />)
+		expect(screen.getByText('Try again')).toBeTruthy()
+		expect(container.querySelector('svg')).toBeTruthy()
+	})
 })

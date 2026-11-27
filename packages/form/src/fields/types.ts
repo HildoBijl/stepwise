@@ -32,8 +32,8 @@ export type FieldDomainValidationData<
 	inputState: TInputState
 	inputValue: TInputValue
 	domainValue: TDomainValue
-	inputValues: TInputValues
-	domainValues: TDomainValues
+	inputValues: Partial<TInputValues>
+	domainValues: Partial<TDomainValues>
 	signal: AbortSignal
 }
 
@@ -51,6 +51,10 @@ export type FormFieldDomainValidator<
  * Full field definition.
  */
 
+export type LiveValidationOptions = {
+	debounceMs?: number
+}
+
 export type FormFieldDefinition<
 	TInputState = unknown,
 	TInputValue extends FormInputValue = FormInputValue,
@@ -62,7 +66,9 @@ export type FormFieldDefinition<
 	normalizeInput: NormalizeInput<TInputState, TInputValue>
 	hydrateInput: HydrateInput<TInputState, TInputValue>
 	areInputValuesEqual?: AreInputValuesEqual<TInputValue>
+	isInputValueEmpty?: (inputValue: TInputValue) => boolean
 	getInterpretationErrorFeedback?: (error: unknown) => ReactNode
+	liveValidation?: boolean | LiveValidationOptions
 	validateDomainValue?: FormFieldDomainValidator<TInputState, TInputValue, TDomainValue, TInputValues, TDomainValues>
 	retainOnUnmount?: boolean
 }
@@ -72,7 +78,9 @@ export type AnyFormFieldDefinition = {
 	normalizeInput: (inputState: never) => FormInputValue
 	hydrateInput: (inputValue: never) => unknown
 	areInputValuesEqual?: (first: never, second: never) => boolean
+	isInputValueEmpty?: (inputValue: never) => boolean
 	getInterpretationErrorFeedback?: (error: unknown) => ReactNode
+	liveValidation?: boolean | LiveValidationOptions
 	validateDomainValue?: (data: never) => Awaitable<FieldValidationResult>
 	retainOnUnmount?: boolean
 }

@@ -1,14 +1,14 @@
-import { type ComponentPropsWithRef, type ReactNode, useId, useLayoutEffect, useRef } from 'react'
+import { type ComponentPropsWithRef, type ReactNode, useId, useLayoutEffect, useMemo, useRef } from 'react'
 
-import type { FormFieldId, FormSectionId } from '@step-wise/form'
+import type { FormFieldId, FormSectionId, LiveValidationOptions } from '@step-wise/form'
 import { withTranslation } from '@step-wise/i18n'
 import { useInputField, useVirtualKeyboardTarget } from '@step-wise/input-components'
-import { InputFrame } from '@step-wise/react-components'
+import { type InputFrameProps, InputFrame } from '@step-wise/react-components'
 import type { IntegerInputValue } from '@step-wise/value-types'
 
 import { editInteger, isAllowedIntegerInputState } from './editing.ts'
 import { useIntegerInputText } from './messages.tsx'
-import { getIntegerFieldDefinition } from './fieldDefinition.ts'
+import { type IntegerDomainValidator, getIntegerFieldDefinition } from './fieldDefinition.ts'
 import { IntegerKeyboard } from './IntegerKeyboard.tsx'
 
 const mathematicalMinus = '−'
@@ -36,12 +36,16 @@ export interface IntegerInputProps {
 	readonly autoFocus?: boolean
 	readonly virtualKeyboard?: boolean
 	readonly gradingFeedback?: IntegerGradingFeedback | undefined
+	readonly liveValidation?: boolean | LiveValidationOptions
+	readonly staleFeedback?: InputFrameProps['staleFeedback']
+	readonly validateDomainValue?: IntegerDomainValidator
 }
 
 function IntegerInputBase({
 	fieldId, sectionId, id, prefix, fullWidth = false, label, placeholder,
 	'aria-label': ariaLabel, 'aria-describedby': describedBy, positive = false,
 	readOnly = false, disabled = false, autoFocus, virtualKeyboard = false, gradingFeedback,
+	liveValidation = false, staleFeedback, validateDomainValue,
 }: IntegerInputProps) {
 	// Generate a unique ID for the input if none is provided.
 	const generatedId = useId()
@@ -49,12 +53,16 @@ function IntegerInputBase({
 	const feedbackId = `${inputId}-feedback`
 
 	// Get the input field state and validation from the form.
-	const field = useInputField({ fieldId, sectionId, definition: getIntegerFieldDefinition(positive), readOnly, disabled })
+	const liveValidationEnabled = !!liveValidation
+	const debounceMs = typeof liveValidation === 'object' ? liveValidation.debounceMs : undefined
+	const definition = useMemo(() => getIntegerFieldDefinition(positive, liveValidationEnabled, debounceMs, validateDomainValue), [positive, liveValidationEnabled, debounceMs, validateDomainValue])
+	const field = useInputField({ fieldId, sectionId, definition, readOnly, disabled })
 	const { inputState: text, inputValue, setInputState, validationState } = field
 	const invalid = validationState.status === 'invalid'
+	const staleValidation = validationState.status === 'validating' ? validationState.previousInvalid : undefined
 	const currentGrade = gradingFeedback?.inputValue.value === inputValue.value ? gradingFeedback : undefined
-	const feedback = invalid ? validationState.feedback : currentGrade?.message
-	const feedbackTone = invalid ? 'warning' : currentGrade && (currentGrade.correct ? 'success' : 'error')
+	const feedback = invalid ? validationState.feedback : staleValidation ? staleValidation.feedback : currentGrade?.message
+	const feedbackTone = invalid || staleValidation ? 'warning' : currentGrade && (currentGrade.correct ? 'success' : 'error')
 
 	// Create refs to the input element and the pending edit state.
 	const inputRef = useRef<HTMLInputElement>(null)
@@ -94,7 +102,8 @@ function IntegerInputBase({
 		placeholder: placeholder ?? defaultPlaceholder,
 		'aria-label': ariaLabel ?? (label == null || label === '' ? defaultPlaceholder : undefined),
 		'aria-invalid': invalid || undefined,
-		'aria-describedby': [describedBy, feedback != null && feedback !== false && feedback !== '' ? feedbackId : undefined].filter(Boolean).join(' ') || undefined,
+		'aria-busy': validationState.status === 'validating' || undefined,
+		'aria-describedby': [describedBy, !staleValidation && feedback != null && feedback !== false && feedback !== '' ? feedbackId : undefined].filter(Boolean).join(' ') || undefined,
 		readOnly,
 		disabled,
 		autoFocus,
@@ -123,7 +132,7 @@ function IntegerInputBase({
 
 	// Render the input field with the label and feedback.
 	return <InputFrame prefix={prefix} fullWidth={fullWidth} label={label} htmlFor={inputId} filled={text !== ''} disabled={disabled}
-		feedbackTone={feedbackTone} feedback={feedback} feedbackId={feedbackId}
+		feedbackTone={feedbackTone} feedback={feedback} feedbackId={feedbackId} feedbackStale={!!staleValidation} staleFeedback={staleFeedback}
 		sx={theme => ({
 			[`& .${editorClass}::placeholder`]: {
 				fontFamily: theme.typography.fontFamily,
