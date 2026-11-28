@@ -47,6 +47,18 @@ describe('PrecisionNumber', () => {
 			expect(new PrecisionNumber('3.14 * 10^2').toTex()).toBe('3{,}14 \\cdot 10^{2}')
 			expect(new PrecisionNumber('10^(-3)').toTex()).toBe('10^{-3}')
 		})
+		test.each(['0.00000010', '-0.0000001200', '1200000000000000000000'])('formats %s as plain decimal text at display power zero', number => {
+			const value = interpretPrecisionNumberInputValue({ number })
+			expect(value.toString()).toBe(number)
+			expect(value.toTex()).toBe(number.replace('.', '{,}'))
+			expect(precisionNumberToInputValue(value)).toEqual({ number })
+		})
+		test('preserves an explicit power when the displayed coefficient needs expansion', () => {
+			const value = interpretPrecisionNumberInputValue({ number: '0.00000010', power: '5' })
+			expect(value.toString()).toBe('0.00000010 * 10^5')
+			expect(value.toTex()).toBe('0{,}00000010 \\cdot 10^{5}')
+			expect(precisionNumberToInputValue(value)).toEqual({ number: '0.00000010', power: '5' })
+		})
 		test('detects visible powers', () => {
 			expect(new PrecisionNumber('3.14').hasVisiblePower()).toBe(false)
 			expect(new PrecisionNumber('3.14 * 10^2').hasVisiblePower()).toBe(true)

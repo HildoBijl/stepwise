@@ -4,7 +4,7 @@ import { Button, Stack, Typography } from '@mui/material'
 import { type IntegerInputValue, type MultipleChoiceInputValue, type MultipleChoiceSelection, MultipleChoiceType, integerInputValueAdapter, multipleChoiceInputValueAdapter } from '@step-wise/value-types'
 import type { PrecisionNumber } from '@step-wise/physics-core'
 import { type PrecisionNumberInputValue, PrecisionNumberType, precisionNumberInputValueAdapter } from '@step-wise/physics-value-types'
-import { type FormSubmission, Form, useFormDomainValues, useFormSnapshot } from '@step-wise/form'
+import { type FormSubmission, Form, useFieldDomainValue, useFormDomainValues, useFormSnapshot } from '@step-wise/form'
 import { type GradingFeedbackSnapshot, FeedbackProvider } from '@step-wise/input-components'
 import { M } from '@step-wise/math-display'
 import { isPrime } from '@step-wise/math-tools'
@@ -100,6 +100,7 @@ function FormTestFields() {
 		<MultipleChoiceInput fieldId="operation" aria-label="Operation" choices={operations.map(operation => operation.name)} readOnly={isSubmitting} />
 		<OperationResult />
 		<PrecisionNumberInput fieldId="precision" label="Precision number" readOnly={isSubmitting} validateDomainValue={validatePrecision} positive />
+		<PrecisionNumberResult />
 		<Button type="submit" variant="contained" disabled={isSubmitting}>{isSubmitting ? 'Submitting…' : 'Check answers'}</Button>
 	</Stack>
 }
@@ -114,4 +115,18 @@ function OperationResult() {
 		? `Cannot divide ${firstFactor} by zero.`
 		: `The ${selected.name.toLowerCase()} of ${firstFactor} and ${secondFactor} is ${value}.`
 	return <Typography component="output">{result}</Typography>
+}
+
+function PrecisionNumberResult() {
+	const value = useFieldDomainValue<PrecisionNumber>('precision')
+	if (!value) return <Typography variant="body2">No precision number available.</Typography>
+
+	try {
+		return <div>
+			<Typography variant="body2"><code>toString() = {value.toString()}</code></Typography>
+			<Typography variant="body2"><code>toTex() = {value.toTex()}</code></Typography>
+		</div>
+	} catch {
+		return <Typography variant="body2">The precision number could not be formatted.</Typography>
+	}
 }

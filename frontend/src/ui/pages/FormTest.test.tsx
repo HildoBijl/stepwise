@@ -28,6 +28,19 @@ function enterPrecision(text: string) {
 	return editor
 }
 
+it('previews the precision number in plain text and TeX as it is edited', () => {
+	renderForm()
+	expect(screen.getByText('No precision number available.')).toBeTruthy()
+
+	enterPrecision('2.0e3')
+	expect(screen.getByText('toString() = 2.0 * 10^3')).toBeTruthy()
+	expect(screen.getByText('toTex() = 2{,}0 \\cdot 10^{3}')).toBeTruthy()
+
+	enterPrecision('0.00000010')
+	expect(screen.getByText('toString() = 0.00000010')).toBeTruthy()
+	expect(screen.getByText('toTex() = 0{,}00000010')).toBeTruthy()
+})
+
 it('previews the selected operation live once both numbers are present', () => {
 	renderForm()
 	const first = screen.getByRole('textbox', { name: 'First number' })
