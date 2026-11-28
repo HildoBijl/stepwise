@@ -21,6 +21,13 @@ function renderForm() {
 const feedbackText = (input: HTMLElement) => document.getElementById(input.getAttribute('aria-describedby') ?? '')?.textContent
 const gradingWaitOptions = { timeout: 2500 }
 
+function enterPrecision(text: string) {
+	const editor = screen.getByRole('textbox', { name: 'Precision number' })
+	fireEvent.keyDown(editor, { key: 'a', ctrlKey: true })
+	fireEvent.paste(editor, { clipboardData: { getData: () => text } })
+	return editor
+}
+
 it('previews the selected operation live once both numbers are present', () => {
 	renderForm()
 	const first = screen.getByRole('textbox', { name: 'First number' })
@@ -60,6 +67,7 @@ it('shows a validation message for an empty operation after submitting the empty
 
 it('marks a submitted operation and reveals Multiplication without a message when it was not selected', async () => {
 	renderForm()
+	enterPrecision('2.0')
 	fireEvent.change(screen.getByRole('textbox', { name: 'First number' }), { target: { value: '2' } })
 	fireEvent.change(screen.getByRole('textbox', { name: 'Second number' }), { target: { value: '3' } })
 	const addition = screen.getByRole<HTMLInputElement>('radio', { name: 'Addition' })
@@ -86,6 +94,7 @@ it('marks a submitted operation and reveals Multiplication without a message whe
 
 it('marks only the invalid factor and grades after both factors are valid', async () => {
 	renderForm()
+	enterPrecision('2.0')
 
 	const first = screen.getByRole('textbox', { name: 'First number' })
 	const second = screen.getByRole('textbox', { name: 'Second number' })
@@ -106,11 +115,12 @@ it('marks only the invalid factor and grades after both factors are valid', asyn
 
 it('locks the form while grading and matches feedback against submitted values and their dependencies', async () => {
 	renderForm()
+	const precision = enterPrecision('2.0')
 
 	const first = screen.getByRole<HTMLInputElement>('textbox', { name: 'First number' })
 	const second = screen.getByRole<HTMLInputElement>('textbox', { name: 'Second number' })
 	fireEvent.change(first, { target: { value: '3' } })
-	fireEvent.change(second, { target: { value: '6' } })
+	fireEvent.change(second, { target: { value: '3' } })
 	const multiplication = screen.getByRole<HTMLInputElement>('radio', { name: 'Multiplication' })
 	fireEvent.click(multiplication)
 	expect(feedbackText(first)).toBeUndefined()
@@ -120,10 +130,13 @@ it('locks the form while grading and matches feedback against submitted values a
 	expect(first.readOnly).toBe(true)
 	expect(second.readOnly).toBe(true)
 	expect(multiplication.disabled).toBe(true)
+	expect(precision.getAttribute('aria-readonly')).toBe('true')
 	await waitFor(() => expect(feedbackText(first)).toContain('must be even.'), gradingWaitOptions)
 	expect(first.readOnly).toBe(false)
 	expect(second.readOnly).toBe(false)
 	expect(multiplication.disabled).toBe(false)
+	expect(precision.hasAttribute('aria-readonly')).toBe(false)
+	expect(feedbackText(precision)).toContain('Exactly two significant digits.')
 	expect(feedbackText(second)).toContain('is divisible by')
 
 	fireEvent.change(first, { target: { value: '4' } })
@@ -137,6 +150,25 @@ it('locks the form while grading and matches feedback against submitted values a
 	expect(feedbackText(second)).toBeUndefined()
 	fireEvent.click(multiplication)
 	expect(feedbackText(second)).toContain('is divisible by')
+})
+
+it('validates the precision number on submit and grades its significant digits separately', async () => {
+	renderForm()
+	fireEvent.change(screen.getByRole('textbox', { name: 'First number' }), { target: { value: '2' } })
+	fireEvent.change(screen.getByRole('textbox', { name: 'Second number' }), { target: { value: '3' } })
+	fireEvent.click(screen.getByRole('radio', { name: 'Multiplication' }))
+	const precision = enterPrecision('1.0')
+	expect(feedbackText(precision)).toBeUndefined()
+
+	const submit = screen.getByRole('button', { name: 'Check answers' })
+	fireEvent.click(submit)
+	await screen.findByText('Enter a number greater than 1.0.')
+	expect(precision.getAttribute('aria-invalid')).toBe('true')
+
+	enterPrecision('2.00')
+	fireEvent.click(submit)
+	await screen.findByText('Use exactly two significant digits.', undefined, gradingWaitOptions)
+	expect(precision.hasAttribute('aria-invalid')).toBe(false)
 })
 
 it('validates the prime field live and fades the warning during a new check', async () => {

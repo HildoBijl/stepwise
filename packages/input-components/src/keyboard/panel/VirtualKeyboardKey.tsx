@@ -1,5 +1,6 @@
 import type { ComponentPropsWithoutRef } from 'react'
 
+import { type KeyboardKeyLabels, defaultKeyboardKeyLabels } from './keyLabels.ts'
 import { useVirtualKeyboard } from './useVirtualKeyboard.ts'
 
 type VirtualKeyboardKeyProps = Omit<ComponentPropsWithoutRef<'button'>, 'type'> & {
@@ -7,11 +8,13 @@ type VirtualKeyboardKeyProps = Omit<ComponentPropsWithoutRef<'button'>, 'type'> 
 }
 
 // A button that represents a key on the virtual keyboard. When clicked, it calls the pressKey function from the virtual keyboard context with the specified keyValue.
-export function VirtualKeyboardKey({ keyValue, disabled, onMouseDown, onClick, ...props }: VirtualKeyboardKeyProps) {
+export function VirtualKeyboardKey({ keyValue, disabled, onMouseDown, onClick, 'aria-label': ariaLabel, ...props }: VirtualKeyboardKeyProps) {
 	const keyboard = useVirtualKeyboard()
+	const label = ariaLabel ?? (props['aria-labelledby'] ? undefined : getKeyLabel(keyValue, keyboard.keyLabels))
 	return <button
 		{...props}
 		type="button"
+		aria-label={label}
 		disabled={disabled || !keyboard.isOpen}
 		onMouseDown={event => {
 			onMouseDown?.(event)
@@ -22,4 +25,10 @@ export function VirtualKeyboardKey({ keyValue, disabled, onMouseDown, onClick, .
 			if (!event.defaultPrevented) keyboard.pressKey(keyValue)
 		}}
 	/>
+}
+
+function getKeyLabel(key: string, keyLabels: KeyboardKeyLabels | undefined): string | undefined {
+	const label = keyLabels?.[key] ?? (defaultKeyboardKeyLabels as KeyboardKeyLabels)[key]
+	if (typeof label === 'string') return label
+	return /^\d$/.test(key) ? key : undefined
 }

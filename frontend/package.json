@@ -39,6 +39,8 @@
 		"@step-wise/module-tree-definition": "^0.3.0",
 		"@step-wise/physics-core": "^0.1.0",
 		"@step-wise/physics-data": "^0.1.0",
+		"@step-wise/physics-inputs": "^0.1.0",
+		"@step-wise/physics-value-types": "^0.1.0",
 		"@step-wise/react-components": "^0.1.0",
 		"@step-wise/react-utils": "^0.1.2",
 		"@step-wise/serialization": "^0.1.0",

@@ -122,6 +122,13 @@ describe('IntegerInput', () => {
 		act(() => input.focus())
 		expect(input.inputMode).toBe('none')
 		expect(screen.queryByRole('button', { name: 'Decimal separator' })).toBeNull()
+		const backspace = screen.getByRole('button', { name: 'Backspace' })
+		const keypad = backspace.parentElement!
+		expect(getComputedStyle(keypad).gridTemplateColumns).toBe('repeat(7, minmax(0, 1fr))')
+		expect(Array.from(keypad.children, button => button.getAttribute('aria-label'))).toEqual([
+			'1', '2', '3', '4', '5', 'Toggle minus sign', 'Backspace',
+			'6', '7', '8', '9', '0', 'Move caret left', 'Move caret right',
+		])
 		fireEvent.change(input, { target: { value: '123' } })
 		input.setSelectionRange(1, 2)
 

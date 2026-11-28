@@ -26,5 +26,15 @@
 				<source>Backspace</source>
 			</segment>
 		</unit>
+		<unit id="decimalKey">
+			<segment>
+				<source>Decimal separator</source>
+			</segment>
+		</unit>
+		<unit id="tenPowerKey">
+			<segment>
+				<source>Power of ten</source>
+			</segment>
+		</unit>
 	</file>
 </xliff>

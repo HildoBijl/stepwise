@@ -3,9 +3,7 @@ import { type SxProps, type Theme, Alert, Box } from '@mui/material'
 
 import type { FormFieldId, FormSectionId } from '@step-wise/form'
 import { withTranslation } from '@step-wise/i18n'
-import { type InputFieldFeedbackOptions, useInputField } from '@step-wise/input-components'
-
-import { getFeedbackPresentation } from '../getFeedbackPresentation.ts'
+import { type InputFieldFeedbackOptions, getFeedbackPresentation, useInputField } from '@step-wise/input-components'
 
 import { useMultipleChoiceGroupLabel } from './messages.tsx'
 import { createMultipleChoiceFieldDefinition, resolveMultipleChoiceMapping } from './fieldDefinition.ts'

@@ -31,5 +31,17 @@
 				<target swi18n:sourceContentFingerprint="0d38ed57a0e36f49" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Backspace</target>
 			</segment>
 		</unit>
+		<unit id="decimalKey">
+			<segment>
+				<source>Decimal separator</source>
+				<target swi18n:sourceContentFingerprint="3e404da9269bc3d0" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Decimaalteken</target>
+			</segment>
+		</unit>
+		<unit id="tenPowerKey">
+			<segment>
+				<source>Power of ten</source>
+				<target swi18n:sourceContentFingerprint="b1873a9c3eea67b3" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Macht van tien</target>
+			</segment>
+		</unit>
 	</file>
 </xliff>

@@ -1,4 +1,4 @@
-import type { FieldFeedback } from '@step-wise/input-components'
+import type { FieldFeedback } from './types.ts'
 
 export function getFeedbackPresentation(feedback: FieldFeedback | undefined) {
 	// A stale warning describes the previous value.

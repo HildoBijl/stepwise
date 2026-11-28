@@ -1,15 +1,15 @@
 # @step-wise/input-components
 
-`@step-wise/input-components` provides React primitives for building form inputs. It connects editors to `@step-wise/form` and provides local focus handling and a shared virtual keyboard. The application supplies the markup, styling, labels, and input behavior.
+`@step-wise/input-components` provides React components and hooks for building form inputs. It connects editors to `@step-wise/form` and provides the themed input frame, feedback, local focus handling, and a shared virtual keyboard. The application supplies the editor and its input behavior.
 
 
 ## Installation
 
 ```bash
-npm install @step-wise/input-components @step-wise/form react react-dom
+npm install @step-wise/input-components @step-wise/form @mui/material @emotion/react @emotion/styled react react-dom
 ```
 
-The package supports React 19.
+The package supports React 19 and Material UI 9. The frame and feedback icons use the application's Material UI theme.
 
 
 ## Fields
@@ -67,6 +67,54 @@ The submit handler or exercise integration generates the feedback and publishes 
 
 An input can declare `feedbackDependencies` with the IDs of other fields its grading uses. The feedback appears while its own input and all dependencies match the submitted values, using Form's equality rules. For dependencies that are currently unmounted, an integration can supply their current values through `dependencyInputValues`. A mounted field's value takes precedence over a supplied value.
 
+Use `getFeedbackPresentation(field.feedback)` to read the message, tone, invalid and stale flags, and grading subfields when rendering feedback.
+
+
+## FeedbackIcon
+
+`FeedbackIcon` renders a filled Material UI icon for the `success`, `error`, `warning`, or `info` tone. Use `sx` to set the color, size, and spacing for the surrounding component. Pass `titleAccess` when the icon conveys information that a screen reader should announce.
+
+
+## InputFrame
+
+`InputFrame` gives native and custom editors the same themed border, padding, and focus styles. The editing area has a shared minimum height of `2.8rem` (about 45 px at the default root font size) and grows with its contents, so single-line inputs and taller expression editors can use the same frame. A composite editor can place several controls inside one frame.
+
+```tsx
+import { InputFrame } from '@step-wise/input-components'
+
+<InputFrame
+	label="Answer"
+	htmlFor="answer"
+	filled={value !== ''}
+	feedbackTone={invalid ? 'warning' : undefined}
+	disabled={disabled}
+	feedback={feedback}
+	feedbackId="answer-feedback"
+>
+	<input
+		id="answer"
+		value={value}
+		onChange={onChange}
+		aria-invalid={invalid}
+		aria-describedby={feedback ? 'answer-feedback' : undefined}
+		disabled={disabled}
+		style={{ border: 0, background: 'transparent', color: 'inherit' }}
+	/>
+</InputFrame>
+```
+
+The label sits inside an empty, unfocused field and floats into the outline when focus enters the editing area or `filled` is true. The notch opens alongside the label, with a narrow gradient between the surrounding background and the field surface. The editor supplies `filled` based on its own value. While the field is empty, its native placeholder fades in and out alongside the moving label. Entering text hides the placeholder immediately. Labels that wrap are placed above the editor, and the transitions respect the user's reduced-motion preference. Set `--InputFrame-surround` via `sx` if the frame sits on a surface other than the theme's default background.
+
+Pass a `prefix` such as `x =` to display content before the outlined editor. The prefix aligns with the editor, and any feedback stays below the editor. Use the label or the editor's accessible name to identify the field.
+
+The frame width includes the prefix and its gap. It defaults to 300 px from the theme's `sm` breakpoint up and fills the available width below it. Pass `fullWidth` to fill the available width at every breakpoint.
+
+Set `feedbackStale` when the feedback refers to a previous value. By default, `staleFeedback="keep"` keeps the icon and message visible but faded. The border, glow, icon, and message use the neutral color while the feedback is stale. Pass `staleFeedback="hide"` to hide the icon and message until fresh feedback arrives.
+
+To signal a rejected edit, leave `warningFlashKey` unset initially and increment it on each rejection. The frame briefly tints the background and flashes the outline and floating label together while preserving the current feedback.
+
+Use `htmlFor` to associate the label with a native control. For a custom control or group, pass `labelId` and reference it with `aria-labelledby` on the editor. Use `feedback` for a message below the field and link it to the control via `feedbackId` and `aria-describedby`. The outline is neutral by default and gains a glow on focus. `feedbackTone` adds a trailing status icon and colors the outline, glow, floated label, and feedback together. The label keeps its neutral color while inside the field. Use `warning` for invalid input, `error` for incorrect answers, and `success` for correct answers. The editor applies disabled behavior and accessibility attributes. Use `sx` to customize the outer layout, for example to set the width.
+
 
 ## Focus
 
@@ -110,6 +158,10 @@ export function Example() {
 ```
 
 The provider remembers the open preference as focus moves between editors. The panel and its toggle share a focus region, so keyboard users can tab to the keys. Pointer presses on `VirtualKeyboardKey` retain editor focus, and the button can also be activated through native keyboard interaction. Pass `disabled` on individual keys as needed.
+
+Use `NumericKeyboardKeyIcon` inside a key to render a digit, decimal separator, minus sign, power-of-ten symbol, left or right arrow, or backspace. The icon is decorative. The surrounding button provides the accessible name.
+
+`VirtualKeyboardKey` supplies English accessible names for the standard numeric and editing keys. Pass a `keyLabels` map to `VirtualKeyboardProvider` to localize or customize those names, keyed by `keyValue`. An individual key can supply `aria-label` or `aria-labelledby` to override the shared name.
 
 Pass `defaultOpen` to set the initial preference, or pass `open` and `onOpenChange` to control it from the application. For example, the application can restore a saved preference and fall back to the viewport width. The panel opens only while an editor is active.
 

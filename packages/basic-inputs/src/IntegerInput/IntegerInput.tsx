@@ -2,10 +2,7 @@ import { type ComponentPropsWithRef, type ReactNode, useCallback, useId, useLayo
 
 import type { FormFieldId, FormSectionId, LiveValidationOptions } from '@step-wise/form'
 import { withTranslation } from '@step-wise/i18n'
-import { type InputFieldFeedbackOptions, useInputField, useVirtualKeyboardTarget } from '@step-wise/input-components'
-import { type InputFrameProps, InputFrame } from '@step-wise/react-components'
-
-import { getFeedbackPresentation } from '../getFeedbackPresentation.ts'
+import { type InputFieldFeedbackOptions, type InputFrameProps, InputFrame, getFeedbackPresentation, useInputField, useVirtualKeyboardTarget } from '@step-wise/input-components'
 
 import { type IntegerEditState, editInteger, isAllowedIntegerInputState, isCaretBeforeMinus } from './editing.ts'
 import { useIntegerInputText } from './messages.tsx'

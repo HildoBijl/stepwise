@@ -1,7 +1,7 @@
 {
 	"name": "@step-wise/input-components",
 	"version": "0.1.0",
-	"description": "Shared React field and focus primitives for form inputs.",
+	"description": "Shared React components and hooks for form inputs.",
 	"license": "MIT",
 	"repository": {
 		"type": "git",
@@ -39,12 +39,21 @@
 		"test:watch": "vitest"
 	},
 	"dependencies": {
-		"@step-wise/form": "^0.1.0"
+		"@mui/icons-material": "^9.4.0",
+		"@step-wise/form": "^0.1.0",
+		"@step-wise/react-utils": "^0.1.2"
 	},
 	"peerDependencies": {
-		"react": "^19.2.0"
+		"@emotion/react": "^11.14.0",
+		"@emotion/styled": "^11.14.0",
+		"@mui/material": "^9.4.0",
+		"react": "^19.2.0",
+		"react-dom": "^19.2.0"
 	},
 	"devDependencies": {
+		"@emotion/react": "^11.14.0",
+		"@emotion/styled": "^11.14.1",
+		"@mui/material": "^9.4.0",
 		"@testing-library/react": "^16.3.3",
 		"@types/react": "19.2.18",
 		"@types/react-dom": "19.2.7",

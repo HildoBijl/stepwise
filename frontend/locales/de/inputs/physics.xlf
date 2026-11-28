@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" xmlns:swi18n="https://step-wise.com/ns/i18n" version="2.1" srcLang="en" trgLang="de">
+	<file id="catalog">
+		<group id="precisionNumber">
+			<unit id="placeholder">
+				<segment>
+					<source>Enter a number</source>
+					<target swi18n:sourceContentFingerprint="3a92a3e301773c8e" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Gib eine Zahl ein</target>
+				</segment>
+			</unit>
+			<unit id="invalid">
+				<segment>
+					<source>Enter a valid number.</source>
+					<target swi18n:sourceContentFingerprint="21cef586aee31bfe" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Gib eine gültige Zahl ein.</target>
+				</segment>
+			</unit>
+			<unit id="outOfRange">
+				<segment>
+					<source>Enter a number within the supported range.</source>
+					<target swi18n:sourceContentFingerprint="4e86ac7335e7ff2f" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Gib eine Zahl im unterstützten Bereich ein.</target>
+				</segment>
+			</unit>
+			<unit id="nonNegative">
+				<segment>
+					<source>Enter zero or a positive number.</source>
+					<target swi18n:sourceContentFingerprint="262c5d9af557bfd4" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Gib null oder eine positive Zahl ein.</target>
+				</segment>
+			</unit>
+			<unit id="powerNotAllowed">
+				<segment>
+					<source>Enter a number without a power of ten.</source>
+					<target swi18n:sourceContentFingerprint="7bcae3f8fb60c95c" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Gib eine Zahl ohne Zehnerpotenz ein.</target>
+				</segment>
+			</unit>
+		</group>
+	</file>
+</xliff>

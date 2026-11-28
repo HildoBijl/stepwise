@@ -30,6 +30,25 @@ function Panel() {
 afterEach(cleanup)
 
 describe('virtual keyboard', () => {
+	it('names standard keys using the provider labels and supports per-key overrides', () => {
+		render(<VirtualKeyboardProvider keyLabels={{ Backspace: 'Wissen', ArrowLeft: 'Links' }}>
+			<VirtualKeyboardKey keyValue="Backspace" />
+			<VirtualKeyboardKey keyValue="ArrowRight" />
+			<VirtualKeyboardKey keyValue="ArrowLeft" aria-label="Previous character" />
+			<VirtualKeyboardKey keyValue="ArrowLeft" aria-labelledby="left-key-label" />
+			<span id="left-key-label">Move back one character</span>
+			<VirtualKeyboardKey keyValue="2" />
+			<VirtualKeyboardKey keyValue="custom">Custom key</VirtualKeyboardKey>
+		</VirtualKeyboardProvider>)
+
+		expect(screen.getByRole('button', { name: 'Wissen' })).toBeTruthy()
+		expect(screen.getByRole('button', { name: 'Move caret right' })).toBeTruthy()
+		expect(screen.getByRole('button', { name: 'Previous character' })).toBeTruthy()
+		expect(screen.getByRole('button', { name: 'Move back one character' })).toBeTruthy()
+		expect(screen.getByRole('button', { name: '2' })).toBeTruthy()
+		expect(screen.getByRole('button', { name: 'Custom key' })).toBeTruthy()
+	})
+
 	it('selects each target’s tab layout and opens it from a collapsed panel', () => {
 		const onKeyPress = vi.fn()
 		function TabbedEditor() {

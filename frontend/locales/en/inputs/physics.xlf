@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" xmlns:swi18n="https://step-wise.com/ns/i18n" version="2.1" srcLang="en">
+	<file id="catalog">
+		<group id="precisionNumber">
+			<unit id="placeholder">
+				<segment>
+					<source>Enter a number</source>
+				</segment>
+			</unit>
+			<unit id="invalid">
+				<segment>
+					<source>Enter a valid number.</source>
+				</segment>
+			</unit>
+			<unit id="outOfRange">
+				<segment>
+					<source>Enter a number within the supported range.</source>
+				</segment>
+			</unit>
+			<unit id="nonNegative">
+				<segment>
+					<source>Enter zero or a positive number.</source>
+				</segment>
+			</unit>
+			<unit id="powerNotAllowed">
+				<segment>
+					<source>Enter a number without a power of ten.</source>
+				</segment>
+			</unit>
+		</group>
+	</file>
+</xliff>

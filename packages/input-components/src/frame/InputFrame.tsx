@@ -1,9 +1,9 @@
-import { type ReactNode, useRef } from 'react'
+import { type ReactNode, useRef, useState } from 'react'
 import { type SxProps, type Theme, Box } from '@mui/material'
 
 import { useElementMeasurement } from '@step-wise/react-utils'
 
-import type { FeedbackTone } from '../FeedbackIcon.tsx'
+import type { FeedbackTone } from '../feedback/FeedbackIcon.tsx'
 
 import { createInputFrameFieldStyles, labelOverhang, wrappedLabelGap } from './styles.ts'
 import { InputFrameEditor } from './InputFrameEditor.tsx'
@@ -28,15 +28,17 @@ export interface InputFrameProps {
 	readonly feedbackTone?: FeedbackTone
 	readonly feedbackStale?: boolean
 	readonly staleFeedback?: 'keep' | 'hide'
+	readonly warningFlashKey?: number
 }
 
-export function InputFrame({
-	children, prefix, fullWidth = false, label, htmlFor, labelId, filled = false, disabled = false,
-	feedback, feedbackId, feedbackTone, feedbackStale = false, staleFeedback = 'keep', sx,
-}: InputFrameProps) {
+export function InputFrame({ children, sx, prefix, fullWidth = false, label, htmlFor, labelId, filled = false, disabled = false, feedback, feedbackId, feedbackTone, feedbackStale = false, staleFeedback = 'keep', warningFlashKey }: InputFrameProps) {
 	// Existence of properties.
 	const hasPrefix = prefix != null && typeof prefix !== 'boolean' && prefix !== ''
 	const hasLabel = label != null && label !== ''
+
+	// Warning flashes.
+	const [completedWarningFlashKey, setCompletedWarningFlashKey] = useState<number>()
+	const activeWarningFlashKey = warningFlashKey === completedWarningFlashKey ? undefined : warningFlashKey
 
 	// Feedback.
 	const showFeedback = !feedbackStale || staleFeedback === 'keep'
@@ -60,14 +62,16 @@ export function InputFrame({
 		...(Array.isArray(sx) ? sx : [sx ?? {}]),
 	]}>
 		{hasPrefix && <Box sx={theme => {
-			// The grid row also includes the label's space above the border. Center the prefix on the editor alone.
 			const labelSpace = labelWraps ? `(${wrappedLabelHeight}px + ${theme.spacing(wrappedLabelGap)})` : theme.spacing(inlineLabel ? labelOverhang : 0)
-			return { gridColumn: 1, gridRow: 1, alignSelf: 'center', position: 'relative', top: `calc(1px + ${labelSpace} / 2)` }
+			return { gridColumn: 1, gridRow: 1, alignSelf: 'center', position: 'relative', top: `calc(1px + ${labelSpace} / 2)`, userSelect: 'none' }
 		}}>{prefix}</Box>}
-		<Box sx={createInputFrameFieldStyles({ hasPrefix, inlineLabel, labelWraps, hasLabelTarget: htmlFor !== undefined, filled, disabled, feedbackColor })}>
+		<Box sx={createInputFrameFieldStyles({ hasPrefix, inlineLabel, labelWraps, hasLabelTarget: htmlFor !== undefined, filled, disabled, feedbackColor, warningFlashKey: activeWarningFlashKey })}
+			onAnimationEnd={event => {
+				if (event.target === event.currentTarget && activeWarningFlashKey !== undefined) setCompletedWarningFlashKey(activeWarningFlashKey)
+			}}>
 			{hasLabel && <InputFrameLabel htmlFor={htmlFor} labelId={labelId} labelRef={labelRef}>{label}</InputFrameLabel>}
 			<InputFrameEditor filled={filled} disabled={disabled} feedbackTone={showFeedback ? feedbackTone : undefined}
-				feedbackColor={disabled ? 'action.disabled' : feedbackColor} feedbackOpacity={feedbackOpacity}>
+				feedbackColor={disabled ? 'action.disabled' : feedbackColor} feedbackOpacity={feedbackOpacity} warningFlashKey={activeWarningFlashKey}>
 				{children}
 			</InputFrameEditor>
 		</Box>

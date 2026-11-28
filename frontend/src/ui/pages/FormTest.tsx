@@ -2,19 +2,22 @@ import { useState } from 'react'
 import { Button, Stack, Typography } from '@mui/material'
 
 import { type IntegerInputValue, type MultipleChoiceInputValue, type MultipleChoiceSelection, MultipleChoiceType, integerInputValueAdapter, multipleChoiceInputValueAdapter } from '@step-wise/value-types'
+import type { PrecisionNumber } from '@step-wise/physics-core'
+import { type PrecisionNumberInputValue, PrecisionNumberType, precisionNumberInputValueAdapter } from '@step-wise/physics-value-types'
 import { type FormSubmission, Form, useFormDomainValues, useFormSnapshot } from '@step-wise/form'
 import { type GradingFeedbackSnapshot, FeedbackProvider } from '@step-wise/input-components'
 import { M } from '@step-wise/math-display'
 import { isPrime } from '@step-wise/math-tools'
 import { IntegerInput, MultipleChoiceInput } from '@step-wise/basic-inputs'
+import { type PrecisionNumberDomainValidator, PrecisionNumberInput } from '@step-wise/physics-inputs'
 
 type FactorInputValues = {
 	firstFactor: IntegerInputValue
 	secondFactor: IntegerInputValue
 }
 
-type FormTestInputValues = FactorInputValues & { operation: MultipleChoiceInputValue }
-type FormTestDomainValues = Record<keyof FactorInputValues, number> & { operation: MultipleChoiceSelection }
+type FormTestInputValues = FactorInputValues & { operation: MultipleChoiceInputValue, precision: PrecisionNumberInputValue }
+type FormTestDomainValues = Record<keyof FactorInputValues, number> & { operation: MultipleChoiceSelection, precision: PrecisionNumber }
 type FormTestSubmission = FormSubmission<FormTestInputValues, FormTestDomainValues>
 
 const operations = [
@@ -26,8 +29,13 @@ const operations = [
 const correctOperationIndex = operations.findIndex(operation => operation.name === 'Multiplication')
 
 function interpretInputValue(inputValue: FormTestInputValues[keyof FormTestInputValues]) {
+	if (inputValue.type === PrecisionNumberType) return precisionNumberInputValueAdapter.interpret(inputValue)
 	return inputValue.type === MultipleChoiceType ? multipleChoiceInputValueAdapter.interpret(inputValue) : integerInputValueAdapter.interpret(inputValue)
 }
+
+const validatePrecision: PrecisionNumberDomainValidator = ({ domainValue }) => domainValue.number > 1
+	? { valid: true }
+	: { valid: false, feedback: 'Enter a number greater than 1.0.' }
 
 function validatePrime({ domainValue }: { domainValue: number }) {
 	// Keep the demo responsive even when testing the largest accepted integer inputs.
@@ -51,12 +59,13 @@ export function FormTest() {
 }
 
 function getFeedback({ domainValues }: FormTestSubmission): GradingFeedbackSnapshot['feedback'] {
-	const { firstFactor, secondFactor, operation } = domainValues
+	const { firstFactor, secondFactor, operation, precision } = domainValues
 	if (typeof operation !== 'number') return {}
 	const selectedOperation = operations[operation]
 	if (!selectedOperation) return {}
 	const firstCorrect = firstFactor % 2 === 0
 	const secondCorrect = secondFactor % 3 === 0
+	const precisionCorrect = precision.significantDigits === 2
 
 	return {
 		firstFactor: {
@@ -75,6 +84,10 @@ function getFeedback({ domainValues }: FormTestSubmission): GradingFeedbackSnaps
 					[correctOperationIndex]: { correct: true },
 				},
 		},
+		precision: {
+			correct: precisionCorrect,
+			message: precisionCorrect ? 'Exactly two significant digits.' : 'Use exactly two significant digits.',
+		},
 	}
 }
 
@@ -86,6 +99,7 @@ function FormTestFields() {
 		<IntegerInput fieldId="secondFactor" aria-label="Second number" prefix={<M>y=</M>} readOnly={isSubmitting} feedbackDependencies={['operation']} validateDomainValue={validatePrime} />
 		<MultipleChoiceInput fieldId="operation" aria-label="Operation" choices={operations.map(operation => operation.name)} readOnly={isSubmitting} />
 		<OperationResult />
+		<PrecisionNumberInput fieldId="precision" label="Precision number" readOnly={isSubmitting} validateDomainValue={validatePrecision} positive />
 		<Button type="submit" variant="contained" disabled={isSubmitting}>{isSubmitting ? 'Submitting…' : 'Check answers'}</Button>
 	</Stack>
 }

@@ -1,7 +1,7 @@
 import { type ReactNode, useId } from 'react'
 import { Box, Checkbox, FormControlLabel, Radio, alpha } from '@mui/material'
 
-import { FeedbackIcon } from '@step-wise/react-components'
+import { FeedbackIcon } from '@step-wise/input-components'
 
 import { useChoiceFeedbackLabel } from './messages.tsx'
 

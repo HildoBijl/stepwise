@@ -78,5 +78,4 @@ In `FeedbackProvider`, a multiple-choice entry can carry a group `message` and `
 ## Related packages
 
 - [`@step-wise/form`](../form/README.md) owns registration and validation.
-- [`@step-wise/input-components`](../input-components/README.md) provides the optional feedback provider and virtual keyboard.
-- [`@step-wise/react-components`](../react-components/README.md) provides the themed input frame.
+- [`@step-wise/input-components`](../input-components/README.md) provides the themed input frame, feedback, and virtual keyboard.

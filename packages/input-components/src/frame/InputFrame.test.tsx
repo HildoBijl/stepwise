@@ -17,7 +17,9 @@ describe('InputFrame', () => {
 		</InputFrame>)
 
 		expect(screen.getByRole('textbox', { name: 'Answer' }).id).toBe('answer')
-		expect(getComputedStyle(screen.getByText('Answer').closest('label')!).cursor).toBe('text')
+		const labelStyle = getComputedStyle(screen.getByText('Answer').closest('label')!)
+		expect(labelStyle.cursor).toBe('text')
+		expect(labelStyle.userSelect).toBe('none')
 	})
 
 	it('labels a custom editor and leaves room for taller contents', () => {
@@ -42,6 +44,7 @@ describe('InputFrame', () => {
 		expect(getComputedStyle(prefix.parentElement!).width).toBe('100%')
 		expect(prefix.nextElementSibling).toBe(editor)
 		expect(getComputedStyle(prefix).gridColumn).toBe('1')
+		expect(getComputedStyle(prefix).userSelect).toBe('none')
 		expect(getComputedStyle(editor).gridColumn).toBe('2')
 		expect(getComputedStyle(feedback).gridColumn).toBe('2')
 	})

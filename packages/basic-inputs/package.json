@@ -40,7 +40,6 @@
 		"@step-wise/form": "^0.1.0",
 		"@step-wise/i18n": "^0.1.0",
 		"@step-wise/input-components": "^0.1.0",
-		"@step-wise/react-components": "^0.1.0",
 		"@step-wise/value-types": "^0.1.0"
 	},
 	"peerDependencies": {

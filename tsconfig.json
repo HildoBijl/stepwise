@@ -32,6 +32,7 @@
 		{ "path": "./packages/physics-core/tsconfig.build.json" },
 		{ "path": "./packages/physics-data/tsconfig.build.json" },
 		{ "path": "./packages/physics-exercises/tsconfig.build.json" },
+		{ "path": "./packages/physics-inputs/tsconfig.build.json" },
 		{ "path": "./packages/physics-value-types/tsconfig.build.json" },
 		{ "path": "./packages/polynomials/tsconfig.build.json" },
 		{ "path": "./packages/react-utils/tsconfig.build.json" },

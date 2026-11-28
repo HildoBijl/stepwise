@@ -9,6 +9,9 @@
 		"tsBuildInfoFile": "tsconfig.tsbuildinfo",
 		"jsx": "react-jsx"
 	},
-	"references": [{ "path": "../form/tsconfig.build.json" }],
+	"references": [
+		{ "path": "../react-utils/tsconfig.build.json" },
+		{ "path": "../form/tsconfig.build.json" }
+	],
 	"include": ["src/**/*.ts", "src/**/*.tsx"]
 }

@@ -1,34 +1,19 @@
-import { Box } from '@mui/material'
+import { Box, useMediaQuery, useTheme } from '@mui/material'
 
-import { useTextTranslation } from '@step-wise/i18n'
-import { VirtualKeyboardKey } from '@step-wise/input-components'
+import { NumericKeyboardKeyIcon, VirtualKeyboardKey } from '@step-wise/input-components'
 
-import { IntegerKeyIcon } from './IntegerKeyIcon.tsx'
+const wideKeys = [...'1234567890', '-', 'ArrowLeft', 'ArrowRight', 'Backspace']
+const narrowKeys = [...'12345', '-', 'Backspace', ...'67890', 'ArrowLeft', 'ArrowRight']
 
 export function IntegerKeyboard({ isKeyDisabled }: { isKeyDisabled: (key: string) => boolean }) {
-	const minus = useKeyboardKeyLabel('minusKey', 'Toggle minus sign')
-	const left = useKeyboardKeyLabel('leftKey', 'Move caret left')
-	const right = useKeyboardKeyLabel('rightKey', 'Move caret right')
-	const backspace = useKeyboardKeyLabel('backspaceKey', 'Backspace')
+	const theme = useTheme()
+	const narrow = !useMediaQuery(theme.breakpoints.up('sm'))
+	const keys = narrow ? narrowKeys : wideKeys
+	const columns = narrow ? 7 : keys.length
 
-	const keys = [
-		...Array.from('1234567890', digit => ({ value: digit, label: digit })),
-		{ value: '-', label: minus },
-		{ value: 'ArrowLeft', label: left },
-		{ value: 'ArrowRight', label: right },
-		{ value: 'Backspace', label: backspace },
-	]
-	return <Box sx={{
-		display: 'grid',
-		gridTemplateColumns: { xs: 'repeat(7, minmax(0, 1fr))', sm: 'repeat(14, minmax(0, 1fr))' },
-		gap: 1,
-	}}>
-		{keys.map(({ value, label }) => <VirtualKeyboardKey key={value} keyValue={value} aria-label={label} disabled={isKeyDisabled(value)}>
-			<IntegerKeyIcon keyValue={value} />
+	return <Box sx={{ display: 'grid', gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`, gap: 1 }}>
+		{keys.map(value => <VirtualKeyboardKey key={value} keyValue={value} disabled={isKeyDisabled(value)}>
+			<NumericKeyboardKeyIcon keyValue={value} />
 		</VirtualKeyboardKey>)}
 	</Box>
-}
-
-function useKeyboardKeyLabel(id: string, source: string): string {
-	return useTextTranslation({ folder: ['inputs'], catalog: 'keyboard', group: [], id, source, allowMissingProvider: true })
 }

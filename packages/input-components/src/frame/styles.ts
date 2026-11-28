@@ -8,6 +8,10 @@ export const labelTrackClass = 'InputFrame-labelTrack'
 export const labelClass = 'InputFrame-label'
 export const outlineClass = 'InputFrame-outline'
 
+export const warningFlashDuration = '1500ms ease-in-out'
+export const warningFlashPeak = '10%'
+export const warningFlashReducedMotion = '500ms steps(1, end)'
+
 type InputFrameFieldStyleOptions = {
 	hasPrefix: boolean
 	inlineLabel: boolean
@@ -16,13 +20,15 @@ type InputFrameFieldStyleOptions = {
 	filled: boolean
 	disabled: boolean
 	feedbackColor: string
+	warningFlashKey?: number
 }
 
-export function createInputFrameFieldStyles({ hasPrefix, inlineLabel, labelWraps, hasLabelTarget, filled, disabled, feedbackColor }: InputFrameFieldStyleOptions): SxProps<Theme> {
+export function createInputFrameFieldStyles({ hasPrefix, inlineLabel, labelWraps, hasLabelTarget, filled, disabled, feedbackColor, warningFlashKey }: InputFrameFieldStyleOptions): SxProps<Theme> {
+	const flashName = !disabled && warningFlashKey !== undefined ? `InputFrame-warningColor-${warningFlashKey % 2}` : undefined
 	const floatingLabel = {
 		top: 0,
 		transform: 'translateY(-50%) scale(0.75)',
-		color: disabled ? 'text.disabled' : feedbackColor,
+		color: disabled ? 'text.disabled' : flashName ? 'inherit' : feedbackColor,
 		opacity: 1,
 	}
 
@@ -35,6 +41,16 @@ export function createInputFrameFieldStyles({ hasPrefix, inlineLabel, labelWraps
 			minWidth: 0,
 			pt: inlineLabel ? labelOverhang : 0,
 			position: 'relative',
+			...(flashName && {
+				color: outlineColor,
+				animation: `${flashName} ${warningFlashDuration}`,
+				[`@keyframes ${flashName}`]: {
+					[warningFlashPeak]: { color: theme.palette.warning.main },
+				},
+				[`@keyframes ${flashName}-reduced`]: {
+					from: { color: theme.palette.warning.main },
+				},
+			}),
 			[`& .${labelSlotClass}`]: {
 				// Use the same width constraint in both positions so the wrap measurement stays stable.
 				position: inlineLabel ? 'absolute' : 'relative',
@@ -79,7 +95,8 @@ export function createInputFrameFieldStyles({ hasPrefix, inlineLabel, labelWraps
 				opacity: inlineLabel ? 0.3 : 1,
 				pointerEvents: hasLabelTarget && !disabled ? 'auto' : 'none',
 				cursor: hasLabelTarget && !disabled ? 'text' : undefined,
-				transition: theme.transitions.create(['top', 'transform', 'color', 'opacity'], motion),
+				userSelect: 'none',
+				transition: theme.transitions.create(flashName ? ['top', 'transform', 'opacity'] : ['top', 'transform', 'color', 'opacity'], motion),
 				...(inlineLabel && filled && floatingLabel),
 			},
 			[`& .${outlineClass}`]: {
@@ -88,10 +105,10 @@ export function createInputFrameFieldStyles({ hasPrefix, inlineLabel, labelWraps
 				pointerEvents: 'none',
 				border: '1px solid',
 				borderRadius: 'inherit',
-				borderColor: outlineColor,
-				color: outlineColor,
+				borderColor: flashName ? 'currentColor' : outlineColor,
+				color: flashName ? 'inherit' : outlineColor,
 				boxShadow: '0 0 0 currentColor',
-				transition: theme.transitions.create(['border-color', 'color', 'box-shadow'], motion),
+				transition: theme.transitions.create(flashName ? 'box-shadow' : ['border-color', 'color', 'box-shadow'], motion),
 			},
 			'&:focus-within': {
 				...(!disabled && { [`& .${outlineClass}`]: { boxShadow: '0 0 0.25em currentColor' } }),
@@ -103,12 +120,14 @@ export function createInputFrameFieldStyles({ hasPrefix, inlineLabel, labelWraps
 			'& :is(input, textarea)::placeholder': {
 				color: disabled ? 'text.disabled' : 'text.primary',
 				opacity: 0.3,
+				userSelect: 'none',
 				...(inlineLabel && !filled && { transition: theme.transitions.create('opacity', motion) }),
 			},
 			...(inlineLabel && !filled && {
 				'&:not(:focus-within) :is(input, textarea)::placeholder': { opacity: 0 },
 			}),
 			'@media (prefers-reduced-motion: reduce)': {
+				...(flashName && { animation: `${flashName}-reduced ${warningFlashReducedMotion}` }),
 				[`& .${labelClass}, & .${labelTrackClass}::before, & .${outlineClass}`]: { transition: 'none' },
 				'& :is(input, textarea)::placeholder': { transition: 'none' },
 			},
