@@ -50,6 +50,24 @@ export function AnswerField({ readOnly = false }: { readOnly?: boolean }) {
 Apply `readOnly` and `disabled` to the editor's interaction handlers or DOM properties. Both are presentation flags. The field stays registered with Form and can still be updated programmatically, validated, and submitted.
 
 
+## Feedback
+
+Place an optional `FeedbackProvider` inside the form around its inputs. Pass a `snapshot` containing the latest grading feedback and the submitted, normalized values it was based on.
+
+```tsx
+<FeedbackProvider snapshot={{
+	inputValues: { answer: '42' },
+	feedback: { answer: { correct: true, message: 'Correct answer.' } },
+}}>
+	<AnswerField />
+</FeedbackProvider>
+```
+
+The submit handler or exercise integration generates the feedback and publishes the snapshot when grading finishes. `useInputField` returns the current `feedback`, and descendants of `InputField` can read it from `useInputFieldContext`. Validation feedback takes precedence and is available without a provider.
+
+An input can declare `feedbackDependencies` with the IDs of other fields its grading uses. The feedback appears while its own input and all dependencies match the submitted values, using Form's equality rules. For dependencies that are currently unmounted, an integration can supply their current values through `dependencyInputValues`. A mounted field's value takes precedence over a supplied value.
+
+
 ## Focus
 
 Use native focus behavior for controls such as `input` and `button`. For a custom focus target, spread `focusProps` from `useFocusableInput<HTMLDivElement>()` onto the target. Provide the control's role, accessible name, and editing handlers according to its behavior.

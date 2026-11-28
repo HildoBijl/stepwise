@@ -1,6 +1,6 @@
-import { shallowEqualObjects } from '@step-wise/js-utils'
+import { deepEqual, shallowEqualObjects } from '@step-wise/js-utils'
 
-import { type AnyFormFieldDefinition, type FormFieldId, type FormInputValue, createFieldRegistry } from '../fields/index.ts'
+import { type AnyFormFieldDefinition, type FormFieldId, type FormInputValue, areFieldInputValuesEqual, createFieldRegistry } from '../fields/index.ts'
 import { type FieldInputUpdate, type FormInputValues, type InitialInputUpdatePolicy, type InputStateUpdater, createInputManager } from '../input/index.ts'
 import { type FormDomainValues, type InterpretInputValue, createInterpretationManager } from '../interpretation/index.ts'
 import { type FormValidationResult, createValidationManager } from '../validation/index.ts'
@@ -120,6 +120,12 @@ export function createFormStore<
 	const resetInputValues = (inputValues?: FormInputValues): void => applyInputUpdates(inputManager.resetInputValues(inputValues))
 	const updateInitialInputValues = (inputValues: FormInputValues, policy?: InitialInputUpdatePolicy): void => applyInputUpdates(inputManager.updateInitialInputValues(inputValues, policy))
 
+	// Check if input values are equal.
+	const areInputValuesEqual: FormStore['areInputValuesEqual'] = (fieldId, first, second) => {
+		const definition = registry.getField(fieldId)?.definition
+		return definition ? areFieldInputValuesEqual(definition, first, second) : deepEqual(first, second)
+	}
+
 	/*
 	 * Validation operations.
 	 */
@@ -159,17 +165,18 @@ export function createFormStore<
 
 	// Return the form store interface with methods for field registration, state management, input modifications, validation operations, and submission operations.
 	return {
+		subscribe,
 		registerField,
 		getSnapshot,
 		getFieldDomainValue,
 		getFormDomainValues,
-		subscribe,
 		setFieldInputState,
 		setFieldInputValue,
 		setInputValues,
 		patchInputValues,
 		resetInputValues,
 		updateInitialInputValues,
+		areInputValuesEqual,
 		validateField,
 		validateSection,
 		validateForm,

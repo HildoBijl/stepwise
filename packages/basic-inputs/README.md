@@ -53,7 +53,7 @@ Use `prefix` for content outside the border, such as `x =`. Inside a surrounding
 
 The field is 300 px wide by default, including its prefix, and fills the available width below the theme's `sm` breakpoint. Use `fullWidth` to fill the available width on larger screens too.
 
-After grading, pass `gradingFeedback` with the submitted `inputValue`, a `correct` flag, and an optional message. The field shows the grading feedback when its current normalized value matches that submission. Form validation feedback takes precedence.
+To show grading feedback, supply an entry for the field ID in the enclosing `FeedbackProvider`. Integer entries use a `correct` flag and an optional `message`. Set `feedbackDependencies` on the input if its grading depends on other fields. Form validation feedback takes precedence.
 
 Set `liveValidation` to check edits as they happen, or pass `liveValidation={{ debounceMs: 250 }}` to tune the delay. Empty edits are skipped during live validation and checked on submit. `IntegerInput` forwards the `InputFrame` option `staleFeedback`. The default `"keep"` fades the previous warning while a check is pending, and `"hide"` clears the message and icon immediately. Both options still validate the current value on submit. Supply a stable `validateDomainValue` callback for additional checks, such as a prime-number requirement. When `positive` is set, the non-negative check runs first.
 
@@ -72,11 +72,11 @@ Activate a selected radio option again to clear the answer. A required field the
 
 `mapping` gives the original choice indices to display, in order. In this example the first displayed option submits `2`. Use `generateMultipleChoiceMapping` from `@step-wise/value-types` when generating exercise parameters to make a random subset or order reproducible. The form interpreter can use `multipleChoiceInputValueAdapter.interpret` for the `MultipleChoice` envelope. Its value is an index for a radio selection, an array of indices for checkboxes, or `[]` when unanswered. Use `required={false}` to allow an empty submission.
 
-`gradingFeedback` can carry a group message and `options` keyed by original index. Group messages appear in an alert beneath the choices. Each option message appears in smaller text under its own card. Feedback follows the graded `inputValue` and disappears while the current selection differs. Form validation takes precedence and uses a warning alert. The default validation messages use the `multipleChoice` group of the `inputs/basic` catalog.
+In `FeedbackProvider`, a multiple-choice entry can carry a group `message` and `subfields` keyed by original option index. Group messages appear in an alert beneath the choices. Each option message appears in smaller text under its own card. Feedback follows the graded selection and any `feedbackDependencies`. Form validation takes precedence and uses a warning alert. The default validation messages use the `multipleChoice` group of the `inputs/basic` catalog.
 
 
 ## Related packages
 
 - [`@step-wise/form`](../form/README.md) owns registration and validation.
-- [`@step-wise/input-components`](../input-components/README.md) provides the optional virtual keyboard.
+- [`@step-wise/input-components`](../input-components/README.md) provides the optional feedback provider and virtual keyboard.
 - [`@step-wise/react-components`](../react-components/README.md) provides the themed input frame.

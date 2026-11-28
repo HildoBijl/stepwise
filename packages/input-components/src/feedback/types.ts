@@ -1,0 +1,25 @@
+import type { ReactNode } from 'react'
+
+import type { FormFieldId, FormInputValues } from '@step-wise/form'
+
+// A single entry for grading feedback.
+export type GradingFeedback = {
+	readonly correct: boolean
+	readonly message?: ReactNode
+}
+
+// Grading feedback for a single field. Fields may have subfields.
+export type FieldGradingFeedback = Partial<GradingFeedback> & {
+	readonly subfields?: Readonly<Partial<Record<string, GradingFeedback>>>
+}
+
+// Grading feedback for a full form.
+export type GradingFeedbackSnapshot = {
+	readonly inputValues: Readonly<FormInputValues>
+	readonly feedback: Readonly<Partial<Record<FormFieldId, FieldGradingFeedback>>>
+}
+
+// For every field, when we read the feedback, we combine it with validation feedback.
+export type FieldFeedback =
+	| { readonly type: 'validation', readonly message?: ReactNode, readonly stale: boolean }
+	| { readonly type: 'grading', readonly result: FieldGradingFeedback }

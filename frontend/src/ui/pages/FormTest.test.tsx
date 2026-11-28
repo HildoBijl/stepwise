@@ -19,6 +19,7 @@ function renderForm() {
 }
 
 const feedbackText = (input: HTMLElement) => document.getElementById(input.getAttribute('aria-describedby') ?? '')?.textContent
+const gradingWaitOptions = { timeout: 2500 }
 
 it('previews the selected operation live once both numbers are present', () => {
 	renderForm()
@@ -70,7 +71,7 @@ it('marks a submitted operation and reveals Multiplication without a message whe
 	fireEvent.click(addition)
 	expect(additionOption.queryByRole('img', { name: 'Incorrect option' })).toBeNull()
 	fireEvent.click(submit)
-	await additionOption.findByText('No, addition is not the right option.')
+	await additionOption.findByText('No, addition is not the right option.', undefined, gradingWaitOptions)
 	expect(additionOption.getByRole('img', { name: 'Incorrect option' })).toBeTruthy()
 	expect(multiplicationOption.getByRole('img', { name: 'Correct option' })).toBeTruthy()
 	expect(multiplication.checked).toBe(false)
@@ -79,7 +80,7 @@ it('marks a submitted operation and reveals Multiplication without a message whe
 	fireEvent.click(multiplication)
 	expect(additionOption.queryByRole('img', { name: 'Incorrect option' })).toBeNull()
 	fireEvent.click(submit)
-	await multiplicationOption.findByText('Yes, this is the right option.')
+	await multiplicationOption.findByText('Yes, this is the right option.', undefined, gradingWaitOptions)
 	expect(multiplicationOption.getByRole('img', { name: 'Correct option' })).toBeTruthy()
 })
 
@@ -100,21 +101,29 @@ it('marks only the invalid factor and grades after both factors are valid', asyn
 
 	fireEvent.change(second, { target: { value: '7' } })
 	fireEvent.click(submit)
-	await waitFor(() => expect(feedbackText(second)).toContain('must be divisible by'))
+	await waitFor(() => expect(feedbackText(second)).toContain('must be divisible by'), gradingWaitOptions)
 })
 
-it('shows grading for the last submitted value of each field', async () => {
+it('locks the form while grading and matches feedback against submitted values and their dependencies', async () => {
 	renderForm()
 
-	const first = screen.getByRole('textbox', { name: 'First number' })
-	const second = screen.getByRole('textbox', { name: 'Second number' })
+	const first = screen.getByRole<HTMLInputElement>('textbox', { name: 'First number' })
+	const second = screen.getByRole<HTMLInputElement>('textbox', { name: 'Second number' })
 	fireEvent.change(first, { target: { value: '3' } })
 	fireEvent.change(second, { target: { value: '6' } })
-	fireEvent.click(screen.getByRole('radio', { name: 'Multiplication' }))
+	const multiplication = screen.getByRole<HTMLInputElement>('radio', { name: 'Multiplication' })
+	fireEvent.click(multiplication)
 	expect(feedbackText(first)).toBeUndefined()
 
 	fireEvent.click(screen.getByRole('button', { name: 'Check answers' }))
-	await waitFor(() => expect(feedbackText(first)).toContain('must be even.'))
+	expect(screen.getByRole<HTMLButtonElement>('button', { name: 'Submitting…' }).disabled).toBe(true)
+	expect(first.readOnly).toBe(true)
+	expect(second.readOnly).toBe(true)
+	expect(multiplication.disabled).toBe(true)
+	await waitFor(() => expect(feedbackText(first)).toContain('must be even.'), gradingWaitOptions)
+	expect(first.readOnly).toBe(false)
+	expect(second.readOnly).toBe(false)
+	expect(multiplication.disabled).toBe(false)
 	expect(feedbackText(second)).toContain('is divisible by')
 
 	fireEvent.change(first, { target: { value: '4' } })
@@ -122,6 +131,12 @@ it('shows grading for the last submitted value of each field', async () => {
 	expect(feedbackText(second)).toContain('is divisible by')
 	fireEvent.change(first, { target: { value: '3' } })
 	expect(feedbackText(first)).toContain('must be even.')
+
+	fireEvent.click(screen.getByRole('radio', { name: 'Addition' }))
+	expect(feedbackText(first)).toContain('must be even.')
+	expect(feedbackText(second)).toBeUndefined()
+	fireEvent.click(multiplication)
+	expect(feedbackText(second)).toContain('is divisible by')
 })
 
 it('validates the prime field live and fades the warning during a new check', async () => {

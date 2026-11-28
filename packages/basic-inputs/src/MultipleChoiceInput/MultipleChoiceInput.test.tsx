@@ -4,18 +4,20 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { Form } from '@step-wise/form'
+import { type GradingFeedbackSnapshot, FeedbackProvider } from '@step-wise/input-components'
 import { type MultipleChoiceInputValue, multipleChoiceInputValueAdapter } from '@step-wise/value-types'
 
 import { type MultipleChoiceInputProps, MultipleChoiceInput } from './index.ts'
 
 const choices = ['First', 'Second', 'Third']
 
-function renderChoice(props: Partial<MultipleChoiceInputProps> = {}, value?: MultipleChoiceInputValue['value']) {
+function renderChoice(props: Partial<MultipleChoiceInputProps> = {}, value?: MultipleChoiceInputValue['value'], feedback?: GradingFeedbackSnapshot) {
 	const onSubmit = vi.fn()
 	const initialInputValues = value === undefined ? undefined : { answer: { type: 'MultipleChoice', value } } as const
+	const field = <MultipleChoiceInput fieldId="answer" choices={choices} {...props} />
 	render(<Form<{ answer: MultipleChoiceInputValue }>
 		initialInputValues={initialInputValues} interpretInputValue={multipleChoiceInputValueAdapter.interpret} onSubmit={onSubmit}>
-		<MultipleChoiceInput fieldId="answer" choices={choices} {...props} />
+		{feedback ? <FeedbackProvider snapshot={feedback}>{field}</FeedbackProvider> : field}
 		<button type="submit">Submit</button>
 	</Form>)
 	return onSubmit
@@ -100,14 +102,17 @@ describe('MultipleChoiceInput', () => {
 	})
 
 	it('shows feedback against the graded selection and original option index', () => {
-		renderChoice({ mapping: [2, 0], gradingFeedback: {
-			inputValue: { type: 'MultipleChoice', value: 2 },
-			group: { correct: false, message: 'Try another option.' },
-			options: {
-				0: { correct: true, message: 'This option is correct.' },
-				2: { correct: false, message: 'This option is incorrect.' },
-			},
-		} }, 2)
+		renderChoice({ mapping: [2, 0] }, 2, {
+			inputValues: { answer: { type: 'MultipleChoice', value: 2 } },
+			feedback: { answer: {
+				correct: false,
+				message: 'Try another option.',
+				subfields: {
+					0: { correct: true, message: 'This option is correct.' },
+					2: { correct: false, message: 'This option is incorrect.' },
+				},
+			} },
+		})
 		expect(screen.getByRole('radio', { description: 'This option is incorrect.' })).toBeTruthy()
 		expect(screen.getByRole<HTMLInputElement>('radio', { description: 'This option is correct.' }).checked).toBe(false)
 		const alert = screen.getByRole('alert')

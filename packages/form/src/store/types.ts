@@ -34,6 +34,7 @@ export type FormStore<
 	TDomainValues extends FormDomainValues = FormDomainValues,
 	TResult = void,
 > = {
+	subscribe: (listener: () => void) => () => void
 	registerField: <TInputState, TInputValue extends FormInputValue, TDomainValue = unknown>(
 		fieldId: FormFieldId,
 		definition: FormFieldDefinition<TInputState, TInputValue, TDomainValue, TInputValues, TDomainValues>,
@@ -42,13 +43,13 @@ export type FormStore<
 	getSnapshot: () => FormStoreSnapshot
 	getFieldDomainValue: <TFieldId extends keyof TDomainValues & FormFieldId>(fieldId: TFieldId, inputValue?: FormInputValue) => TDomainValues[TFieldId] | undefined
 	getFormDomainValues: (inputValues?: FormInputValues) => Partial<TDomainValues>
-	subscribe: (listener: () => void) => () => void
 	setFieldInputState: (fieldId: FormFieldId, update: InputStateUpdater) => void
 	setFieldInputValue: (fieldId: FormFieldId, inputValue: FormInputValue) => void
 	setInputValues: (inputValues: FormInputValues) => void
 	patchInputValues: (inputValues: FormInputValues) => void
 	resetInputValues: (inputValues?: FormInputValues) => void
 	updateInitialInputValues: (inputValues: FormInputValues, policy?: InitialInputUpdatePolicy) => void
+	areInputValuesEqual: (fieldId: FormFieldId, first: FormInputValue, second: FormInputValue) => boolean
 	validateField: (fieldId: FormFieldId) => Promise<FieldValidationState>
 	validateSection: (sectionId: FormSectionId) => Promise<FormValidationResult>
 	validateForm: () => Promise<FormValidationResult<TInputValues, TDomainValues>>

@@ -2,10 +2,11 @@ import { useState } from 'react'
 import { Button, Stack, Typography } from '@mui/material'
 
 import { type IntegerInputValue, type MultipleChoiceInputValue, type MultipleChoiceSelection, MultipleChoiceType, integerInputValueAdapter, multipleChoiceInputValueAdapter } from '@step-wise/value-types'
-import { Form, useFormDomainValues } from '@step-wise/form'
+import { type FormSubmission, Form, useFormDomainValues, useFormSnapshot } from '@step-wise/form'
+import { type GradingFeedbackSnapshot, FeedbackProvider } from '@step-wise/input-components'
 import { M } from '@step-wise/math-display'
 import { isPrime } from '@step-wise/math-tools'
-import { type IntegerGradingFeedback, type MultipleChoiceGradingFeedback, IntegerInput, MultipleChoiceInput } from '@step-wise/basic-inputs'
+import { IntegerInput, MultipleChoiceInput } from '@step-wise/basic-inputs'
 
 type FactorInputValues = {
 	firstFactor: IntegerInputValue
@@ -14,7 +15,7 @@ type FactorInputValues = {
 
 type FormTestInputValues = FactorInputValues & { operation: MultipleChoiceInputValue }
 type FormTestDomainValues = Record<keyof FactorInputValues, number> & { operation: MultipleChoiceSelection }
-type FormTestGrades = Partial<Record<keyof FactorInputValues, IntegerGradingFeedback>> & { operation?: MultipleChoiceGradingFeedback }
+type FormTestSubmission = FormSubmission<FormTestInputValues, FormTestDomainValues>
 
 const operations = [
 	{ name: 'Addition', calculate: (x: number, y: number) => x + y },
@@ -36,46 +37,57 @@ function validatePrime({ domainValue }: { domainValue: number }) {
 }
 
 export function FormTest() {
-	const [grading, setGrading] = useState<FormTestGrades>({})
+	const [grading, setGrading] = useState<GradingFeedbackSnapshot>()
 
-	return <Form<FormTestInputValues, FormTestDomainValues> interpretInputValue={interpretInputValue} onSubmit={({ domainValues, inputValues }) => {
-		const { firstFactor, secondFactor, operation } = domainValues
-		const selectedOperation = typeof operation === 'number' ? operations[operation] : undefined
-		if (firstFactor === undefined || secondFactor === undefined || !inputValues.firstFactor || !inputValues.secondFactor) return
-		if (typeof operation !== 'number' || !selectedOperation) return
-
-		const firstCorrect = firstFactor % 2 === 0
-		const secondCorrect = secondFactor % 3 === 0
-		setGrading({
-			firstFactor: {
-				inputValue: inputValues.firstFactor,
-				correct: firstCorrect,
-				message: firstCorrect ? <>Your input <M>x</M> is even.</> : <>Your input <M>x</M> must be even.</>,
-			},
-			secondFactor: {
-				inputValue: inputValues.secondFactor,
-				correct: secondCorrect,
-				message: secondCorrect ? <>Your input <M>y</M> is divisible by <M>3</M>.</> : <>Your input <M>y</M> must be divisible by <M>3</M>.</>,
-			},
-			operation: {
-				inputValue: inputValues.operation,
-				options: operation === correctOperationIndex
-					? { [operation]: { correct: true, message: 'Yes, this is the right option.' } }
-					: {
-						[operation]: { correct: false, message: `No, ${selectedOperation.name.toLowerCase()} is not the right option.` },
-						[correctOperationIndex]: { correct: true },
-					},
-			},
-		})
+	return <Form<FormTestInputValues, FormTestDomainValues> interpretInputValue={interpretInputValue} onSubmit={async submission => {
+		// Simulate waiting for an exercise grader.
+		await new Promise(resolve => setTimeout(resolve, 1000))
+		setGrading({ inputValues: submission.inputValues, feedback: getFeedback(submission) })
 	}}>
-		<Stack direction="column" spacing={1} sx={{ alignItems: 'flex-start' }}>
-			<IntegerInput fieldId="firstFactor" label="First number" prefix={<M>x=</M>} liveValidation staleFeedback="keep" validateDomainValue={validatePrime} gradingFeedback={grading.firstFactor} />
-			<IntegerInput fieldId="secondFactor" aria-label="Second number" prefix={<M>y=</M>} gradingFeedback={grading.secondFactor} />
-			<MultipleChoiceInput fieldId="operation" aria-label="Operation" choices={operations.map(operation => operation.name)} gradingFeedback={grading.operation} />
-			<OperationResult />
-			<Button type="submit" variant="contained">Check answers</Button>
-		</Stack>
+		<FeedbackProvider snapshot={grading}>
+			<FormTestFields />
+		</FeedbackProvider>
 	</Form>
+}
+
+function getFeedback({ domainValues }: FormTestSubmission): GradingFeedbackSnapshot['feedback'] {
+	const { firstFactor, secondFactor, operation } = domainValues
+	if (typeof operation !== 'number') return {}
+	const selectedOperation = operations[operation]
+	if (!selectedOperation) return {}
+	const firstCorrect = firstFactor % 2 === 0
+	const secondCorrect = secondFactor % 3 === 0
+
+	return {
+		firstFactor: {
+			correct: firstCorrect,
+			message: firstCorrect ? <>Your input <M>x</M> is even.</> : <>Your input <M>x</M> must be even.</>,
+		},
+		secondFactor: {
+			correct: secondCorrect,
+			message: secondCorrect ? <>Your input <M>y</M> is divisible by <M>3</M>.</> : <>Your input <M>y</M> must be divisible by <M>3</M>.</>,
+		},
+		operation: {
+			subfields: operation === correctOperationIndex
+				? { [operation]: { correct: true, message: 'Yes, this is the right option.' } }
+				: {
+					[operation]: { correct: false, message: `No, ${selectedOperation.name.toLowerCase()} is not the right option.` },
+					[correctOperationIndex]: { correct: true },
+				},
+		},
+	}
+}
+
+function FormTestFields() {
+	const { isSubmitting } = useFormSnapshot()
+
+	return <Stack direction="column" spacing={1} sx={{ alignItems: 'flex-start' }}>
+		<IntegerInput fieldId="firstFactor" label="First number" prefix={<M>x=</M>} readOnly={isSubmitting} staleFeedback="keep" validateDomainValue={validatePrime} liveValidation />
+		<IntegerInput fieldId="secondFactor" aria-label="Second number" prefix={<M>y=</M>} readOnly={isSubmitting} feedbackDependencies={['operation']} validateDomainValue={validatePrime} />
+		<MultipleChoiceInput fieldId="operation" aria-label="Operation" choices={operations.map(operation => operation.name)} readOnly={isSubmitting} />
+		<OperationResult />
+		<Button type="submit" variant="contained" disabled={isSubmitting}>{isSubmitting ? 'Submitting…' : 'Check answers'}</Button>
+	</Stack>
 }
 
 function OperationResult() {

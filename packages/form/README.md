@@ -204,6 +204,8 @@ Values supplied before their fields register remain pending and are applied when
 
 Snapshots retain their reference until the store emits a change. Use `useFormStore` when an operation is needed without subscribing to snapshots.
 
+Use `store.areInputValuesEqual(fieldId, first, second)` to compare normalized values with the field's equality rule. The store uses deep equality when no custom rule is available.
+
 
 ## Public API
 

@@ -2,9 +2,10 @@ import { type ComponentPropsWithRef, type ReactNode, useCallback, useId, useLayo
 
 import type { FormFieldId, FormSectionId, LiveValidationOptions } from '@step-wise/form'
 import { withTranslation } from '@step-wise/i18n'
-import { useInputField, useVirtualKeyboardTarget } from '@step-wise/input-components'
+import { type InputFieldFeedbackOptions, useInputField, useVirtualKeyboardTarget } from '@step-wise/input-components'
 import { type InputFrameProps, InputFrame } from '@step-wise/react-components'
-import type { IntegerInputValue } from '@step-wise/value-types'
+
+import { getFeedbackPresentation } from '../getFeedbackPresentation.ts'
 
 import { type IntegerEditState, editInteger, isAllowedIntegerInputState, isCaretBeforeMinus } from './editing.ts'
 import { useIntegerInputText } from './messages.tsx'
@@ -14,13 +15,7 @@ import { IntegerKeyboard } from './IntegerKeyboard.tsx'
 const mathematicalMinus = '−'
 const editorClass = 'IntegerInput-editor'
 
-export interface IntegerGradingFeedback {
-	readonly inputValue: IntegerInputValue
-	readonly correct: boolean
-	readonly message?: ReactNode
-}
-
-export interface IntegerInputProps {
+export interface IntegerInputProps extends InputFieldFeedbackOptions {
 	readonly fieldId: FormFieldId
 	readonly sectionId?: FormSectionId
 	readonly id?: string
@@ -37,7 +32,6 @@ export interface IntegerInputProps {
 	readonly disabled?: boolean
 	readonly autoFocus?: boolean
 
-	readonly gradingFeedback?: IntegerGradingFeedback | undefined
 	readonly liveValidation?: boolean | LiveValidationOptions
 	readonly staleFeedback?: InputFrameProps['staleFeedback']
 	readonly validateDomainValue?: IntegerDomainValidator
@@ -48,24 +42,19 @@ function IntegerInputBase({
 	label, prefix, placeholder,
 	fullWidth = false, 'aria-label': ariaLabel, 'aria-describedby': describedBy,
 	positive = false, readOnly = false, disabled = false, autoFocus,
-	gradingFeedback, liveValidation = false, staleFeedback, validateDomainValue,
+	feedbackDependencies, liveValidation = false, staleFeedback, validateDomainValue,
 }: IntegerInputProps) {
 	// Generate a unique ID for the input if none is provided.
 	const generatedId = useId()
 	const inputId = id ?? generatedId
 	const feedbackId = `${inputId}-feedback`
 
-	// Get the input field state and validation from the form.
+	// Set up the field definition and register it to the form.
 	const liveValidationEnabled = !!liveValidation
 	const debounceMs = typeof liveValidation === 'object' ? liveValidation.debounceMs : undefined
 	const definition = useMemo(() => getIntegerFieldDefinition(positive, liveValidationEnabled, debounceMs, validateDomainValue), [positive, liveValidationEnabled, debounceMs, validateDomainValue])
-	const field = useInputField({ fieldId, sectionId, definition, readOnly, disabled })
-	const { inputState: text, inputValue, setInputState, validationState } = field
-	const invalid = validationState.status === 'invalid'
-	const staleValidation = validationState.status === 'validating' ? validationState.previousInvalid : undefined
-	const currentGradingFeedback = gradingFeedback?.inputValue.value === inputValue.value ? gradingFeedback : undefined
-	const feedback = invalid ? validationState.feedback : staleValidation ? staleValidation.feedback : currentGradingFeedback?.message
-	const feedbackTone = invalid || staleValidation ? 'warning' : currentGradingFeedback && (currentGradingFeedback.correct ? 'success' : 'error')
+	const { inputState: text, setInputState, validationState, feedback: fieldFeedback } = useInputField({ fieldId, sectionId, definition, readOnly, disabled, feedbackDependencies })
+	const { message: feedback, tone: feedbackTone, invalid, stale: staleValidation } = getFeedbackPresentation(fieldFeedback)
 
 	// Track the native selection separately from the form's normalized value.
 	const inputRef = useRef<HTMLInputElement>(null)
@@ -167,7 +156,7 @@ function IntegerInputBase({
 	}
 
 	// Render the input field with the label and feedback.
-	return <InputFrame prefix={prefix} fullWidth={fullWidth} label={label} htmlFor={inputId} filled={text !== ''} disabled={disabled} feedbackTone={feedbackTone} feedback={feedback} feedbackId={feedbackId} feedbackStale={!!staleValidation} staleFeedback={staleFeedback}
+	return <InputFrame prefix={prefix} fullWidth={fullWidth} label={label} htmlFor={inputId} filled={text !== ''} disabled={disabled} feedbackTone={feedbackTone} feedback={feedback} feedbackId={feedbackId} feedbackStale={staleValidation} staleFeedback={staleFeedback}
 		sx={theme => ({
 			[`& .${editorClass}::placeholder`]: {
 				fontFamily: theme.typography.fontFamily,

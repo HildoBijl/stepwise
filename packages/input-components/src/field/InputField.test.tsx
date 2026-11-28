@@ -5,6 +5,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { type FormFieldDefinition, Form } from '@step-wise/form'
 
+import { FeedbackProvider } from '../feedback/index.ts'
+
 import { useInputFieldContext } from './context.ts'
 import { InputField } from './InputField.tsx'
 
@@ -60,5 +62,45 @@ describe('InputField', () => {
 		</Form>)
 
 		expect(screen.getByText('answer true true')).toBeTruthy()
+	})
+
+	it('matches grading dependencies using field equality and gives validation precedence', async () => {
+		const dependencyDefinition = {
+			...definition,
+			areInputValuesEqual: (first: string, second: string) => first.toLowerCase() === second.toLowerCase(),
+		}
+		const answerDefinition: FormFieldDefinition<string, string, string> = {
+			...definition,
+			validateDomainValue: () => ({ valid: false, feedback: 'Check the format.' }),
+		}
+		const snapshot = {
+			inputValues: { answer: '42', diagram: 'a', earlierStep: 'ready' },
+			feedback: { answer: { correct: true, message: 'Correct answer.' } },
+		}
+
+		render(<Form initialInputValues={{ answer: '42', diagram: 'a' }} interpretInputValue={inputValue => inputValue} onSubmit={() => {}}>
+			<FeedbackProvider snapshot={snapshot} dependencyInputValues={{ diagram: 'a', earlierStep: 'ready' }}>
+				<InputField fieldId="diagram" definition={dependencyDefinition}>
+					{field => <input aria-label="Diagram" value={field.inputState} onChange={event => field.setInputState(event.target.value)} />}
+				</InputField>
+				<InputField fieldId="answer" definition={answerDefinition} feedbackDependencies={['diagram', 'earlierStep']}>
+					{field => <>
+						<input aria-label="Answer" value={field.inputState} onChange={event => field.setInputState(event.target.value)} />
+						{field.feedback?.type === 'grading' ? field.feedback.result.message : field.feedback?.message}
+					</>}
+				</InputField>
+				<button type="submit">Submit</button>
+			</FeedbackProvider>
+		</Form>)
+
+		expect(screen.getByText('Correct answer.')).toBeTruthy()
+		const diagram = screen.getByLabelText('Diagram')
+		fireEvent.change(diagram, { target: { value: 'b' } })
+		expect(screen.queryByText('Correct answer.')).toBeNull()
+		fireEvent.change(diagram, { target: { value: 'A' } })
+		expect(screen.getByText('Correct answer.')).toBeTruthy()
+		fireEvent.click(screen.getByRole('button', { name: 'Submit' }))
+		await screen.findByText('Check the format.')
+		expect(screen.queryByText('Correct answer.')).toBeNull()
 	})
 })
