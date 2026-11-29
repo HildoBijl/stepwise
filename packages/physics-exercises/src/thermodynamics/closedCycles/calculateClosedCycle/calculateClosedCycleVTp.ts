@@ -16,7 +16,7 @@ const metadata = {
 export function generateParameters() {
 	const medium = sample(media)
 	const V1o = getRandomQuantity({ min: 20, max: 80, significantDigits: 2, unit: 'l' })
-	const T1o = getRandomQuantity({ min: 1, max: 30, decimals: 0, unit: 'dC' })
+	const T1o = getRandomQuantity({ min: 1, max: 30, decimals: 0, unit: 'degC' })
 	const p1o = getRandomQuantity({ min: 2, max: 3, significantDigits: 2, unit: 'bar' })
 	const scale = randomNumber(2, 4)
 	const V3o = V1o.multiply(scale).roundToPrecision()

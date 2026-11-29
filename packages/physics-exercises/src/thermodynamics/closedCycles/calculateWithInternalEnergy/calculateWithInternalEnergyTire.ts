@@ -18,11 +18,11 @@ export default buildStepExercise({
 	},
 
 	generateParameters() {
-		const T1 = getRandomQuantity({ min: 5, max: 30, decimals: 0, unit: 'dC' })
+		const T1 = getRandomQuantity({ min: 5, max: 30, decimals: 0, unit: 'degC' })
 		const p2 = getRandomQuantity({ min: 2.5, max: 3.8, significantDigits: 2, unit: 'bar' })
 		const V2 = getRandomQuantity({ min: 1, max: 3, significantDigits: 2, unit: 'l' })
 		const n = randomNumber(1.1, 1.3)
-		const T2 = T1.setUnit('K').multiply(Math.pow(p2.number, (n - 1) / n)).setUnit('dC').roundToPrecision()
+		const T2 = T1.setUnit('K').multiply(Math.pow(p2.number, (n - 1) / n)).setUnit('degC').roundToPrecision()
 		return { T1, p2, V2, T2 }
 	},
 

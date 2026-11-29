@@ -17,8 +17,8 @@ export default buildStepExercise({
 	generateParameters() {
 		const n = randomNumber(1.2, 1.38)
 		const pressureRatio = randomNumber(6, 9)
-		const T1 = getRandomQuantity({ min: 5, max: 25, decimals: 0, unit: 'dC' })
-		const T2 = T1.simplify().multiply(Math.pow(pressureRatio, 1 - 1 / k.number)).setUnit('dC').roundToPrecision()
+		const T1 = getRandomQuantity({ min: 5, max: 25, decimals: 0, unit: 'degC' })
+		const T2 = T1.simplify().multiply(Math.pow(pressureRatio, 1 - 1 / k.number)).setUnit('degC').roundToPrecision()
 		const wt = Rs.multiply(-n / (n - 1)).multiply(T2.subtract(T1)).setUnit('kJ/kg')
 		return { T1, T2, wt }
 	},

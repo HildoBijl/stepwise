@@ -23,10 +23,10 @@ function Problem({ unit }) {
 }
 
 function Solution({ unit }) {
-	if (unit.equals(new Unit('dC')))
-		return <Par><Translation id={unit.str}>To enter <M>{unit}</M> you use "dC" or "degC" (degrees Celsius).</Translation></Par>
+	if (unit.equals(new Unit('degC')))
+		return <Par><Translation id={unit.str}>To enter <M>{unit}</M>, type "degC" in any capitalization.</Translation></Par>
 	if (unit.equals(new Unit('Ohm')))
-		return <Par><Translation id={unit.str}>To enter <M>Ω</M> you can type "Ohm" or "Omega". Note: this is case-sensitive! Simply typing "ohm" won't work.</Translation></Par>
+		return <Par><Translation id={unit.str}>To enter <M>Ω</M>, type "Ohm" or "Omega" in any capitalization.</Translation></Par>
 	if (unit.equals(new Unit('mum')))
 		return <Par><Translation id={unit.str}>For the symbol <M>μ</M> you type "mu". So for the unit <M>{unit}</M> you basically enter "mum".</Translation></Par>
 	return <Par><Translation id="other">You click on the input field and enter <M>{unit}</M>.<List>

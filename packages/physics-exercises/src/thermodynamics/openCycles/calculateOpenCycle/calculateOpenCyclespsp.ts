@@ -13,10 +13,10 @@ const metadata = {
 }
 
 export function generateParameters() {
-	const T1o = getRandomQuantity({ min: 1, max: 30, decimals: 0, unit: 'dC' })
+	const T1o = getRandomQuantity({ min: 1, max: 30, decimals: 0, unit: 'degC' })
 	const p1o = new Quantity('1.0 bar')
 	const p2o = getRandomQuantity({ min: 6, max: 12, significantDigits: 2, unit: 'bar' })
-	const T3o = getRandomQuantity({ min: 900, max: 1200, decimals: -1, unit: 'dC' })
+	const T3o = getRandomQuantity({ min: 900, max: 1200, decimals: -1, unit: 'degC' })
 	return { p1o, T1o, p2o, T3o }
 }
 

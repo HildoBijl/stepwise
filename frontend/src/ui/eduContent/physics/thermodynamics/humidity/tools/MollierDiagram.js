@@ -13,7 +13,7 @@ const finalPoint = [35, interpolateTableInput(new Quantity('35 g/kg'), maximumHu
 pointsList[pointsList.length - 1] = [...pointsList[pointsList.length - 1].filter(point => point[0] <= 35), finalPoint]
 
 const pointToRelativeHumidity = ([x, y]) => {
-	const T = new Quantity({ value: y, unit: 'dC' })
+	const T = new Quantity({ value: y, unit: 'degC' })
 	const AH = new Quantity({ value: x, unit: 'g/kg' })
 	const AHmax = interpolateTable(T, maximumHumidityByTemperature)
 	if (!AHmax) return undefined // On undefined (out of range) do not show a label.

@@ -22,7 +22,7 @@ export default buildStepExercise({
 	generateParameters() {
 		const V = getRandomQuantity({ min: 40, max: 200, decimals: -1, unit: 'cm^3' }).adjustSignificantDigits(1)
 		const p = getRandomQuantity({ min: 200, max: 800, significantDigits: 2, unit: 'mbar' }).adjustSignificantDigits(1)
-		const T = getRandomQuantity({ min: 15, max: 30, decimals: 0, unit: 'dC' })
+		const T = getRandomQuantity({ min: 15, max: 30, decimals: 0, unit: 'degC' })
 		return { V, p, T }
 	},
 

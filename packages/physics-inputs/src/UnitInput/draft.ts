@@ -4,7 +4,7 @@ export type FactorDraft = { text: string, power?: string }
 export type UnitDraft = { numerator: FactorDraft[], denominator: FactorDraft[] }
 
 export function hydrateUnit({ numerator = [], denominator = [] }: UnitInputData): UnitDraft {
-	const hydrate = ({ text = '', power }: UnitFactorInputValue): FactorDraft => ({ text, power })
+	const hydrate = ({ text = '', power }: UnitFactorInputValue): FactorDraft => ({ text, power: power || undefined })
 	return { numerator: numerator.length ? numerator.map(hydrate) : [{ text: '' }], denominator: denominator.map(hydrate) }
 }
 

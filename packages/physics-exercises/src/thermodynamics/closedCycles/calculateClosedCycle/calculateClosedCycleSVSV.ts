@@ -16,7 +16,7 @@ const metadata = {
 export function generateParameters() {
 		const p1o = getRandomQuantity({ min: 0.9, max: 1.0, decimals: 2, unit: 'bar' })
 		const V1o = getRandomQuantity({ min: 300, max: 600, significantDigits: 2, unit: 'cm^3' }).setDecimals(0)
-		const T1o = getRandomQuantity({ min: 1, max: 30, decimals: 0, unit: 'dC' })
+		const T1o = getRandomQuantity({ min: 1, max: 30, decimals: 0, unit: 'degC' })
 		const volumeFactor = randomNumber(15, 25)
 		const p2o = p1o.multiply(Math.pow(volumeFactor, air.k.number)).setDecimals(0).roundToPrecision()
 		const pressureFactor = randomNumber(1.3, 1.6)

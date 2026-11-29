@@ -5,7 +5,7 @@ import { useTextTranslation } from '@step-wise/i18n'
 import { useVirtualKeyboardTarget } from '@step-wise/input-components'
 
 import { type UnitDraft, draftText } from './draft.ts'
-import { type EditorState, type Selection, caretAt, editUnit, replaceUnitSelection, unitSymbolPattern } from './editing.ts'
+import { type EditorState, type Selection, caretAt, editUnit, replaceUnitSelection, unitSymbolPattern, updateUnitSelection } from './editing.ts'
 import { copyUnitSelection, pasteUnit } from './clipboard.ts'
 import { readUnitSelection, restoreUnitSelection, getVerticalOffset } from './selection.ts'
 import { unitMessages } from './fieldDefinition.tsx'
@@ -35,7 +35,8 @@ export function UnitEditor({ draft, setDraft, placeholder, ariaLabel, labelId, i
 	const [focused, setFocused] = useState(false)
 	const editable = !readOnly && !disabled
 	const text = draftText(draft)
-	const hasUnitContent = [...draft.numerator, ...draft.denominator].some(factor => factor.text || factor.power)
+	const hasUnitContent = draft.numerator.length > 1 || draft.denominator.length > 1
+		|| [...draft.numerator, ...draft.denominator].some(factor => factor.text || factor.power)
 	const slash = text.indexOf('/')
 	const bound = ({ anchor, focus }: Selection) => ({ anchor: Math.min(anchor, text.length), focus: Math.min(focus, text.length) })
 
@@ -45,11 +46,15 @@ export function UnitEditor({ draft, setDraft, placeholder, ariaLabel, labelId, i
 		const sync = () => {
 			if (pendingSelection.current || editor.ownerDocument.activeElement !== editor) return
 			const next = readUnitSelection(editor)
-			if (next) setSelection(current => sameSelection(current, next) ? current : next)
+			if (!next) return
+			const updated = editable ? updateUnitSelection({ draft, selection: next }, next) : { draft, selection: next }
+			if (updated.draft !== draft) pendingSelection.current = updated.selection
+			setSelection(current => sameSelection(current, updated.selection) ? current : updated.selection)
+			if (updated.draft !== draft) setDraft(updated.draft)
 		}
 		editor.ownerDocument.addEventListener('selectionchange', sync)
 		return () => editor.ownerDocument.removeEventListener('selectionchange', sync)
-	}, [])
+	}, [draft, editable, setDraft])
 
 	useLayoutEffect(() => {
 		if (editorRef.current && pendingSelection.current && restoreUnitSelection(editorRef.current, bound(pendingSelection.current))) pendingSelection.current = undefined
@@ -67,6 +72,12 @@ export function UnitEditor({ draft, setDraft, placeholder, ariaLabel, labelId, i
 		if (!editable || next === state) return
 		select(next.selection)
 		if (next.draft !== state.draft) setDraft(next.draft)
+	}
+	const moveSelection = (next: Selection) => {
+		const state = currentState()
+		const updated = editable ? updateUnitSelection(state, next) : { draft, selection: next }
+		select(updated.selection)
+		if (updated.draft !== draft) setDraft(updated.draft)
 	}
 	const press = (key: string, extend = false, restoreFocus = false) => {
 		const state = currentState()
@@ -106,7 +117,7 @@ export function UnitEditor({ draft, setDraft, placeholder, ariaLabel, labelId, i
 		const { key } = event
 		if ((event.ctrlKey || event.metaKey) && key.toLowerCase() === 'a') {
 			event.preventDefault()
-			select({ anchor: 0, focus: text.length })
+			moveSelection({ anchor: 0, focus: text.length })
 			return
 		}
 		if (!editable || event.ctrlKey || event.metaKey || event.altKey || event.nativeEvent.isComposing) return
@@ -126,10 +137,10 @@ export function UnitEditor({ draft, setDraft, placeholder, ariaLabel, labelId, i
 		event.preventDefault()
 		event.clipboardData.setData('text/plain', copied)
 	}
-	const onBoundaryClick = (event: MouseEvent, offset: number) => {
+	const onDecorationClick = (event: MouseEvent, offset: number, nextOffset = offset) => {
 		if (!editable || !event.currentTarget.ownerDocument.getSelection()?.isCollapsed) return
 		const { left, width } = event.currentTarget.getBoundingClientRect()
-		select(caretAt(offset + Number(event.clientX >= left + width / 2)))
+		moveSelection(caretAt(event.clientX < left + width / 2 ? offset : nextOffset))
 	}
 
 	return <Box ref={editorRef} role="textbox" tabIndex={disabled ? -1 : 0} contentEditable={editable} suppressContentEditableWarning inputMode="none" spellCheck={false} dir="ltr"
@@ -164,7 +175,8 @@ export function UnitEditor({ draft, setDraft, placeholder, ariaLabel, labelId, i
 			else onRejectedPaste()
 		}}
 		sx={{
-			position: 'relative', width: '100%', minWidth: 0, outline: 0, whiteSpace: 'pre', overflowX: 'auto',
+			position: 'relative', width: '100%', minWidth: 0, outline: 0, whiteSpace: 'pre',
+			overflowX: 'auto', overflowY: 'hidden', scrollbarWidth: 'none',
 			fontFamily: 'KaTeX_Main, "Times New Roman", serif', fontSize: '1.1em', lineHeight: 1.6, cursor: disabled ? 'default' : 'text',
 			'&[data-placeholder]::before': {
 				content: 'attr(data-placeholder)', position: 'absolute', insetInlineStart: 0, pointerEvents: 'none', userSelect: 'none',
@@ -174,6 +186,6 @@ export function UnitEditor({ draft, setDraft, placeholder, ariaLabel, labelId, i
 			},
 			'& :is([data-unit-decoration], [data-unit-empty])::selection': { backgroundColor: 'transparent', color: 'inherit' },
 		}}>
-		<UnitExpression draft={draft} selection={focused ? bound(selection) : undefined} onBoundaryClick={onBoundaryClick} />
+		<UnitExpression draft={draft} selection={focused ? bound(selection) : undefined} onDecorationClick={onDecorationClick} />
 	</Box>
 }

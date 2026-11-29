@@ -27,7 +27,7 @@ export function VirtualKeyboardKeypad({ id, expanded, interactive, children }: V
 					aspectRatio: '1 / 1',
 					font: 'inherit',
 					border: 0,
-					borderRadius: 3,
+					borderRadius: '16.67%',
 					p: 0,
 					color: 'inherit',
 					bgcolor: 'primary.light',

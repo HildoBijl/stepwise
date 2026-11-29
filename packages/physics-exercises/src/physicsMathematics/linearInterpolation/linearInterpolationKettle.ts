@@ -16,8 +16,8 @@ export default buildStepExercise({
 
 	generateParameters() {
 		const type = randomInteger(1, 2)
-		const T1 = getRandomQuantity({ min: 20, max: 40, unit: 'dC', decimals: 0 })
-		const T2 = getRandomQuantity({ min: 80, max: 100, unit: 'dC', decimals: 0 })
+		const T1 = getRandomQuantity({ min: 20, max: 40, unit: 'degC', decimals: 0 })
+		const T2 = getRandomQuantity({ min: 80, max: 100, unit: 'degC', decimals: 0 })
 		const t1 = getRandomQuantity({ min: 10, max: 30, unit: 's', decimals: 0 })
 		const t2 = getRandomQuantity({ min: 80, max: 160, unit: 's', decimals: 0 })
 		const x = getRandomPrecisionNumber({ min: 0.1, max: 0.9 })

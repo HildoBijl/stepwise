@@ -8,7 +8,7 @@ import { MollierDiagram } from 'ui/eduContent/physics/thermodynamics/humidity'
 
 import { MaximumHumidityPlot } from './MaximumHumidityPlot'
 
-const T25dC = new Quantity('25 dC')
+const T25dC = new Quantity('25 degC')
 const AV15gpkg = new Quantity('15 g/kg')
 const AV20gpkg = new Quantity('20 g/kg')
 const RV = AV15gpkg.divide(AV20gpkg)

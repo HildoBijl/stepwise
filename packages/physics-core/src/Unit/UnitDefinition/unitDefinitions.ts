@@ -23,7 +23,7 @@ export const unitDefinitionList = [
 	new UnitDefinition({ symbol: 'Hz', name: 'Hertz', standard: true, toBase: '1 / s' }),
 
 	new UnitDefinition({ symbol: 'bar', name: 'bar', toStandard: { unit: 'Pa', decimalExponent: 5 } }),
-	new UnitDefinition({ symbol: '°C', name: 'degrees Celsius', aliases: ['gC', 'dC', 'degC', '∘C'], toStandard: { unit: 'K', offset: 273.15 } }),
+	new UnitDefinition({ symbol: '°C', name: 'degrees Celsius', aliases: ['degC', '∘C', '°c'], toStandard: { unit: 'K', offset: 273.15 } }),
 	new UnitDefinition({ symbol: 'l', name: 'liter', toStandard: { unit: 'm^3', decimalExponent: -3 } }),
 	new UnitDefinition({ symbol: '°', aliases: ['deg', '∘'], name: 'degree', plural: 'degrees', toStandard: { unit: 'rad', factor: Math.PI / 180 } }),
 	new UnitDefinition({ symbol: '%', name: 'percent', toStandard: { unit: '', decimalExponent: -2 } }),

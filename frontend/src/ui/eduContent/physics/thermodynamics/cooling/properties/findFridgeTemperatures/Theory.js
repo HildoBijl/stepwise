@@ -5,11 +5,11 @@ import { M } from '@step-wise/math-display'
 
 import { Head, Par, List, Term, Emp, Info } from 'ui/components'
 
-const Tm5dC = new Quantity('-5 dC')
-const T5dC = new Quantity('5 dC')
-const T20dC = new Quantity('20 dC')
-const T30dC = new Quantity('30 dC')
-const T35dC = new Quantity('35 dC')
+const Tm5dC = new Quantity('-5 degC')
+const T5dC = new Quantity('5 degC')
+const T20dC = new Quantity('20 degC')
+const T30dC = new Quantity('30 degC')
+const T35dC = new Quantity('35 degC')
 
 export default function Component() {
 	return <>

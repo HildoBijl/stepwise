@@ -38,6 +38,7 @@ function UnitInputBase({
 	const describedBy = !stale && message != null && message !== false && message !== '' ? feedbackId : undefined
 
 	return <InputFrame prefix={prefix} label={label} labelId={labelId} fullWidth={fullWidth} disabled={disabled} filled={filled}
+		sx={{ '& .InputFrame-editor:has([data-unit-fraction])': { pt: '0.1875rem', pb: '0.0625rem' } }}
 		feedback={message} feedbackId={feedbackId} feedbackTone={tone} feedbackStale={stale} warningFlashKey={warningFlashKey}>
 		<UnitEditor draft={inputState} setDraft={setInputState} placeholder={placeholder ?? defaultPlaceholder}
 			ariaLabel={ariaLabel ?? (labelId ? undefined : defaultPlaceholder)} labelId={ariaLabel ? undefined : labelId}

@@ -3,10 +3,10 @@ import { getRandomQuantity } from '@step-wise/physics-core'
 import { refrigerantDatasets, getSaturationPressure, getRefrigerantPropertiesFromPressureAndTemperature, getRefrigerantPropertiesFromPressureAndEnthalpy, getRefrigerantPropertiesFromPressureAndEntropy } from '@step-wise/physics-data'
 
 export function getTemperatures() {
-	const TCold = getRandomQuantity({ min: -4, max: 6, unit: 'dC', decimals: 0 })
-	const TWarm = getRandomQuantity({ min: 18, max: 28, unit: 'dC', decimals: 0 })
-	const dTCold = getRandomQuantity({ min: 6, max: 16, unit: 'dC', decimals: 0 })
-	const dTWarm = getRandomQuantity({ min: 6, max: 16, unit: 'dC', decimals: 0 })
+	const TCold = getRandomQuantity({ min: -4, max: 6, unit: 'degC', decimals: 0 })
+	const TWarm = getRandomQuantity({ min: 18, max: 28, unit: 'degC', decimals: 0 })
+	const dTCold = getRandomQuantity({ min: 6, max: 16, unit: 'degC', decimals: 0 })
+	const dTWarm = getRandomQuantity({ min: 6, max: 16, unit: 'degC', decimals: 0 })
 	const TEvap = TCold.subtract(dTCold)
 	const TCond = TWarm.add(dTWarm)
 	return { TCold, TWarm, dTCold, dTWarm, TEvap, TCond }
@@ -18,8 +18,8 @@ export function getBasicCycle() {
 		const refrigerantData = refrigerantDatasets[refrigerant]
 		const temperatures = getTemperatures()
 		const { TEvap, TCond } = temperatures
-		const dTSuperheating = getRandomQuantity({ min: 4, max: 12, unit: 'dC', decimals: 0 })
-		const dTSubcooling = getRandomQuantity({ min: 4, max: 12, unit: 'dC', decimals: 0 })
+		const dTSuperheating = getRandomQuantity({ min: 4, max: 12, unit: 'degC', decimals: 0 })
+		const dTSubcooling = getRandomQuantity({ min: 4, max: 12, unit: 'degC', decimals: 0 })
 		const T1 = TEvap.add(dTSuperheating)
 		const T3 = TCond.subtract(dTSubcooling)
 		const pEvap = getSaturationPressure(refrigerantData, TEvap)

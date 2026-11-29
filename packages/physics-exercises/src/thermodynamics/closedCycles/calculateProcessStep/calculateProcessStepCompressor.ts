@@ -18,7 +18,7 @@ export default buildStepExercise({
 		const gas = sample(gases)
 		const p1 = getRandomQuantity({ min: 2, max: 8, unit: 'bar' })
 		const V1 = getRandomQuantity({ min: 10, max: 30, decimals: 0, unit: 'l' })
-		const T1 = getRandomQuantity({ min: 5, max: 25, decimals: 0, unit: 'dC' })
+		const T1 = getRandomQuantity({ min: 5, max: 25, decimals: 0, unit: 'degC' })
 		const p2 = getRandomQuantity({ min: 15, max: 40, unit: 'bar' })
 
 		const { k, Rs } = gasProperties[gas]

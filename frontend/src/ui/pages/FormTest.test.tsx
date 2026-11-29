@@ -38,8 +38,10 @@ function enterPrecision(text: string) {
 	return editor
 }
 
+const getUnitEditor = () => screen.getByRole('textbox', { name: 'Fill in a unit here' })
+
 function enterUnit(text: string) {
-	const editor = screen.getByRole('textbox', { name: 'Unit' })
+	const editor = getUnitEditor()
 	fireEvent.keyDown(editor, { key: 'a', ctrlKey: true })
 	fireEvent.paste(editor, { clipboardData: { getData: () => text } })
 	return editor
@@ -58,9 +60,202 @@ it('previews a pasted unit and exposes both keyboard tabs', () => {
 	expect(screen.getByRole('button', { name: 'q' })).toBeTruthy()
 })
 
+it('displays unit aliases as symbols and keeps the caret at the end of a paste', () => {
+	renderForm()
+	const editor = getUnitEditor()
+	act(() => editor.focus())
+	fireEvent.keyDown(editor, { key: 'm' })
+	fireEvent.keyDown(editor, { key: 'u' })
+	expect(editor.textContent).toBe('μ')
+
+	enterUnit('mum * kg')
+	expect(editor.textContent).toBe('μm · kg')
+	expect(document.getSelection()?.focusNode?.textContent).toBe('g')
+	expect(document.getSelection()?.focusOffset).toBe(1)
+})
+
+it('uses Shift for one virtual letter and keeps it armed through a navigation key', () => {
+	renderForm()
+	const editor = getUnitEditor()
+	act(() => editor.focus())
+	fireEvent.click(screen.getByRole('button', { name: 'Letters' }))
+
+	const shift = screen.getByRole('button', { name: 'Shift' })
+	fireEvent.click(shift)
+	fireEvent.click(screen.getByRole('button', { name: 'Move to denominator' }))
+	expect(shift.getAttribute('aria-pressed')).toBe('true')
+	fireEvent.click(screen.getByRole('button', { name: 'A' }))
+
+	expect(editor.textContent).toContain('A')
+	expect(shift.getAttribute('aria-pressed')).toBe('false')
+	expect(screen.getByRole('button', { name: 'a' })).toBeTruthy()
+})
+
+it('enters powers and unit symbols from the Letters keyboard', () => {
+	renderForm()
+	const editor = getUnitEditor()
+	act(() => editor.focus())
+	fireEvent.click(screen.getByRole('button', { name: 'Letters' }))
+	const press = (name: string) => fireEvent.click(screen.getByRole('button', { name }))
+
+	press('°')
+	expect(editor.textContent).toBe('°')
+	press('Backspace')
+	press('%')
+	expect(editor.textContent).toBe('%')
+	press('Backspace')
+	press('s')
+	press('2')
+	expect(screen.getByText('toString() = s^2')).toBeTruthy()
+	press('Toggle minus sign')
+	expect(screen.getByText('toString() = 1 / s^2')).toBeTruthy()
+})
+
+it('places the caret inside the superscript when starting or revisiting an exponent', () => {
+	renderForm()
+	const editor = getUnitEditor()
+	act(() => editor.focus())
+	const key = (key: string) => fireEvent.keyDown(editor, { key })
+	const powerText = () => editor.querySelector('sup span')?.firstChild
+	const selection = document.getSelection()!
+	key('m')
+	key('^')
+	expect(powerText()).toBeDefined()
+	expect(selection.focusNode).toBe(powerText())
+	expect(selection.focusOffset).toBe(1)
+
+	key('2')
+	key('ArrowLeft')
+	expect(powerText()?.textContent).toBe('\u200b2')
+	expect(selection.focusNode).toBe(powerText())
+	expect(selection.focusOffset).toBe(1)
+})
+
+it('copies and restores an exponent with a missing unit symbol', () => {
+	renderForm()
+	const editor = enterUnit('m * g^2')
+	act(() => editor.focus())
+	const key = (key: string) => fireEvent.keyDown(editor, { key })
+	const missingBase = () => editor.querySelector('[data-unit-missing-base]')
+	key('End')
+	key('ArrowLeft')
+	key('ArrowLeft')
+	key('Backspace')
+	expect(getComputedStyle(missingBase()!).opacity).toBe('0')
+
+	key('End')
+	expect(missingBase()?.getAttribute('aria-hidden')).toBe('true')
+	expect(getComputedStyle(missingBase()!).opacity).toBe('0.35')
+	expect(missingBase()?.textContent).toBe('')
+	fireEvent.keyDown(editor, { key: 'a', ctrlKey: true })
+	const setData = vi.fn<(type: string, text: string) => void>()
+	fireEvent.copy(editor, { clipboardData: { setData } })
+	expect(setData).toHaveBeenCalledExactlyOnceWith('text/plain', 'm * ^2')
+
+	key('Backspace')
+	fireEvent.paste(editor, { clipboardData: { getData: () => setData.mock.lastCall?.[1] ?? '' } })
+	expect(missingBase()).toBeTruthy()
+	expect(editor.querySelector('sup span')?.textContent).toBe('\u200b2')
+})
+
+it('keeps empty factors visible between repeated multiplication keys', () => {
+	renderForm()
+	const editor = enterUnit('m')
+	act(() => editor.focus())
+	const key = (key: string) => fireEvent.keyDown(editor, { key })
+	key('End')
+	key('*')
+	key('*')
+	key('*')
+	const markers = [...editor.querySelectorAll('[data-unit-missing-base]')]
+	const opacities = () => markers.map(marker => getComputedStyle(marker).opacity)
+	expect(opacities()).toEqual(['0.35', '0.35', '0'])
+	key('ArrowLeft')
+	expect(opacities()).toEqual(['0.35', '0', '0.35'])
+})
+
+it('accepts the power and digit keys in an empty unit factor', () => {
+	window.localStorage.setItem('keyboardStatus', 'true')
+	renderForm()
+	const editor = enterUnit('m')
+	act(() => editor.focus())
+	fireEvent.keyDown(editor, { key: 'End' })
+	const press = (name: string) => fireEvent.click(screen.getByRole('button', { name }))
+	const power = () => editor.querySelector('sup span')?.firstChild
+
+	press('Multiply units')
+	press('Unit exponent')
+	expect(power()).toBeDefined()
+	expect(document.getSelection()?.focusNode).toBe(power())
+	press('2')
+	expect(power()?.textContent).toBe('\u200b2')
+	press('Move caret left')
+	press('Move caret left')
+	press('1')
+	expect(power()?.textContent).toBe('\u200b12')
+})
+
+it('skips removed and abandoned exponents when navigating through an empty unit factor', () => {
+	renderForm()
+	const editor = enterUnit('m ** s')
+	act(() => editor.focus())
+	const key = (key: string) => fireEvent.keyDown(editor, { key })
+	key('End')
+	key('ArrowLeft')
+	key('ArrowLeft')
+	key('2')
+	key('Backspace')
+	expect(editor.querySelector('sup')).toBeNull()
+
+	key('^')
+	expect(editor.querySelector('sup')).toBeTruthy()
+	key('ArrowLeft')
+	key('ArrowRight')
+	expect(editor.querySelector('sup')).toBeNull()
+	expect(document.getSelection()?.focusNode?.textContent).toBe('s')
+	expect(document.getSelection()?.focusOffset).toBe(0)
+})
+
+it('can remove a power and merge the factors with Backspace', () => {
+	renderForm()
+	const editor = enterUnit('m^2 * s')
+	act(() => editor.focus())
+	const key = (key: string) => fireEvent.keyDown(editor, { key })
+	key('End')
+	key('ArrowLeft')
+	key('Backspace')
+	expect(screen.getByText('toString() = m^2 * s')).toBeTruthy()
+
+	key('Backspace')
+	expect(editor.querySelector('sup')).toBeNull()
+	key('ArrowRight')
+	expect(editor.querySelector('sup')).toBeNull()
+	key('Backspace')
+	expect(screen.getByText('toString() = ms')).toBeTruthy()
+})
+
+it('can split a product into a fraction and join it again by deleting the bar', () => {
+	renderForm()
+	const editor = enterUnit('kg * m * s')
+	act(() => editor.focus())
+	const key = (key: string, shiftKey = false) => fireEvent.keyDown(editor, { key, shiftKey })
+	key('Home')
+	key('ArrowRight')
+	key('ArrowRight')
+	key('/')
+	expect(screen.getByText('toString() = kg / m * s')).toBeTruthy()
+
+	key('Backspace')
+	expect(screen.getByText('toString() = kg * m * s')).toBeTruthy()
+	key('/')
+	key('ArrowLeft', true)
+	key('Delete')
+	expect(screen.getByText('toString() = kg * m * s')).toBeTruthy()
+})
+
 it('loads the dock, shared keys, and field tab labels from the package catalogs', async () => {
 	renderForm('nl')
-	act(() => screen.getByRole('textbox', { name: 'Unit' }).focus())
+	act(() => getUnitEditor().focus())
 
 	const toggle = await screen.findByRole('button', { name: 'Toetsenbord' })
 	if (toggle.getAttribute('aria-expanded') === 'false') fireEvent.click(toggle)
@@ -71,7 +266,7 @@ it('loads the dock, shared keys, and field tab labels from the package catalogs'
 it('shows a unit validation message on submission for an unrecognized symbol', async () => {
 	renderForm()
 	enterPrecision('2.0')
-	const editor = screen.getByRole('textbox', { name: 'Unit' })
+	const editor = getUnitEditor()
 	fireEvent.keyDown(editor, { key: 'q' })
 	expect(feedbackText(editor)).toBeUndefined()
 	fireEvent.click(screen.getByRole('button', { name: 'Check answers' }))

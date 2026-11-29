@@ -15,8 +15,8 @@ const metadata = {
 
 export function generateParameters() {
 	const Qo = getRandomQuantity({ min: 2, max: 10, significantDigits: 2, unit: 'kJ' })
-	const Two = getRandomQuantity({ min: 500, max: 1000, decimals: -2, unit: 'dC' }).setDecimals(0)
-	const Tco = getRandomQuantity({ min: 5, max: 30, decimals: 0, unit: 'dC' })
+	const Two = getRandomQuantity({ min: 500, max: 1000, decimals: -2, unit: 'degC' }).setDecimals(0)
+	const Tco = getRandomQuantity({ min: 5, max: 30, decimals: 0, unit: 'degC' })
 	return { Qo, Two, Tco }
 }
 

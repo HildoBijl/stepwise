@@ -1,5 +1,5 @@
 import { Keyboard } from '@mui/icons-material'
-import { type Theme, Container, SvgIcon } from '@mui/material'
+import { type Theme, Box, Container, SvgIcon } from '@mui/material'
 
 import { useTextTranslation } from '@step-wise/i18n'
 
@@ -20,15 +20,16 @@ type VirtualKeyboardTabBarProps = {
 // The tab bar for the in-app keyboard.
 export function VirtualKeyboardTabBar({ keypadId, expanded, tabs, activeTabId, onSelectTab, onToggle }: VirtualKeyboardTabBarProps) {
 	const label = useTextTranslation({ ...keyboardMessages, id: 'toggle', source: 'Keyboard' })
+	const layoutTabs = tabs && tabs.length > 1 ? tabs : []
 
 	return <Container maxWidth="lg" sx={{ display: 'flex', justifyContent: 'flex-end', position: 'relative', zIndex: 1, mb: '-1px' }}>
 		{/* Individual icons per keyboard type. */}
-		{tabs && tabs.length > 1 && tabs.map(tab => <VirtualKeyboardTab key={tab.id} label={tab.label} controls={keypadId} active={expanded && tab.id === activeTabId} onClick={() => onSelectTab(tab.id)}>
-			{tab.icon}
+		{layoutTabs.map(tab => <VirtualKeyboardTab key={tab.id} label={tab.label} controls={keypadId} active={expanded && tab.id === activeTabId} onClick={() => onSelectTab(tab.id)}>
+			<Box component="span" sx={{ fontSize: '1.25em', lineHeight: 1, px: '0.375rem', transform: 'translateY(1px)' }}>{tab.icon}</Box>
 		</VirtualKeyboardTab>)}
 
 		{/* Final open/close tab. */}
-		<VirtualKeyboardTab label={label} controls={keypadId} active={expanded} onClick={onToggle}>
+		<VirtualKeyboardTab label={label} controls={keypadId} active={expanded} highlighted={expanded && layoutTabs.length === 0} onClick={onToggle}>
 			<Keyboard />
 			<SvgIcon sx={(theme: Theme) => ({
 				transform: `translateX(2px) rotate(${expanded ? 90 : -90}deg)`,

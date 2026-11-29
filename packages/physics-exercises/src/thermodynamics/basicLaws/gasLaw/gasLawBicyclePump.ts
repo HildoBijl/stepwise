@@ -17,7 +17,7 @@ export default buildStepExercise({
 	generateParameters() {
 		const p1 = new Quantity('1.0 bar')
 		const V1 = getRandomQuantity({ min: 0.2, max: 1.2, significantDigits: 2, unit: 'l' })
-		const T1 = getRandomQuantity({ min: 3, max: 18, significantDigits: 2, unit: 'dC' })
+		const T1 = getRandomQuantity({ min: 3, max: 18, significantDigits: 2, unit: 'degC' })
 		const n = getRandomPrecisionNumber({ min: 1.1, max: 1.4 }).number
 		const p2 = getRandomQuantity({ min: 2, max: 5, significantDigits: 2, unit: 'bar' })
 		const V2 = V1.multiply(Math.pow(p2.number / p1.number, -1 / n)).roundToPrecision()

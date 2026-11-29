@@ -16,7 +16,7 @@ export default buildStepExercise({
 	getSolution({ parameters: { Q, m } }) {
 		const Qs = Q.simplify()
 		const q = Qs.divide(m).setUnit('kJ/kg')
-		const c = new Quantity('4186 J/kg * dC')
+		const c = new Quantity('4186 J/kg * degC')
 		const dT = q.divide(c).simplify()
 		const wt = new Quantity('0 kJ/kg')
 		const dh = q.subtract(wt)

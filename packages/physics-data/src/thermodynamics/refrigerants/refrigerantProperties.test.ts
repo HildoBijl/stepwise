@@ -9,13 +9,13 @@ const data = refrigerantDatasets.R134A
 
 describe('R134A saturation properties', () => {
 	it('converts between saturation temperature and pressure', () => {
-		const pressure = getSaturationPressure(data, new Quantity('0 dC'))
+		const pressure = getSaturationPressure(data, new Quantity('0 degC'))
 		expect(pressure?.setUnit('bar').number).toBeCloseTo(2.928)
-		expect(getSaturationTemperature(data, pressure!)?.setUnit('dC').number).toBeCloseTo(0)
+		expect(getSaturationTemperature(data, pressure!)?.setUnit('degC').number).toBeCloseTo(0)
 	})
 
 	it('returns the liquid and vapor saturation lines', () => {
-		const liquid = getSaturatedLiquidPropertiesFromTemperature(data, new Quantity('0 dC'))
+		const liquid = getSaturatedLiquidPropertiesFromTemperature(data, new Quantity('0 degC'))
 		const vapor = getSaturatedVaporPropertiesFromPressure(data, new Quantity('2.928 bar'))
 		expect(liquid?.phase).toBe('liquid')
 		expect(liquid?.enthalpy.setUnit('kJ/kg').number).toBeCloseTo(200)
@@ -36,8 +36,8 @@ describe('R134A saturation properties', () => {
 
 describe('R134A single-phase properties', () => {
 	it('looks up liquid and vapor states and leaves the saturation discontinuity undefined', () => {
-		const liquid = getRefrigerantPropertiesFromPressureAndTemperature(data, new Quantity('0.6 bar'), new Quantity('-38 dC'))
-		const vapor = getRefrigerantPropertiesFromPressureAndTemperature(data, new Quantity('0.5 bar'), new Quantity('160 dC'))
+		const liquid = getRefrigerantPropertiesFromPressureAndTemperature(data, new Quantity('0.6 bar'), new Quantity('-38 degC'))
+		const vapor = getRefrigerantPropertiesFromPressureAndTemperature(data, new Quantity('0.5 bar'), new Quantity('160 degC'))
 		expect(liquid?.phase).toBe('liquid')
 		expect(liquid?.enthalpy.setUnit('kJ/kg').number).toBeCloseTo(150.5773, 3)
 		expect(vapor?.phase).toBe('vapor')
@@ -47,15 +47,15 @@ describe('R134A single-phase properties', () => {
 	})
 
 	it('inverts enthalpy and entropy back to temperature', () => {
-		const original = getRefrigerantPropertiesFromPressureAndTemperature(data, new Quantity('4 bar'), new Quantity('80 dC'))!
+		const original = getRefrigerantPropertiesFromPressureAndTemperature(data, new Quantity('4 bar'), new Quantity('80 degC'))!
 		const fromEnthalpy = getRefrigerantPropertiesFromPressureAndEnthalpy(data, original.pressure, original.enthalpy)
 		const fromEntropy = getRefrigerantPropertiesFromPressureAndEntropy(data, original.pressure, original.entropy)
-		expect(fromEnthalpy?.temperature.setUnit('dC').number).toBeCloseTo(80, 4)
-		expect(fromEntropy?.temperature.setUnit('dC').number).toBeCloseTo(80, 4)
+		expect(fromEnthalpy?.temperature.setUnit('degC').number).toBeCloseTo(80, 4)
+		expect(fromEntropy?.temperature.setUnit('degC').number).toBeCloseTo(80, 4)
 	})
 
 	it('returns undefined outside the supported pressure and temperature region', () => {
-		expect(getRefrigerantPropertiesFromPressureAndTemperature(data, new Quantity('0.4 bar'), new Quantity('0 dC'))).toBeUndefined()
-		expect(getRefrigerantPropertiesFromPressureAndTemperature(data, new Quantity('1 bar'), new Quantity('170 dC'))).toBeUndefined()
+		expect(getRefrigerantPropertiesFromPressureAndTemperature(data, new Quantity('0.4 bar'), new Quantity('0 degC'))).toBeUndefined()
+		expect(getRefrigerantPropertiesFromPressureAndTemperature(data, new Quantity('1 bar'), new Quantity('170 degC'))).toBeUndefined()
 	})
 })

@@ -23,8 +23,8 @@ export default buildStepExercise({
 	generateParameters() {
 		const type = randomInteger(0, 2)
 		const medium = sample(gases)
-		const T1o = getRandomQuantity({ min: 200, max: 400, decimals: -1, unit: 'dC' }).setDecimals(0)
-		const T2o = getRandomQuantity({ min: 5, max: 30, decimals: 0, unit: 'dC' })
+		const T1o = getRandomQuantity({ min: 200, max: 400, decimals: -1, unit: 'degC' }).setDecimals(0)
+		const T2o = getRandomQuantity({ min: 5, max: 30, decimals: 0, unit: 'degC' })
 		const mo = getRandomQuantity({ min: 100, max: 800, decimals: -1, unit: 'g' }).setDecimals(0)
 		return { type, medium, T1o, T2o, mo }
 	},

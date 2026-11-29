@@ -49,7 +49,7 @@ function getFeedback(exerciseData) {
 
 function getUnitMessage(type) {
 	if (type === 0)
-		return 'Je hebt niet graden Celsius als eenheid gebruikt. (Tip: typ "gC" voor graden Celsius.)'
+		return 'Je hebt niet graden Celsius als eenheid gebruikt. (Tip: typ "degC" voor graden Celsius.)'
 	if (type === 1 || type === 3)
 		return 'Je hebt niet de standaard eenheid van temperatuur gebruikt.'
 	if (type === 2)

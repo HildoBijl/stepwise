@@ -107,6 +107,8 @@ const volume = new Unit({ numerator: [{ unit: 'm', power: 3 }] })
 
 Factors are separated with `*`, and a unit may contain one `/`. Parentheses are neither required nor accepted. An empty string or empty object represents a dimensionless unit. `asUnit(input)` preserves existing instances.
 
+Unit and prefix symbols are case-sensitive, so `mA` and `MA` represent different units. Declared aliases are also accepted in other capitalizations when the factor has no exact match. For example, `OHM` is `Ω` and `DEGC` is `°C`.
+
 ### Display and arithmetic
 
 Use `str` or `toString()` for plain text, `tex` or `toTex()` for TeX, and `texWithBrackets` or `toTexWithBrackets()` for a TeX unit in square brackets. `invert`, `multiply`, `divide` and `toPower` perform unit arithmetic. `combineLikeFactors` merges identical factors across numerator and denominator, `sortFactors` applies the package's stable physical-unit order, and `normalizePrefixes` converts prefixes to their standard form.

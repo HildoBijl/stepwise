@@ -18,7 +18,7 @@ export default buildStepExercise({
 
 	generateParameters() {
 		const n = getRandomPrecisionNumber({ min: 1.1, max: 1.3, decimals: 1 })
-		const T1 = getRandomQuantity({ min: 5, max: 30, significantDigits: 2, unit: 'dC' })
+		const T1 = getRandomQuantity({ min: 5, max: 30, significantDigits: 2, unit: 'degC' })
 		const V1 = getRandomQuantity({ min: 0.2, max: 1.2, significantDigits: 2, unit: 'l' })
 		const pressureRatio = randomNumber(2, 5)
 		const V2 = V1.multiply(Math.pow(pressureRatio, -1 / n.number)).roundToPrecision()

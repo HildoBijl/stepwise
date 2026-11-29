@@ -22,8 +22,8 @@ export default buildStepExercise({
 	generateParameters() {
 		const p1 = getRandomQuantity({ min: 180, max: 300, significantDigits: 2, unit: 'bar' })
 		const V1 = getRandomQuantity({ min: 3, max: 18, significantDigits: randomInteger(2, 3), unit: 'l' })
-		const T1 = getRandomQuantity({ min: 20, max: 35, significantDigits: 2, unit: 'dC' })
-		const T2 = getRandomQuantity({ min: 5, max: 15, significantDigits: 2, unit: 'dC' })
+		const T1 = getRandomQuantity({ min: 20, max: 35, significantDigits: 2, unit: 'degC' })
+		const T2 = getRandomQuantity({ min: 5, max: 15, significantDigits: 2, unit: 'degC' })
 		const m = p1.multiply(V1).divide(Rs.multiply(T1.setUnit('K'))).setUnit('kg').roundToPrecision()
 		return { m, p1, T1, T2 }
 	},

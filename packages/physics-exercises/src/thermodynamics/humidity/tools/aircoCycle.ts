@@ -3,8 +3,8 @@ import { getRandomQuantity } from '@step-wise/physics-core'
 import { maximumHumidityByTemperature } from '@step-wise/physics-data'
 
 export function getCycle() {
-	const T1 = getRandomQuantity({ min: 22, max: 35, unit: 'dC', decimals: 0 })
-	const T4 = getRandomQuantity({ min: 14, max: 20, unit: 'dC', decimals: 0 })
+	const T1 = getRandomQuantity({ min: 22, max: 35, unit: 'degC', decimals: 0 })
+	const T4 = getRandomQuantity({ min: 14, max: 20, unit: 'degC', decimals: 0 })
 	const startAHmax = interpolateTable(T1, maximumHumidityByTemperature)!
 	const endAHmax = interpolateTable(T4, maximumHumidityByTemperature)!
 	const endRH = getRandomQuantity({ min: 0.45, max: 0.6, unit: '' })

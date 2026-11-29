@@ -19,7 +19,7 @@ import { c, gasProperties, getSaturationPressure, refrigerantDatasets } from '@s
 c.setUnit('km / s').number // 299792.458
 gasProperties.air.cp.toString() // specific heat capacity of air
 
-const saturationPressure = getSaturationPressure(refrigerantDatasets.R134A, new Quantity('20 dC'))
+const saturationPressure = getSaturationPressure(refrigerantDatasets.R134A, new Quantity('20 degC'))
 saturationPressure?.setUnit('bar').number // 5.7171
 ```
 
@@ -80,7 +80,7 @@ import { interpolateTable } from '@step-wise/interpolation'
 import { Quantity } from '@step-wise/physics-core'
 import { maximumHumidityByTemperature } from '@step-wise/physics-data'
 
-const humidity = interpolateTable(new Quantity('20 dC'), maximumHumidityByTemperature)
+const humidity = interpolateTable(new Quantity('20 degC'), maximumHumidityByTemperature)
 humidity?.setUnit('g / kg').number // 14.68912
 ```
 
@@ -96,8 +96,8 @@ import { interpolateTable, interpolateTableOutputs } from '@step-wise/interpolat
 import { Quantity } from '@step-wise/physics-core'
 import { saturatedSteamPropertiesByTemperature, superheatedSteamProperties } from '@step-wise/physics-data'
 
-const boilingPressure = interpolateTable(new Quantity('100 dC'), saturatedSteamPropertiesByTemperature, 'boilingPressure')
-const { enthalpy, entropy } = interpolateTableOutputs({ pressure: new Quantity('14 bar'), temperature: new Quantity('220 dC') }, superheatedSteamProperties)
+const boilingPressure = interpolateTable(new Quantity('100 degC'), saturatedSteamPropertiesByTemperature, 'boilingPressure')
+const { enthalpy, entropy } = interpolateTableOutputs({ pressure: new Quantity('14 bar'), temperature: new Quantity('220 degC') }, superheatedSteamProperties)
 ```
 
 The superheated table deliberately contains `undefined` regions where no source value is available. Interpolation outside a table or across an unavailable cell returns `undefined`.
@@ -116,7 +116,7 @@ import { Quantity } from '@step-wise/physics-core'
 import { getSaturatedLiquidPropertiesFromTemperature, getSaturatedVaporPropertiesFromPressure, refrigerantDatasets } from '@step-wise/physics-data'
 
 const data = refrigerantDatasets.R134A
-const liquid = getSaturatedLiquidPropertiesFromTemperature(data, new Quantity('0 dC'))
+const liquid = getSaturatedLiquidPropertiesFromTemperature(data, new Quantity('0 degC'))
 const vapor = getSaturatedVaporPropertiesFromPressure(data, new Quantity('2.928 bar'))
 ```
 
@@ -148,7 +148,7 @@ import { Quantity } from '@step-wise/physics-core'
 import { getRefrigerantPropertiesFromPressureAndEnthalpy, getRefrigerantPropertiesFromPressureAndTemperature, refrigerantDatasets } from '@step-wise/physics-data'
 
 const data = refrigerantDatasets.R134A
-const state = getRefrigerantPropertiesFromPressureAndTemperature(data, new Quantity('4 bar'), new Quantity('80 dC'))
+const state = getRefrigerantPropertiesFromPressureAndTemperature(data, new Quantity('4 bar'), new Quantity('80 degC'))
 const reconstructed = state && getRefrigerantPropertiesFromPressureAndEnthalpy(data, state.pressure, state.enthalpy)
 ```
 

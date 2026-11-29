@@ -1,19 +1,22 @@
 import type { Selection } from './editing.ts'
 
-type Segment = { element: HTMLElement, node: ChildNode, start: number, length: number }
+type Segment = { element: HTMLElement, node: ChildNode, start: number, length: number, leadingOffset: number }
 
 function getSegments(editor: HTMLElement): Segment[] {
 	return Array.from(editor.querySelectorAll<HTMLElement>('[data-unit-offset]')).flatMap(element => {
 		const node = element.firstChild
 		if (!node) return []
-		return [{ element, node, start: Number(element.dataset.unitOffset), length: Number(element.dataset.unitLength) }]
+		return [{
+			element, node, start: Number(element.dataset.unitOffset), length: Number(element.dataset.unitLength),
+			leadingOffset: Number(element.hasAttribute('data-unit-exponent')),
+		}]
 	})
 }
 
 function getPoint(segments: Segment[], offset: number): { node: Node, offset: number } | undefined {
 	const segment = segments.find(({ start, length }) => offset >= start && offset <= start + length)
 	if (!segment) return undefined
-	return { node: segment.node, offset: offset - segment.start }
+	return { node: segment.node, offset: offset - segment.start + segment.leadingOffset }
 }
 
 export function readUnitSelection(editor: HTMLElement): Selection | undefined {
@@ -23,8 +26,8 @@ export function readUnitSelection(editor: HTMLElement): Selection | undefined {
 	const getOffset = (node: Node, offset: number): number => {
 		const segment = segments.find(({ element }) => element.contains(node))
 		if (segment) {
-			const partOffset = node === segment.element && offset > 0 ? segment.length : offset
-			return segment.start + Math.min(partOffset, segment.length)
+			const partOffset = node === segment.element ? (offset > 0 ? segment.length : 0) : offset - segment.leadingOffset
+			return segment.start + Math.max(0, Math.min(partOffset, segment.length))
 		}
 		const point = editor.ownerDocument.createRange()
 		point.setStart(node, offset)
@@ -60,10 +63,10 @@ export function getVerticalOffset(editor: HTMLElement, focus: number, slash: num
 	const x = getX(point.node, point.offset)
 	let nearest: number | undefined
 	let distance = Infinity
-	for (const { node, start, length } of segments) {
+	for (const { node, start, length, leadingOffset } of segments) {
 		if ((start > slash) === (focus > slash)) continue
 		for (let offset = 0; offset <= length; offset++) {
-			const delta = Math.abs(getX(node, offset) - x)
+			const delta = Math.abs(getX(node, offset + leadingOffset) - x)
 			if (delta >= distance) continue
 			nearest = start + offset
 			distance = delta

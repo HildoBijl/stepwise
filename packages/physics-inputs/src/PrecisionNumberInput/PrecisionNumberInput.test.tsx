@@ -102,6 +102,20 @@ it('places the caret in editable text on either side of the separator and preser
 	expect(selection.focusOffset).toBe(2)
 })
 
+it('copies scientific notation with an asterisk and pastes it back', () => {
+	const { editor } = renderEditor({}, { number: '2.0', power: '3' })
+	select(part(editor, 'number')!, 0, part(editor, 'power')!, 1)
+
+	const setData = vi.fn()
+	fireEvent.copy(editor, { clipboardData: { setData } })
+	expect(setData).toHaveBeenCalledExactlyOnceWith('text/plain', '2.0 * 10^3')
+
+	key(editor, 'Backspace')
+	fireEvent.paste(editor, { clipboardData: { getData: () => setData.mock.calls[0][1] } })
+	expect(part(editor, 'number')?.textContent).toBe('2,0')
+	expect(part(editor, 'power')?.textContent).toBe('3')
+})
+
 it('restarts the warning flash on each rejected paste without changing the selection or validation', () => {
 	const { editor } = renderEditor({}, { number: '789' })
 	const editorFrame = editor.closest('.InputFrame-editor')!

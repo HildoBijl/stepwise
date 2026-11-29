@@ -15,9 +15,9 @@ import { MollierDiagram } from 'ui/eduContent/physics/thermodynamics/humidity'
 const p45 = new Quantity('45%')
 const p60 = new Quantity('60%')
 
-const T1 = new Quantity('30 dC')
-const T3 = new Quantity('8 dC').setDecimals(0)
-const T4 = new Quantity('20 dC')
+const T1 = new Quantity('30 degC')
+const T3 = new Quantity('8 degC').setDecimals(0)
+const T4 = new Quantity('20 degC')
 const startRH = new Quantity('80%')
 
 const startAHmax = interpolateTable(T1, maximumHumidityByTemperature).setSignificantDigits(2)

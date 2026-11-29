@@ -33,13 +33,13 @@ export default buildMonoExercise({
 			decimals: randomInteger(0, 1),
 			unit: 'K',
 		})
-		if (type >= 2) T = T.setUnit('dC').roundToPrecision()
+		if (type >= 2) T = T.setUnit('degC').roundToPrecision()
 		return { T, type }
 	},
 
 	getSolution({ parameters }) {
 		const T = parameters.T.simplify()
-		return { ...parameters, ans: parameters.type === 0 ? T.setUnit('dC') : T }
+		return { ...parameters, ans: parameters.type === 0 ? T.setUnit('degC') : T }
 	},
 
 	checkInput(data) {

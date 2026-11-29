@@ -143,7 +143,7 @@ describe('Quantity', () => {
 			expect(new Quantity('2 m').compare('150 cm')).toBe(1)
 			expect(new Quantity('2 m').compare('250 cm')).toBe(-1)
 			expect(new Quantity('2 m').compare('200 cm')).toBe(0)
-			expect(new Quantity('20 dC').compare('20 dC')).toBe(0)
+			expect(new Quantity('20 degC').compare('20 degC')).toBe(0)
 		})
 		test('checks equality with converted units', () => {
 			expect(new Quantity('2.00 m').equals('200 cm')).toBe(true)

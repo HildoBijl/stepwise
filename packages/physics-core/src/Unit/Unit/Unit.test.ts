@@ -20,6 +20,24 @@ describe('Unit', () => {
 			const unit = new Unit({ numerator: [{ prefix: 'k', unit: 'g' }, { unit: 'm' }], denominator: [{ unit: 's', power: 2 }] })
 			expect(unit.toString()).toBe('kg * m / s^2')
 		})
+		test.each([
+			['DEGC', '°C'],
+			['degc', '°C'],
+			['OHM', 'Ω'],
+			['kOhM', 'kΩ'],
+			['MUm', 'μm'],
+			['mA', 'mA'],
+			['MA', 'MA'],
+			['GC', 'GC'],
+		])('interprets %s as %s', (text, expected) => {
+			expect(new Unit(text).toString()).toBe(expected)
+			expect(interpretUnitInputValue({ numerator: [{ text }] }).toString()).toBe(expected)
+		})
+		test('interprets dC as decicoulombs and requires the case of ordinary symbols', () => {
+			expect(new Unit('dC').toStorageValue()).toEqual({ numerator: [{ prefix: 'd', unit: 'C' }] })
+			expect(() => new Unit('gC')).toThrow()
+			expect(() => new Unit('pa')).toThrow()
+		})
 		test('asUnit keeps existing Unit instances', () => {
 			const unit = new Unit('kg * m / s^2')
 			expect(asUnit(unit)).toBe(unit)

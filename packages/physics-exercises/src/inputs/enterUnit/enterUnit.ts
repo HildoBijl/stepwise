@@ -15,7 +15,7 @@ export default buildMonoExercise({
 	generateParameters() {
 		return {
 			unit: sample([
-				new Unit('dC'),
+				new Unit('degC'),
 				new Unit('mum'),
 				new Unit('Ohm'),
 				new Unit('kg * m / s^2'),

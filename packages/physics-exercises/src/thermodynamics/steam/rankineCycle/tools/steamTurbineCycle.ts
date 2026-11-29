@@ -7,8 +7,8 @@ const minimumCondenserPressure = new Quantity('0.1 bar')
 const maximumCondenserPressure = new Quantity('1 bar')
 const minimumEvaporatorPressure = new Quantity('50 bar')
 const maximumEvaporatorPressure = new Quantity('120 bar')
-const minimumTurbineInletTemperature = new Quantity('280 dC')
-const maximumTurbineInletTemperature = new Quantity('720 dC')
+const minimumTurbineInletTemperature = new Quantity('280 degC')
+const maximumTurbineInletTemperature = new Quantity('720 degC')
 
 export function getCycle() {
 	const saturatedPressureRange = saturatedSteamPropertiesByPressure.inputAxes[0]

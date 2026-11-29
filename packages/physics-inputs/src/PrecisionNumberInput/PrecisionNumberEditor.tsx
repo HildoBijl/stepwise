@@ -165,7 +165,7 @@ export function PrecisionNumberEditor({ draft, setDraft, positive, allowPower, p
 		event.preventDefault()
 		const number = draft.number.slice(start.offset)
 		const power = draft.power.slice(0, end.offset)
-		const text = start.part === end.part ? draft[start.part].slice(start.offset, end.offset) : power ? `${number} · 10^${power}` : number
+		const text = start.part === end.part ? draft[start.part].slice(start.offset, end.offset) : power ? `${number} * 10^${power}` : number
 		event.clipboardData.setData('text/plain', text)
 		return state
 	}

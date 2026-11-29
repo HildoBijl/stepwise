@@ -1,5 +1,6 @@
 import { type Prefix, prefixes } from '../Prefix/index.ts'
 import { type UnitDefinition, findUnitDefinition, specialUnitSymbols } from '../UnitDefinition/index.ts'
+import { findExactUnitDefinition } from '../UnitDefinition/utils.ts'
 
 import type { UnitFactorStorageValue } from './serialization.ts'
 
@@ -52,52 +53,49 @@ export type InterpretedPrefixAndUnitDefinitionString = {
 
 // Turn a string like 'muPa' into an object with info on the recognized prefix, the recognized unit, and whether the combination is valid. On invalid units, the "valid" flag is false.
 export function interpretPrefixAndUnitDefinitionString(text: string): InterpretedPrefixAndUnitDefinitionString {
-	// If the string matches a full unit, give this unit.
-	const directUnit = findUnitDefinition(text)
-	if (directUnit) {
-		return {
-			prefix: { obj: undefined, str: '', original: '' },
-			unit: { obj: directUnit, str: directUnit.symbol, original: text },
-			valid: true,
-		}
+	// First try exact matches of a unit.
+	const noPrefix = { str: '', original: '' }
+	const exactUnit = matchUnit(text, noPrefix, findExactUnitDefinition)
+	if (exactUnit) return exactUnit
+
+	// Then try exact matches of a prefix+unit combination.
+	const exactPrefixes = findMatchingPrefixes(text, false)
+	for (const prefix of exactPrefixes) {
+		const exact = matchUnit(text, prefix, findExactUnitDefinition)
+		if (exact) return exact
 	}
 
-	// There must be a prefix. If there is no matching prefix, note that there is no match.
-	const matchingPrefixes = Object.values(prefixes).filter(prefix => !!prefix.findMatchingSymbol(text))
-	if (matchingPrefixes.length === 0) {
-		return {
-			prefix: { obj: undefined, str: '', original: '' },
-			unit: { obj: undefined, str: text, original: text },
-			valid: false,
-		}
-	}
+	// Then try a case-insensitive match.
+	const matchingPrefixes = findMatchingPrefixes(text, true)
+	const matches = [noPrefix, ...matchingPrefixes]
+		.map(prefix => matchUnit(text, prefix, findUnitDefinition))
+		.filter(match => match !== undefined)
+	if (matches.length === 1) return matches[0]
 
-	// Find the prefixes for which the remainder is recognized as a unit.
-	const prefixesWithUnits = matchingPrefixes.filter(prefix => {
-		const unitStr = prefix.stripPrefix(text)
-		return !!unitStr && !!findUnitDefinition(unitStr)
-	})
-
-	// On no valid unit, return the resulting prefix and faulty unit.
-	if (prefixesWithUnits.length === 0) {
-		const prefix = matchingPrefixes[0]
-		const prefixStr = prefix.findMatchingSymbol(text) as string
-		const unitStr = text.slice(prefixStr.length)
-		return {
-			prefix: { obj: prefix, str: prefix.symbol, original: prefixStr },
-			unit: { obj: undefined, str: unitStr, original: unitStr },
-			valid: false,
-		}
-	}
-
-	// Remove the prefix from the string. Find the remaining unit.
-	const prefix = prefixesWithUnits[0]
-	const prefixStr = prefix.findMatchingSymbol(text) as string
-	const unitStr = text.slice(prefixStr.length)
-	const unit = findUnitDefinition(unitStr) as UnitDefinition
+	// Nothing found. Try to match the prefix at least.
+	const prefix = matches.length === 0 ? matchingPrefixes[0] ?? noPrefix : noPrefix
+	const remainder = text.slice(prefix.original.length)
 	return {
-		prefix: { obj: prefix, str: prefix.symbol, original: prefixStr },
-		unit: { obj: unit, str: unit ? unit.symbol : unitStr, original: unitStr },
-		valid: true,
+		prefix,
+		unit: { str: remainder, original: remainder },
+		valid: false,
 	}
+}
+
+// Find the prefixes that can be matched to the given string.
+function findMatchingPrefixes(text: string, ignoreAliasCase: boolean): InterpretedUnitTextPart<Prefix>[] {
+	const folded = text.toLowerCase()
+	return Object.values(prefixes).flatMap(prefix => {
+		const exact = prefix.findMatchingSymbol(text)
+		const alias = ignoreAliasCase ? prefix.aliases.find(alias => folded.startsWith(alias.toLowerCase())) : undefined
+		const length = exact?.length ?? alias?.length
+		return length ? [{ obj: prefix, str: prefix.symbol, original: text.slice(0, length) }] : []
+	})
+}
+
+// For a text and a given prefix that's at the start of the text, lookup the corresponding unit object of the unit, with the given lookup function.
+function matchUnit(text: string, prefix: InterpretedUnitTextPart<Prefix>, lookup: typeof findUnitDefinition): InterpretedPrefixAndUnitDefinitionString | undefined {
+	const original = text.slice(prefix.original.length)
+	const unit = lookup(original)
+	if (unit) return { prefix, unit: { obj: unit, str: unit.symbol, original }, valid: true }
 }

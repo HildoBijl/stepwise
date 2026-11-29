@@ -113,7 +113,7 @@ function FormTestFields() {
 		<OperationResult /> */}
 		<PrecisionNumberInput fieldId="precision" label="Precision number" readOnly={isSubmitting} validateDomainValue={validatePrecision} positive />
 		<PrecisionNumberResult />
-		<UnitInput fieldId="unit" label="Unit" readOnly={isSubmitting} />
+		<UnitInput fieldId="unit" label="Fill in a unit here" readOnly={isSubmitting} />
 		<UnitResult />
 		<Button type="submit" variant="contained" disabled={isSubmitting}>{isSubmitting ? 'Submitting…' : 'Check answers'}</Button>
 	</Stack>

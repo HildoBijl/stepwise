@@ -22,8 +22,8 @@ export default buildStepExercise({
 	generateParameters() {
 		const gas = sample(gases)
 		const m = getRandomQuantity({ min: 20, max: 200, significantDigits: 2, unit: 'g' })
-		const T1 = getRandomQuantity({ min: 1, max: 10, decimals: 0, unit: 'dC' })
-		const T2 = getRandomQuantity({ min: 30, max: 60, decimals: 0, unit: 'dC' })
+		const T1 = getRandomQuantity({ min: 1, max: 10, decimals: 0, unit: 'degC' })
+		const T2 = getRandomQuantity({ min: 30, max: 60, decimals: 0, unit: 'degC' })
 		return { gas, m, T1, T2 }
 	},
 
