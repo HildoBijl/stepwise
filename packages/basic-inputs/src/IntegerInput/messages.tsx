@@ -1,6 +1,6 @@
 import { Translation, useTextTranslation } from '@step-wise/i18n'
 
-const address = { folder: ['inputs'], catalog: 'basic', group: ['integer'], allowMissingProvider: true } as const
+const address = { folder: ['packages', 'inputs'], catalog: 'basic', group: ['integer'], allowMissingProvider: true } as const
 
 export function useIntegerInputText(id: string, source: string): string {
 	return useTextTranslation({ ...address, id, source })

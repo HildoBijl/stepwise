@@ -1,6 +1,6 @@
 # @step-wise/physics-inputs
 
-Physics input fields for `@step-wise/form`. The package uses the shared input frame, feedback, and virtual keyboard.
+Physics input fields for `@step-wise/form`. The package uses the shared input frame, feedback, and virtual keyboard. Its default messages use the `packages/inputs/physics` catalog with English fallbacks.
 
 
 ## PrecisionNumberInput

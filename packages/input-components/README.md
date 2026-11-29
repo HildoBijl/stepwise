@@ -3,13 +3,11 @@
 `@step-wise/input-components` provides React components and hooks for building form inputs. It connects editors to `@step-wise/form` and provides the themed input frame, feedback, local focus handling, and a shared virtual keyboard. The application supplies the editor and its input behavior.
 
 
-## Installation
+## Workspace usage
 
-```bash
-npm install @step-wise/input-components @step-wise/form @mui/material @emotion/react @emotion/styled react react-dom
-```
+Run `npm ci` from the repository root to install the workspace. This package is workspace-private while it depends on the private `@step-wise/i18n` package.
 
-The package supports React 19 and Material UI 9. The frame and feedback icons use the application's Material UI theme.
+The package supports React 19 and Material UI 9. The frame, feedback icons, and keyboard dock use the application's Material UI theme.
 
 
 ## Fields
@@ -125,12 +123,12 @@ The hook provides `isFocused`, which includes focus on descendants, and imperati
 
 ## Virtual keyboard
 
-Place a `VirtualKeyboardProvider` around the editors and one keyboard panel. Each eligible editor calls `useVirtualKeyboardTarget` with its layout and a callback that interprets key strings. Spread the returned handlers onto the editor's focus target. Pass `disabled: true` to opt out for a disabled or read-only editor. When combining this hook with `useFocusableInput`, call both hooks' focus and blur handlers on the same element.
+Place a `VirtualKeyboardProvider` around the editors and one keyboard panel. Use `VirtualKeyboardDock` for a themed panel fixed to the bottom of the viewport. Place it after the page content in the scroll container so its in-flow spacer leaves room to scroll past the open keyboard. Each eligible editor calls `useVirtualKeyboardTarget` with its layout and a callback that interprets key strings. Spread the returned handlers onto the editor's focus target. Pass `disabled: true` to opt out for a disabled or read-only editor. When combining this hook with `useFocusableInput`, call both hooks' focus and blur handlers on the same element.
 
 ```tsx
 import { useState } from 'react'
 
-import { VirtualKeyboardKey, VirtualKeyboardProvider, useVirtualKeyboard, useVirtualKeyboardTarget } from '@step-wise/input-components'
+import { VirtualKeyboardDock, VirtualKeyboardKey, VirtualKeyboardProvider, useVirtualKeyboardTarget } from '@step-wise/input-components'
 
 function DigitEditor() {
 	const [value, setValue] = useState('')
@@ -141,18 +139,10 @@ function DigitEditor() {
 	return <input {...targetProps} aria-label="Digits" inputMode="none" value={value} onChange={event => setValue(event.target.value)} />
 }
 
-function KeyboardPanel() {
-	const { anchor, isOpen, layout, panelProps, setOpen } = useVirtualKeyboard()
-	return <div {...panelProps} hidden={!anchor}>
-		<button type="button" aria-expanded={isOpen} onClick={() => setOpen(!isOpen)}>Keyboard</button>
-		{isOpen && layout}
-	</div>
-}
-
 export function Example() {
 	return <VirtualKeyboardProvider defaultOpen>
 		<DigitEditor />
-		<KeyboardPanel />
+		<VirtualKeyboardDock />
 	</VirtualKeyboardProvider>
 }
 ```
@@ -161,13 +151,13 @@ The provider remembers the open preference as focus moves between editors. The p
 
 Use `NumericKeyboardKeyIcon` inside a key to render a digit, decimal separator, minus sign, power-of-ten symbol, left or right arrow, or backspace. The icon is decorative. The surrounding button provides the accessible name.
 
-`VirtualKeyboardKey` supplies English accessible names for the standard numeric and editing keys. Pass a `keyLabels` map to `VirtualKeyboardProvider` to localize or customize those names, keyed by `keyValue`. An individual key can supply `aria-label` or `aria-labelledby` to override the shared name.
+`VirtualKeyboardProvider` loads shared accessible key names from the `packages/inputs/keyboard` catalog. The dock's toggle label uses the same catalog. Both fall back to English without an `I18nProvider`. Pass a `keyLabels` map to the provider to override shared names, keyed by `keyValue`. An individual key can supply `aria-label` or `aria-labelledby` to override the shared name.
 
 Pass `defaultOpen` to set the initial preference, or pass `open` and `onOpenChange` to control it from the application. For example, the application can restore a saved preference and fall back to the viewport width. The panel opens only while an editor is active.
 
 For an editor with several keyboards, pass `tabs` to `useVirtualKeyboardTarget`. Each tab supplies an `id`, accessible `label`, `icon`, and `layout`. The panel can render those icons as buttons and call `selectTab(id)` to open the selected layout. Use `activeTabId` to style the selected tab.
 
-Use `anchor` for an editor-relative panel or style the panel as a bottom-docked keyboard. The panel can be rendered in a portal within the same document. The application decides when to suppress the system keyboard using `inputMode`, which layouts and layout tabs to offer, and how to handle editing actions such as inserting text, moving the caret, or deleting. For a component that is both a target and a consumer of `useVirtualKeyboard`, stabilize its layout and key callback with `useMemo` and `useCallback` so publishing the target configuration does not trigger another update.
+For a custom panel, call `useVirtualKeyboard` and spread `panelProps` onto its root. Use `anchor` to position an editor-relative panel. The panel can be rendered in a portal within the same document. The application decides when to suppress the system keyboard using `inputMode`, which layouts and layout tabs to offer, and how to handle editing actions such as inserting text, moving the caret, or deleting. For a component that is both a target and a consumer of `useVirtualKeyboard`, stabilize its layout and key callback with `useMemo` and `useCallback` so publishing the target configuration does not trigger another update.
 
 
 ## Related packages

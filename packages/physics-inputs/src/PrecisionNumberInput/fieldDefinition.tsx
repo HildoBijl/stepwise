@@ -5,7 +5,7 @@ import { type PrecisionNumberInputValue, PrecisionNumberType } from '@step-wise/
 
 import type { EditorDraft } from './editing.ts'
 
-export const precisionNumberMessages = { folder: ['inputs'], catalog: 'physics', group: ['precisionNumber'], allowMissingProvider: true } as const
+export const precisionNumberMessages = { folder: ['packages', 'inputs'], catalog: 'physics', group: ['precisionNumber'], allowMissingProvider: true } as const
 
 type PrecisionNumberFieldDefinition = FormFieldDefinition<EditorDraft, PrecisionNumberInputValue, PrecisionNumber>
 export type PrecisionNumberDomainValidator = NonNullable<PrecisionNumberFieldDefinition['validateDomainValue']>

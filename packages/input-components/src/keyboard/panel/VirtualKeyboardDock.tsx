@@ -2,21 +2,21 @@ import { useId } from 'react'
 import { Box } from '@mui/material'
 
 import { useElementSize, useLastDefinedValue } from '@step-wise/react-utils'
-import { useVirtualKeyboard } from '@step-wise/input-components'
 
+import { useVirtualKeyboard } from './useVirtualKeyboard.ts'
 import { VirtualKeyboardKeypad } from './VirtualKeyboardKeypad.tsx'
 import { VirtualKeyboardTabBar } from './VirtualKeyboardTabBar.tsx'
 
 export function VirtualKeyboardDock() {
 	const keypadId = useId()
 	const { anchor, isOpen, layout, tabs, activeTabId, panelProps, selectTab, setOpen } = useVirtualKeyboard()
-	
+
 	// Keep the keyboard displayed, even when not visible, for the transition animation.
 	const visible = anchor !== undefined
 	const displayed = useLastDefinedValue(visible ? { isOpen, layout, tabs, activeTabId } : undefined)
 	const panelExpanded = displayed?.isOpen ?? false
 	const height = useElementSize(panelProps.ref, { box: 'border-box' })?.height ?? 0
-	
+
 	// Render the dock with its tab-bar, its keypad, and the fillers needed to properly display the keyboard.
 	return <>
 		<Box

@@ -3,6 +3,10 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 import { createTheme, ThemeProvider } from '@mui/material'
 
+import { I18nProvider } from '@step-wise/i18n'
+
+import { loadCatalog } from '../../i18n/loadCatalog.ts'
+
 import { PageVirtualKeyboard } from '../layout/VirtualKeyboard/PageVirtualKeyboard.tsx'
 
 import { FormTest } from './FormTest.tsx'
@@ -13,13 +17,14 @@ afterEach(() => {
 	vi.restoreAllMocks()
 })
 
-function renderForm() {
-	return render(<ThemeProvider theme={theme}>
+function renderForm(locale?: string) {
+	const form = <ThemeProvider theme={theme}>
 		<PageVirtualKeyboard>
 			<FormTest />
 			<div>End of page</div>
 		</PageVirtualKeyboard>
-	</ThemeProvider>)
+	</ThemeProvider>
+	return render(locale ? <I18nProvider locale={locale} sourceLocale="en" loadCatalog={loadCatalog}>{form}</I18nProvider> : form)
 }
 
 const theme = createTheme()
@@ -51,6 +56,16 @@ it('previews a pasted unit and exposes both keyboard tabs', () => {
 	expect(screen.getByRole('button', { name: 'Units' })).toBeTruthy()
 	fireEvent.click(screen.getByRole('button', { name: 'Letters' }))
 	expect(screen.getByRole('button', { name: 'q' })).toBeTruthy()
+})
+
+it('loads the dock, shared keys, and field tab labels from the package catalogs', async () => {
+	renderForm('nl')
+	act(() => screen.getByRole('textbox', { name: 'Unit' }).focus())
+
+	const toggle = await screen.findByRole('button', { name: 'Toetsenbord' })
+	if (toggle.getAttribute('aria-expanded') === 'false') fireEvent.click(toggle)
+	await screen.findByRole('button', { name: 'Eenheden' })
+	await screen.findByRole('button', { name: 'Cursor naar links verplaatsen' })
 })
 
 it('shows a unit validation message on submission for an unrecognized symbol', async () => {

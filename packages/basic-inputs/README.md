@@ -45,7 +45,7 @@ function KeyboardPanel() {
 
 Use `positive` to allow only non-negative integers, including zero. Place `IntegerInput` under a `VirtualKeyboardProvider` with an application-rendered panel. Editable fields activate the integer keypad on focus and use `inputMode="none"` to request suppression of the system keyboard. Physical keyboard input still works. Read-only and disabled fields leave the keypad inactive. The keypad uses one row from the Material UI theme's `sm` breakpoint and two rows on narrower screens.
 
-Provide a plain-text `placeholder` to override the default, and a `label` or `aria-label` to name the editor. The default placeholder and validation messages use the `integer` group of the `inputs/basic` catalog. The icon-only keys take their accessible names from the shared `inputs/keyboard` catalog. All of these strings fall back to English without an `I18nProvider`.
+Provide a plain-text `placeholder` to override the default, and a `label` or `aria-label` to name the editor. The default placeholder and validation messages use the `integer` group of the `packages/inputs/basic` catalog. The icon-only keys take their accessible names from the shared `packages/inputs/keyboard` catalog. All of these strings fall back to English without an `I18nProvider`.
 
 The keypad disables keys when they cannot change the text or selection. For example, at the start of the input, Backspace stays disabled until the caret moves right or text is selected.
 
@@ -72,7 +72,7 @@ Activate a selected radio option again to clear the answer. A required field the
 
 `mapping` gives the original choice indices to display, in order. In this example the first displayed option submits `2`. Use `generateMultipleChoiceMapping` from `@step-wise/value-types` when generating exercise parameters to make a random subset or order reproducible. The form interpreter can use `multipleChoiceInputValueAdapter.interpret` for the `MultipleChoice` envelope. Its value is an index for a radio selection, an array of indices for checkboxes, or `[]` when unanswered. Use `required={false}` to allow an empty submission.
 
-In `FeedbackProvider`, a multiple-choice entry can carry a group `message` and `subfields` keyed by original option index. Group messages appear in an alert beneath the choices. Each option message appears in smaller text under its own card. Feedback follows the graded selection and any `feedbackDependencies`. Form validation takes precedence and uses a warning alert. The default validation messages use the `multipleChoice` group of the `inputs/basic` catalog.
+In `FeedbackProvider`, a multiple-choice entry can carry a group `message` and `subfields` keyed by original option index. Group messages appear in an alert beneath the choices. Each option message appears in smaller text under its own card. Feedback follows the graded selection and any `feedbackDependencies`. Form validation takes precedence and uses a warning alert. The default validation messages use the `multipleChoice` group of the `packages/inputs/basic` catalog.
 
 
 ## Related packages

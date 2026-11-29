@@ -5,7 +5,7 @@ import { type UnitInputValue, UnitType } from '@step-wise/physics-value-types'
 
 import { type UnitDraft, hydrateUnit, isFactorPowerValid, normalizeUnit } from './draft.ts'
 
-export const unitMessages = { folder: ['inputs'], catalog: 'physics', group: ['unit'], allowMissingProvider: true } as const
+export const unitMessages = { folder: ['packages', 'inputs'], catalog: 'physics', group: ['unit'], allowMissingProvider: true } as const
 
 type UnitFieldDefinition = FormFieldDefinition<UnitDraft, UnitInputValue, Unit>
 export type UnitDomainValidator = NonNullable<UnitFieldDefinition['validateDomainValue']>

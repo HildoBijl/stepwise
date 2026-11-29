@@ -1,6 +1,7 @@
 {
 	"name": "@step-wise/input-components",
 	"version": "0.1.0",
+	"private": true,
 	"description": "Shared React components and hooks for form inputs.",
 	"license": "MIT",
 	"repository": {
@@ -12,9 +13,6 @@
 		"url": "https://github.com/HildoBijl/stepwise/issues"
 	},
 	"homepage": "https://github.com/HildoBijl/stepwise/tree/main/packages/input-components#readme",
-	"publishConfig": {
-		"access": "public"
-	},
 	"engines": {
 		"node": ">=24.15.0"
 	},
@@ -41,6 +39,7 @@
 	"dependencies": {
 		"@mui/icons-material": "^9.4.0",
 		"@step-wise/form": "^0.1.0",
+		"@step-wise/i18n": "^0.1.0",
 		"@step-wise/react-utils": "^0.1.2"
 	},
 	"peerDependencies": {

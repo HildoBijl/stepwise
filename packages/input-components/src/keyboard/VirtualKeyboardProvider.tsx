@@ -1,7 +1,7 @@
 import { type FocusEvent, type PropsWithChildren, useCallback, useMemo, useRef, useState } from 'react'
 
 import { type KeyboardTarget, type KeyboardTargetActions, KeyboardTargetContext } from './target/context.ts'
-import type { KeyboardKeyLabels } from './panel/keyLabels.ts'
+import { type KeyboardKeyLabels, useKeyboardKeyLabels } from './panel/keyLabels.ts'
 import { type VirtualKeyboard, VirtualKeyboardContext } from './panel/useVirtualKeyboard.ts'
 import { containsFocusTarget } from './containsFocusTarget.ts'
 
@@ -17,6 +17,7 @@ export function VirtualKeyboardProvider({ children, defaultOpen = false, open, o
 	const [target, setTarget] = useState<KeyboardTarget>()
 	const [selection, setSelection] = useState<{ targetId: string, tabId: string }>()
 	const panelRef = useRef<HTMLDivElement>(null)
+	const resolvedKeyLabels = useKeyboardKeyLabels(keyLabels)
 
 	// Track whether the virtual keyboard panel is open.
 	const [openPreference, setOpenPreference] = useState(defaultOpen)
@@ -66,9 +67,9 @@ export function VirtualKeyboardProvider({ children, defaultOpen = false, open, o
 		pressKey: key => {
 			if (isOpen) target.onKeyPress(key)
 		},
-		keyLabels,
+		keyLabels: resolvedKeyLabels,
 		panelProps: { ref: panelRef, onBlur: onPanelBlur },
-	}), [activeTab, isOpen, keyLabels, onPanelBlur, setOpen, tabs, target])
+	}), [activeTab, isOpen, resolvedKeyLabels, onPanelBlur, setOpen, tabs, target])
 
 	// Return the provider components that wrap the children, providing the keyboard target and virtual keyboard contexts.
 	return <KeyboardTargetContext value={actions}>
