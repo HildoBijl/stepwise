@@ -2,6 +2,7 @@ import type { Selection } from './editing.ts'
 
 type Segment = { element: HTMLElement, node: ChildNode, start: number, length: number, leadingOffset: number }
 
+// Given the HTML editor, obtain the HTML nodes of the various unit segments.
 function getSegments(editor: HTMLElement): Segment[] {
 	return Array.from(editor.querySelectorAll<HTMLElement>('[data-unit-offset]')).flatMap(element => {
 		const node = element.firstChild
@@ -13,13 +14,15 @@ function getSegments(editor: HTMLElement): Segment[] {
 	})
 }
 
+// Find the point in the segment with the right offset.
 function getPoint(segments: Segment[], offset: number): { node: Node, offset: number } | undefined {
 	const segment = segments.find(({ start, length }) => start < 0 ? offset === start : offset >= start && offset <= start + length)
 	if (!segment) return undefined
 	return { node: segment.node, offset: offset - segment.start + segment.leadingOffset }
 }
 
-export function readUnitSelection(editor: HTMLElement): Selection | undefined {
+// Given the HTML editor, obtain the selection.
+export function readEditorSelection(editor: HTMLElement): Selection | undefined {
 	const selection = editor.ownerDocument.getSelection()
 	if (!selection || !editor.contains(selection.anchorNode) || !editor.contains(selection.focusNode)) return undefined
 	const segments = getSegments(editor)
@@ -42,7 +45,8 @@ export function readUnitSelection(editor: HTMLElement): Selection | undefined {
 	return { anchor, focus }
 }
 
-export function restoreUnitSelection(editor: HTMLElement, { anchor, focus }: Selection): boolean {
+// Apply the given selection to the HTML nodes in the browser.
+export function restoreEditorSelection(editor: HTMLElement, { anchor, focus }: Selection): boolean {
 	const selection = editor.ownerDocument.getSelection()
 	const segments = getSegments(editor)
 	const from = getPoint(segments, anchor)
@@ -52,18 +56,25 @@ export function restoreUnitSelection(editor: HTMLElement, { anchor, focus }: Sel
 	return true
 }
 
+//
 export function getVerticalOffset(editor: HTMLElement, focus: number, slash: number): number | undefined {
 	if (slash < 0) return undefined
+
+	// Check that we can actually find x-coordinates of elements.
 	const segments = getSegments(editor)
 	const point = getPoint(segments, Math.max(0, focus))
 	const range = editor.ownerDocument.createRange()
 	if (!point || typeof range.getBoundingClientRect !== 'function') return undefined
+
+	// Find the x-coordinate of the cursor.
 	const getX = (node: Node, offset: number) => {
 		range.setStart(node, offset)
 		range.collapse(true)
 		return range.getBoundingClientRect().left
 	}
 	const x = getX(point.node, point.offset)
+
+	// Find the potential cursor position that's nearest.
 	let nearest: number | undefined
 	let distance = Infinity
 	for (const { node, start, length, leadingOffset } of segments) {

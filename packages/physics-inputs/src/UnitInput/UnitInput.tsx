@@ -21,28 +21,47 @@ export interface UnitInputProps extends InputFieldFeedbackOptions {
 	readonly validateDomainValue?: UnitDomainValidator
 }
 
-function UnitInputBase({
-	fieldId, sectionId, label, prefix, placeholder, 'aria-label': ariaLabel, fullWidth,
-	required = true, readOnly = false, disabled = false, feedbackDependencies, validateDomainValue,
-}: UnitInputProps) {
+function UnitInputBase({ fieldId, sectionId, label, prefix, placeholder, 'aria-label': ariaLabel, fullWidth, required = true, readOnly = false, disabled = false, feedbackDependencies, validateDomainValue }: UnitInputProps) {
+	// Define field IDs.
 	const id = useId()
 	const labelId = label == null || label === '' ? undefined : `${id}-label`
 	const feedbackId = `${id}-feedback`
-	const [warningFlashKey, setWarningFlashKey] = useState<number>()
-	const defaultPlaceholder = useTextTranslation({ ...unitMessages, id: 'placeholder', source: 'Enter a unit' })
+
+	// Set up the field definition to register with the Form.
 	const definition = useMemo(() => createUnitFieldDefinition(required, validateDomainValue), [required, validateDomainValue])
 	const { inputState, inputValue, setInputState, feedback } = useInputField({ fieldId, sectionId, definition, readOnly, disabled, feedbackDependencies })
+
+	// Determine the field feedback.
 	const { message, tone, invalid, stale } = getFeedbackPresentation(feedback)
-	const { numerator, denominator } = inputValue.value
-	const filled = !!(numerator?.length || denominator?.length)
 	const describedBy = !stale && message != null && message !== false && message !== '' ? feedbackId : undefined
 
-	return <InputFrame prefix={prefix} label={label} labelId={labelId} fullWidth={fullWidth} disabled={disabled} filled={filled}
+	// Set up other properties for the input frame.
+	const { numerator, denominator } = inputValue.value
+	const filled = !!(numerator?.length || denominator?.length)
+	const [warningFlashKey, setWarningFlashKey] = useState<number>()
+	const defaultPlaceholder = useTextTranslation({ ...unitMessages, id: 'placeholder', source: 'Enter a unit' })
+
+	return <InputFrame
+		prefix={prefix}
+		label={label}
+		labelId={labelId}
+		fullWidth={fullWidth}
+		disabled={disabled}
+		filled={filled}
 		sx={{ '& .InputFrame-editor:has([data-unit-fraction])': { pt: '0.1875rem', pb: '0.0625rem' } }}
-		feedback={message} feedbackId={feedbackId} feedbackTone={tone} feedbackStale={stale} warningFlashKey={warningFlashKey}>
-		<UnitEditor draft={inputState} setDraft={setInputState} placeholder={placeholder ?? defaultPlaceholder}
-			ariaLabel={ariaLabel ?? (labelId ? undefined : defaultPlaceholder)} labelId={ariaLabel ? undefined : labelId}
-			invalid={invalid} describedBy={describedBy} readOnly={readOnly} disabled={disabled}
+		feedback={message}
+		feedbackId={feedbackId}
+		feedbackTone={tone}
+		feedbackStale={stale}
+		warningFlashKey={warningFlashKey}>
+		<UnitEditor
+			draft={inputState}
+			setDraft={setInputState}
+			placeholder={placeholder ?? defaultPlaceholder}
+			ariaLabel={ariaLabel ?? (labelId ? undefined : defaultPlaceholder)}
+			labelId={ariaLabel ? undefined : labelId}
+			invalid={invalid} describedBy={describedBy}
+			readOnly={readOnly} disabled={disabled}
 			onRejectedPaste={() => setWarningFlashKey(key => (key ?? 0) + 1)} />
 	</InputFrame>
 }

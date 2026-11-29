@@ -6,9 +6,9 @@ import { NumericKeyboardKeyIcon, VirtualKeyboardGrid, VirtualKeyboardKey } from 
 
 import { unitMessages } from './fieldDefinition.tsx'
 
+// Set up a keyboard with the numbers above it.
 const prefixRows = [['da', 'h', 'k', 'M', 'G', 'T', 'P', 'E'], ['d', 'c', 'm', 'μ', 'n', 'p', 'f', 'a']]
 const numberRow = [...'1234567890', '-']
-const numberPad = [[...'789'], [...'456'], [...'123'], ['-', '0']]
 const unitRows = [
 	['m', 's', 'J', 'K', 'Pa', 'A', 'C', 'Hz', 'rad', 'l', '^'],
 	['g', 'N', 'W', '°C', 'bar', 'V', 'Ω', 'F', '°', '%', '*'],
@@ -16,16 +16,28 @@ const unitRows = [
 	[...prefixRows[1], 'ArrowLeft', 'ArrowDown', 'ArrowRight'],
 ]
 const stackedUnitRows = [numberRow, ...unitRows]
+
+// Set up a keyboard with a numpad to the right.
+const numberPad = [[...'789'], [...'456'], [...'123'], ['-', '0']]
 const sideBySideUnitRows = unitRows.map((row, index) => [...row, ...numberPad[index]])
+
+// Set up a text keyboard.
 const alphabetRows = [
 	[...'1234567890', 'Backspace', '-'],
 	[...'qwertyuiop', '%', '*'],
 	[...'asdfghjkl', 'ArrowUp', '°', '^'],
 	['Shift', ...'zxcvbnm', 'ArrowLeft', 'ArrowDown', 'ArrowRight', '/'],
 ]
-const operatorPaths: Readonly<Partial<Record<string, string>>> = { '*': 'M8 8l8 8m0-8l-8 8', '^': 'M8 12l4-4 4 4', '/': 'M8 20l8-16' }
+
+// Define SVG for keyboard icons.
+const operatorPaths: Readonly<Partial<Record<string, string>>> = {
+	'*': 'M8 8l8 8m0-8l-8 8',
+	'^': 'M8 12l4-4 4 4',
+	'/': 'M8 20l8-16',
+}
 const shiftPath = 'M12 23H8c-1 0-1 0-1-1V12H2c-1 0-1 0 0-1l9-9c1-1 1-1 2 0l9 9c1 1 1 1 0 1h-5v10c0 1 0 1-1 1z'
 
+// Render the keyboard.
 export function UnitKeyboard({ alphabetic = false, isKeyDisabled }: { alphabetic?: boolean, isKeyDisabled: (key: string) => boolean }) {
 	const [shifted, setShifted] = useState(false)
 	const theme = useTheme()
@@ -58,14 +70,16 @@ export function UnitKeyboard({ alphabetic = false, isKeyDisabled }: { alphabetic
 				const operator = alphabetic && operatorPath !== undefined
 				const alternate = operatorPath !== undefined || key === '-' || /^\d$/.test(key)
 				const wide = alphabetic && (shiftKey || key === 'Backspace' || key === '%') || sidePad && (key === '-' || key === '0')
-				// Half-key grid tracks stagger the middle row and make space for wider control keys.
 				const gridColumnStart = operator ? 24 : alphabetic && rowIndex === 2 && keyIndex === 0 ? 2 : undefined
 				const placement = {
 					gridRow: rowIndex + 1,
 					gridColumnStart,
 					gridColumnEnd: wide ? 'span 3' : alphabetic || sidePad ? 'span 2' : undefined,
 				}
-				return <VirtualKeyboardKey key={`${rowIndex}-${original}`} keyValue={key} aria-label={prefix ? `${prefixLabel} ${key}` : labels[key] ?? (symbol ? key : undefined)}
+				return <VirtualKeyboardKey
+					key={`${rowIndex}-${original}`}
+					keyValue={key}
+					aria-label={prefix ? `${prefixLabel} ${key}` : labels[key] ?? (symbol ? key : undefined)}
 					aria-pressed={shiftKey ? shifted : undefined} disabled={!shiftKey && isKeyDisabled(key)}
 					className={alternate ? 'UnitKeyboard-secondary UnitKeyboard-alternate' : prefix ? 'UnitKeyboard-secondary' : undefined}
 					style={placement}

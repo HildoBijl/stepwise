@@ -96,8 +96,21 @@ export function PrecisionNumberEditor({ draft, setDraft, positive, allowPower, p
 		return true
 	}
 
+	// Upon copying, set up a piece of text to write to the clipboard.
+	const copySelection = (event: ClipboardEvent<HTMLDivElement>) => {
+		const state = currentState()
+		const [start, end] = orderedSelection(state.selection)
+		if (samePosition(start, end)) return undefined
+		event.preventDefault()
+		const number = draft.number.slice(start.offset)
+		const power = draft.power.slice(0, end.offset)
+		const text = start.part === end.part ? draft[start.part].slice(start.offset, end.offset) : `${number ? number + ' ' : ''}* 10^${power}`
+		event.clipboardData.setData('text/plain', text)
+		return state
+	}
+
 	// Route browser text editing through the same rules used by physical and virtual keys.
-	useEffect(() => {
+	useLayoutEffect(() => {
 		const editor = editorRef.current
 		if (!editor || !editable) return
 		const beforeInput = (event: InputEvent) => {
@@ -158,19 +171,6 @@ export function PrecisionNumberEditor({ draft, setDraft, positive, allowPower, p
 			event.preventDefault()
 			pressKey(key, event.shiftKey)
 		}
-	}
-
-	// Upon copying, set up a piece of text to write to the clipboard.
-	const copySelection = (event: ClipboardEvent<HTMLDivElement>) => {
-		const state = currentState()
-		const [start, end] = orderedSelection(state.selection)
-		if (samePosition(start, end)) return undefined
-		event.preventDefault()
-		const number = draft.number.slice(start.offset)
-		const power = draft.power.slice(0, end.offset)
-		const text = start.part === end.part ? draft[start.part].slice(start.offset, end.offset) : `${number ? number + ' ' : ''}* 10^${power}`
-		event.clipboardData.setData('text/plain', text)
-		return state
 	}
 
 	// Render the editor.

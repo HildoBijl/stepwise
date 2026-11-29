@@ -13,21 +13,21 @@ type SelectionProps = {
 	onDecorationClick: (event: MouseEvent, offset: number, nextOffset?: number) => void
 }
 
+// Render the unit inside of the editor.
 export function UnitExpression({ draft, selection, onDecorationClick }: SelectionProps & { draft: UnitDraft }) {
+	// On no denominator, render only the numerator.
 	const numeratorEnd = productText(draft.numerator).length
 	const denominatorStart = numeratorEnd + 1
 	if (draft.denominator.length === 0) return <UnitProduct factors={draft.numerator} offset={0} selection={selection} onDecorationClick={onDecorationClick} showEmptyMarkers={numeratorEnd > 0} />
+
+	// Determine whether we should add a 1 as numerator.
 	const showImplicitNumerator = numeratorEnd === 0 && (!selection || selection.anchor !== selection.focus || selection.focus >= denominatorStart)
 	const implicitNumeratorSelected = selection !== undefined && Math.min(selection.anchor, selection.focus) < 0
 
-	return <Box component="span" data-unit-fraction sx={{
-		display: 'inline-grid', textAlign: 'center', verticalAlign: 'top',
-		lineHeight: 1.15, fontSize: '0.9em', minWidth: '1em',
-		'& sup': { verticalAlign: '0.53em' },
-	}}>
+	// Render the numerator and denominator.
+	return <Box component="span" data-unit-fraction sx={{ display: 'inline-grid', textAlign: 'center', verticalAlign: 'top', lineHeight: 1.15, fontSize: '0.9em', minWidth: '1em', '& sup': { verticalAlign: '0.53em' } }}>
 		<Box component="span" sx={{ borderBottom: '1px solid', borderColor: 'info.main', px: '0.2em', pt: '0.12em', pb: '0.09em' }}>
-			{showImplicitNumerator && <Box component="span" data-unit-decoration data-unit-offset={implicitNumeratorStart} data-unit-length={1} contentEditable={false}
-				sx={implicitNumeratorSelected ? { bgcolor: 'Highlight', color: 'HighlightText' } : { color: 'info.main' }}>1</Box>}
+			{showImplicitNumerator && <Box component="span" data-unit-decoration data-unit-offset={implicitNumeratorStart} data-unit-length={1} contentEditable={false} sx={implicitNumeratorSelected ? { bgcolor: 'Highlight', color: 'HighlightText' } : { color: 'info.main' }}>1</Box>}
 			<UnitProduct factors={draft.numerator} offset={0} selection={selection} onDecorationClick={onDecorationClick} showEmptyMarkers={numeratorEnd > 0} />
 		</Box>
 		<Box component="span" sx={{ px: '0.2em', pt: '0.12em', lineHeight: 1 }}>
@@ -84,7 +84,6 @@ function EmptyUnitText({ offset, active, onDecorationClick }: { offset: number, 
 function UnitText({ offset, text, faded = false, exponent = false }: { offset: number, text: string, faded?: boolean, exponent?: boolean }) {
 	return <span data-unit-offset={offset} data-unit-length={text.length} data-unit-empty={!text || undefined}
 		data-unit-exponent={exponent || undefined} style={faded ? { opacity: 0.8 } : undefined}>
-		{/* The zero-width character gives the native caret a position inside the raised text run. */}
 		{exponent ? `\u200b${text}` : text || '\u200b'}
 	</span>
 }

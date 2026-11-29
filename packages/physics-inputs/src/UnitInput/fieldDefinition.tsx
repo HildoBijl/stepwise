@@ -10,6 +10,7 @@ export const unitMessages = { folder: ['packages', 'inputs'], catalog: 'physics'
 type UnitFieldDefinition = FormFieldDefinition<UnitDraft, UnitInputValue, Unit>
 export type UnitDomainValidator = NonNullable<UnitFieldDefinition['validateDomainValue']>
 
+// Set up the definition for a UnitField to give to the Form.
 export function createUnitFieldDefinition(required: boolean, validateDomainValue?: UnitDomainValidator): UnitFieldDefinition {
 	return {
 		defaultInputValue: { type: UnitType, value: {} },
