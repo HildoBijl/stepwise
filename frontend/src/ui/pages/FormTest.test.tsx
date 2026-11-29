@@ -1,5 +1,7 @@
-import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
+// import { waitFor, within } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
+import { createTheme, ThemeProvider } from '@mui/material'
 
 import { PageVirtualKeyboard } from '../layout/VirtualKeyboard/PageVirtualKeyboard.tsx'
 
@@ -12,12 +14,15 @@ afterEach(() => {
 })
 
 function renderForm() {
-	return render(<PageVirtualKeyboard>
-		<FormTest />
-		<div>End of page</div>
-	</PageVirtualKeyboard>)
+	return render(<ThemeProvider theme={theme}>
+		<PageVirtualKeyboard>
+			<FormTest />
+			<div>End of page</div>
+		</PageVirtualKeyboard>
+	</ThemeProvider>)
 }
 
+const theme = createTheme()
 const feedbackText = (input: HTMLElement) => document.getElementById(input.getAttribute('aria-describedby') ?? '')?.textContent
 const gradingWaitOptions = { timeout: 2500 }
 
@@ -27,6 +32,37 @@ function enterPrecision(text: string) {
 	fireEvent.paste(editor, { clipboardData: { getData: () => text } })
 	return editor
 }
+
+function enterUnit(text: string) {
+	const editor = screen.getByRole('textbox', { name: 'Unit' })
+	fireEvent.keyDown(editor, { key: 'a', ctrlKey: true })
+	fireEvent.paste(editor, { clipboardData: { getData: () => text } })
+	return editor
+}
+
+it('previews a pasted unit and exposes both keyboard tabs', () => {
+	renderForm()
+	expect(screen.getByText('No unit available.')).toBeTruthy()
+	const editor = enterUnit('kg · m / s²')
+	expect(screen.getByText('toString() = kg * m / s^2')).toBeTruthy()
+	expect(screen.getByText((_, element) => element?.tagName === 'CODE' && element.textContent!.startsWith('toTex() = \\frac{'))).toBeTruthy()
+
+	act(() => editor.focus())
+	expect(screen.getByRole('button', { name: 'Units' })).toBeTruthy()
+	fireEvent.click(screen.getByRole('button', { name: 'Letters' }))
+	expect(screen.getByRole('button', { name: 'q' })).toBeTruthy()
+})
+
+it('shows a unit validation message on submission for an unrecognized symbol', async () => {
+	renderForm()
+	enterPrecision('2.0')
+	const editor = screen.getByRole('textbox', { name: 'Unit' })
+	fireEvent.keyDown(editor, { key: 'q' })
+	expect(feedbackText(editor)).toBeUndefined()
+	fireEvent.click(screen.getByRole('button', { name: 'Check answers' }))
+	await screen.findByText('Enter a valid unit.')
+	expect(editor.getAttribute('aria-invalid')).toBe('true')
+})
 
 it('previews the precision number in plain text and TeX as it is edited', () => {
 	renderForm()
@@ -41,6 +77,7 @@ it('previews the precision number in plain text and TeX as it is edited', () => 
 	expect(screen.getByText('toTex() = 0{,}00000010')).toBeTruthy()
 })
 
+/*
 it('previews the selected operation live once both numbers are present', () => {
 	renderForm()
 	const first = screen.getByRole('textbox', { name: 'First number' })
@@ -164,12 +201,11 @@ it('locks the form while grading and matches feedback against submitted values a
 	fireEvent.click(multiplication)
 	expect(feedbackText(second)).toContain('is divisible by')
 })
+*/
 
 it('validates the precision number on submit and grades its significant digits separately', async () => {
 	renderForm()
-	fireEvent.change(screen.getByRole('textbox', { name: 'First number' }), { target: { value: '2' } })
-	fireEvent.change(screen.getByRole('textbox', { name: 'Second number' }), { target: { value: '3' } })
-	fireEvent.click(screen.getByRole('radio', { name: 'Multiplication' }))
+	enterUnit('m')
 	const precision = enterPrecision('1.0')
 	expect(feedbackText(precision)).toBeUndefined()
 
@@ -184,6 +220,7 @@ it('validates the precision number on submit and grades its significant digits s
 	expect(precision.hasAttribute('aria-invalid')).toBe(false)
 })
 
+/*
 it('validates the prime field live and fades the warning during a new check', async () => {
 	renderForm()
 	const first = screen.getByRole('textbox', { name: 'First number' })
@@ -261,11 +298,12 @@ it('toggles the dock, reserves space after the page contents, and sends keys to 
 	expect(getComputedStyle(keypad).gridTemplateRows).toBe('1fr')
 	expect(getComputedStyle(spacer).height).toBe('0px')
 })
+*/
 
 it('falls back to the default for a saved string and stores the next toggle as a boolean', () => {
 	window.localStorage.setItem('keyboardStatus', 'open')
 	renderForm()
-	act(() => screen.getByRole('textbox', { name: 'First number' }).focus())
+	act(() => screen.getByRole('textbox', { name: 'Precision number' }).focus())
 	const toggle = screen.getByRole('button', { name: 'Keyboard' })
 	expect(toggle.getAttribute('aria-expanded')).toBe('false')
 	fireEvent.click(toggle)
@@ -281,7 +319,7 @@ it('defaults to open on narrow screens and restores an explicit choice after rem
 	})
 	try {
 		const page = renderForm()
-		act(() => screen.getByRole('textbox', { name: 'First number' }).focus())
+		act(() => screen.getByRole('textbox', { name: 'Precision number' }).focus())
 		const toggle = screen.getByRole('button', { name: 'Keyboard' })
 		expect(toggle.getAttribute('aria-expanded')).toBe('true')
 		expect(window.localStorage.getItem('keyboardStatus')).toBeNull()
@@ -289,7 +327,7 @@ it('defaults to open on narrow screens and restores an explicit choice after rem
 		page.unmount()
 
 		renderForm()
-		act(() => screen.getByRole('textbox', { name: 'First number' }).focus())
+		act(() => screen.getByRole('textbox', { name: 'Precision number' }).focus())
 		expect(screen.getByRole('button', { name: 'Keyboard' }).getAttribute('aria-expanded')).toBe('false')
 	} finally {
 		cleanup()

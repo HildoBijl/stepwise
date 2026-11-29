@@ -1,0 +1,33 @@
+import type { FormFieldDefinition } from '@step-wise/form'
+import { Translation } from '@step-wise/i18n'
+import type { Unit } from '@step-wise/physics-core'
+import { type UnitInputValue, UnitType } from '@step-wise/physics-value-types'
+
+import { type UnitDraft, hydrateUnit, isFactorPowerValid, normalizeUnit } from './draft.ts'
+
+export const unitMessages = { folder: ['inputs'], catalog: 'physics', group: ['unit'], allowMissingProvider: true } as const
+
+type UnitFieldDefinition = FormFieldDefinition<UnitDraft, UnitInputValue, Unit>
+export type UnitDomainValidator = NonNullable<UnitFieldDefinition['validateDomainValue']>
+
+export function createUnitFieldDefinition(required: boolean, validateDomainValue?: UnitDomainValidator): UnitFieldDefinition {
+	return {
+		defaultInputValue: { type: UnitType, value: {} },
+		hydrateInput: ({ value }) => hydrateUnit(value),
+		normalizeInput: draft => ({ type: UnitType, value: normalizeUnit(draft) }),
+		isInputValueEmpty: ({ value }) => !value.numerator?.length && !value.denominator?.length,
+		getInterpretationErrorFeedback: error => {
+			if (error instanceof Error && 'code' in error && (error.code === 'InvalidPower' || error.code === 'MinusSign')) {
+				return <Translation {...unitMessages} id="invalidPower">Enter a positive whole number as the unit exponent.</Translation>
+			}
+			return <Translation {...unitMessages} id="invalid">Enter a valid unit.</Translation>
+		},
+		validateDomainValue: data => {
+			if (required && data.domainValue.isEmpty()) return { valid: false, feedback: <Translation {...unitMessages} id="required">Enter a unit.</Translation> }
+			if ([...data.inputState.numerator, ...data.inputState.denominator].some(({ power }) => power && !isFactorPowerValid(power))) {
+				return { valid: false, feedback: <Translation {...unitMessages} id="invalidPower">Enter a positive whole number as the unit exponent.</Translation> }
+			}
+			return validateDomainValue?.(data) ?? { valid: true }
+		},
+	}
+}

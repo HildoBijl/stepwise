@@ -1,0 +1,54 @@
+import { type ReactNode, useId, useMemo, useState } from 'react'
+
+import type { FormFieldId, FormSectionId } from '@step-wise/form'
+import { useTextTranslation, withTranslation } from '@step-wise/i18n'
+import { type InputFieldFeedbackOptions, InputFrame, getFeedbackPresentation, useInputField } from '@step-wise/input-components'
+
+import { type UnitDomainValidator, createUnitFieldDefinition, unitMessages } from './fieldDefinition.tsx'
+import { UnitEditor } from './UnitEditor.tsx'
+
+export interface UnitInputProps extends InputFieldFeedbackOptions {
+	readonly fieldId: FormFieldId
+	readonly sectionId?: FormSectionId
+	readonly label?: ReactNode
+	readonly prefix?: ReactNode
+	readonly placeholder?: string
+	readonly 'aria-label'?: string
+	readonly fullWidth?: boolean
+	readonly required?: boolean
+	readonly readOnly?: boolean
+	readonly disabled?: boolean
+	readonly validateDomainValue?: UnitDomainValidator
+}
+
+function UnitInputBase({
+	fieldId, sectionId, label, prefix, placeholder, 'aria-label': ariaLabel, fullWidth,
+	required = true, readOnly = false, disabled = false, feedbackDependencies, validateDomainValue,
+}: UnitInputProps) {
+	const id = useId()
+	const labelId = label == null || label === '' ? undefined : `${id}-label`
+	const feedbackId = `${id}-feedback`
+	const [warningFlashKey, setWarningFlashKey] = useState<number>()
+	const defaultPlaceholder = useTextTranslation({ ...unitMessages, id: 'placeholder', source: 'Enter a unit' })
+	const definition = useMemo(() => createUnitFieldDefinition(required, validateDomainValue), [required, validateDomainValue])
+	const { inputState, inputValue, setInputState, feedback } = useInputField({ fieldId, sectionId, definition, readOnly, disabled, feedbackDependencies })
+	const { message, tone, invalid, stale } = getFeedbackPresentation(feedback)
+	const { numerator, denominator } = inputValue.value
+	const filled = !!(numerator?.length || denominator?.length)
+	const describedBy = !stale && message != null && message !== false && message !== '' ? feedbackId : undefined
+
+	return <InputFrame prefix={prefix} label={label} labelId={labelId} fullWidth={fullWidth} disabled={disabled} filled={filled}
+		feedback={message} feedbackId={feedbackId} feedbackTone={tone} feedbackStale={stale} warningFlashKey={warningFlashKey}>
+		<UnitEditor draft={inputState} setDraft={setInputState} placeholder={placeholder ?? defaultPlaceholder}
+			ariaLabel={ariaLabel ?? (labelId ? undefined : defaultPlaceholder)} labelId={ariaLabel ? undefined : labelId}
+			invalid={invalid} describedBy={describedBy} readOnly={readOnly} disabled={disabled}
+			onRejectedPaste={() => setWarningFlashKey(key => (key ?? 0) + 1)} />
+	</InputFrame>
+}
+
+export const UnitInput = withTranslation(UnitInputBase, {
+	tag: 'unit-input',
+	translatedProps: ['label', 'prefix'],
+	canCopy: false,
+	canDelete: false,
+})

@@ -33,5 +33,85 @@
 				</segment>
 			</unit>
 		</group>
+		<group id="unit">
+			<unit id="placeholder">
+				<segment>
+					<source>Enter a unit</source>
+					<target swi18n:sourceContentFingerprint="e2ff9c928704e2cb" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Gib eine Einheit ein</target>
+				</segment>
+			</unit>
+			<unit id="invalid">
+				<segment>
+					<source>Enter a valid unit.</source>
+					<target swi18n:sourceContentFingerprint="9d3e2f3be2858c05" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Gib eine g?ltige Einheit ein.</target>
+				</segment>
+			</unit>
+			<unit id="required">
+				<segment>
+					<source>Enter a unit.</source>
+					<target swi18n:sourceContentFingerprint="26dfe5d7c43a4eff" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Gib eine Einheit ein.</target>
+				</segment>
+			</unit>
+			<unit id="invalidPower">
+				<segment>
+					<source>Enter a positive whole number as the unit exponent.</source>
+					<target swi18n:sourceContentFingerprint="cf1236d96df93d58" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Gib eine positive ganze Zahl als Exponenten der Einheit ein.</target>
+				</segment>
+			</unit>
+			<unit id="unitKeyboard">
+				<segment>
+					<source>Units</source>
+					<target swi18n:sourceContentFingerprint="fa545f0bb99a24c9" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Einheiten</target>
+				</segment>
+			</unit>
+			<unit id="alphabetKeyboard">
+				<segment>
+					<source>Letters</source>
+					<target swi18n:sourceContentFingerprint="d5cadb1a12c81a73" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Buchstaben</target>
+				</segment>
+			</unit>
+			<unit id="powerKey">
+				<segment>
+					<source>Unit exponent</source>
+					<target swi18n:sourceContentFingerprint="030841257a9cec9f" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Einheitenexponent</target>
+				</segment>
+			</unit>
+			<unit id="multiplyKey">
+				<segment>
+					<source>Multiply units</source>
+					<target swi18n:sourceContentFingerprint="a03339c705e23bb9" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Einheiten multiplizieren</target>
+				</segment>
+			</unit>
+			<unit id="divideKey">
+				<segment>
+					<source>Divide units</source>
+					<target swi18n:sourceContentFingerprint="487f57d0a1999fb2" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Einheiten dividieren</target>
+				</segment>
+			</unit>
+			<unit id="upKey">
+				<segment>
+					<source>Move to numerator</source>
+					<target swi18n:sourceContentFingerprint="2853ab8d63acb0a3" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Zum Z?hler wechseln</target>
+				</segment>
+			</unit>
+			<unit id="downKey">
+				<segment>
+					<source>Move to denominator</source>
+					<target swi18n:sourceContentFingerprint="f2c821d97ddd00e2" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Zum Nenner wechseln</target>
+				</segment>
+			</unit>
+			<unit id="shiftKey">
+				<segment>
+					<source>Shift</source>
+					<target swi18n:sourceContentFingerprint="2dfb51d47b22fcc8" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Umschalttaste</target>
+				</segment>
+			</unit>
+			<unit id="prefixKey">
+				<segment>
+					<source>SI prefix</source>
+					<target swi18n:sourceContentFingerprint="94abf981eb4e4b80" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">SI-Pr?fix</target>
+				</segment>
+			</unit>
+		</group>
 	</file>
 </xliff>

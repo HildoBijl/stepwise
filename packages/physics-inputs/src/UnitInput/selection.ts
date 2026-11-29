@@ -1,0 +1,73 @@
+import type { Selection } from './editing.ts'
+
+type Segment = { element: HTMLElement, node: ChildNode, start: number, length: number }
+
+function getSegments(editor: HTMLElement): Segment[] {
+	return Array.from(editor.querySelectorAll<HTMLElement>('[data-unit-offset]')).flatMap(element => {
+		const node = element.firstChild
+		if (!node) return []
+		return [{ element, node, start: Number(element.dataset.unitOffset), length: Number(element.dataset.unitLength) }]
+	})
+}
+
+function getPoint(segments: Segment[], offset: number): { node: Node, offset: number } | undefined {
+	const segment = segments.find(({ start, length }) => offset >= start && offset <= start + length)
+	if (!segment) return undefined
+	return { node: segment.node, offset: offset - segment.start }
+}
+
+export function readUnitSelection(editor: HTMLElement): Selection | undefined {
+	const selection = editor.ownerDocument.getSelection()
+	if (!selection || !editor.contains(selection.anchorNode) || !editor.contains(selection.focusNode)) return undefined
+	const segments = getSegments(editor)
+	const getOffset = (node: Node, offset: number): number => {
+		const segment = segments.find(({ element }) => element.contains(node))
+		if (segment) {
+			const partOffset = node === segment.element && offset > 0 ? segment.length : offset
+			return segment.start + Math.min(partOffset, segment.length)
+		}
+		const point = editor.ownerDocument.createRange()
+		point.setStart(node, offset)
+		const boundary = segments.findIndex(({ node }) => point.comparePoint(node, 0) >= 0)
+		if (boundary === 0) return segments[0]?.start ?? 0
+		const previous = boundary === -1 ? segments.at(-1) : segments[boundary - 1]
+		return previous ? previous.start + previous.length : 0
+	}
+	return { anchor: getOffset(selection.anchorNode!, selection.anchorOffset), focus: getOffset(selection.focusNode!, selection.focusOffset) }
+}
+
+export function restoreUnitSelection(editor: HTMLElement, { anchor, focus }: Selection): boolean {
+	const selection = editor.ownerDocument.getSelection()
+	const segments = getSegments(editor)
+	const from = getPoint(segments, anchor)
+	const to = getPoint(segments, focus)
+	if (!selection || !from || !to) return false
+	selection.setBaseAndExtent(from.node, from.offset, to.node, to.offset)
+	return true
+}
+
+export function getVerticalOffset(editor: HTMLElement, focus: number, slash: number): number | undefined {
+	if (slash < 0) return undefined
+	const segments = getSegments(editor)
+	const point = getPoint(segments, focus)
+	const range = editor.ownerDocument.createRange()
+	if (!point || typeof range.getBoundingClientRect !== 'function') return undefined
+	const getX = (node: Node, offset: number) => {
+		range.setStart(node, offset)
+		range.collapse(true)
+		return range.getBoundingClientRect().left
+	}
+	const x = getX(point.node, point.offset)
+	let nearest: number | undefined
+	let distance = Infinity
+	for (const { node, start, length } of segments) {
+		if ((start > slash) === (focus > slash)) continue
+		for (let offset = 0; offset <= length; offset++) {
+			const delta = Math.abs(getX(node, offset) - x)
+			if (delta >= distance) continue
+			nearest = start + offset
+			distance = delta
+		}
+	}
+	return nearest
+}

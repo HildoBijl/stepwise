@@ -28,5 +28,72 @@
 				</segment>
 			</unit>
 		</group>
+		<group id="unit">
+			<unit id="placeholder">
+				<segment>
+					<source>Enter a unit</source>
+				</segment>
+			</unit>
+			<unit id="invalid">
+				<segment>
+					<source>Enter a valid unit.</source>
+				</segment>
+			</unit>
+			<unit id="required">
+				<segment>
+					<source>Enter a unit.</source>
+				</segment>
+			</unit>
+			<unit id="invalidPower">
+				<segment>
+					<source>Enter a positive whole number as the unit exponent.</source>
+				</segment>
+			</unit>
+			<unit id="unitKeyboard">
+				<segment>
+					<source>Units</source>
+				</segment>
+			</unit>
+			<unit id="alphabetKeyboard">
+				<segment>
+					<source>Letters</source>
+				</segment>
+			</unit>
+			<unit id="powerKey">
+				<segment>
+					<source>Unit exponent</source>
+				</segment>
+			</unit>
+			<unit id="multiplyKey">
+				<segment>
+					<source>Multiply units</source>
+				</segment>
+			</unit>
+			<unit id="divideKey">
+				<segment>
+					<source>Divide units</source>
+				</segment>
+			</unit>
+			<unit id="upKey">
+				<segment>
+					<source>Move to numerator</source>
+				</segment>
+			</unit>
+			<unit id="downKey">
+				<segment>
+					<source>Move to denominator</source>
+				</segment>
+			</unit>
+			<unit id="shiftKey">
+				<segment>
+					<source>Shift</source>
+				</segment>
+			</unit>
+			<unit id="prefixKey">
+				<segment>
+					<source>SI prefix</source>
+				</segment>
+			</unit>
+		</group>
 	</file>
 </xliff>

@@ -1,24 +1,22 @@
 import { useState } from 'react'
 import { Button, Stack, Typography } from '@mui/material'
 
-import { type IntegerInputValue, type MultipleChoiceInputValue, type MultipleChoiceSelection, MultipleChoiceType, integerInputValueAdapter, multipleChoiceInputValueAdapter } from '@step-wise/value-types'
-import type { PrecisionNumber } from '@step-wise/physics-core'
-import { type PrecisionNumberInputValue, PrecisionNumberType, precisionNumberInputValueAdapter } from '@step-wise/physics-value-types'
-import { type FormSubmission, Form, useFieldDomainValue, useFormDomainValues, useFormSnapshot } from '@step-wise/form'
+// import { type IntegerInputValue, type MultipleChoiceInputValue, type MultipleChoiceSelection, IntegerType, MultipleChoiceType, integerInputValueAdapter, multipleChoiceInputValueAdapter } from '@step-wise/value-types'
+import type { PrecisionNumber, Unit } from '@step-wise/physics-core'
+import { type PrecisionNumberInputValue, type UnitInputValue, PrecisionNumberType, precisionNumberInputValueAdapter, unitInputValueAdapter } from '@step-wise/physics-value-types'
+import { type FormSubmission, Form, useFieldDomainValue, useFormSnapshot } from '@step-wise/form'
+// import { useFormDomainValues } from '@step-wise/form'
 import { type GradingFeedbackSnapshot, FeedbackProvider } from '@step-wise/input-components'
-import { M } from '@step-wise/math-display'
-import { isPrime } from '@step-wise/math-tools'
-import { IntegerInput, MultipleChoiceInput } from '@step-wise/basic-inputs'
-import { type PrecisionNumberDomainValidator, PrecisionNumberInput } from '@step-wise/physics-inputs'
+// import { M } from '@step-wise/math-display'
+// import { isPrime } from '@step-wise/math-tools'
+// import { IntegerInput, MultipleChoiceInput } from '@step-wise/basic-inputs'
+import { type PrecisionNumberDomainValidator, PrecisionNumberInput, UnitInput } from '@step-wise/physics-inputs'
 
+/*
 type FactorInputValues = {
 	firstFactor: IntegerInputValue
 	secondFactor: IntegerInputValue
 }
-
-type FormTestInputValues = FactorInputValues & { operation: MultipleChoiceInputValue, precision: PrecisionNumberInputValue }
-type FormTestDomainValues = Record<keyof FactorInputValues, number> & { operation: MultipleChoiceSelection, precision: PrecisionNumber }
-type FormTestSubmission = FormSubmission<FormTestInputValues, FormTestDomainValues>
 
 const operations = [
 	{ name: 'Addition', calculate: (x: number, y: number) => x + y },
@@ -27,22 +25,31 @@ const operations = [
 	{ name: 'Division', calculate: (x: number, y: number) => y === 0 ? undefined : x / y },
 ]
 const correctOperationIndex = operations.findIndex(operation => operation.name === 'Multiplication')
+*/
+
+type FormTestInputValues = /* FactorInputValues & { operation: MultipleChoiceInputValue } & */ { precision: PrecisionNumberInputValue, unit: UnitInputValue }
+type FormTestDomainValues = /* Record<keyof FactorInputValues, number> & { operation: MultipleChoiceSelection } & */ { precision: PrecisionNumber, unit: Unit }
+type FormTestSubmission = FormSubmission<FormTestInputValues, FormTestDomainValues>
 
 function interpretInputValue(inputValue: FormTestInputValues[keyof FormTestInputValues]) {
+	// if (inputValue.type === IntegerType) return integerInputValueAdapter.interpret(inputValue)
+	// if (inputValue.type === MultipleChoiceType) return multipleChoiceInputValueAdapter.interpret(inputValue)
 	if (inputValue.type === PrecisionNumberType) return precisionNumberInputValueAdapter.interpret(inputValue)
-	return inputValue.type === MultipleChoiceType ? multipleChoiceInputValueAdapter.interpret(inputValue) : integerInputValueAdapter.interpret(inputValue)
+	return unitInputValueAdapter.interpret(inputValue)
 }
 
 const validatePrecision: PrecisionNumberDomainValidator = ({ domainValue }) => domainValue.number > 1
 	? { valid: true }
 	: { valid: false, feedback: 'Enter a number greater than 1.0.' }
 
+/*
 function validatePrime({ domainValue }: { domainValue: number }) {
 	// Keep the demo responsive even when testing the largest accepted integer inputs.
 	if (domainValue > 1_000_000) return { valid: false, feedback: 'Use a number no greater than 1,000,000 for this test.' } as const
 	if (domainValue < 2 || !isPrime(domainValue)) return { valid: false, feedback: 'Enter a prime number.' } as const
 	return { valid: true } as const
 }
+*/
 
 export function FormTest() {
 	const [grading, setGrading] = useState<GradingFeedbackSnapshot>()
@@ -59,15 +66,19 @@ export function FormTest() {
 }
 
 function getFeedback({ domainValues }: FormTestSubmission): GradingFeedbackSnapshot['feedback'] {
-	const { firstFactor, secondFactor, operation, precision } = domainValues
+	const { precision } = domainValues
+	/*
+	const { firstFactor, secondFactor, operation } = domainValues
 	if (typeof operation !== 'number') return {}
 	const selectedOperation = operations[operation]
 	if (!selectedOperation) return {}
 	const firstCorrect = firstFactor % 2 === 0
 	const secondCorrect = secondFactor % 3 === 0
+	*/
 	const precisionCorrect = precision.significantDigits === 2
 
 	return {
+		/*
 		firstFactor: {
 			correct: firstCorrect,
 			message: firstCorrect ? <>Your input <M>x</M> is even.</> : <>Your input <M>x</M> must be even.</>,
@@ -84,6 +95,7 @@ function getFeedback({ domainValues }: FormTestSubmission): GradingFeedbackSnaps
 					[correctOperationIndex]: { correct: true },
 				},
 		},
+		*/
 		precision: {
 			correct: precisionCorrect,
 			message: precisionCorrect ? 'Exactly two significant digits.' : 'Use exactly two significant digits.',
@@ -95,16 +107,19 @@ function FormTestFields() {
 	const { isSubmitting } = useFormSnapshot()
 
 	return <Stack direction="column" spacing={1} sx={{ alignItems: 'flex-start' }}>
-		<IntegerInput fieldId="firstFactor" label="First number" prefix={<M>x=</M>} readOnly={isSubmitting} staleFeedback="keep" validateDomainValue={validatePrime} liveValidation />
+		{/* <IntegerInput fieldId="firstFactor" label="First number" prefix={<M>x=</M>} readOnly={isSubmitting} staleFeedback="keep" validateDomainValue={validatePrime} liveValidation />
 		<IntegerInput fieldId="secondFactor" aria-label="Second number" prefix={<M>y=</M>} readOnly={isSubmitting} feedbackDependencies={['operation']} validateDomainValue={validatePrime} />
 		<MultipleChoiceInput fieldId="operation" aria-label="Operation" choices={operations.map(operation => operation.name)} readOnly={isSubmitting} />
-		<OperationResult />
+		<OperationResult /> */}
 		<PrecisionNumberInput fieldId="precision" label="Precision number" readOnly={isSubmitting} validateDomainValue={validatePrecision} positive />
 		<PrecisionNumberResult />
+		<UnitInput fieldId="unit" label="Unit" readOnly={isSubmitting} />
+		<UnitResult />
 		<Button type="submit" variant="contained" disabled={isSubmitting}>{isSubmitting ? 'Submitting…' : 'Check answers'}</Button>
 	</Stack>
 }
 
+/*
 function OperationResult() {
 	const { firstFactor, secondFactor, operation } = useFormDomainValues<FormTestDomainValues>()
 	const selected = typeof operation === 'number' ? operations[operation] : undefined
@@ -116,6 +131,7 @@ function OperationResult() {
 		: `The ${selected.name.toLowerCase()} of ${firstFactor} and ${secondFactor} is ${value}.`
 	return <Typography component="output">{result}</Typography>
 }
+*/
 
 function PrecisionNumberResult() {
 	const value = useFieldDomainValue<PrecisionNumber>('precision')
@@ -129,4 +145,14 @@ function PrecisionNumberResult() {
 	} catch {
 		return <Typography variant="body2">The precision number could not be formatted.</Typography>
 	}
+}
+
+function UnitResult() {
+	const unit = useFieldDomainValue<Unit>('unit')
+	if (!unit || unit.isEmpty()) return <Typography variant="body2">No unit available.</Typography>
+
+	return <div>
+		<Typography variant="body2"><code>toString() = {unit.toString()}</code></Typography>
+		<Typography variant="body2"><code>toTex() = {unit.toTex()}</code></Typography>
+	</div>
 }
