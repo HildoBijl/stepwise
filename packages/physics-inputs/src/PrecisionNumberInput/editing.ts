@@ -50,37 +50,45 @@ export function editPrecisionNumber(state: EditorState, key: string, options: Ed
 
 	// Check various keys.
 	if (exponentKey.test(key)) {
-		// On a TenPower, move the cursor to the power, unless we're already there.
-		if (!options.allowPower || part === 'power') return state
-		edit = { draft, selection: caretAt('power', draft.power.length) }
+		if (!options.allowPower) return state
+		if (draft.power || end.part === 'power') {
+			// When a power exists, move the cursor to its end.
+			edit = { draft, selection: caretAt('power', draft.power.length) }
+		} else {
+			// Move the suffix into the exponent, which cannot contain a decimal separator.
+			const number = draft.number.slice(0, offset)
+			const power = draft.number.slice(offset).replace('.', '')
+			edit = { draft: { number, power }, selection: caretAt('power', 0) }
+		}
 	} else if (key === 'ArrowLeft' || key === 'ArrowRight' || key === 'Home' || key === 'End') {
 		// On caret movement, update the caret location.
 		const left = key === 'ArrowLeft'
+		const showPower = options.allowPower && (!!draft.power || end.part === 'power')
 		let target: EditorPosition
 		if (key === 'Home') { // Move to the start.
 			target = { part: 'number', offset: 0 }
 		} else if (key === 'End') { // Move to the end of the last existing part.
-			const lastPart = options.allowPower && (draft.power || part === 'power') ? 'power' : 'number'
+			const lastPart = showPower ? 'power' : 'number'
 			target = { part: lastPart, offset: draft[lastPart].length }
 		} else if (!collapsed && !extend) { // On a selection, for an arrow key, move to the edge of the selection.
 			target = left ? start : end
 		} else { // Move one step to the left/right.
-			target = stepPosition(draft, selection.focus, left, options.allowPower, extend)
+			target = stepPosition(draft, selection.focus, left, showPower)
 		}
 		edit = { draft, selection: { anchor: extend ? selection.anchor : target, focus: target } }
 	} else if (key === 'Backspace' || key === 'Delete') {
 		// On backspace/delete, remove the respective contents.
 		if (!collapsed) {
 			// On a selection, remove it.
-			edit = replaceSelection(draft, start, end, '')
+			edit = replaceSelection(draft, start, end, '', options.positive)
 		} else if ((key === 'Backspace' && part === 'power' && offset === 0) || (key === 'Delete' && part === 'number' && offset === draft.number.length && draft.power)) {
-			// When the user tries to remove "*10" then remove the entire power.
-			edit = { draft: { ...draft, power: '' }, selection: caretAt('number', draft.number.length) }
+			// Upon removing the "*10^", merge the number with the power.
+			edit = replaceSelection(draft, { part: 'number', offset: draft.number.length }, { part: 'power', offset: 0 }, '', options.positive)
 		} else {
 			// Remove a single character.
 			const from = key === 'Backspace' ? Math.max(0, offset - 1) : offset
 			const to = key === 'Delete' ? Math.min(draft[part].length, offset + 1) : offset
-			edit = replaceSelection(draft, { part, offset: from }, { part, offset: to }, '')
+			edit = replaceSelection(draft, { part, offset: from }, { part, offset: to }, '', options.positive)
 		}
 	} else if (key === '-') {
 		// Apply a minus sign to the current part if allowed.
@@ -92,20 +100,21 @@ export function editPrecisionNumber(state: EditorState, key: string, options: Ed
 			edit = { draft: { ...draft, [signPart]: signed }, selection: caretAt(signPart, Math.max(0, signOffset + (negative ? -1 : 1))) }
 		}
 	} else if (key === ',' || key === '.') {
-		// Remove a potential selection and put the decimal separator at the given location.
+		// Put the decimal separator at the given location.
 		if (start.part === 'number') {
-			const removed = replaceSelection(draft, start, end, '')
+			const removed = replaceSelection(draft, start, end, '', options.positive)
 			const number = removed.draft.number
 			const decimal = number.indexOf('.')
 			const insertion = Math.max(number.startsWith('-') ? 1 : 0, start.offset - Number(decimal >= 0 && decimal < start.offset))
 			const withoutDecimal = number.replace('.', '')
-			edit = replaceSelection({ ...removed.draft, number: withoutDecimal }, { part: 'number', offset: insertion }, { part: 'number', offset: insertion }, '.')
+			edit = replaceSelection({ ...removed.draft, number: withoutDecimal }, { part: 'number', offset: insertion }, { part: 'number', offset: insertion }, '.', options.positive)
 		}
 	} else if (/^\d$/.test(key)) {
-		// On number keys, add them to the respective part.
-		edit = replaceSelection(draft, start, end, key)
+		// Write the number key on the indicated place.
+		edit = replaceSelection(draft, start, end, key, options.positive)
 	}
 
+	// Return the result, maintaining reference equality where possible.
 	return edit ? preserveEditorState(state, edit) : state
 }
 
@@ -117,28 +126,27 @@ function preserveEditorState(previous: EditorState, next: EditorState): EditorSt
 }
 
 // Given a EditorDraft and a EditorPosition, move the position to the left/right by one character, taking into account part ends.
-function stepPosition(draft: EditorDraft, { part, offset }: EditorPosition, left: boolean, allowPower: boolean, extend: boolean): EditorPosition {
-	// If we're at the start of the power, move to the number. Note: the rules for extending selections are different, as they instantly include the first character.
-	if (left && part === 'power') {
-		if (offset === 0) return { part: 'number', offset: Math.max(0, draft.number.length - Number(extend)) }
-		if (extend && offset === 1) return { part: 'number', offset: draft.number.length }
-	}
+function stepPosition(draft: EditorDraft, { part, offset }: EditorPosition, left: boolean, showPower: boolean): EditorPosition {
+	// The separator takes one step between the end of the number and the start of the power.
+	if (left && part === 'power' && offset === 0) return { part: 'number', offset: draft.number.length }
 
 	// If there is a power, and we're at the end of the number, go to the power.
-	if (!left && allowPower && part === 'number' && offset === draft.number.length && draft.power) return { part: 'power', offset: extend ? 1 : 0 }
+	if (!left && showPower && part === 'number' && offset === draft.number.length) return { part: 'power', offset: 0 }
 
 	// Move within the current part.
 	return { part, offset: Math.max(0, Math.min(draft[part].length, offset + (left ? -1 : 1))) }
 }
 
 // Replace the given selection by the given text.
-function replaceSelection(draft: EditorDraft, start: EditorPosition, end: EditorPosition, text: string): EditorState {
-	// When removing contents across parts, put the new text in the number and the caret at its end.
+function replaceSelection(draft: EditorDraft, start: EditorPosition, end: EditorPosition, text: string, positive: boolean): EditorState {
+	// A range across both parts removes the separator and joins the remaining digits.
 	const { part } = start
 	if (part !== end.part) {
+		const prefix = draft.number.slice(0, start.offset) + text
+		const suffix = draft.power.slice(end.offset)
 		return {
-			draft: { number: draft.number.slice(0, start.offset) + text, power: draft.power.slice(end.offset) },
-			selection: caretAt('number', start.offset + text.length),
+			draft: { number: prefix + (prefix || positive ? suffix.replace(/^-/, '') : suffix), power: '' },
+			selection: caretAt('number', prefix.length),
 		}
 	}
 
@@ -160,23 +168,31 @@ export function pastePrecisionNumber(state: EditorState, text: string, options: 
 	const { draft, selection } = state
 	const [start, end] = orderedSelection(selection)
 
+	// Pastes before any minus sign are ignored.
+	if (start.offset === 0 && samePosition(start, end) && draft[start.part].startsWith('-')) return undefined
+
 	// Prepare the pasted text.
 	const [number, power, ...extra] = text.trim().replaceAll('−', '-').replaceAll(',', '.').split(/\s*(?:[eE]|[·⋅×*]\s*10\^?)\s*/)
-	if (!number || extra.length) return undefined
+	if (extra.length || (!number && power === undefined)) return undefined
 
-	// If the paste has a power, check if it's allowed and if we have selected the full contents. If so, apply it.
+	// Try to incorporate the pasted text.
+	let edit: EditorState
 	if (power !== undefined) {
-		if (!options.allowPower || !numberPattern.test(number) || !powerPattern.test(power) || (options.positive && number.startsWith('-'))) return undefined
-		const allSelected = start.part === 'number' && start.offset === 0 && end.offset === draft[end.part].length && (end.part === 'power' || !draft.power)
-		if (!allSelected) return undefined
-		return preserveEditorState(state, { draft: { number, power }, selection: caretAt('power', power.length) })
+		// Upon adding a power, move the remainder of the number to the exponent.
+		if (!options.allowPower || start.part === 'power' || (draft.power && end.part === 'number')) return undefined
+		const suffix = end.part === 'number' ? draft.number.slice(end.offset).replace('.', '') : draft.power.slice(end.offset)
+		edit = { draft: { number: draft.number.slice(0, start.offset) + number, power: power + suffix }, selection: caretAt('power', power.length) }
+	} else {
+		// Upon inserting plain text, add it to whatever part we're at.
+		if (!(start.part === 'number' ? numberPattern : powerPattern).test(number)) return undefined
+		edit = replaceSelection(draft, start, end, number, options.positive)
 	}
 
-	// If the pasted text has no power, it's probably a plain number. If so, try to add it in the current part.
-	if (!(start.part === 'number' ? numberPattern : powerPattern).test(number)) return undefined
-	const edit = replaceSelection(draft, start, end, number)
+	// Check various cases that should be denied.
 	if (options.positive && edit.draft.number.startsWith('-')) return undefined
-	if (edit.draft.number && !/^-?\d*\.?\d*$/.test(edit.draft.number)) return undefined
+	if (!/^-?\d*\.?\d*$/.test(edit.draft.number)) return undefined
 	if (!/^-?\d*$/.test(edit.draft.power)) return undefined
+
+	// Return the result, maintaining reference equality where possible.
 	return preserveEditorState(state, edit)
 }

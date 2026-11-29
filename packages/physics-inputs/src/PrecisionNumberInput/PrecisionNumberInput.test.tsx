@@ -44,37 +44,75 @@ function select(from: Node, start: number, to: Node, end: number) {
 
 afterEach(cleanup)
 
-it.each([['5', '75'], ['Backspace', '7']])('applies %s across both parts and submits the preserved exponent', async (edit, number) => {
+it.each([['5', '753', 2], ['Backspace', '73', 1]])('applies %s across both parts and submits the joined number', async (edit, number, offset) => {
 	const { editor, onSubmit } = renderEditor({}, { number: '789', power: '123' })
 	select(part(editor, 'power')!, 2, part(editor, 'number')!, 1)
 	key(editor, edit)
 	expect(part(editor, 'number')?.textContent).toBe(number)
-	expect(part(editor, 'power')?.textContent).toBe('3')
-	expect(document.getSelection()!.focusOffset).toBe(number.length)
+	expect(part(editor, 'power')).toBeUndefined()
+	expect(document.getSelection()!.focusOffset).toBe(offset)
 
 	fireEvent.click(screen.getByRole('button', { name: 'Submit' }))
 	await waitFor(() => expect(onSubmit).toHaveBeenCalledWith(expect.objectContaining({
-		inputValues: { answer: { type: 'PrecisionNumber', value: { number, power: '3' } } },
+		inputValues: { answer: { type: 'PrecisionNumber', value: { number } } },
 	})))
 })
 
-it('extends a selection by one editable character per Shift+Arrow across the exponent boundary', () => {
+it('counts the entire separator as one step when extending a selection', () => {
 	const { editor } = renderEditor({}, { number: '789', power: '123' })
 	const number = part(editor, 'number')!
 	const power = part(editor, 'power')!
 	const selection = document.getSelection()!
 	select(number, 1, number, 1)
 
-	for (let index = 0; index < 4; index++) fireEvent.keyDown(editor, { key: 'ArrowRight', shiftKey: true })
+	for (let index = 0; index < 3; index++) fireEvent.keyDown(editor, { key: 'ArrowRight', shiftKey: true })
 	expect(selection.anchorNode).toBe(number)
 	expect(selection.anchorOffset).toBe(1)
 	expect(selection.focusNode).toBe(power)
-	expect(selection.focusOffset).toBe(2)
+	expect(selection.focusOffset).toBe(0)
 
-	for (let index = 0; index < 4; index++) fireEvent.keyDown(editor, { key: 'ArrowLeft', shiftKey: true })
+	const setData = vi.fn()
+	fireEvent.copy(editor, { clipboardData: { setData } })
+	expect(setData).toHaveBeenCalledExactlyOnceWith('text/plain', '89 * 10^')
+
+	for (let index = 0; index < 3; index++) fireEvent.keyDown(editor, { key: 'ArrowLeft', shiftKey: true })
 	expect(selection.isCollapsed).toBe(true)
 	expect(selection.focusNode).toBe(number)
 	expect(selection.focusOffset).toBe(1)
+})
+
+it('restores the original number when pasting a cut range back at the caret', () => {
+	const { editor } = renderEditor({}, { number: '12', power: '34' })
+	select(part(editor, 'number')!, 1, part(editor, 'power')!, 1)
+
+	const setData = vi.fn()
+	fireEvent.cut(editor, { clipboardData: { setData } })
+	expect(setData).toHaveBeenCalledExactlyOnceWith('text/plain', '2 * 10^3')
+	expect(part(editor, 'number')?.textContent).toBe('14')
+	expect(part(editor, 'power')).toBeUndefined()
+	expect(document.getSelection()?.focusOffset).toBe(1)
+
+	fireEvent.paste(editor, { clipboardData: { getData: () => setData.mock.lastCall?.[1] } })
+	expect(part(editor, 'number')?.textContent).toBe('12')
+	expect(part(editor, 'power')?.textContent).toBe('34')
+	expect(document.getSelection()?.focusNode).toBe(part(editor, 'power'))
+	expect(document.getSelection()?.focusOffset).toBe(1)
+})
+
+it('joins digits on Backspace at the separator and restores the power at the caret', () => {
+	const { editor } = renderEditor({}, { number: '123', power: '45' })
+	const power = part(editor, 'power')!
+	select(power, 0, power, 0)
+	key(editor, 'Backspace')
+	expect(part(editor, 'number')?.textContent).toBe('12345')
+	expect(part(editor, 'power')).toBeUndefined()
+	expect(document.getSelection()?.focusOffset).toBe(3)
+
+	key(editor, 'e')
+	expect(part(editor, 'number')?.textContent).toBe('123')
+	expect(part(editor, 'power')?.textContent).toBe('45')
+	expect(document.getSelection()?.focusNode).toBe(part(editor, 'power'))
+	expect(document.getSelection()?.focusOffset).toBe(0)
 })
 
 it('places the caret in editable text on either side of the separator and preserves a drag selection', () => {
@@ -127,7 +165,7 @@ it('restarts the warning flash on each rejected paste without changing the selec
 	expect(flash()).toBeNull()
 	expect(part(editor, 'number')?.textContent).toBe('7589')
 
-	paste('2.0e3')
+	paste('2e3.0')
 	const firstFlash = flash()!
 	expect(firstFlash.getAttribute('aria-hidden')).toBe('true')
 	expect(getComputedStyle(firstFlash).backgroundColor).toMatch(/^rgba\(.+, 0\.\d+\)$/)
@@ -137,7 +175,7 @@ it('restarts the warning flash on each rejected paste without changing the selec
 	expect(document.getSelection()!.focusOffset).toBe(2)
 	expect(editor.hasAttribute('aria-invalid')).toBe(false)
 
-	paste('2.0e3')
+	paste('2e3.0')
 	expect(flash()).toBeTruthy()
 	expect(flash()).not.toBe(firstFlash)
 	expect(getComputedStyle(editorFrame.parentElement!).animation).not.toBe(firstColorAnimation)
@@ -149,6 +187,7 @@ it('restarts the warning flash on each rejected paste without changing the selec
 
 it('shows an empty exponent only while editing it and disables keys based on the caret', () => {
 	const { editor } = renderEditor({ positive: true }, { number: '7' })
+	key(editor, 'End')
 	expect(part(editor, 'power')).toBeUndefined()
 	expect(screen.getByRole<HTMLButtonElement>('button', { name: 'Toggle minus sign' }).disabled).toBe(true)
 	const powerKey = screen.getByRole('button', { name: 'Power of ten' })
@@ -166,10 +205,11 @@ it('shows an empty exponent only while editing it and disables keys based on the
 	expect(part(editor, 'power')?.textContent).toBe('−2')
 	const exponent = part(editor, 'power')!
 	select(exponent, 1, exponent, 1)
-	expect(screen.getByRole<HTMLButtonElement>('button', { name: 'Power of ten' }).disabled).toBe(true)
+	expect(screen.getByRole<HTMLButtonElement>('button', { name: 'Power of ten' }).disabled).toBe(false)
 	key(editor, 'e')
 	expect(document.getSelection()!.focusNode).toBe(exponent)
-	expect(document.getSelection()!.focusOffset).toBe(1)
+	expect(document.getSelection()!.focusOffset).toBe(2)
+	expect(screen.getByRole<HTMLButtonElement>('button', { name: 'Power of ten' }).disabled).toBe(true)
 	act(() => editor.blur())
 	expect(part(editor, 'power')?.textContent).toBe('−2')
 })

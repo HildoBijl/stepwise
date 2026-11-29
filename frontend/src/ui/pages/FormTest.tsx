@@ -118,7 +118,7 @@ function FormTestFields() {
 		<IntegerInput fieldId="secondFactor" aria-label="Second number" prefix={<M>y=</M>} readOnly={isSubmitting} feedbackDependencies={['operation']} validateDomainValue={validatePrime} />
 		<MultipleChoiceInput fieldId="operation" aria-label="Operation" choices={operations.map(operation => operation.name)} readOnly={isSubmitting} />
 		<OperationResult /> */}
-		<PrecisionNumberInput fieldId="precision" label="Precision number" readOnly={isSubmitting} validateDomainValue={validatePrecision} positive />
+		<PrecisionNumberInput fieldId="precision" label="Precision number" readOnly={isSubmitting} validateDomainValue={validatePrecision} />
 		<PrecisionNumberResult />
 		<UnitInput fieldId="unit" label="Fill in a unit here" required={false} readOnly={isSubmitting} />
 		<UnitResult />

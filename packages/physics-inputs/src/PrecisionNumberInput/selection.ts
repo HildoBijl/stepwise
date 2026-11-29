@@ -1,13 +1,14 @@
 import { type EditorDraft, type EditorPosition, type EditorSelection, clampSelection } from './editing.ts'
 
 export const emptyPart = '\u200b'
-type PartElements = { number: HTMLElement, power: HTMLElement | null }
+type PartElements = { number: HTMLElement, power: HTMLElement | null, separator: HTMLElement | null }
 
 // Given the HTML editor, obtain the HTML nodes of the two parts of the PrecisionNumber.
 function getParts(editor: HTMLElement): PartElements | undefined {
 	const number = editor.querySelector<HTMLElement>('[data-part="number"]')
 	const power = editor.querySelector<HTMLElement>('[data-part="power"]')
-	return number ? { number, power } : undefined
+	const separator = editor.querySelector<HTMLElement>('[data-separator]')
+	return number ? { number, power, separator } : undefined
 }
 
 // Given the HTML editor, obtain the selection.
@@ -23,6 +24,15 @@ export function readEditorSelection(editor: HTMLElement, draft: EditorDraft): Ed
 		const part = parts.power?.contains(node) ? 'power' : 'number'
 		const element = parts[part]
 		if (element?.contains(node)) return { part, offset: node === element && offset > 0 ? draft[part].length : offset }
+
+		// Snap an endpoint within the separator to the nearest of its two logical edges.
+		const separator = parts.separator
+		if (node && separator?.contains(node)) {
+			const range = editor.ownerDocument.createRange()
+			range.selectNodeContents(separator)
+			range.setEnd(node, offset)
+			if (range.toString().length * 2 >= (separator.textContent?.length ?? 0)) return { part: 'power', offset: 0 }
+		}
 
 		// The browser can also put a range endpoint on the editor or the separator.
 		if (parts.power && node === editor) {

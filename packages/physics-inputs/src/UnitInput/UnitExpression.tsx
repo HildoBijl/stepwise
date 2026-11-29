@@ -3,6 +3,8 @@ import { Box } from '@mui/material'
 
 import { interpretPrefixAndUnitDefinitionString } from '@step-wise/physics-core'
 
+import { MultiplicationDot } from '../MultiplicationDot.tsx'
+
 import { type FactorDraft, type UnitDraft, factorText, isFactorPowerValid, productText } from './draft.ts'
 import { type Selection, implicitNumeratorStart } from './editing.ts'
 
@@ -40,9 +42,9 @@ function UnitProduct({ factors, offset, selection, onDecorationClick, showEmptyM
 		const factorStart = start
 		start += factorText(factor).length + 1
 		return <Fragment key={index}>
-			{index > 0 && <span contentEditable={false} onClick={event => onDecorationClick(event, factorStart - 1, factorStart)}>
-				{' '}<Box component="span" sx={{ position: 'relative', top: 'calc(0.22em - 1px)', fontSize: '1.75em', lineHeight: 0, color: 'info.main' }}>·</Box>{' '}
-			</span>}
+			{index > 0 && <Box component="span" contentEditable={false} sx={{ color: 'info.main' }} onClick={event => onDecorationClick(event, factorStart - 1, factorStart)}>
+				{' '}<MultiplicationDot />{' '}
+			</Box>}
 			<UnitFactor factor={factor} offset={factorStart} selection={selection} onDecorationClick={onDecorationClick} showEmptyMarker={showEmptyMarkers} />
 		</Fragment>
 	})

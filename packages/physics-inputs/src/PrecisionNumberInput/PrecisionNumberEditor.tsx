@@ -4,6 +4,8 @@ import { Box } from '@mui/material'
 import { useVirtualKeyboardTarget } from '@step-wise/input-components'
 import { defaultTexDisplayOptions } from '@step-wise/physics-core'
 
+import { MultiplicationDot } from '../MultiplicationDot.tsx'
+
 import { type EditingOptions, type EditorDraft, type EditorSelection, type EditorState, caretAt, clampSelection, editPrecisionNumber, exponentKey, orderedSelection, pastePrecisionNumber, samePosition, sameSelection } from './editing.ts'
 import { emptyPart, readEditorSelection, restoreEditorSelection } from './selection.ts'
 import { PrecisionNumberKeyboard } from './PrecisionNumberKeyboard.tsx'
@@ -36,6 +38,7 @@ export function PrecisionNumberEditor({ draft, setDraft, positive, allowPower, p
 	const editable = !readOnly && !disabled
 	const options = { positive, allowPower }
 	const showPower = !!draft.power || (allowPower && editable && focused && (selection.anchor.part === 'power' || selection.focus.part === 'power'))
+	const separatorSelected = focused && selection.anchor.part !== selection.focus.part
 
 	// Keep the browser as the source of pointer selection and reflect it in keypad availability.
 	useEffect(() => {
@@ -165,7 +168,7 @@ export function PrecisionNumberEditor({ draft, setDraft, positive, allowPower, p
 		event.preventDefault()
 		const number = draft.number.slice(start.offset)
 		const power = draft.power.slice(0, end.offset)
-		const text = start.part === end.part ? draft[start.part].slice(start.offset, end.offset) : power ? `${number} * 10^${power}` : number
+		const text = start.part === end.part ? draft[start.part].slice(start.offset, end.offset) : `${number ? number + ' ' : ''}* 10^${power}`
 		event.clipboardData.setData('text/plain', text)
 		return state
 	}
@@ -216,6 +219,8 @@ export function PrecisionNumberEditor({ draft, setDraft, positive, allowPower, p
 			outline: 0,
 			whiteSpace: 'pre',
 			overflowX: 'auto',
+			overflowY: 'hidden',
+			scrollbarWidth: 'none',
 			fontFamily: 'KaTeX_Main, "Times New Roman", serif',
 			fontSize: '1.1em',
 			lineHeight: 1.6,
@@ -227,19 +232,20 @@ export function PrecisionNumberEditor({ draft, setDraft, positive, allowPower, p
 				transition: theme => theme.transitions.create('opacity', { duration: 200 }),
 			},
 			'& sup': { fontSize: '0.72em', lineHeight: 0 },
-			'& [data-separator]': { color: theme => `color-mix(in srgb, currentColor 50%, ${theme.palette.text.secondary})` },
-			'&[data-placeholder]::selection, & :is([data-empty-part], [data-separator])::selection': { backgroundColor: 'transparent', color: 'inherit' },
+			'&[data-placeholder]::selection, & :is([data-empty-part], [data-separator], [data-separator] *)::selection': { backgroundColor: 'transparent', color: 'inherit' },
 		}}>
 		<span data-part="number" data-empty-part={!draft.number || undefined}>{displayText(draft.number)}</span>
 		{showPower && <>
-			<span data-separator contentEditable={false} onClick={event => {
-				// Place the browser caret in editable text on the clicked side of the separator.
-				const separator = event.currentTarget
-				if (!editable || !allowPower || !separator.ownerDocument.getSelection()?.isCollapsed) return
-				const { left, width } = separator.getBoundingClientRect()
-				editorRef.current?.focus()
-				select(event.clientX < left + width / 2 ? caretAt('number', draft.number.length) : caretAt('power', 0))
-			}}>{' · 10'}</span>
+			<Box component="span" data-separator contentEditable={false} sx={theme => separatorSelected
+				? { bgcolor: 'Highlight', color: 'HighlightText' }
+				: { color: `color-mix(in srgb, currentColor 50%, ${theme.palette.text.secondary})` }}
+				onClick={event => {
+					const separator = event.currentTarget
+					if (!editable || !allowPower || !separator.ownerDocument.getSelection()?.isCollapsed) return
+					const { left, width } = separator.getBoundingClientRect()
+					editorRef.current?.focus()
+					select(event.clientX < left + width / 2 ? caretAt('number', draft.number.length) : caretAt('power', 0))
+				}}>{' '}<MultiplicationDot />{' 10'}</Box>
 			<sup data-part="power" data-empty-part={!draft.power || undefined}>{displayText(draft.power)}</sup>
 		</>}
 	</Box>

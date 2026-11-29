@@ -221,8 +221,12 @@ function joinFractionRows(state: EditorState, text: string, start: number, end: 
 	const rightFactor = getFactorBounds(text, end)
 	const startsInsidePower = end > rightFactor.symbolEnd && end < rightFactor.end
 	const right = startsInsidePower ? `^${suffix}` : end > slash + 1 ? suffix.replace(/^\*/, '') : suffix
-	const product = left && right ? `${left}*${right}` : left + right
-	return update(state, product, caretAt(left.length))
+	const leftFactor = getFactorBounds(text, start)
+	// A selection that cuts into both symbols can join them. Removing just the bar joins the factor lists.
+	const mergeSymbols = start > leftFactor.start && start < leftFactor.end && start <= leftFactor.symbolEnd
+		&& end > rightFactor.start && end < rightFactor.symbolEnd
+	const dot = left && right && !mergeSymbols ? '*' : ''
+	return update(state, left + dot + right, caretAt(left.length))
 }
 
 function moveFactorAcrossFraction(state: EditorState, factor: ReturnType<typeof getFactorBounds>, focus: number): EditorState {

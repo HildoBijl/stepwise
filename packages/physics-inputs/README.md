@@ -7,9 +7,9 @@ Physics input fields for `@step-wise/form`. The package uses the shared input fr
 
 `PrecisionNumberInput` edits a decimal number and an optional power of ten. It stores the existing `PrecisionNumberInputValue` format, for example `{ type: 'PrecisionNumber', value: { number: '2.0', power: '3' } }`. Use `precisionNumberInputValueAdapter.interpret` from `@step-wise/physics-value-types` in the Form interpreter.
 
-Place the field under a `VirtualKeyboardProvider` with an application-rendered panel. Type `e`, `^`, or `*`, or press the power-of-ten key to enter the exponent. An empty exponent is visible while the selection touches it. Pass `allowPower={false}` to disable exponent entry. Pass `positive` to allow non-negative numbers and keep signed exponents.
+Place the field under a `VirtualKeyboardProvider` with an application-rendered panel. Type `e`, `^`, or `*`, or press the power-of-ten key to create an exponent at the caret or jump to the end of the existing exponent. Creating the exponent moves the text to the right of the caret into it, dropping any decimal separator. An empty exponent is visible while the selection touches it. Pass `allowPower={false}` to disable exponent entry. Pass `positive` to allow non-negative numbers and keep signed exponents.
 
-The browser highlights selections within and across both parts. If a selection spans the separator, replacement starts in the number and keeps any unselected exponent suffix. Scientific notation copies as plain text like `2.0 * 10^3`. Both decimal dots and commas are accepted. Supply `validateDomainValue` for additional submit-time checks.
+The power-of-ten separator counts as one character when selecting and copies as `* 10^`. Removing it with Backspace, Delete, or Cut joins the remaining digits into the number. Pasting scientific notation without an existing separator splits the number at the insertion, moving the suffix to the exponent. Scientific notation copies as plain text like `2.0 * 10^3`. Both decimal dots and commas are accepted. Supply `validateDomainValue` for additional submit-time checks.
 
 
 ## UnitInput
@@ -24,7 +24,7 @@ Typing or pasting an alias from `@step-wise/physics-core` replaces it with its u
 
 To enter a power before filling in a unit symbol, press `^` to move to the exponent first. Starting a power inside a unit symbol splits the symbol into two factors. For example, typing `2` between `kg` and `m` creates `kg^2 * m`. Typing a letter after an exponent digit starts a new factor and moves any remaining exponent digits to it.
 
-Backspace, Delete, and Cut can remove selections across factors. The editor keeps a multiplication separator when a surviving exponent would otherwise attach to a different symbol. Typing over a selection replaces it only if the key works at the resulting caret. Deleting a fraction bar joins the remaining numerator and denominator factors into one product, including when the bar is part of a selection.
+Backspace, Delete, and Cut can remove selections across factors. The editor keeps a multiplication separator when a surviving exponent would otherwise attach to a different symbol. Typing over a selection replaces it only if the key works at the resulting caret. Deleting a fraction bar joins the two lists of factors. A selection that also cuts into the unit symbols on both sides can merge those symbols into one factor.
 
 Copy and paste unit text, products, and fractions. Pasting at the caret preserves the surrounding unit text and places the caret after the insertion. In an exponent, leading digits extend it and a following symbol starts another factor. A fraction cannot be pasted into the denominator or add a second fraction bar. A rejected paste flashes the frame.
 
