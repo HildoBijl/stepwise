@@ -17,7 +17,9 @@ export function createUnitFieldDefinition(required: boolean, validateDomainValue
 		normalizeInput: draft => ({ type: UnitType, value: normalizeUnit(draft) }),
 		isInputValueEmpty: ({ value }) => !value.numerator?.length && !value.denominator?.length,
 		getInterpretationErrorFeedback: error => {
-			if (error instanceof Error && 'code' in error && (error.code === 'InvalidPower' || error.code === 'MinusSign')) {
+			const code = error instanceof Error && 'code' in error ? error.code : undefined
+			if (code === 'EmptyUnitFactor') return <Translation {...unitMessages} id="missingFactor">Fill in the missing unit factor.</Translation>
+			if (code === 'InvalidPower' || code === 'MinusSign') {
 				return <Translation {...unitMessages} id="invalidPower">Enter a positive whole number as the unit exponent.</Translation>
 			}
 			return <Translation {...unitMessages} id="invalid">Enter a valid unit.</Translation>

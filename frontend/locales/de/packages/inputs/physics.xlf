@@ -46,6 +46,12 @@
 					<target swi18n:sourceContentFingerprint="9d3e2f3be2858c05" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Gib eine g?ltige Einheit ein.</target>
 				</segment>
 			</unit>
+			<unit id="missingFactor">
+				<segment>
+					<source>Fill in the missing unit factor.</source>
+					<target swi18n:sourceContentFingerprint="bc93bbc01e80d718" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Ergänze den fehlenden Einheitenfaktor.</target>
+				</segment>
+			</unit>
 			<unit id="required">
 				<segment>
 					<source>Enter a unit.</source>

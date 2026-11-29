@@ -182,9 +182,7 @@ it('preserves trailing zeroes and rejects exponent entry when disabled', async (
 	expect(screen.queryByRole('button', { name: 'Power of ten' })).toBeNull()
 	const backspace = screen.getByRole('button', { name: 'Backspace' })
 	expect(backspace.style.gridColumn).toBe('7 / span 2')
-	expect(backspace.style.aspectRatio).toBe('auto')
-	expect(backspace.style.contain).toBe('size')
-	expect(backspace.style.gridTemplateRows).toBe('minmax(0, 1fr)')
+	expect(getComputedStyle(backspace.parentElement!).gridAutoRows).toBe('44px')
 	fireEvent.click(screen.getByRole('button', { name: 'Submit' }))
 	await waitFor(() => expect(onSubmit).toHaveBeenCalledWith(expect.objectContaining({
 		inputValues: { answer: { type: 'PrecisionNumber', value: { number: '2.0' } } },
@@ -196,7 +194,7 @@ it('uses seven columns with the decimal separator above the left arrow when minu
 	renderEditor({ positive: true, allowPower: false })
 	const backspace = screen.getByRole('button', { name: 'Backspace' })
 	const keypad = backspace.parentElement!
-	expect(getComputedStyle(keypad).gridTemplateColumns).toBe('repeat(7, minmax(0, 1fr))')
+	expect(getComputedStyle(keypad).gridTemplateColumns).toBe('repeat(7, 44px)')
 	expect(Array.from(keypad.children, button => button.getAttribute('aria-label'))).toEqual([
 		'1', '2', '3', '4', '5', 'Decimal separator', 'Backspace',
 		'6', '7', '8', '9', '0', 'Move caret left', 'Move caret right',

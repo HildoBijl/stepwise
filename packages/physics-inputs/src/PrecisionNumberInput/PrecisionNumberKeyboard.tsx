@@ -1,6 +1,6 @@
-import { type Theme, Box, useMediaQuery } from '@mui/material'
+import { type Theme, useMediaQuery } from '@mui/material'
 
-import { NumericKeyboardKeyIcon, VirtualKeyboardKey } from '@step-wise/input-components'
+import { NumericKeyboardKeyIcon, VirtualKeyboardGrid, VirtualKeyboardKey } from '@step-wise/input-components'
 
 import type { EditingOptions } from './editing.ts'
 
@@ -18,15 +18,10 @@ export function PrecisionNumberKeyboard({ positive, allowPower, isKeyDisabled }:
 	const columns = compact ? 7 : narrow ? 8 : keys.length
 
 	// Render the keys. On narrow non-compact renderings without powers, the backspace button grows to two spots.
-	return <Box sx={{ display: 'grid', gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`, gap: 1 }}>
+	return <VirtualKeyboardGrid columns={columns}>
 		{keys.map(key => <VirtualKeyboardKey key={key} keyValue={key} disabled={isKeyDisabled(key)}
-			style={narrow && !compact && !allowPower && key === 'Backspace' ? {
-				gridColumn: '7 / span 2',
-				aspectRatio: 'auto',
-				contain: 'size',
-				gridTemplateRows: 'minmax(0, 1fr)',
-			} : undefined}>
+			style={narrow && !compact && !allowPower && key === 'Backspace' ? { gridColumn: '7 / span 2' } : undefined}>
 			<NumericKeyboardKeyIcon keyValue={key} />
 		</VirtualKeyboardKey>)}
-	</Box>
+	</VirtualKeyboardGrid>
 }

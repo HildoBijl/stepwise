@@ -1,44 +1,62 @@
-import type { ReactNode } from 'react'
-import { Box, Container, darken } from '@mui/material'
+import type { ReactNode, Ref } from 'react'
+import { Box, darken } from '@mui/material'
+
+import { keyboardKeySize } from './VirtualKeyboardGrid.tsx'
 
 type VirtualKeyboardKeypadProps = {
 	id: string
 	expanded: boolean
 	interactive: boolean
+	contentRef: Ref<HTMLDivElement>
+	height: number
+	scale: number
 	children: ReactNode
 }
 
-export function VirtualKeyboardKeypad({ id, expanded, interactive, children }: VirtualKeyboardKeypadProps) {
+export function VirtualKeyboardKeypad({ id, expanded, interactive, contentRef, height, scale, children }: VirtualKeyboardKeypadProps) {
 	return <Box id={id} inert={!interactive} aria-hidden={!interactive || undefined} sx={theme => ({
-		display: 'grid', gridTemplateRows: expanded ? '1fr' : '0fr', bgcolor: 'primary.main',
-		pointerEvents: interactive ? 'auto' : 'none', transition: theme.transitions.create('grid-template-rows'),
+		display: 'grid',
+		gridTemplateColumns: 'minmax(0, 1fr)',
+		gridTemplateRows: expanded ? '1fr' : '0fr',
+		bgcolor: 'primary.main',
+		pointerEvents: interactive ? 'auto' : 'none',
+		transition: theme.transitions.create('grid-template-rows'),
 		'@media (prefers-reduced-motion: reduce)': { transition: 'none' },
 	})}>
 		<Box sx={{ minHeight: 0, overflow: 'hidden' }}>
-			<Container maxWidth="lg" disableGutters sx={theme => ({
-				px: 1.5,
-				py: '0.9rem',
-				color: 'primary.contrastText',
-				'& button': {
-					display: 'grid',
-					placeItems: 'center',
-					minWidth: 0,
-					width: '100%',
-					aspectRatio: '1 / 1',
-					font: 'inherit',
-					border: 0,
-					borderRadius: '16.67%',
-					p: 0,
-					color: 'inherit',
-					bgcolor: 'primary.light',
-					boxShadow: theme.shadows[4],
-					cursor: 'pointer',
-					'@media (hover: hover)': { '&:hover:not(:disabled)': { bgcolor: darken(theme.palette.primary.light, 0.08) } },
-					'&:active:not(:disabled)': { bgcolor: 'primary.dark' },
-					'&:disabled': { bgcolor: 'primary.dark', color: 'primary.main', pointerEvents: 'none' },
-					'& svg': { display: 'block', width: '60%', height: '60%', overflow: 'visible' },
-				},
-			})}>{children}</Container>
+			<Box style={{ height }} sx={theme => ({
+				transition: theme.transitions.create('height', { duration: theme.transitions.duration.standard / 2 }),
+				'@media (prefers-reduced-motion: reduce)': { transition: 'none' },
+			})}>
+				<Box ref={contentRef} style={{ transform: `translateX(-50%) scale(${scale})` }} sx={theme => ({
+					position: 'relative',
+					left: '50%',
+					width: 'max-content',
+					px: 1.5,
+					py: '0.9rem',
+					transformOrigin: 'top center',
+					color: 'primary.contrastText',
+					'& button': {
+						display: 'grid',
+						placeItems: 'center',
+						minWidth: 0,
+						width: `var(--VirtualKeyboardKey-width, ${keyboardKeySize}px)`,
+						height: `${keyboardKeySize}px`,
+						font: 'inherit',
+						border: 0,
+						borderRadius: `${keyboardKeySize / 6}px`,
+						p: 0,
+						color: 'inherit',
+						bgcolor: 'primary.light',
+						boxShadow: theme.shadows[4],
+						cursor: 'pointer',
+						'@media (hover: hover)': { '&:hover:not(:disabled)': { bgcolor: darken(theme.palette.primary.light, 0.08) } },
+						'&:active:not(:disabled)': { bgcolor: 'primary.dark' },
+						'&:disabled': { bgcolor: 'primary.dark', color: 'primary.main', pointerEvents: 'none' },
+						'& svg': { display: 'block', width: '60%', height: '60%', overflow: 'visible' },
+					},
+				})}>{children}</Box>
+			</Box>
 		</Box>
 	</Box>
 }

@@ -39,6 +39,11 @@
 					<source>Enter a valid unit.</source>
 				</segment>
 			</unit>
+			<unit id="missingFactor">
+				<segment>
+					<source>Fill in the missing unit factor.</source>
+				</segment>
+			</unit>
 			<unit id="required">
 				<segment>
 					<source>Enter a unit.</source>

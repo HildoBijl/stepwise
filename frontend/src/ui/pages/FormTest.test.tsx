@@ -49,7 +49,7 @@ function enterUnit(text: string) {
 
 it('previews a pasted unit and exposes both keyboard tabs', () => {
 	renderForm()
-	expect(screen.getByText('No unit available.')).toBeTruthy()
+	expect(screen.getByText('toString() = 1')).toBeTruthy()
 	const editor = enterUnit('kg · m / s²')
 	expect(screen.getByText('toString() = kg * m / s^2')).toBeTruthy()
 	expect(screen.getByText((_, element) => element?.tagName === 'CODE' && element.textContent!.startsWith('toTex() = \\frac{'))).toBeTruthy()
@@ -71,6 +71,35 @@ it('displays unit aliases as symbols and keeps the caret at the end of a paste',
 	enterUnit('mum * kg')
 	expect(editor.textContent).toBe('μm · kg')
 	expect(document.getSelection()?.focusNode?.textContent).toBe('g')
+	expect(document.getSelection()?.focusOffset).toBe(1)
+})
+
+it('pastes a fraction at the caret and keeps the existing factors after it', () => {
+	renderForm()
+	const editor = enterUnit('k*g')
+	act(() => editor.focus())
+	fireEvent.keyDown(editor, { key: 'Home' })
+	fireEvent.keyDown(editor, { key: 'ArrowRight' })
+	fireEvent.paste(editor, { clipboardData: { getData: () => 'm / s' } })
+
+	expect(screen.getByText('toString() = km / s * g')).toBeTruthy()
+	const selection = document.getSelection()
+	expect(selection?.focusNode?.textContent).toBe('s')
+	expect(selection?.focusOffset).toBe(1)
+})
+
+it('cuts a selection spanning more than one unit factor', () => {
+	renderForm()
+	const editor = enterUnit('km*s')
+	act(() => editor.focus())
+	fireEvent.keyDown(editor, { key: 'End' })
+	for (let index = 0; index < 3; index++) fireEvent.keyDown(editor, { key: 'ArrowLeft', shiftKey: true })
+
+	const setData = vi.fn()
+	fireEvent.cut(editor, { clipboardData: { setData } })
+
+	expect(setData).toHaveBeenCalledExactlyOnceWith('text/plain', 'm * s')
+	expect(editor.textContent).toBe('k')
 	expect(document.getSelection()?.focusOffset).toBe(1)
 })
 
@@ -131,6 +160,32 @@ it('places the caret inside the superscript when starting or revisiting an expon
 	expect(selection.focusOffset).toBe(1)
 })
 
+it('keeps the implicit numerator visible and copies it only when selected', () => {
+	renderForm()
+	const editor = getUnitEditor()
+	act(() => editor.focus())
+	enterUnit('1/s')
+	const numerator = () => editor.querySelector('[data-unit-decoration]')
+	const setData = vi.fn()
+	const extendLeft = () => fireEvent.keyDown(editor, { key: 'ArrowLeft', shiftKey: true })
+	const copy = () => fireEvent.copy(editor, { clipboardData: { setData } })
+
+	extendLeft()
+	extendLeft()
+	expect(numerator()?.textContent).toBe('1')
+	expect(document.getSelection()?.focusNode).not.toBe(numerator()?.firstChild)
+	copy()
+	expect(setData).toHaveBeenLastCalledWith('text/plain', '/ s')
+
+	extendLeft()
+	expect(document.getSelection()?.focusNode).toBe(numerator()?.firstChild)
+	copy()
+	expect(setData).toHaveBeenLastCalledWith('text/plain', '1 / s')
+
+	fireEvent.keyDown(editor, { key: 'ArrowLeft' })
+	expect(document.getSelection()?.focusNode?.parentElement?.getAttribute('data-unit-offset')).toBe('0')
+})
+
 it('copies and restores an exponent with a missing unit symbol', () => {
 	renderForm()
 	const editor = enterUnit('m * g^2')
@@ -174,7 +229,7 @@ it('keeps empty factors visible between repeated multiplication keys', () => {
 	expect(opacities()).toEqual(['0.35', '0', '0.35'])
 })
 
-it('accepts the power and digit keys in an empty unit factor', () => {
+it('enables digits in an empty unit factor after moving into its exponent', () => {
 	window.localStorage.setItem('keyboardStatus', 'true')
 	renderForm()
 	const editor = enterUnit('m')
@@ -184,6 +239,10 @@ it('accepts the power and digit keys in an empty unit factor', () => {
 	const power = () => editor.querySelector('sup span')?.firstChild
 
 	press('Multiply units')
+	const digit = screen.getByRole<HTMLButtonElement>('button', { name: '2' })
+	expect(digit.disabled).toBe(true)
+	fireEvent.keyDown(editor, { key: '2' })
+	expect(power()).toBeUndefined()
 	press('Unit exponent')
 	expect(power()).toBeDefined()
 	expect(document.getSelection()?.focusNode).toBe(power())
@@ -191,6 +250,8 @@ it('accepts the power and digit keys in an empty unit factor', () => {
 	expect(power()?.textContent).toBe('\u200b2')
 	press('Move caret left')
 	press('Move caret left')
+	expect(screen.getByRole<HTMLButtonElement>('button', { name: '1' }).disabled).toBe(true)
+	press('Unit exponent')
 	press('1')
 	expect(power()?.textContent).toBe('\u200b12')
 })
@@ -272,6 +333,36 @@ it('shows a unit validation message on submission for an unrecognized symbol', a
 	fireEvent.click(screen.getByRole('button', { name: 'Check answers' }))
 	await screen.findByText('Enter a valid unit.')
 	expect(editor.getAttribute('aria-invalid')).toBe('true')
+})
+
+it.each(['*m', 'm**s', 'm*', 'm/s*', 'm/'])('blocks submission for a missing unit factor in %j', async unit => {
+	renderForm()
+	enterPrecision('2.0')
+	const editor = enterUnit(unit)
+	expect(screen.getByText('No unit available.')).toBeTruthy()
+
+	fireEvent.click(screen.getByRole('button', { name: 'Check answers' }))
+
+	await screen.findByText('Fill in the missing unit factor.')
+	expect(editor.getAttribute('aria-invalid')).toBe('true')
+	expect(feedbackText(editor)).toBe('Fill in the missing unit factor.')
+})
+
+it.each([
+	['', 'The unit is missing both a numerator and a denominator.'],
+	['m', 'The unit is missing a denominator.'],
+	['/s', 'The unit is missing a numerator.'],
+	['m/s', 'The unit has a numerator and a denominator.'],
+])('grades unit %j after validation', async (unit, message) => {
+	renderForm()
+	enterPrecision('2.0')
+	const editor = unit ? enterUnit(unit) : getUnitEditor()
+
+	fireEvent.click(screen.getByRole('button', { name: 'Check answers' }))
+
+	await screen.findByText(message, undefined, gradingWaitOptions)
+	expect(feedbackText(editor)).toBe(message)
+	expect(editor.hasAttribute('aria-invalid')).toBe(false)
 })
 
 it('previews the precision number in plain text and TeX as it is edited', () => {

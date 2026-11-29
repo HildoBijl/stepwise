@@ -1,3 +1,4 @@
+import type { Ref } from 'react'
 import { Keyboard } from '@mui/icons-material'
 import { type Theme, Box, Container, SvgIcon } from '@mui/material'
 
@@ -9,6 +10,7 @@ import { keyboardMessages } from './keyLabels.ts'
 import { VirtualKeyboardTab } from './VirtualKeyboardTab.tsx'
 
 type VirtualKeyboardTabBarProps = {
+	ref: Ref<HTMLDivElement>
 	keypadId: string
 	expanded: boolean
 	tabs: readonly KeyboardLayoutTab[] | undefined
@@ -18,11 +20,11 @@ type VirtualKeyboardTabBarProps = {
 }
 
 // The tab bar for the in-app keyboard.
-export function VirtualKeyboardTabBar({ keypadId, expanded, tabs, activeTabId, onSelectTab, onToggle }: VirtualKeyboardTabBarProps) {
+export function VirtualKeyboardTabBar({ ref, keypadId, expanded, tabs, activeTabId, onSelectTab, onToggle }: VirtualKeyboardTabBarProps) {
 	const label = useTextTranslation({ ...keyboardMessages, id: 'toggle', source: 'Keyboard' })
 	const layoutTabs = tabs && tabs.length > 1 ? tabs : []
 
-	return <Container maxWidth="lg" sx={{ display: 'flex', justifyContent: 'flex-end', position: 'relative', zIndex: 1, mb: '-1px' }}>
+	return <Container ref={ref} maxWidth="lg" sx={{ display: 'flex', justifyContent: 'flex-end', position: 'relative', zIndex: 1, mb: '-1px' }}>
 		{/* Individual icons per keyboard type. */}
 		{layoutTabs.map(tab => <VirtualKeyboardTab key={tab.id} label={tab.label} controls={keypadId} active={expanded && tab.id === activeTabId} onClick={() => onSelectTab(tab.id)}>
 			<Box component="span" sx={{ fontSize: '1.25em', lineHeight: 1, px: '0.375rem', transform: 'translateY(1px)' }}>{tab.icon}</Box>

@@ -1,5 +1,6 @@
 export { type VirtualKeyboard, useVirtualKeyboard } from './useVirtualKeyboard.ts'
 export * from './VirtualKeyboardKey.tsx'
+export { VirtualKeyboardGrid } from './VirtualKeyboardGrid.tsx'
 export * from './NumericKeyboardKeyIcon.tsx'
 export { type KeyboardKeyLabels, defaultKeyboardKeyLabels } from './keyLabels.ts'
 export { VirtualKeyboardDock } from './VirtualKeyboardDock.tsx'

@@ -66,7 +66,7 @@ export function FormTest() {
 }
 
 function getFeedback({ domainValues }: FormTestSubmission): GradingFeedbackSnapshot['feedback'] {
-	const { precision } = domainValues
+	const { precision, unit } = domainValues
 	/*
 	const { firstFactor, secondFactor, operation } = domainValues
 	if (typeof operation !== 'number') return {}
@@ -100,7 +100,14 @@ function getFeedback({ domainValues }: FormTestSubmission): GradingFeedbackSnaps
 			correct: precisionCorrect,
 			message: precisionCorrect ? 'Exactly two significant digits.' : 'Use exactly two significant digits.',
 		},
+		unit: getUnitFeedback(unit),
 	}
+}
+
+function getUnitFeedback({ numerator, denominator }: Unit) {
+	if (numerator.length && denominator.length) return { correct: true, message: 'The unit has a numerator and a denominator.' }
+	if (!numerator.length && !denominator.length) return { correct: false, message: 'The unit is missing both a numerator and a denominator.' }
+	return { correct: false, message: numerator.length ? 'The unit is missing a denominator.' : 'The unit is missing a numerator.' }
 }
 
 function FormTestFields() {
@@ -113,7 +120,7 @@ function FormTestFields() {
 		<OperationResult /> */}
 		<PrecisionNumberInput fieldId="precision" label="Precision number" readOnly={isSubmitting} validateDomainValue={validatePrecision} positive />
 		<PrecisionNumberResult />
-		<UnitInput fieldId="unit" label="Fill in a unit here" readOnly={isSubmitting} />
+		<UnitInput fieldId="unit" label="Fill in a unit here" required={false} readOnly={isSubmitting} />
 		<UnitResult />
 		<Button type="submit" variant="contained" disabled={isSubmitting}>{isSubmitting ? 'Submitting…' : 'Check answers'}</Button>
 	</Stack>
@@ -149,7 +156,7 @@ function PrecisionNumberResult() {
 
 function UnitResult() {
 	const unit = useFieldDomainValue<Unit>('unit')
-	if (!unit || unit.isEmpty()) return <Typography variant="body2">No unit available.</Typography>
+	if (!unit) return <Typography variant="body2">No unit available.</Typography>
 
 	return <div>
 		<Typography variant="body2"><code>toString() = {unit.toString()}</code></Typography>

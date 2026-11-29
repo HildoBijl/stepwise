@@ -5,7 +5,7 @@ import { useTextTranslation } from '@step-wise/i18n'
 import { useVirtualKeyboardTarget } from '@step-wise/input-components'
 
 import { type UnitDraft, draftText } from './draft.ts'
-import { type EditorState, type Selection, caretAt, editUnit, replaceUnitSelection, unitSymbolPattern, updateUnitSelection } from './editing.ts'
+import { type EditorState, type Selection, caretAt, deleteUnitSelection, editUnit, getUnitSelectionStart, unitSymbolPattern, updateUnitSelection } from './editing.ts'
 import { copyUnitSelection, pasteUnit } from './clipboard.ts'
 import { readUnitSelection, restoreUnitSelection, getVerticalOffset } from './selection.ts'
 import { unitMessages } from './fieldDefinition.tsx'
@@ -35,10 +35,13 @@ export function UnitEditor({ draft, setDraft, placeholder, ariaLabel, labelId, i
 	const [focused, setFocused] = useState(false)
 	const editable = !readOnly && !disabled
 	const text = draftText(draft)
-	const hasUnitContent = draft.numerator.length > 1 || draft.denominator.length > 1
-		|| [...draft.numerator, ...draft.denominator].some(factor => factor.text || factor.power)
+	const hasUnitContent = draft.numerator.length > 1 || draft.denominator.length > 0
+		|| draft.numerator.some(factor => factor.text || factor.power)
 	const slash = text.indexOf('/')
-	const bound = ({ anchor, focus }: Selection) => ({ anchor: Math.min(anchor, text.length), focus: Math.min(focus, text.length) })
+	const bound = ({ anchor, focus }: Selection) => {
+		const first = anchor === focus ? 0 : getUnitSelectionStart(text)
+		return { anchor: Math.max(first, Math.min(anchor, text.length)), focus: Math.max(first, Math.min(focus, text.length)) }
+	}
 
 	useLayoutEffect(() => {
 		const editor = editorRef.current
@@ -117,7 +120,7 @@ export function UnitEditor({ draft, setDraft, placeholder, ariaLabel, labelId, i
 		const { key } = event
 		if ((event.ctrlKey || event.metaKey) && key.toLowerCase() === 'a') {
 			event.preventDefault()
-			moveSelection({ anchor: 0, focus: text.length })
+			moveSelection({ anchor: getUnitSelectionStart(text), focus: text.length })
 			return
 		}
 		if (!editable || event.ctrlKey || event.metaKey || event.altKey || event.nativeEvent.isComposing) return
@@ -161,7 +164,7 @@ export function UnitEditor({ draft, setDraft, placeholder, ariaLabel, labelId, i
 			event.preventDefault()
 			if (!editable) return
 			const state = currentState()
-			const next = replaceUnitSelection(state, '')
+			const next = deleteUnitSelection(state)
 			if (next === state) return
 			copy(event)
 			apply(state, next)

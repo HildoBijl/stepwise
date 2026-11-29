@@ -16,15 +16,19 @@ The browser highlights selections within and across both parts. If a selection s
 
 `UnitInput` edits a product of unit factors and an optional denominator. It uses the existing `UnitInputValue` format. For example, `kg * m / s^2` stores `{ type: 'Unit', value: { numerator: [{ text: 'kg' }, { text: 'm' }], denominator: [{ text: 's', power: '2' }] } }`. Use `unitInputValueAdapter.interpret` from `@step-wise/physics-value-types` as the form interpreter.
 
-Type `*` or Space to add a factor, `/` to enter the denominator, and `^` or a digit after a symbol to enter its exponent. Repeated multiplication keys leave empty slots that can be filled later. A minus sign in an exponent moves the factor to the other side of the fraction. The virtual keyboard offers unit and letter tabs.
+Type `*` or Space to add a factor, `/` to enter the denominator, and `^` or a digit after a symbol to enter its exponent. Empty slots created by multiplication or division must be filled or removed before submitting. A minus sign in an exponent moves the factor to the other side of the fraction. The virtual keyboard offers unit and letter tabs.
+
+The Units keyboard puts the digits above its unit keys on narrow screens and moves them into a numpad beside the unit keys from the theme's `sm` breakpoint up.
 
 Typing or pasting an alias from `@step-wise/physics-core` replaces it with its unit or prefix symbol. Aliases such as `mu`, `Ohm`, and `degC` accept any capitalization. Unit and prefix symbols are case-sensitive.
 
-An empty factor also accepts `^` or a digit, so you can enter its power before filling in the symbol. Starting a power inside a unit symbol splits the symbol into two factors. For example, typing `2` between `kg` and `m` creates `kg^2 * m`. Typing a letter after an exponent digit starts a new factor and moves any remaining exponent digits to it.
+To enter a power before filling in a unit symbol, press `^` to move to the exponent first. Starting a power inside a unit symbol splits the symbol into two factors. For example, typing `2` between `kg` and `m` creates `kg^2 * m`. Typing a letter after an exponent digit starts a new factor and moves any remaining exponent digits to it.
 
-Backspace or Delete at a multiplication boundary joins the factors when the left factor has no exponent. Deleting a fraction bar joins the remaining numerator and denominator factors into one product, including when the bar is part of a selection. Deleting the last exponent digit returns the caret to the unit symbol.
+Backspace, Delete, and Cut can remove selections across factors. The editor keeps a multiplication separator when a surviving exponent would otherwise attach to a different symbol. Typing over a selection replaces it only if the key works at the resulting caret. Deleting a fraction bar joins the remaining numerator and denominator factors into one product, including when the bar is part of a selection.
 
-Copy a whole unit as plain text and paste it into an empty field or over a whole-field selection. Incomplete drafts such as `m * ^2` can also round-trip through the clipboard. A faded question mark marks each empty slot while its text position has no caret. The slot keeps the same width when its marker hides. To edit part of a single factor, paste symbols or digits into its corresponding part. A rejected paste flashes the frame. Unknown symbols and invalid exponents are marked as you type. Submit-time validation displays a message. Pass `required={false}` to accept an empty, dimensionless unit, or `validateDomainValue` to add a domain check.
+Copy and paste unit text, products, and fractions. Pasting at the caret preserves the surrounding unit text and places the caret after the insertion. In an exponent, leading digits extend it and a following symbol starts another factor. A fraction cannot be pasted into the denominator or add a second fraction bar. A rejected paste flashes the frame.
+
+Incomplete drafts such as `m * ^2` can also round-trip through the clipboard. A faded question mark marks each empty slot while its text position has no caret. The slot keeps the same width when its marker hides. Unknown symbols and invalid exponents are marked as you type. Submit-time validation displays a message. Pass `required={false}` to accept an empty, dimensionless unit, or `validateDomainValue` to add a domain check.
 
 
 ## Related packages

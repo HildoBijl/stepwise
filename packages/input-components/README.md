@@ -125,6 +125,8 @@ The hook provides `isFocused`, which includes focus on descendants, and imperati
 
 Place a `VirtualKeyboardProvider` around the editors and one keyboard panel. Use `VirtualKeyboardDock` for a themed panel fixed to the bottom of the viewport. Place it after the page content in the scroll container so its in-flow spacer leaves room to scroll past the open keyboard. Each eligible editor calls `useVirtualKeyboardTarget` with its layout and a callback that interprets key strings. Spread the returned handlers onto the editor's focus target. Pass `disabled: true` to opt out for a disabled or read-only editor. When combining this hook with `useFocusableInput`, call both hooks' focus and blur handlers on the same element.
 
+The dock centers the keypad and scales it uniformly when it exceeds the available width or half the visible viewport height, including the tabs and bottom safe area. Keys, gaps, and icons scale together. When the dock opens, the active editor or layout changes, or the viewport resizes, the dock scrolls a covered editor into view.
+
 ```tsx
 import { useState } from 'react'
 
@@ -150,6 +152,8 @@ export function Example() {
 The provider remembers the open preference as focus moves between editors. The panel and its toggle share a focus region, so keyboard users can tab to the keys. Pointer presses on `VirtualKeyboardKey` retain editor focus, and the button can also be activated through native keyboard interaction. Pass `disabled` on individual keys as needed.
 
 Use `NumericKeyboardKeyIcon` inside a key to render a digit, decimal separator, minus sign, power-of-ten symbol, left or right arrow, or backspace. The icon is decorative. The surrounding button provides the accessible name.
+
+Wrap multiple keys in `VirtualKeyboardGrid` and pass the number of `columns` for the layout. It uses 44 px square keys and 8 px gaps at full size. Use CSS grid placement for keys that span columns. With `halfKeyColumns`, a standard key spans two tracks, which lets rows start halfway between adjacent key positions and lets wider keys span three tracks.
 
 `VirtualKeyboardProvider` loads shared accessible key names from the `packages/inputs/keyboard` catalog. The dock's toggle label uses the same catalog. Both fall back to English without an `I18nProvider`. Pass a `keyLabels` map to the provider to override shared names, keyed by `keyValue`. An individual key can supply `aria-label` or `aria-labelledby` to override the shared name.
 

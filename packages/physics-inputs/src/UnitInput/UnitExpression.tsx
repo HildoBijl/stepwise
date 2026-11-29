@@ -4,7 +4,7 @@ import { Box } from '@mui/material'
 import { interpretPrefixAndUnitDefinitionString } from '@step-wise/physics-core'
 
 import { type FactorDraft, type UnitDraft, factorText, isFactorPowerValid, productText } from './draft.ts'
-import type { Selection } from './editing.ts'
+import { type Selection, implicitNumeratorStart } from './editing.ts'
 
 type SelectionProps = {
 	selection: Selection | undefined
@@ -14,9 +14,9 @@ type SelectionProps = {
 export function UnitExpression({ draft, selection, onDecorationClick }: SelectionProps & { draft: UnitDraft }) {
 	const numeratorEnd = productText(draft.numerator).length
 	const denominatorStart = numeratorEnd + 1
-	const inDenominator = selection !== undefined && Math.max(selection.anchor, selection.focus) >= denominatorStart
-	const showFraction = draft.denominator.length > 1 || draft.denominator.some(({ text, power }) => text || power) || (draft.denominator.length > 0 && inDenominator)
-	if (!showFraction) return <UnitProduct factors={draft.numerator} offset={0} selection={selection} onDecorationClick={onDecorationClick} showEmptyMarkers={numeratorEnd > 0} />
+	if (draft.denominator.length === 0) return <UnitProduct factors={draft.numerator} offset={0} selection={selection} onDecorationClick={onDecorationClick} showEmptyMarkers={numeratorEnd > 0} />
+	const showImplicitNumerator = numeratorEnd === 0 && (!selection || selection.anchor !== selection.focus || selection.focus >= denominatorStart)
+	const implicitNumeratorSelected = selection !== undefined && Math.min(selection.anchor, selection.focus) < 0
 
 	return <Box component="span" data-unit-fraction sx={{
 		display: 'inline-grid', textAlign: 'center', verticalAlign: 'top',
@@ -24,7 +24,8 @@ export function UnitExpression({ draft, selection, onDecorationClick }: Selectio
 		'& sup': { verticalAlign: '0.53em' },
 	}}>
 		<Box component="span" sx={{ borderBottom: '1px solid', borderColor: 'info.main', px: '0.2em', pt: '0.12em', pb: '0.09em' }}>
-			{numeratorEnd === 0 && (!selection || selection.focus >= denominatorStart) && <span data-unit-decoration contentEditable={false}>1</span>}
+			{showImplicitNumerator && <Box component="span" data-unit-decoration data-unit-offset={implicitNumeratorStart} data-unit-length={1} contentEditable={false}
+				sx={implicitNumeratorSelected ? { bgcolor: 'Highlight', color: 'HighlightText' } : { color: 'info.main' }}>1</Box>}
 			<UnitProduct factors={draft.numerator} offset={0} selection={selection} onDecorationClick={onDecorationClick} showEmptyMarkers={numeratorEnd > 0} />
 		</Box>
 		<Box component="span" sx={{ px: '0.2em', pt: '0.12em', lineHeight: 1 }}>

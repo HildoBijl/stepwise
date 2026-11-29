@@ -14,7 +14,7 @@ function getSegments(editor: HTMLElement): Segment[] {
 }
 
 function getPoint(segments: Segment[], offset: number): { node: Node, offset: number } | undefined {
-	const segment = segments.find(({ start, length }) => offset >= start && offset <= start + length)
+	const segment = segments.find(({ start, length }) => start < 0 ? offset === start : offset >= start && offset <= start + length)
 	if (!segment) return undefined
 	return { node: segment.node, offset: offset - segment.start + segment.leadingOffset }
 }
@@ -36,7 +36,10 @@ export function readUnitSelection(editor: HTMLElement): Selection | undefined {
 		const previous = boundary === -1 ? segments.at(-1) : segments[boundary - 1]
 		return previous ? previous.start + previous.length : 0
 	}
-	return { anchor: getOffset(selection.anchorNode!, selection.anchorOffset), focus: getOffset(selection.focusNode!, selection.focusOffset) }
+	const anchor = getOffset(selection.anchorNode!, selection.anchorOffset)
+	const focus = getOffset(selection.focusNode!, selection.focusOffset)
+	if (anchor === focus && anchor < 0) return { anchor: 0, focus: 0 }
+	return { anchor, focus }
 }
 
 export function restoreUnitSelection(editor: HTMLElement, { anchor, focus }: Selection): boolean {
@@ -52,7 +55,7 @@ export function restoreUnitSelection(editor: HTMLElement, { anchor, focus }: Sel
 export function getVerticalOffset(editor: HTMLElement, focus: number, slash: number): number | undefined {
 	if (slash < 0) return undefined
 	const segments = getSegments(editor)
-	const point = getPoint(segments, focus)
+	const point = getPoint(segments, Math.max(0, focus))
 	const range = editor.ownerDocument.createRange()
 	if (!point || typeof range.getBoundingClientRect !== 'function') return undefined
 	const getX = (node: Node, offset: number) => {
@@ -64,7 +67,7 @@ export function getVerticalOffset(editor: HTMLElement, focus: number, slash: num
 	let nearest: number | undefined
 	let distance = Infinity
 	for (const { node, start, length, leadingOffset } of segments) {
-		if ((start > slash) === (focus > slash)) continue
+		if (start < 0 || (start > slash) === (focus > slash)) continue
 		for (let offset = 0; offset <= length; offset++) {
 			const delta = Math.abs(getX(node, offset + leadingOffset) - x)
 			if (delta >= distance) continue

@@ -15,6 +15,7 @@ export function VirtualKeyboardTab({ label, controls, active, highlighted = acti
 	return <ButtonBase type="button" disableRipple aria-label={label} aria-expanded={active} aria-controls={controls} onClick={onClick} sx={{
 		position: 'relative',
 		isolation: 'isolate',
+		zoom: { xs: 0.8, sm: 1 },
 		zIndex: highlighted ? 2 : 1, mx: '0.55rem', px: 1,
 		height: '2.2rem',
 		minWidth: '2.6rem',

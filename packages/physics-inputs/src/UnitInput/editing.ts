@@ -12,6 +12,13 @@ const digits = /^\d+$/
 
 export const caretAt = (offset: number): Selection => ({ anchor: offset, focus: offset })
 
+// An implicit numerator has a selection boundary before the 1, but no extra editing position.
+export const implicitNumeratorStart = -1
+
+export function getUnitSelectionStart(text: string): number {
+	return text.startsWith('/') ? implicitNumeratorStart : 0
+}
+
 export function getFactorBounds(text: string, offset: number) {
 	const before = text.slice(0, offset)
 	const start = Math.max(before.lastIndexOf('*'), before.lastIndexOf('/')) + 1
@@ -64,8 +71,8 @@ export function updateUnitSelection(state: EditorState, selection: Selection): E
 	return update(state, draftText(state.draft), selection)
 }
 
-export function replaceUnitDraft(state: EditorState, text: string): EditorState {
-	return update(state, text, caretAt(text.length), true)
+export function replaceUnitDraft(state: EditorState, text: string, offset = text.length): EditorState {
+	return update(state, text, caretAt(offset), true)
 }
 
 function replace(state: EditorState, text: string, start: number, end: number, insertion: string): EditorState {
@@ -74,19 +81,20 @@ function replace(state: EditorState, text: string, start: number, end: number, i
 
 export function editUnit(state: EditorState, key: string, { extend = false, verticalOffset }: { extend?: boolean, verticalOffset?: number } = {}): EditorState {
 	const text = draftText(state.draft)
-	const { anchor, focus } = state.selection
-	const start = Math.min(anchor, focus)
-	const end = Math.max(anchor, focus)
+	const { anchor, focus: selectionFocus } = state.selection
+	const focus = Math.max(0, selectionFocus)
+	const start = Math.max(0, Math.min(anchor, selectionFocus))
+	const end = Math.max(anchor, selectionFocus)
 	const slash = text.indexOf('/')
-	const factor = getFactorBounds(text, start)
 
 	if (key === 'ArrowLeft' || key === 'ArrowRight' || key === 'Home' || key === 'End') {
+		const first = extend ? getUnitSelectionStart(text) : 0
 		let target: number
-		if (key === 'Home') target = 0
+		if (key === 'Home') target = first
 		else if (key === 'End') target = text.length
 		else {
 			const left = key === 'ArrowLeft'
-			target = !extend && start !== end ? (left ? start : end) : Math.max(0, Math.min(text.length, focus + (left ? -1 : 1)))
+			target = !extend && anchor !== selectionFocus ? (left ? start : end) : Math.max(first, Math.min(text.length, selectionFocus + (left ? -1 : 1)))
 		}
 		return update(state, text, { anchor: extend ? anchor : target, focus: target })
 	}
@@ -102,7 +110,7 @@ export function editUnit(state: EditorState, key: string, { extend = false, vert
 		return update(state, text, { anchor: extend ? anchor : target, focus: target })
 	}
 	if (key === 'Backspace' || key === 'Delete') {
-		if (start !== end) return replaceUnitSelection(state, '')
+		if (anchor !== selectionFocus) return deleteUnitSelection(state)
 		const from = key === 'Backspace' ? Math.max(0, focus - 1) : focus
 		const to = key === 'Delete' ? Math.min(text.length, focus + 1) : focus
 		const removed = text.slice(from, to)
@@ -115,8 +123,18 @@ export function editUnit(state: EditorState, key: string, { extend = false, vert
 		if (removed === '^' && /\d/.test(text[to] ?? '')) return update(state, text, caretAt(key === 'Backspace' ? from : to))
 		return deleteUnitRange(state, text, from, to)
 	}
-	if (start !== end && (key === '^' || key === '/' || multiplyKeys.has(key) || key === '-')) return state
+
+	const atCaret = anchor === selectionFocus ? state : deleteUnitSelection(state)
+	const inserted = insertUnitKey(atCaret, key)
+	return inserted === atCaret ? state : inserted
+}
+
+function insertUnitKey(state: EditorState, key: string): EditorState {
+	const text = draftText(state.draft)
+	const focus = state.selection.focus
+	const factor = getFactorBounds(text, focus)
 	if (key === '/') {
+		const slash = text.indexOf('/')
 		if (slash >= 0) return focus <= slash ? update(state, text, caretAt(slash + 1)) : state
 		// A slash splits the numerator at the caret. An exponent stays with its factor.
 		const at = focus >= factor.symbolEnd ? factor.end : focus
@@ -128,7 +146,7 @@ export function editUnit(state: EditorState, key: string, { extend = false, vert
 		const at = focus >= factor.symbolEnd ? factor.end : focus
 		return replace(state, text, at, at, '*')
 	}
-	if (start === end && focus > factor.start && focus < factor.symbolEnd && (key === '^' || digits.test(key))) {
+	if (focus > factor.start && focus < factor.symbolEnd && (key === '^' || digits.test(key))) {
 		const power = key === '^' ? '' : key
 		return update(state, `${text.slice(0, focus)}^${power}*${text.slice(focus)}`, caretAt(focus + 1 + power.length))
 	}
@@ -136,7 +154,7 @@ export function editUnit(state: EditorState, key: string, { extend = false, vert
 		if (factor.symbolEnd < factor.end) return update(state, text, caretAt(factor.symbolEnd + 1))
 		return replace(state, text, factor.end, factor.end, '^')
 	}
-	if (start === end && focus > factor.symbolEnd && unitSymbolPattern.test(key)) {
+	if (focus > factor.symbolEnd && unitSymbolPattern.test(key)) {
 		const powerStart = factor.symbolEnd + 1
 		if (focus === powerStart) return replace(state, text, factor.symbolEnd, factor.symbolEnd, key)
 		const remainingPower = text.slice(focus, factor.end)
@@ -147,16 +165,22 @@ export function editUnit(state: EditorState, key: string, { extend = false, vert
 	return replaceUnitSelection(state, key)
 }
 
+export function deleteUnitSelection(state: EditorState): EditorState {
+	const { anchor, focus } = state.selection
+	if (anchor === focus) return state
+	const text = draftText(state.draft)
+	const start = Math.max(0, Math.min(anchor, focus))
+	return deleteUnitRange(state, text, start, Math.max(anchor, focus))
+}
+
 export function replaceUnitSelection(state: EditorState, insertion: string): EditorState {
 	const text = draftText(state.draft)
-	const start = Math.min(state.selection.anchor, state.selection.focus)
+	const start = Math.max(0, Math.min(state.selection.anchor, state.selection.focus))
 	const end = Math.max(state.selection.anchor, state.selection.focus)
-	if (insertion === '' && start === 0 && end === text.length) return update(state, '', caretAt(0))
-	if (insertion === '' && text.slice(start, end).includes('/')) return deleteUnitRange(state, text, start, end)
 	const factor = getFactorBounds(text, start)
 	if (end > factor.end) return state
 	if (digits.test(insertion)) {
-		if (end === start && start <= factor.symbolEnd && (start > factor.start || start === factor.symbolEnd)) {
+		if (end === start && start > factor.start && start <= factor.symbolEnd) {
 			const hasPower = factor.symbolEnd < factor.end
 			const position = factor.symbolEnd + Number(hasPower)
 			return replace(state, text, position, position, hasPower ? insertion : `^${insertion}`)
@@ -164,9 +188,6 @@ export function replaceUnitSelection(state: EditorState, insertion: string): Edi
 		if (start > factor.symbolEnd) return replace(state, text, start, end, insertion)
 	}
 	if (unitSymbolPattern.test(insertion) && end <= factor.symbolEnd) return replace(state, text, start, end, insertion)
-	if (insertion === '' && (end <= factor.symbolEnd || start > factor.symbolEnd || end === factor.end)) {
-		return deleteUnitRange(state, text, start, end)
-	}
 	return state
 }
 
@@ -174,6 +195,20 @@ function deleteUnitRange(state: EditorState, text: string, start: number, end: n
 	const slash = text.indexOf('/', start)
 	if (slash >= 0 && slash < end) return joinFractionRows(state, text, start, end, slash)
 	const factor = getFactorBounds(text, start)
+	if (end > factor.end) {
+		const rightFactor = getFactorBounds(text, end)
+		const left = text.slice(0, start)
+		const rightHasPowerOnly = end >= rightFactor.symbolEnd && end < rightFactor.end
+		const right = (rightHasPowerOnly && end > rightFactor.symbolEnd ? '^' : '') + text.slice(end)
+		// Keep the boundary when joining the survivors would attach a power to a different symbol.
+		const dot = start > factor.start && end < rightFactor.end && (start > factor.symbolEnd || rightHasPowerOnly) ? '*' : ''
+		const offset = left.endsWith('^') ? start : start + dot.length
+		return update(state, left + dot + right, caretAt(offset))
+	}
+	if (start <= factor.symbolEnd && end > factor.symbolEnd && end < factor.end) {
+		// A surviving exponent needs its marker, even if the selection covered it.
+		return update(state, text.slice(0, start) + '^' + text.slice(end), caretAt(start))
+	}
 	const removesWholePower = start < end && start === factor.symbolEnd + 1 && end === factor.end
 	return replace(state, text, removesWholePower ? factor.symbolEnd : start, end, '')
 }

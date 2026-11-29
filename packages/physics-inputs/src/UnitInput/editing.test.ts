@@ -8,7 +8,17 @@ it('preserves the stored unit shape and canonicalizes recognized aliases', () =>
 	const stored = { numerator: [{ text: 'kΩ' }], denominator: [{ text: 's', power: '2' }] }
 	expect(normalizeUnit(hydrateUnit(stored))).toEqual(stored)
 	expect(normalizeUnit(draftFromText('kOhm/s^2'))).toEqual(stored)
-	expect(normalizeUnit(draftFromText('m^/'))).toEqual({ numerator: [{ text: 'm' }] })
+	expect(normalizeUnit(draftFromText('m^'))).toEqual({ numerator: [{ text: 'm' }] })
+	expect(normalizeUnit(draftFromText(''))).toEqual({})
+	expect(normalizeUnit(draftFromText('/s'))).toEqual({ denominator: [{ text: 's' }] })
+})
+
+it('preserves empty unit factors in the normalized value', () => {
+	expect(normalizeUnit(draftFromText('*m**s*/kg*'))).toEqual({
+		numerator: [{ text: '' }, { text: 'm' }, { text: '' }, { text: 's' }, { text: '' }],
+		denominator: [{ text: 'kg' }, { text: '' }],
+	})
+	expect(normalizeUnit(draftFromText('m/'))).toEqual({ numerator: [{ text: 'm' }], denominator: [{ text: '' }] })
 })
 
 it('builds a fraction with powers and moves a powered factor across the bar with minus', () => {
@@ -39,10 +49,9 @@ it.each([
 	['m**', 3, '*', 'm***', 4],
 	['m/', 2, '*', 'm/*', 3],
 	['m*', 2, '^', 'm*^', 3],
-	['m*', 2, '2', 'm*^2', 4],
 	['m*^', 3, '2', 'm*^2', 4],
 	['m*^2', 2, '^', 'm*^2', 3],
-	['m*^2', 2, '1', 'm*^12', 4],
+	['m*^2', 3, '1', 'm*^12', 4],
 	['m*^2*s', 4, 'Backspace', 'm**s', 2],
 	['m*^2*s', 3, 'Delete', 'm**s', 2],
 	['m*^*s', 3, 'ArrowLeft', 'm**s', 2],
@@ -68,6 +77,11 @@ it.each([
 	expect(edited.selection).toEqual(caretAt(expectedOffset))
 })
 
+it.each([['', 0], ['m*', 2], ['m**s', 2], ['m*^2', 2], ['m/', 2]])('ignores digits at the empty symbol in %j at position %i', (text, offset) => {
+	const state = { draft: draftFromText(text), selection: caretAt(offset) }
+	expect(editUnit(state, '2')).toBe(state)
+})
+
 it.each([
 	['kg/m*s', 2, 3, 'kg*m*s'],
 	['kg*m/s^2*g', 3, 8, 'kg*g'],
@@ -75,6 +89,33 @@ it.each([
 ])('joins the remaining factors after deleting a selection across %s', (text, anchor, focus, expected) => {
 	const edited = editUnit({ draft: draftFromText(text), selection: { anchor, focus } }, 'Delete')
 	expect(edited).toEqual({ draft: draftFromText(expected), selection: caretAt(2) })
+})
+
+it.each([
+	['k|m*s|', 'k|'],
+	['s^2|3*m|g', 's^2*|g'],
+	['s^|23*m|g', 's^|*g'],
+	['s|^23*m|g', 's|g'],
+	['s^2|*|m^3', 's^2*|m^3'],
+	['s|*m^2|3', 's*|^3'],
+	['s|^2|3', 's|^3'],
+	['kg/s^23|*m|g', 'kg/s^23*|g'],
+])('deletes a selection in %s to get %s without moving exponents', (current, expected) => {
+	const draft = draftFromText(current.replaceAll('|', ''))
+	const start = current.indexOf('|')
+	const end = current.lastIndexOf('|') - 1
+	const result = { draft: draftFromText(expected.replace('|', '')), selection: caretAt(expected.indexOf('|')) }
+	expect(editUnit({ draft, selection: { anchor: start, focus: end } }, 'Delete')).toEqual(result)
+	expect(editUnit({ draft, selection: { anchor: end, focus: start } }, 'Backspace')).toEqual(result)
+})
+
+it('only deletes a selected range if the replacement key works at the resulting caret', () => {
+	const draft = draftFromText('s^23*mg')
+	const state = { draft, selection: { anchor: 3, focus: 6 } }
+	expect(editUnit(state, '2')).toBe(state)
+	expect(editUnit(state, 'k')).toEqual({ draft: draftFromText('s^2*kg'), selection: caretAt(5) })
+	expect(editUnit(state, 'ArrowLeft')).toEqual({ draft, selection: caretAt(3) })
+	expect(editUnit({ draft, selection: { anchor: 2, focus: 6 } }, '2')).toEqual({ draft: draftFromText('s^2*g'), selection: caretAt(3) })
 })
 
 it('clears the exponent position when deleting all selected digits', () => {
@@ -120,7 +161,7 @@ it('replaces aliases throughout a pasted unit and leaves the caret at the end', 
 	expect(pasteUnit(selectedAlias, 'mum')).toEqual({ draft: draftFromText('μm'), selection: caretAt(2) })
 })
 
-it('round-trips whole-unit clipboard text and constrains partial pastes to the local factor', () => {
+it('round-trips whole-unit clipboard text and rejects a second fraction bar', () => {
 	const state = { draft: draftFromText('kg*m/s^2'), selection: { anchor: 0, focus: 8 } }
 	expect(copyUnitSelection(state)).toBe('kg * m / s^2')
 	expect(draftText(pasteUnit(state, '1 / s²')!.draft)).toBe('/s^2')
@@ -128,9 +169,36 @@ it('round-trips whole-unit clipboard text and constrains partial pastes to the l
 	const partial = { ...state, selection: { anchor: 0, focus: 2 } }
 	expect(draftText(pasteUnit(partial, 'g')!.draft)).toBe('g*m/s^2')
 	expect(pasteUnit(partial, 'm/s')).toBeUndefined()
+	expect(pasteUnit({ ...state, selection: caretAt(6) }, 'm/s')).toBeUndefined()
 })
 
-it.each(['m*^2', '^2/s', 'q/s', 'm^0', 'm^1'])('copies and restores the editable unit %s', text => {
+it.each([
+	['k|', 'm * s ', 'km*s|'],
+	['k|*g', 'm/s', 'km/s|*g'],
+	['kg/d|', 'm*s', 'kg/dm*s|'],
+	['k|*g', 'Ohm * muN', 'kΩ*μN|*g'],
+	['s^2|', 'm', 's^2*m|'],
+	['s^2|', '*m', 's^2*m|'],
+	['s^2|', '**m', 's^2**m|'],
+	['s^2|', '1m', 's^21*m|'],
+	['s^2|', '1/m', 's^21/m|'],
+	['s^1|2', 'm', 's^1*m|^2'],
+	['s^2|*g', '1m', 's^21*m|*g'],
+])('pastes %j at the caret from %j to %j', (current, clipboard, expected) => {
+	const state = { draft: draftFromText(current.replace('|', '')), selection: caretAt(current.indexOf('|')) }
+	expect(pasteUnit(state, clipboard)).toEqual({ draft: draftFromText(expected.replace('|', '')), selection: caretAt(expected.indexOf('|')) })
+})
+
+it('only visits the position before an implicit numerator when extending a selection', () => {
+	const state = { draft: draftFromText('/s'), selection: caretAt(0) }
+	expect(editUnit(state, 'ArrowLeft')).toBe(state)
+	const numerator = editUnit(state, 'ArrowLeft', { extend: true })
+	expect(copyUnitSelection(numerator)).toBe('1')
+	expect(editUnit(numerator, 'Delete')).toEqual(state)
+	expect(editUnit(numerator, 'ArrowRight')).toEqual(state)
+})
+
+it.each(['m*^2', '^2/s', 'q/s', 'm^0', 'm^1', '*m', 'm**s', 'm*', 'm/'])('copies and restores the editable unit %s', text => {
 	const state = { draft: draftFromText(text), selection: { anchor: 0, focus: text.length } }
 	const empty = { draft: draftFromText(''), selection: caretAt(0) }
 	const pasted = pasteUnit(empty, copyUnitSelection(state))
@@ -149,7 +217,6 @@ it('omits an empty exponent earlier in a pasted draft', () => {
 	expect(pasteUnit(empty, 'm * ^ * s')).toEqual({ draft: draftFromText('m**s'), selection: caretAt(4) })
 })
 
-it('omits unfinished separators and powers when copying a whole unit', () => {
-	expect(copyUnitSelection({ draft: draftFromText('m^/'), selection: { anchor: 0, focus: 3 } })).toBe('m')
-	expect(copyUnitSelection({ draft: draftFromText('kg*'), selection: { anchor: 0, focus: 3 } })).toBe('kg')
+it('omits an empty exponent and keeps its trailing separator when copying a whole unit', () => {
+	expect(copyUnitSelection({ draft: draftFromText('m^/'), selection: { anchor: 0, focus: 3 } })).toBe('m /')
 })

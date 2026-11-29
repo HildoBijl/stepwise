@@ -10,13 +10,14 @@ export function hydrateUnit({ numerator = [], denominator = [] }: UnitInputData)
 
 export function normalizeUnit(draft: UnitDraft): UnitInputData {
 	const normalizeProduct = (product: FactorDraft[]): UnitFactorInputValue[] => product
-		.filter(({ text, power }) => text || power)
 		.map(({ text, power }) => {
 			const interpreted = interpretPrefixAndUnitDefinitionString(text)
 			const symbol = interpreted.valid ? interpreted.prefix.str + interpreted.unit.str : text
 			return { text: symbol, ...(power && { power }) }
 		})
-	const numerator = normalizeProduct(draft.numerator)
+	// A lone blank numerator is the editor's placeholder for the implicit 1.
+	const [firstNumerator] = draft.numerator
+	const numerator = draft.numerator.length === 1 && !firstNumerator?.text && !firstNumerator?.power ? [] : normalizeProduct(draft.numerator)
 	const denominator = normalizeProduct(draft.denominator)
 	return { ...(numerator.length && { numerator }), ...(denominator.length && { denominator }) }
 }
