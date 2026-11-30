@@ -2,7 +2,7 @@ import { type EditingOptions, type EditorDraft as PrecisionDraft, type EditorPos
 import { copyUnitSelection, pasteUnit } from '../UnitInput/clipboard.ts'
 import { type EditorState as UnitState, deleteUnitSelection, editUnit, getUnitSelectionStart, unitSymbolPattern, updateUnitSelection } from '../UnitInput/editing.ts'
 
-export type QuantityDraft = { precision: PrecisionDraft, unit: string }
+export type QuantityDraft = { value: PrecisionDraft, unit: string }
 export type Position = PrecisionPosition | { part: 'unit', offset: number }
 export type Selection = { anchor: Position, focus: Position }
 export type EditorState = { draft: QuantityDraft, selection: Selection }
@@ -18,34 +18,34 @@ function ordered({ anchor, focus }: Selection): [Position, Position] {
 }
 
 export function precisionEnd(draft: QuantityDraft, includePower = false): PrecisionPosition {
-	return draft.precision.power || includePower ? { part: 'power', offset: draft.precision.power.length } : { part: 'number', offset: draft.precision.number.length }
+	return draft.value.power || includePower ? { part: 'power', offset: draft.value.power.length } : { part: 'number', offset: draft.value.number.length }
 }
 
 export function boundSelection(draft: QuantityDraft, selection: Selection): Selection {
 	const collapsed = samePoint(selection.anchor, selection.focus)
 	const bound = (position: Position): Position => position.part === 'unit'
 		? unitPosition(Math.min(draft.unit.length, Math.max(collapsed ? 0 : getUnitSelectionStart(draft.unit), position.offset)))
-		: clampSelection(draft.precision, { anchor: position, focus: position }).focus
+		: clampSelection(draft.value, { anchor: position, focus: position }).focus
 	return { anchor: bound(selection.anchor), focus: bound(selection.focus) }
 }
 
-function update(state: EditorState, selection: Selection, precision = state.draft.precision, unit = state.draft.unit): EditorState {
-	const draft = precision === state.draft.precision && unit === state.draft.unit ? state.draft : { precision, unit }
+function update(state: EditorState, selection: Selection, value = state.draft.value, unit = state.draft.unit): EditorState {
+	const draft = value === state.draft.value && unit === state.draft.unit ? state.draft : { value, unit }
 	return draft === state.draft && sameSelection(state.selection, selection) ? state : { draft, selection }
 }
 
 // Split an ordered whole-field selection into ranges in the standalone editors.
 function localRanges({ draft, selection }: EditorState) {
 	const [start, end] = ordered(selection)
-	const precision: PrecisionState | undefined = start.part === 'unit' ? undefined : {
-		draft: draft.precision,
+	const value: PrecisionState | undefined = start.part === 'unit' ? undefined : {
+		draft: draft.value,
 		selection: { anchor: start, focus: end.part === 'unit' ? precisionEnd(draft, start.part === 'power') : end },
 	}
 	const unit: UnitState | undefined = end.part !== 'unit' ? undefined : {
 		draft: draft.unit,
 		selection: { anchor: start.part === 'unit' ? start.offset : getUnitSelectionStart(draft.unit), focus: end.offset },
 	}
-	return { precision, unit }
+	return { value, unit }
 }
 
 function selectionCollapsed({ selection }: EditorState): boolean {
@@ -54,24 +54,18 @@ function selectionCollapsed({ selection }: EditorState): boolean {
 
 export function deleteQuantitySelection(state: EditorState, options: EditingOptions): EditorState {
 	if (selectionCollapsed(state)) return state
-	const { precision, unit } = localRanges(state)
-	const numberEdit = precision && !samePosition(precision.selection.anchor, precision.selection.focus)
-		? editPrecisionNumber(precision, 'Delete', options) : precision
+	const { value, unit } = localRanges(state)
+	const numberEdit = value && !samePosition(value.selection.anchor, value.selection.focus)
+		? editPrecisionNumber(value, 'Delete', options) : value
 	const unitEdit = unit && deleteUnitSelection(unit)
 	const caret = numberEdit?.selection.focus ?? unitPosition(unitEdit?.selection.focus ?? 0)
 	return update(state, caretAt(caret), numberEdit?.draft, unitEdit?.draft)
 }
 
-export function cutQuantitySelection(state: EditorState, options: EditingOptions) {
-	const afterCut = deleteQuantitySelection(state, options)
-	const restored = { draft: state.draft, selection: caretAt(ordered(state.selection)[1]) }
-	return { afterCut, restored }
-}
-
 export function copyQuantitySelection(state: EditorState): string {
 	if (selectionCollapsed(state)) return ''
-	const { precision, unit } = localRanges(state)
-	return [precision && copyPrecisionNumber(precision), unit && copyUnitSelection(unit)].filter(Boolean).join(' ')
+	const { value, unit } = localRanges(state)
+	return [value && copyPrecisionNumber(value), unit && copyUnitSelection(unit)].filter(Boolean).join(' ')
 }
 
 export function editQuantity(state: EditorState, key: string, options: EditingOptions, extend = false, verticalOffset?: number): EditorState {
@@ -109,7 +103,7 @@ export function editQuantity(state: EditorState, key: string, options: EditingOp
 	if (samePoint(focus, lastNumber) && (right || (key === 'Delete' && draft.unit)) && (collapsed || extend)) return enterUnit()
 	if (key === ' ') return enterUnit()
 	if (!navigation && !deleting && !exponentKey.test(key) && (key === '/' || unitSymbolPattern.test(key))) return editQuantity(enterUnit(), key, options)
-	const edited = editPrecisionNumber({ draft: draft.precision, selection: { anchor: anchor.part === 'unit' ? lastNumber : anchor, focus } }, key, options, extend)
+	const edited = editPrecisionNumber({ draft: draft.value, selection: { anchor: anchor.part === 'unit' ? lastNumber : anchor, focus } }, key, options, extend)
 	return update(state, { anchor: extend && crossRegion ? anchor : edited.selection.anchor, focus: edited.selection.focus }, edited.draft)
 }
 
@@ -120,19 +114,18 @@ const unitClipboard = /^[\p{L}°∘%/^*]/u
 export function pasteQuantity(state: EditorState, clipboard: string, options: EditingOptions): EditorState | undefined {
 	const text = clipboard.trim()
 	if (!text) return undefined
-	const { precision, unit } = localRanges(state)
-	if (!precision) {
+	const { value, unit } = localRanges(state)
+	if (!value) {
 		const edited = unit && pasteUnit(unit, text)
 		return edited && update(state, caretAt(unitPosition(edited.selection.focus)), undefined, edited.draft)
 	}
 
-	const numberOnly = pastePrecisionNumber(precision, text, options)
+	const numberOnly = pastePrecisionNumber(value, text, options)
 	if (numberOnly) return update(state, numberOnly.selection, numberOnly.draft, unit && deleteUnitSelection(unit).draft)
 
 	const combined = text.match(quantityClipboard)
 	if (!combined && !unitClipboard.test(text)) return undefined
-	const numberEdit = combined ? pastePrecisionNumber(precision, combined[1], options)
-		: samePosition(precision.selection.anchor, precision.selection.focus) ? precision : editPrecisionNumber(precision, 'Delete', options)
+	const numberEdit = combined ? pastePrecisionNumber(value, combined[1], options) : samePosition(value.selection.anchor, value.selection.focus) ? value : editPrecisionNumber(value, 'Delete', options)
 	if (!numberEdit) return undefined
 	const unitEdit = pasteUnit(unit ?? { draft: state.draft.unit, selection: { anchor: 0, focus: 0 } }, combined?.[2] ?? text)
 	if (unitEdit) return update(state, caretAt(unitPosition(unitEdit.selection.focus)), numberEdit.draft, unitEdit.draft)

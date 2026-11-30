@@ -1,4 +1,4 @@
-import { useContext, useId, useLayoutEffect } from 'react'
+import { useCallback, useContext, useId, useLayoutEffect, useRef } from 'react'
 
 import { containsFocusTarget } from '../containsFocusTarget.ts'
 
@@ -13,22 +13,27 @@ export function useVirtualKeyboardTarget<TElement extends HTMLElement = HTMLElem
 	const actions = useContext(KeyboardTargetContext)
 	if (!actions) throw new Error('useVirtualKeyboardTarget must be used within a VirtualKeyboardProvider.')
 
+	// Keep the registered callback stable while using the handler from the latest commit.
+	const keyHandler = useRef(onKeyPress)
+	useLayoutEffect(() => { keyHandler.current = onKeyPress }, [onKeyPress])
+	const pressKey = useCallback((key: string) => keyHandler.current(key), [])
+
 	// On becoming disabled or upon dismounting, deactivate the virtual keyboard target.
 	useLayoutEffect(() => {
 		if (disabled) actions.deactivate(id)
 		return () => actions.deactivate(id)
 	}, [actions, disabled, id])
 
-	// On becoming enabled or upon changing the layout or onKeyPress callback, update the virtual keyboard target.
+	// On becoming enabled or upon changing the layout, update the virtual keyboard target.
 	useLayoutEffect(() => {
-		if (!disabled) actions.update(id, { layout, tabs, onKeyPress })
-	}, [actions, disabled, id, layout, tabs, onKeyPress])
+		if (!disabled) actions.update(id, { layout, tabs, onKeyPress: pressKey })
+	}, [actions, disabled, id, layout, tabs, pressKey])
 
 	// Return the focus and blur event handlers that should be spread onto the virtual keyboard target element.
 	return {
 		onFocus: event => {
 			if (disabled || containsFocusTarget(event.currentTarget, event.relatedTarget)) return
-			actions.activate({ id, anchor: event.currentTarget, layout, tabs, onKeyPress })
+			actions.activate({ id, anchor: event.currentTarget, layout, tabs, onKeyPress: pressKey })
 		},
 		onBlur: event => {
 			if (containsFocusTarget(event.currentTarget, event.relatedTarget) || actions.containsPanelTarget(event.relatedTarget)) return

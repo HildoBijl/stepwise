@@ -23,24 +23,48 @@ export interface QuantityInputProps extends InputFieldFeedbackOptions {
 	readonly validateDomainValue?: QuantityDomainValidator
 }
 
-function QuantityInputBase({ fieldId, sectionId, label, prefix, placeholder, 'aria-label': ariaLabel, fullWidth, positive = false,
-	allowPower = true, requireUnit = true, readOnly = false, disabled = false, feedbackDependencies, validateDomainValue }: QuantityInputProps) {
+function QuantityInputBase({ fieldId, sectionId, label, prefix, placeholder, 'aria-label': ariaLabel, fullWidth, positive = false, allowPower = true, requireUnit = true, readOnly = false, disabled = false, feedbackDependencies, validateDomainValue }: QuantityInputProps) {
+	// Define field IDs.
 	const id = useId()
 	const labelId = label == null || label === '' ? undefined : `${id}-label`
 	const feedbackId = `${id}-feedback`
-	const [warningFlashKey, setWarningFlashKey] = useState<number>()
-	const defaultPlaceholder = useTextTranslation({ ...quantityMessages, id: 'placeholder', source: 'Enter a number with a unit' })
+
+	// Set up the field definition to register with the Form.
 	const definition = useMemo(() => createQuantityFieldDefinition({ positive, allowPower, requireUnit }, validateDomainValue), [positive, allowPower, requireUnit, validateDomainValue])
 	const { inputState, inputValue, setInputState, feedback } = useInputField({ fieldId, sectionId, definition, readOnly, disabled, feedbackDependencies })
+
+	// Determine the field feedback.
 	const { message, tone, invalid, stale } = getFeedbackPresentation(feedback)
 	const describedBy = !stale && message != null && message !== false && message !== '' ? feedbackId : undefined
 
-	return <InputFrame prefix={prefix} label={label} labelId={labelId} fullWidth={fullWidth} disabled={disabled} filled={!definition.isInputValueEmpty?.(inputValue)}
+	// Set up other properties for the input frame.
+	const [warningFlashKey, setWarningFlashKey] = useState<number>()
+	const defaultPlaceholder = useTextTranslation({ ...quantityMessages, id: 'placeholder', source: 'Enter a number with a unit' })
+
+	// Render the editor within an input frame.
+	return <InputFrame
+		prefix={prefix}
+		label={label}
+		labelId={labelId}
+		fullWidth={fullWidth}
+		disabled={disabled}
+		filled={!definition.isInputValueEmpty?.(inputValue)}
 		sx={{ '& .InputFrame-editor:has([data-unit-fraction])': { pt: '0.1875rem', pb: '0.0625rem' } }}
-		feedback={message} feedbackId={feedbackId} feedbackTone={tone} feedbackStale={stale} warningFlashKey={warningFlashKey}>
-		<QuantityEditor draft={inputState} setDraft={setInputState} positive={positive} allowPower={allowPower}
-			placeholder={placeholder ?? defaultPlaceholder} ariaLabel={ariaLabel ?? (labelId ? undefined : defaultPlaceholder)} labelId={ariaLabel ? undefined : labelId}
-			invalid={invalid} describedBy={describedBy} readOnly={readOnly} disabled={disabled}
+		feedback={message}
+		feedbackId={feedbackId}
+		feedbackTone={tone}
+		feedbackStale={stale}
+		warningFlashKey={warningFlashKey}>
+		<QuantityEditor
+			draft={inputState}
+			setDraft={setInputState}
+			positive={positive}
+			allowPower={allowPower}
+			placeholder={placeholder ?? defaultPlaceholder}
+			ariaLabel={ariaLabel ?? (labelId ? undefined : defaultPlaceholder)}
+			labelId={ariaLabel ? undefined : labelId}
+			invalid={invalid} describedBy={describedBy}
+			readOnly={readOnly} disabled={disabled}
 			onRejectedPaste={() => setWarningFlashKey(key => (key ?? 0) + 1)} />
 	</InputFrame>
 }

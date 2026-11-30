@@ -146,22 +146,29 @@ it('pastes a selected power and unit back after the number', () => {
 	expect(unitText(editor)).toBe('m')
 })
 
-it.each(['2', undefined])('restores a cut through a fraction with denominator power %s', async denominatorPower => {
+it.each(['cut and paste', 'plain-text paste'])('inserts a multiplication after a pasted unit exponent with %s', async method => {
 	const value = {
 		value: { number: '12', power: '3' },
-		unit: { numerator: [{ text: 'N' }], denominator: [{ text: 's', ...(denominatorPower && { power: denominatorPower }) }, { text: 'm' }] },
+		unit: { numerator: [{ text: 'N' }], denominator: [{ text: 's', power: '2' }, { text: 'm' }] },
 	}
-	const { editor, onSubmit } = renderQuantity(value)
-	select(power(editor)!, 0, unit(editor, denominatorPower ? 4 : 2), denominatorPower ? 2 : 1)
-	const clipboard = new Map<string, string>()
-	fireEvent.cut(editor, { clipboardData: { setData: (type: string, text: string) => clipboard.set(type, text) } })
-	expect(clipboard.get('text/plain')).toBe(denominatorPower ? '3 N / s^2' : '3 N / s')
-	expect(unitText(editor)).toBe('m')
-	expect(editor.querySelector('[data-unit-fraction]')).toBeNull()
+	const remaining = { value: { number: '12' }, unit: { numerator: [{ text: 'm' }] } }
+	const { editor, onSubmit } = renderQuantity(method === 'cut and paste' ? value : remaining)
+	const fragment = '3 N / s^2'
+	if (method === 'cut and paste') {
+		select(power(editor)!, 0, unit(editor, 4), 2)
+		const setData = vi.fn()
+		fireEvent.cut(editor, { clipboardData: { setData } })
+		expect(setData).toHaveBeenCalledExactlyOnceWith('text/plain', fragment)
+		expect(unitText(editor)).toBe('m')
+		expect(editor.querySelector('[data-unit-fraction]')).toBeNull()
+	} else {
+		select(number(editor), 2)
+		fireEvent.keyDown(editor, { key: 'e' })
+	}
 
-	fireEvent.paste(editor, { clipboardData: { getData: (type: string) => clipboard.get(type) ?? '' } })
+	paste(editor, fragment)
 	expect(power(editor)?.textContent).toBe('3')
-	expect(document.getSelection()?.focusNode).toBe(unit(editor, denominatorPower ? 4 : 2))
+	expect(document.getSelection()?.focusNode).toBe(unit(editor, 4))
 	fireEvent.click(screen.getByRole('button', { name: 'Submit' }))
 	await waitFor(() => expect(onSubmit).toHaveBeenCalledWith(expect.objectContaining({
 		inputValues: { answer: { type: 'Quantity', value } },

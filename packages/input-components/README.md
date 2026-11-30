@@ -161,7 +161,7 @@ Pass `defaultOpen` to set the initial preference, or pass `open` and `onOpenChan
 
 For an editor with several keyboards, pass `tabs` to `useVirtualKeyboardTarget`. Each tab supplies an `id`, accessible `label`, `icon`, and `layout`. The panel can render those icons as buttons and call `selectTab(id)` to open the selected layout. Use `activeTabId` to style the selected tab.
 
-For a custom panel, call `useVirtualKeyboard` and spread `panelProps` onto its root. Use `anchor` to position an editor-relative panel. The panel can be rendered in a portal within the same document. The application decides when to suppress the system keyboard using `inputMode`, which layouts and layout tabs to offer, and how to handle editing actions such as inserting text, moving the caret, or deleting. For a component that is both a target and a consumer of `useVirtualKeyboard`, stabilize its layout and key callback with `useMemo` and `useCallback` so publishing the target configuration does not trigger another update.
+For a custom panel, call `useVirtualKeyboard` and spread `panelProps` onto its root. Use `anchor` to position an editor-relative panel. The panel can be rendered in a portal within the same document. The application decides when to suppress the system keyboard using `inputMode`, which layouts and layout tabs to offer, and how to handle editing actions such as inserting text, moving the caret, or deleting. For a component that is both a target and a consumer of `useVirtualKeyboard`, memoize its layout or tabs so publishing the configuration does not trigger another update. The target hook keeps the registered key callback stable and calls the latest handler.
 
 
 ## Related packages

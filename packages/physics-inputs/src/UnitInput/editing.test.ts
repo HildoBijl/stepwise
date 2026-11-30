@@ -218,6 +218,8 @@ it('round-trips whole-unit clipboard text and rejects a second fraction bar', ()
 it.each([
 	['k|', 'm * s ', 'km*s|'],
 	['k|*g', 'm/s', 'km/s|*g'],
+	['|m', 'N/s^2', 'N/s^2|*m'],
+	['|m', 'N/s', 'N/s|m'],
 	['kg/d|', 'm*s', 'kg/dm*s|'],
 	['k|*g', 'Ohm * muN', 'kΩ*μN|*g'],
 	['s^2|', 'm', 's^2*m|'],

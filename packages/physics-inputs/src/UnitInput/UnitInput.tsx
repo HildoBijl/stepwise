@@ -41,6 +41,7 @@ function UnitInputBase({ fieldId, sectionId, label, prefix, placeholder, 'aria-l
 	const [warningFlashKey, setWarningFlashKey] = useState<number>()
 	const defaultPlaceholder = useTextTranslation({ ...unitMessages, id: 'placeholder', source: 'Enter a unit' })
 
+	// Render the editor within an input frame.
 	return <InputFrame
 		prefix={prefix}
 		label={label}

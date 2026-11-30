@@ -48,11 +48,13 @@ export function pasteUnit(state: EditorState, clipboard: string): EditorState | 
 	const fragment = parseClipboardDraft(text.slice(digits.length))
 	if (fragment === undefined) return undefined
 
-	// Add a potential multiplication * and/or a power ^ symbol where needed.
+	// Keep a unit symbol separate from an exponent at either edge of the insertion.
 	const boundary = inPower && fragment && !/^[*/]/.test(fragment) ? '*' : ''
 	const insertion = digits + boundary + fragment
+	const endsInPower = getFactorBounds(fragment, fragment.length).unitTextEnd < fragment.length
 	let after = current.slice(end)
-	if (inPower && end < factor.end && fragment && getFactorBounds(fragment, fragment.length).unitTextEnd === fragment.length) after = '^' + after
+	if (endsInPower && end < getFactorBounds(current, end).unitTextEnd) after = '*' + after
+	else if (inPower && end < factor.end && fragment && !endsInPower) after = '^' + after
 	const draft = before + insertion + after
 
 	// If the result didn't work out, deny the paste. If it did, update the cursor.

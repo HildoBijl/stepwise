@@ -41,6 +41,8 @@ Place the field under a `VirtualKeyboardProvider`. Type a space after the number
 
 The field requires a unit by default. Use `requireUnit={false}` to allow dimensionless quantities, `positive` to require a non-negative number, or `allowPower={false}` to disable scientific notation. Use `validateDomainValue` to add submit-time checks.
 
+In a `validateDomainValue` callback, `inputState.value` holds the editable number and power strings, and `inputState.unit` holds the unit draft string.
+
 
 ## Related packages
 

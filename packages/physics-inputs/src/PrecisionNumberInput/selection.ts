@@ -11,9 +11,11 @@ function getParts(editor: HTMLElement): PartElements | undefined {
 	return number ? { number, power, separator } : undefined
 }
 
+// From a node and a given offset, determine the position.
 export function readEditorPosition(editor: HTMLElement, draft: EditorDraft, node: Node, offset: number): EditorPosition {
 	const parts = getParts(editor)
 	if (!parts) return { part: 'number', offset: 0 }
+
 	// Check which part the node refers to. If the node is the full span, and we're after it, then assume the caret is at the end.
 	const part = parts.power?.contains(node) ? 'power' : 'number'
 	const element = parts[part]
@@ -36,9 +38,13 @@ export function readEditorPosition(editor: HTMLElement, draft: EditorDraft, node
 	return { part: 'number', offset: node === editor && offset === 0 ? 0 : draft.number.length }
 }
 
+// Given the HTML editor, obtain the selection.
 export function readEditorSelection(editor: HTMLElement, draft: EditorDraft): EditorSelection | undefined {
+	// If the editor has no selection, return undefined.
 	const selection = editor.ownerDocument.getSelection()
 	if (!selection?.anchorNode || !selection.focusNode || !editor.contains(selection.anchorNode) || !editor.contains(selection.focusNode)) return undefined
+
+	// Return the result, ensuring it's within bounds.
 	return clampSelection(draft, {
 		anchor: readEditorPosition(editor, draft, selection.anchorNode, selection.anchorOffset),
 		focus: readEditorPosition(editor, draft, selection.focusNode, selection.focusOffset),
@@ -50,6 +56,7 @@ export function getEditorPoint(editor: HTMLElement, position: EditorPosition): {
 	if (node) return { node, offset: position.offset }
 }
 
+// Apply the given EditorSelection to the HTML nodes in the browser.
 export function restoreEditorSelection(editor: HTMLElement, { anchor, focus }: EditorSelection): boolean {
 	const selection = editor.ownerDocument.getSelection()
 	const from = getEditorPoint(editor, anchor)

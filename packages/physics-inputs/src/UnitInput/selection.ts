@@ -36,6 +36,7 @@ export function readEditorOffset(editor: HTMLElement, node: Node, offset: number
 	return previous ? previous.start + previous.length : 0
 }
 
+// Given the HTML editor, obtain the selection.
 export function readEditorSelection(editor: HTMLElement): Selection | undefined {
 	const selection = editor.ownerDocument.getSelection()
 	if (!selection?.anchorNode || !selection.focusNode || !editor.contains(selection.anchorNode) || !editor.contains(selection.focusNode)) return undefined

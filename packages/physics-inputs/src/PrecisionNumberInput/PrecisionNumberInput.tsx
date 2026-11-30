@@ -40,8 +40,31 @@ function PrecisionNumberInputBase({ fieldId, sectionId, label, prefix, placehold
 	const [warningFlashKey, setWarningFlashKey] = useState<number>()
 
 	// Render the editor within an input frame.
-	return <InputFrame prefix={prefix} label={label} labelId={labelId} fullWidth={fullWidth} disabled={disabled} filled={!!(inputState.number || inputState.power)} feedback={message} feedbackId={feedbackId} feedbackTone={tone} feedbackStale={stale} warningFlashKey={warningFlashKey}>
-		<PrecisionNumberEditor draft={inputState} setDraft={setInputState} positive={positive} allowPower={allowPower} readOnly={readOnly} disabled={disabled} placeholder={placeholder ?? defaultPlaceholder} ariaLabel={ariaLabel ?? (labelId ? undefined : defaultPlaceholder)} labelId={ariaLabel ? undefined : labelId} invalid={invalid} describedBy={!stale && message != null && message !== false && message !== '' ? feedbackId : undefined} onRejectedPaste={() => setWarningFlashKey(key => (key ?? 0) + 1)} />
+	return <InputFrame
+		prefix={prefix}
+		label={label}
+		labelId={labelId}
+		fullWidth={fullWidth}
+		disabled={disabled}
+		filled={!!(inputState.number || inputState.power)}
+		feedback={message}
+		feedbackId={feedbackId}
+		feedbackTone={tone}
+		feedbackStale={stale}
+		warningFlashKey={warningFlashKey}>
+		<PrecisionNumberEditor
+			draft={inputState}
+			setDraft={setInputState}
+			positive={positive}
+			allowPower={allowPower}
+			readOnly={readOnly}
+			disabled={disabled}
+			placeholder={placeholder ?? defaultPlaceholder}
+			ariaLabel={ariaLabel ?? (labelId ? undefined : defaultPlaceholder)}
+			labelId={ariaLabel ? undefined : labelId}
+			invalid={invalid}
+			describedBy={!stale && message != null && message !== false && message !== '' ? feedbackId : undefined}
+			onRejectedPaste={() => setWarningFlashKey(key => (key ?? 0) + 1)} />
 	</InputFrame>
 }
 

@@ -34,7 +34,7 @@ export function PrecisionNumberEditor({ draft, setDraft, positive, allowPower, p
 	const [selection, setSelection] = useState(() => caretAt('number', 0))
 	const [focused, setFocused] = useState(false)
 
-	// Process the given options.
+	// Process the given options and properties.
 	const editable = !readOnly && !disabled
 	const options = { positive, allowPower }
 	const showPower = !!draft.power || (allowPower && editable && focused && (selection.anchor.part === 'power' || selection.focus.part === 'power'))
@@ -82,8 +82,9 @@ export function PrecisionNumberEditor({ draft, setDraft, positive, allowPower, p
 	}
 
 	// Apply a key press.
-	const pressKey = (key: string, extend = false) => {
+	const pressKey = (key: string, { extend = false, restoreFocus = false } = {}) => {
 		const state = currentState()
+		if (restoreFocus) editorRef.current?.focus()
 		applyEdit(state, editPrecisionNumber(state, key, options, extend))
 	}
 
@@ -116,13 +117,7 @@ export function PrecisionNumberEditor({ draft, setDraft, positive, allowPower, p
 	const keyboardState = { draft, selection: clampSelection(draft, selection) }
 	const keyboard = useVirtualKeyboardTarget<HTMLDivElement>({
 		layout: <PrecisionNumberKeyboard {...options} isKeyDisabled={key => editPrecisionNumber(keyboardState, key, options) === keyboardState} />,
-		onKeyPress: key => {
-			const editor = editorRef.current
-			if (!editor) return
-			const state = currentState()
-			editor.focus()
-			applyEdit(state, editPrecisionNumber(state, key, options))
-		},
+		onKeyPress: key => pressKey(key, { restoreFocus: true }),
 		disabled: !editable,
 	})
 
@@ -151,7 +146,7 @@ export function PrecisionNumberEditor({ draft, setDraft, positive, allowPower, p
 		// Other keys might still be applied.
 		if (editorKeys.test(key) || exponentKey.test(key)) {
 			event.preventDefault()
-			pressKey(key, event.shiftKey)
+			pressKey(key, { extend: event.shiftKey })
 		}
 	}
 

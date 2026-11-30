@@ -98,7 +98,7 @@ export function UnitEditor({ draft, setDraft, placeholder, ariaLabel, labelId, i
 	}
 
 	// Apply a key press.
-	const pressKey = (key: string, extend = false, restoreFocus = false) => {
+	const pressKey = (key: string, { extend = false, restoreFocus = false } = {}) => {
 		const state = currentState()
 		const editor = editorRef.current
 		const verticalOffset = editor && (key === 'ArrowUp' || key === 'ArrowDown') ? getVerticalOffset(editor, state.selection.focus, slash) : undefined
@@ -107,7 +107,7 @@ export function UnitEditor({ draft, setDraft, placeholder, ariaLabel, labelId, i
 	}
 
 	// Copy the contents to the clipboard.
-	const copy = (event: ClipboardEvent<HTMLDivElement>) => {
+	const copySelection = (event: ClipboardEvent<HTMLDivElement>) => {
 		const state = currentState()
 		const copied = copyUnitSelection(state)
 		if (!copied) return
@@ -135,7 +135,7 @@ export function UnitEditor({ draft, setDraft, placeholder, ariaLabel, labelId, i
 			{ id: 'unit', label: keypadLabel, icon: 'kg/s', layout: <UnitKeyboard isKeyDisabled={isKeyDisabled} /> },
 			{ id: 'letters', label: alphabetLabel, icon: 'abc', layout: <UnitKeyboard alphabetic isKeyDisabled={isKeyDisabled} /> },
 		],
-		onKeyPress: key => pressKey(key, false, true),
+		onKeyPress: key => pressKey(key, { restoreFocus: true }),
 		disabled: !editable,
 	})
 
@@ -163,7 +163,7 @@ export function UnitEditor({ draft, setDraft, placeholder, ariaLabel, labelId, i
 		// Other keys might still be applied.
 		if (editorKeys.test(key) || unitSymbolPattern.test(key) && key.length === 1) {
 			event.preventDefault()
-			pressKey(key, event.shiftKey)
+			pressKey(key, { extend: event.shiftKey })
 		}
 	}
 
@@ -186,14 +186,14 @@ export function UnitEditor({ draft, setDraft, placeholder, ariaLabel, labelId, i
 			keyboard.onBlur(event)
 		}}
 		onKeyDown={onKeyDown}
-		onCopy={copy}
+		onCopy={copySelection}
 		onCut={event => {
 			event.preventDefault()
 			if (!editable) return
 			const state = currentState()
 			const next = deleteUnitSelection(state)
 			if (next === state) return
-			copy(event)
+			copySelection(event)
 			applyEdit(state, next)
 		}}
 		onPaste={event => {

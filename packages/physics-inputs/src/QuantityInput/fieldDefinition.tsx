@@ -15,19 +15,19 @@ export const quantityMessages = { folder: ['packages', 'inputs'], catalog: 'phys
 type QuantityFieldDefinition = FormFieldDefinition<QuantityDraft, QuantityInputValue, Quantity>
 export type QuantityDomainValidator = NonNullable<QuantityFieldDefinition['validateDomainValue']>
 
+// Set up a definition for the input field, based on various options.
 export function createQuantityFieldDefinition(options: EditingOptions & { requireUnit: boolean }, validateDomainValue?: QuantityDomainValidator): QuantityFieldDefinition {
 	return {
 		defaultInputValue: { type: QuantityType, value: { value: {} } },
-		hydrateInput: ({ value }) => ({ precision: hydratePrecisionNumber(value.value), unit: hydrateUnit(value.unit ?? {}) }),
-		normalizeInput: ({ precision, unit }) => {
+		hydrateInput: ({ value: quantityData }) => ({ value: hydratePrecisionNumber(quantityData.value), unit: hydrateUnit(quantityData.unit ?? {}) }),
+		normalizeInput: ({ value, unit }) => {
 			const normalizedUnit = normalizeUnit(unit)
-			return { type: QuantityType, value: { value: normalizePrecisionNumber(precision), ...(Object.keys(normalizedUnit).length && { unit: normalizedUnit }) } }
+			return { type: QuantityType, value: { value: normalizePrecisionNumber(value), ...(Object.keys(normalizedUnit).length && { unit: normalizedUnit }) } }
 		},
 		isInputValueEmpty: ({ value: { value, unit } }) => !value.number && !value.power && !unit?.numerator?.length && !unit?.denominator?.length,
 		getInterpretationErrorFeedback: () => <Translation {...quantityMessages} id="invalid">Enter a valid quantity.</Translation>,
 		validateDomainValue: data => {
-			const feedback = getPrecisionNumberValidationFeedback(data.domainValue.value, data.inputState.precision, options)
-				?? getUnitValidationFeedback(data.domainValue.unit, data.inputValue.value.unit ?? {}, options.requireUnit)
+			const feedback = getPrecisionNumberValidationFeedback(data.domainValue.value, data.inputState.value, options) ?? getUnitValidationFeedback(data.domainValue.unit, data.inputValue.value.unit ?? {}, options.requireUnit)
 			return feedback ? { valid: false, feedback } : validateDomainValue?.(data) ?? { valid: true }
 		},
 	}
