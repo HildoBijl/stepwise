@@ -48,6 +48,18 @@ export function AnswerField({ readOnly = false }: { readOnly?: boolean }) {
 Apply `readOnly` and `disabled` to the editor's interaction handlers or DOM properties. Both are presentation flags. The field stays registered with Form and can still be updated programmatically, validated, and submitted.
 
 
+## Input history
+
+Call `useInputHistory({ restore, areSnapshotsEqual })` once per editor to add undo and redo. The editor defines its immutable snapshots and restores them through its usual state setters. A snapshot can include the draft and the caret or selection. Restoring a snapshot should bypass edit recording.
+
+- Call `recordEdit({ before, after, kind })` when an edit changes the draft. Consecutive edits of the same kind (`typing` or `deleting`) group when their snapshots line up. Backspace and forward Delete both use `deleting`. Compare the selection as well as the draft in `areSnapshotsEqual`.
+- Use `atomic` for paste, cut, edits that consume a selection, and structural changes such as creating a fraction bar. A drawing editor can record one `atomic` edit for an entire completed drag.
+- Call `breakGroup()` after user-driven selection changes or when leaving the editor. Call `reset()` when an external action replaces the draft.
+- Use `undo()` and `redo()` to restore a checkpoint. Both return whether they restored one. `canUndo` and `canRedo` let an editor display button availability. Recording a new edit clears redo.
+
+At the start of an editable field's key handler, pass the event to `handleKeyDown`. It handles Ctrl+Z or Cmd+Z for undo and Ctrl+Shift+Z, Cmd+Shift+Z, or Ctrl+Y for redo. Pass native `beforeinput` events to `handleBeforeInput` to support browser-issued undo and redo. Both handlers prevent the default action and return `true` for a handled command, even when the corresponding stack is empty. Stop processing the event when they return `true`.
+
+
 ## Feedback
 
 Place an optional `FeedbackProvider` inside the form around its inputs. Pass a `snapshot` containing the latest grading feedback and the submitted, normalized values it was based on.
