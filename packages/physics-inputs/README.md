@@ -16,7 +16,9 @@ The power-of-ten separator counts as one character when selecting and copies as 
 
 `UnitInput` edits a product of unit factors and an optional denominator. It uses the existing `UnitInputValue` format. For example, `kg * m / s^2` stores `{ type: 'Unit', value: { numerator: [{ text: 'kg' }, { text: 'm' }], denominator: [{ text: 's', power: '2' }] } }`. Use `unitInputValueAdapter.interpret` from `@step-wise/physics-value-types` as the form interpreter.
 
-Type `*` or Space to add a factor, `/` to enter the denominator, and `^` or a digit after a symbol to enter its exponent. Empty slots created by multiplication or division must be filled or removed before submitting. A minus sign in an exponent moves the factor to the other side of the fraction. The virtual keyboard offers unit and letter tabs.
+The field's `InputState` is an editable string such as `kg*m/s^2`. A `validateDomainValue` callback can read that string from `inputState` or the normalized factors from `inputValue.value`.
+
+Type `*` or Space to add a factor, `/` to enter the denominator, and `^` or a digit after a symbol to enter its exponent. Inserting multiplication or division inside an exponent moves the digits after the caret into the new factor's exponent. Empty slots created by multiplication or division must be filled or removed before submitting. A minus sign in an exponent moves the factor to the other side of the fraction. The virtual keyboard offers unit and letter tabs.
 
 The Units keyboard puts the digits above its unit keys on narrow screens and moves them into a numpad beside the unit keys from the theme's `sm` breakpoint up.
 
@@ -24,7 +26,7 @@ Typing or pasting an alias from `@step-wise/physics-core` replaces it with its u
 
 To enter a power before filling in a unit symbol, press `^` to move to the exponent first. Starting a power inside a unit symbol splits the symbol into two factors. For example, typing `2` between `kg` and `m` creates `kg^2 * m`. Typing a letter after an exponent digit starts a new factor and moves any remaining exponent digits to it.
 
-Backspace, Delete, and Cut can remove selections across factors. The editor keeps a multiplication separator when a surviving exponent would otherwise attach to a different symbol. Typing over a selection replaces it only if the key works at the resulting caret. Deleting a fraction bar joins the two lists of factors. A selection that also cuts into the unit symbols on both sides can merge those symbols into one factor.
+Backspace, Delete, and Cut can remove selections across factors. The editor joins surviving text or exponent digits when they can form one factor, and keeps the multiplication separator when they still need to be separate. Typing over a selection replaces it only if the key works at the resulting caret. Deleting a fraction bar joins the two lists of factors. A selection that also cuts into the unit symbols on both sides can merge those symbols into one factor.
 
 Copy and paste unit text, products, and fractions. Pasting at the caret preserves the surrounding unit text and places the caret after the insertion. In an exponent, leading digits extend it and a following symbol starts another factor. A fraction cannot be pasted into the denominator or add a second fraction bar. A rejected paste flashes the frame.
 

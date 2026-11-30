@@ -1,17 +1,19 @@
 import { type UnitFactorInputValue, type UnitInputData, interpretPrefixAndUnitDefinitionString } from '@step-wise/physics-core'
 
-// Types for the InputState (without cursor).
+// Parsed parts of a unit draft for rendering and normalization.
 export type FactorDraft = { text: string, power?: string }
-export type UnitDraft = { numerator: FactorDraft[], denominator: FactorDraft[] }
+type ParsedUnitDraft = { numerator: FactorDraft[], denominator: FactorDraft[] }
 
 // Hydrate: turn InputValue to InputState.
-export function hydrateUnit({ numerator = [], denominator = [] }: UnitInputData): UnitDraft {
-	const hydrate = ({ text = '', power }: UnitFactorInputValue): FactorDraft => ({ text, power: power || undefined })
-	return { numerator: numerator.length ? numerator.map(hydrate) : [{ text: '' }], denominator: denominator.map(hydrate) }
+export function hydrateUnit({ numerator = [], denominator = [] }: UnitInputData): string {
+	const productText = (factors: UnitFactorInputValue[]) => factors.map(({ text = '', power }) => factorText({ text, power: power || undefined })).join('*')
+	const text = productText(numerator)
+	return denominator.length ? `${text}/${productText(denominator)}` : text
 }
 
 // Normalize: turn InputState to InputValue.
-export function normalizeUnit(draft: UnitDraft): UnitInputData {
+export function normalizeUnit(text: string): UnitInputData {
+	const draft = parseUnitDraft(text)
 	// Handler to normalize a product of unit factors.
 	const normalizeProduct = (product: FactorDraft[]): UnitFactorInputValue[] => product.map(({ text, power }) => {
 		const interpreted = interpretPrefixAndUnitDefinitionString(text)
@@ -31,19 +33,7 @@ export function factorText({ text, power }: FactorDraft): string {
 	return power === undefined ? text : `${text}^${power}`
 }
 
-// Turn a product of unit factors into text.
-export function productText(product: FactorDraft[]): string {
-	return product.map(factorText).join('*')
-}
-
-// Turn a unit into text. This text is then used to manipulate it, and then it's converted back to a unit again.
-export function draftText({ numerator, denominator }: UnitDraft): string {
-	const text = productText(numerator)
-	return denominator.length ? `${text}/${productText(denominator)}` : text
-}
-
-// Turn text back into a Unit.
-export function draftFromText(text: string): UnitDraft {
+export function parseUnitDraft(text: string): ParsedUnitDraft {
 	const product = (row: string) => row.split('*').map(factor => {
 		const [text, power] = factor.split('^')
 		return { text, power }

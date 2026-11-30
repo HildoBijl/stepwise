@@ -4,7 +4,6 @@ import { Box } from '@mui/material'
 import { useTextTranslation } from '@step-wise/i18n'
 import { useVirtualKeyboardTarget } from '@step-wise/input-components'
 
-import { type UnitDraft, draftText } from './draft.ts'
 import { type EditorState, type Selection, caretAt, deleteUnitSelection, editUnit, getUnitSelectionStart, unitSymbolPattern, updateUnitSelection } from './editing.ts'
 import { copyUnitSelection, pasteUnit } from './clipboard.ts'
 import { readEditorSelection, restoreEditorSelection, getVerticalOffset } from './selection.ts'
@@ -13,8 +12,8 @@ import { UnitExpression } from './UnitExpression.tsx'
 import { UnitKeyboard } from './UnitKeyboard.tsx'
 
 type UnitEditorProps = {
-	draft: UnitDraft
-	setDraft: (draft: UnitDraft) => void
+	draft: string
+	setDraft: (draft: string) => void
 	placeholder: string
 	ariaLabel: string | undefined
 	labelId: string | undefined
@@ -39,12 +38,11 @@ export function UnitEditor({ draft, setDraft, placeholder, ariaLabel, labelId, i
 
 	// Process the given options and properties.
 	const editable = !readOnly && !disabled
-	const text = draftText(draft)
-	const hasUnitContent = draft.numerator.length > 1 || draft.denominator.length > 0 || draft.numerator.some(factor => factor.text || factor.power)
-	const slash = text.indexOf('/')
+	const hasUnitContent = draft !== '' && draft !== '^'
+	const slash = draft.indexOf('/')
 	const bound = ({ anchor, focus }: Selection) => {
-		const first = anchor === focus ? 0 : getUnitSelectionStart(text)
-		return { anchor: Math.max(first, Math.min(anchor, text.length)), focus: Math.max(first, Math.min(focus, text.length)) }
+		const first = anchor === focus ? 0 : getUnitSelectionStart(draft)
+		return { anchor: Math.max(first, Math.min(anchor, draft.length)), focus: Math.max(first, Math.min(focus, draft.length)) }
 	}
 
 	// Keep the browser as the source of pointer selection and reflect it in keypad availability.
@@ -156,7 +154,7 @@ export function UnitEditor({ draft, setDraft, placeholder, ariaLabel, labelId, i
 		// Ctrl+a selects all.
 		if ((event.ctrlKey || event.metaKey) && key.toLowerCase() === 'a') {
 			event.preventDefault()
-			moveSelection({ anchor: getUnitSelectionStart(text), focus: text.length })
+			moveSelection({ anchor: getUnitSelectionStart(draft), focus: draft.length })
 			return
 		}
 
@@ -186,7 +184,7 @@ export function UnitEditor({ draft, setDraft, placeholder, ariaLabel, labelId, i
 		suppressContentEditableWarning inputMode="none" spellCheck={false} dir="ltr"
 		aria-label={ariaLabel} aria-labelledby={labelId} aria-placeholder={placeholder} aria-invalid={invalid || undefined}
 		aria-describedby={describedBy} aria-readonly={readOnly || undefined} aria-disabled={disabled || undefined}
-		data-placeholder={!hasUnitContent && (!focused || !text) ? placeholder : undefined}
+		data-placeholder={!hasUnitContent && (!focused || !draft) ? placeholder : undefined}
 		onFocus={event => {
 			setFocused(true)
 			keyboard.onFocus(event)

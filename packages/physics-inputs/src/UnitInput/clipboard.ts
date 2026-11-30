@@ -1,4 +1,4 @@
-import { draftText, hydrateUnit, normalizeUnit } from './draft.ts'
+import { hydrateUnit, normalizeUnit } from './draft.ts'
 import { type EditorState, getFactorBounds, replaceUnitDraft, replaceUnitSelection, unitSymbolPattern } from './editing.ts'
 
 const superscriptDigits = '⁰¹²³⁴⁵⁶⁷⁸⁹'
@@ -6,12 +6,11 @@ const barePower = /^\d+$/
 
 // Turn the selection into a text for the clipboard.
 export function copyUnitSelection({ draft, selection: { anchor, focus } }: EditorState): string {
-	const current = draftText(draft)
 	const start = Math.max(0, Math.min(anchor, focus))
 	const end = Math.max(anchor, focus)
-	const text = start === 0 && end === current.length
-		? draftText(hydrateUnit(normalizeUnit(draft)))
-		: current.slice(start, end).replace(/\^(?=[*/]|$)/g, '')
+	const text = start === 0 && end === draft.length
+		? hydrateUnit(normalizeUnit(draft))
+		: draft.slice(start, end).replace(/\^(?=[*/]|$)/g, '')
 	const numerator = Math.min(anchor, focus) < 0 ? '1' : ''
 	return (numerator + text).replaceAll('*', ' * ').replaceAll('/', ' / ').trim()
 }
@@ -25,7 +24,7 @@ export function pasteUnit(state: EditorState, clipboard: string): EditorState | 
 	if (!text) return undefined
 
 	// When all is selected, overwrite everything.
-	const current = draftText(state.draft)
+	const current = state.draft
 	const { anchor, focus } = state.selection
 	const start = Math.max(0, Math.min(anchor, focus))
 	const end = Math.max(anchor, focus)
