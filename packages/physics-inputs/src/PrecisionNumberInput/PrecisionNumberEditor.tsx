@@ -2,12 +2,13 @@ import { type ClipboardEvent, type KeyboardEvent, useEffect, useLayoutEffect, us
 import { Box } from '@mui/material'
 
 import { useVirtualKeyboardTarget } from '@step-wise/input-components'
-import { defaultTexDisplayOptions } from '@step-wise/physics-core'
 
-import { MultiplicationDot } from '../MultiplicationDot.tsx'
+import { physicsEditorStyles } from '../editorStyles.ts'
+import { useEditorBeforeInput } from '../useEditorBeforeInput.ts'
 
-import { type EditingOptions, type EditorDraft, type EditorSelection, type EditorState, caretAt, clampSelection, editPrecisionNumber, exponentKey, orderedSelection, pastePrecisionNumber, samePosition, sameSelection } from './editing.ts'
-import { emptyPart, readEditorSelection, restoreEditorSelection } from './selection.ts'
+import { type EditingOptions, type EditorDraft, type EditorSelection, type EditorState, caretAt, clampSelection, copyPrecisionNumber, editPrecisionNumber, exponentKey, pastePrecisionNumber, sameSelection } from './editing.ts'
+import { readEditorSelection, restoreEditorSelection } from './selection.ts'
+import { PrecisionNumberExpression, precisionNumberSelectionStyles } from './PrecisionNumberExpression.tsx'
 import { PrecisionNumberKeyboard } from './PrecisionNumberKeyboard.tsx'
 
 type EditorProps = EditingOptions & {
@@ -24,7 +25,6 @@ type EditorProps = EditingOptions & {
 }
 
 const editorKeys = /^[0-9.,-]$|^(?:ArrowLeft|ArrowRight|Home|End|Backspace|Delete)$/
-const displayText = (value: string) => value.replace('-', '−').replace('.', defaultTexDisplayOptions.decimalSeparator) || emptyPart
 
 export function PrecisionNumberEditor({ draft, setDraft, positive, allowPower, placeholder, ariaLabel, labelId, invalid, describedBy, readOnly, disabled, onRejectedPaste }: EditorProps) {
 	const editorRef = useRef<HTMLDivElement>(null)
@@ -99,35 +99,17 @@ export function PrecisionNumberEditor({ draft, setDraft, positive, allowPower, p
 	// Upon copying, set up a piece of text to write to the clipboard.
 	const copySelection = (event: ClipboardEvent<HTMLDivElement>) => {
 		const state = currentState()
-		const [start, end] = orderedSelection(state.selection)
-		if (samePosition(start, end)) return undefined
+		const text = copyPrecisionNumber(state)
+		if (!text) return undefined
 		event.preventDefault()
-		const number = draft.number.slice(start.offset)
-		const power = draft.power.slice(0, end.offset)
-		const text = start.part === end.part ? draft[start.part].slice(start.offset, end.offset) : `${number ? number + ' ' : ''}* 10^${power}`
 		event.clipboardData.setData('text/plain', text)
 		return state
 	}
 
 	// Route browser text editing through the same rules used by physical and virtual keys.
-	useLayoutEffect(() => {
-		const editor = editorRef.current
-		if (!editor || !editable) return
-		const beforeInput = (event: InputEvent) => {
-			event.preventDefault()
-			switch (event.inputType) {
-				case 'insertText':
-				case 'insertReplacementText': {
-					if (event.data?.length === 1) pressKey(event.data)
-					else if (event.data) paste(event.data)
-					break
-				}
-				case 'deleteContentBackward': pressKey('Backspace'); break
-				case 'deleteContentForward': pressKey('Delete'); break
-			}
-		}
-		editor.addEventListener('beforeinput', beforeInput)
-		return () => editor.removeEventListener('beforeinput', beforeInput)
+	useEditorBeforeInput(editorRef, editable, pressKey, text => {
+		if (text.length === 1) pressKey(text)
+		else paste(text)
 	})
 
 	// Set up the virtual keyboard for this input field.
@@ -213,40 +195,15 @@ export function PrecisionNumberEditor({ draft, setDraft, positive, allowPower, p
 			if (state) applyEdit(state, editPrecisionNumber(state, 'Delete', options))
 		}}
 		sx={{
-			position: 'relative',
-			width: '100%',
-			minWidth: 0,
-			outline: 0,
-			whiteSpace: 'pre',
-			overflowX: 'auto',
-			overflowY: 'hidden',
-			scrollbarWidth: 'none',
-			fontFamily: 'KaTeX_Main, "Times New Roman", serif',
-			fontSize: '1.1em',
-			lineHeight: 1.6,
-			cursor: disabled ? 'default' : 'text',
-			'&[data-placeholder]::before': {
-				content: 'attr(data-placeholder)', position: 'absolute', insetInlineStart: 0, pointerEvents: 'none', userSelect: 'none',
-				fontFamily: theme => theme.typography.fontFamily, fontSize: theme => theme.typography.body1.fontSize,
-				opacity: labelId && !focused ? 0 : 0.3,
-				transition: theme => theme.transitions.create('opacity', { duration: 200 }),
-			},
-			'& sup': { fontSize: '0.72em', lineHeight: 0 },
-			'&[data-placeholder]::selection, & :is([data-empty-part], [data-separator], [data-separator] *)::selection': { backgroundColor: 'transparent', color: 'inherit' },
+			...physicsEditorStyles(disabled, focused, !!labelId),
+			...precisionNumberSelectionStyles,
+			'&[data-placeholder]::selection': { backgroundColor: 'transparent', color: 'inherit' },
 		}}>
-		<span data-part="number" data-empty-part={!draft.number || undefined}>{displayText(draft.number)}</span>
-		{showPower && <>
-			<Box component="span" data-separator contentEditable={false} sx={theme => separatorSelected
-				? { bgcolor: 'Highlight', color: 'HighlightText' }
-				: { color: `color-mix(in srgb, currentColor 50%, ${theme.palette.text.secondary})` }}
-				onClick={event => {
-					const separator = event.currentTarget
-					if (!editable || !allowPower || !separator.ownerDocument.getSelection()?.isCollapsed) return
-					const { left, width } = separator.getBoundingClientRect()
-					editorRef.current?.focus()
-					select(event.clientX < left + width / 2 ? caretAt('number', draft.number.length) : caretAt('power', 0))
-				}}>{' '}<MultiplicationDot />{' 10'}</Box>
-			<sup data-part="power" data-empty-part={!draft.power || undefined}>{displayText(draft.power)}</sup>
-		</>}
+		<PrecisionNumberExpression draft={draft} showPower={showPower} separatorSelected={separatorSelected}
+			onSeparatorClick={({ part, offset }) => {
+				if (!editable || !allowPower) return
+				editorRef.current?.focus()
+				select(caretAt(part, offset))
+			}} />
 	</Box>
 }

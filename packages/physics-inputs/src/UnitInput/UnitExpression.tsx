@@ -11,16 +11,17 @@ import { type Selection, implicitNumeratorStart } from './editing.ts'
 type SelectionProps = {
 	selection: Selection | undefined
 	onDecorationClick: (event: MouseEvent, offset: number, nextOffset?: number) => void
+	leadingCaretAnchor?: boolean
 }
 
 // Render the unit inside of the editor.
-export function UnitExpression({ draft, selection, onDecorationClick }: SelectionProps & { draft: string }) {
+export function UnitExpression({ draft, selection, onDecorationClick, leadingCaretAnchor }: SelectionProps & { draft: string }) {
 	const { numerator, denominator } = useMemo(() => parseUnitDraft(draft), [draft])
 
 	// On no denominator, render only the numerator.
 	const numeratorEnd = draft.indexOf('/')
 	const denominatorStart = numeratorEnd + 1
-	if (numeratorEnd < 0) return <UnitProduct factors={numerator} offset={0} selection={selection} onDecorationClick={onDecorationClick} showEmptyMarkers={draft.length > 0} />
+	if (numeratorEnd < 0) return <UnitProduct factors={numerator} offset={0} selection={selection} onDecorationClick={onDecorationClick} showEmptyMarkers={draft.length > 0} leadingCaretAnchor={leadingCaretAnchor} />
 
 	// Determine whether we should add a 1 as numerator.
 	const showImplicitNumerator = numeratorEnd === 0 && (!selection || selection.anchor !== selection.focus || selection.focus >= denominatorStart)
@@ -38,7 +39,7 @@ export function UnitExpression({ draft, selection, onDecorationClick }: Selectio
 	</Box>
 }
 
-function UnitProduct({ factors, offset, selection, onDecorationClick, showEmptyMarkers = true }: SelectionProps & { factors: FactorDraft[], offset: number, showEmptyMarkers?: boolean }) {
+function UnitProduct({ factors, offset, selection, onDecorationClick, showEmptyMarkers = true, leadingCaretAnchor }: SelectionProps & { factors: FactorDraft[], offset: number, showEmptyMarkers?: boolean }) {
 	let start = offset
 	return factors.map((factor, index) => {
 		const factorStart = start
@@ -47,29 +48,29 @@ function UnitProduct({ factors, offset, selection, onDecorationClick, showEmptyM
 			{index > 0 && <Box component="span" contentEditable={false} sx={{ color: 'info.main' }} onClick={event => onDecorationClick(event, factorStart - 1, factorStart)}>
 				{' '}<MultiplicationDot />{' '}
 			</Box>}
-			<UnitFactor factor={factor} offset={factorStart} selection={selection} onDecorationClick={onDecorationClick} showEmptyMarker={showEmptyMarkers} />
+			<UnitFactor factor={factor} offset={factorStart} selection={selection} onDecorationClick={onDecorationClick} showEmptyMarker={showEmptyMarkers} leadingCaretAnchor={leadingCaretAnchor && index === 0} />
 		</Fragment>
 	})
 }
 
-function UnitFactor({ factor, offset, selection, onDecorationClick, showEmptyMarker }: SelectionProps & { factor: FactorDraft, offset: number, showEmptyMarker: boolean }) {
+function UnitFactor({ factor, offset, selection, onDecorationClick, showEmptyMarker, leadingCaretAnchor }: SelectionProps & { factor: FactorDraft, offset: number, showEmptyMarker: boolean }) {
 	const { text, power } = factor
 	const { valid, prefix, unit } = interpretPrefixAndUnitDefinitionString(text)
 	const powerStart = offset + text.length + 1
 	const showPower = power !== undefined && (!!power || selection?.anchor === powerStart || selection?.focus === powerStart)
 	const base = !text && showEmptyMarker
 		? <EmptyUnitText offset={offset} active={selection?.focus === offset} onDecorationClick={onDecorationClick} />
-		: <UnitText offset={offset} text={text} />
+		: <UnitText offset={offset} text={text} caretAnchor={leadingCaretAnchor} />
 	return <Box component="span" sx={{ color: text && !valid ? 'error.main' : 'info.main' }}>
 		{valid && prefix.original
-			? <><UnitText offset={offset} text={prefix.original} faded /><UnitText offset={offset + prefix.original.length} text={unit.original} /></>
+			? <><UnitText offset={offset} text={prefix.original} faded caretAnchor={leadingCaretAnchor} /><UnitText offset={offset + prefix.original.length} text={unit.original} /></>
 			: base}
 		{showPower && <Box component="sup" sx={{
 			// Give the exponent its own line box so the native caret uses its font size at offset zero.
 			display: 'inline-block', fontSize: '0.7em', lineHeight: 1, verticalAlign: '0.65em',
 			color: power && !isFactorPowerValid(power) ? 'error.main' : undefined,
 		}}>
-			<UnitText offset={powerStart} text={power} exponent />
+			<UnitText offset={powerStart} text={power} caretAnchor />
 		</Box>}
 	</Box>
 }
@@ -83,9 +84,11 @@ function EmptyUnitText({ offset, active, onDecorationClick }: { offset: number, 
 	</Box>
 }
 
-function UnitText({ offset, text, faded = false, exponent = false }: { offset: number, text: string, faded?: boolean, exponent?: boolean }) {
+function UnitText({ offset, text, faded = false, caretAnchor = false }: { offset: number, text: string, faded?: boolean, caretAnchor?: boolean }) {
+	// Offset zero can paint at the end of the preceding segment. Give it an interior text position.
+	const hasCaretAnchor = caretAnchor || !text
 	return <span data-unit-offset={offset} data-unit-length={text.length} data-unit-empty={!text || undefined}
-		data-unit-exponent={exponent || undefined} style={faded ? { opacity: 0.8 } : undefined}>
-		{exponent ? `\u200b${text}` : text || '\u200b'}
+		data-unit-caret-anchor={hasCaretAnchor || undefined} style={faded ? { opacity: 0.8 } : undefined}>
+		{hasCaretAnchor ? `\u200b${text}` : text}
 	</span>
 }

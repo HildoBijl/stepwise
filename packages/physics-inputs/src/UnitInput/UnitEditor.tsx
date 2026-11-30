@@ -4,6 +4,9 @@ import { Box } from '@mui/material'
 import { useTextTranslation } from '@step-wise/i18n'
 import { useVirtualKeyboardTarget } from '@step-wise/input-components'
 
+import { physicsEditorStyles } from '../editorStyles.ts'
+import { useEditorBeforeInput } from '../useEditorBeforeInput.ts'
+
 import { type EditorState, type Selection, caretAt, deleteUnitSelection, editUnit, getUnitSelectionStart, unitSymbolPattern, updateUnitSelection } from './editing.ts'
 import { copyUnitSelection, pasteUnit } from './clipboard.ts'
 import { readEditorSelection, restoreEditorSelection, getVerticalOffset } from './selection.ts'
@@ -120,18 +123,7 @@ export function UnitEditor({ draft, setDraft, placeholder, ariaLabel, labelId, i
 	}
 
 	// Route browser text editing through the same rules used by physical and virtual keys.
-	useLayoutEffect(() => {
-		const editor = editorRef.current
-		if (!editor || !editable) return
-		const beforeInput = (event: InputEvent) => {
-			event.preventDefault()
-			if (event.inputType === 'deleteContentBackward') pressKey('Backspace')
-			if (event.inputType === 'deleteContentForward') pressKey('Delete')
-			if ((event.inputType === 'insertText' || event.inputType === 'insertReplacementText') && event.data) pressKey(event.data)
-		}
-		editor.addEventListener('beforeinput', beforeInput)
-		return () => editor.removeEventListener('beforeinput', beforeInput)
-	})
+	useEditorBeforeInput(editorRef, editable, pressKey)
 
 	// Set up the virtual keyboard for this input field.
 	const keypadLabel = useTextTranslation({ ...unitMessages, id: 'unitKeyboard', source: 'Units' })
@@ -213,24 +205,7 @@ export function UnitEditor({ draft, setDraft, placeholder, ariaLabel, labelId, i
 			else onRejectedPaste()
 		}}
 		sx={{
-			position: 'relative',
-			width: '100%',
-			minWidth: 0,
-			outline: 0,
-			whiteSpace: 'pre',
-			overflowX: 'auto',
-			overflowY: 'hidden',
-			scrollbarWidth: 'none',
-			fontFamily: 'KaTeX_Main, "Times New Roman", serif',
-			fontSize: '1.1em',
-			lineHeight: 1.6,
-			cursor: disabled ? 'default' : 'text',
-			'&[data-placeholder]::before': {
-				content: 'attr(data-placeholder)', position: 'absolute', insetInlineStart: 0, pointerEvents: 'none', userSelect: 'none',
-				fontFamily: theme => theme.typography.fontFamily, fontSize: theme => theme.typography.body1.fontSize,
-				opacity: labelId && !focused ? 0 : 0.3,
-				transition: theme => theme.transitions.create('opacity', { duration: 200 }),
-			},
+			...physicsEditorStyles(disabled, focused, !!labelId),
 			'& :is([data-unit-decoration], [data-unit-empty])::selection': { backgroundColor: 'transparent', color: 'inherit' },
 		}}>
 		<UnitExpression draft={draft} selection={focused ? bound(selection) : undefined} onDecorationClick={onDecorationClick} />

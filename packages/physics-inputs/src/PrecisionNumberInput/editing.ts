@@ -163,6 +163,13 @@ function replaceSelection(draft: EditorDraft, start: EditorPosition, end: Editor
 const numberPattern = /^-?(?:\d+(?:\.\d*)?|\.\d+)$/
 const powerPattern = /^-?\d+$/
 
+export function copyPrecisionNumber({ draft, selection }: EditorState): string {
+	const [start, end] = orderedSelection(selection)
+	if (start.part === end.part) return draft[start.part].slice(start.offset, end.offset)
+	const number = draft.number.slice(start.offset)
+	return `${number ? number + ' ' : ''}* 10^${draft.power.slice(0, end.offset)}`
+}
+
 // Apply pasting of text.
 export function pastePrecisionNumber(state: EditorState, text: string, options: EditingOptions): EditorState | undefined {
 	const { draft, selection } = state

@@ -1,6 +1,6 @@
 import type { FormFieldDefinition } from '@step-wise/form'
 import { Translation } from '@step-wise/i18n'
-import type { Unit } from '@step-wise/physics-core'
+import type { Unit, UnitInputData } from '@step-wise/physics-core'
 import { type UnitInputValue, UnitType } from '@step-wise/physics-value-types'
 
 import { hydrateUnit, isFactorPowerValid, normalizeUnit } from './draft.ts'
@@ -9,6 +9,13 @@ export const unitMessages = { folder: ['packages', 'inputs'], catalog: 'physics'
 
 type UnitFieldDefinition = FormFieldDefinition<string, UnitInputValue, Unit>
 export type UnitDomainValidator = NonNullable<UnitFieldDefinition['validateDomainValue']>
+
+export function getUnitValidationFeedback(unit: Unit, { numerator = [], denominator = [] }: UnitInputData, required: boolean) {
+	if (required && unit.isEmpty()) return <Translation {...unitMessages} id="required">Enter a unit.</Translation>
+	if ([...numerator, ...denominator].some(({ power }) => power && !isFactorPowerValid(power))) {
+		return <Translation {...unitMessages} id="invalidPower">Enter a positive whole number as the unit exponent.</Translation>
+	}
+}
 
 // Set up the definition for a UnitField to give to the Form.
 export function createUnitFieldDefinition(required: boolean, validateDomainValue?: UnitDomainValidator): UnitFieldDefinition {
@@ -26,12 +33,8 @@ export function createUnitFieldDefinition(required: boolean, validateDomainValue
 			return <Translation {...unitMessages} id="invalid">Enter a valid unit.</Translation>
 		},
 		validateDomainValue: data => {
-			if (required && data.domainValue.isEmpty()) return { valid: false, feedback: <Translation {...unitMessages} id="required">Enter a unit.</Translation> }
-			const { numerator = [], denominator = [] } = data.inputValue.value
-			if ([...numerator, ...denominator].some(({ power }) => power && !isFactorPowerValid(power))) {
-				return { valid: false, feedback: <Translation {...unitMessages} id="invalidPower">Enter a positive whole number as the unit exponent.</Translation> }
-			}
-			return validateDomainValue?.(data) ?? { valid: true }
+			const feedback = getUnitValidationFeedback(data.domainValue, data.inputValue.value, required)
+			return feedback ? { valid: false, feedback } : validateDomainValue?.(data) ?? { valid: true }
 		},
 	}
 }

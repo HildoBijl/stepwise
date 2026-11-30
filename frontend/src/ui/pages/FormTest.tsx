@@ -2,15 +2,15 @@ import { useState } from 'react'
 import { Button, Stack, Typography } from '@mui/material'
 
 // import { type IntegerInputValue, type MultipleChoiceInputValue, type MultipleChoiceSelection, IntegerType, MultipleChoiceType, integerInputValueAdapter, multipleChoiceInputValueAdapter } from '@step-wise/value-types'
-import type { PrecisionNumber, Unit } from '@step-wise/physics-core'
-import { type PrecisionNumberInputValue, type UnitInputValue, PrecisionNumberType, precisionNumberInputValueAdapter, unitInputValueAdapter } from '@step-wise/physics-value-types'
+import { type PrecisionNumber, type Quantity, type Unit, unitsCompatible } from '@step-wise/physics-core'
+import { type PrecisionNumberInputValue, type QuantityInputValue, type UnitInputValue, PrecisionNumberType, QuantityType, precisionNumberInputValueAdapter, quantityInputValueAdapter, unitInputValueAdapter } from '@step-wise/physics-value-types'
 import { type FormSubmission, Form, useFieldDomainValue, useFormSnapshot } from '@step-wise/form'
 // import { useFormDomainValues } from '@step-wise/form'
 import { type GradingFeedbackSnapshot, FeedbackProvider } from '@step-wise/input-components'
 // import { M } from '@step-wise/math-display'
 // import { isPrime } from '@step-wise/math-tools'
 // import { IntegerInput, MultipleChoiceInput } from '@step-wise/basic-inputs'
-import { type PrecisionNumberDomainValidator, PrecisionNumberInput, UnitInput } from '@step-wise/physics-inputs'
+import { type PrecisionNumberDomainValidator, PrecisionNumberInput, QuantityInput, UnitInput } from '@step-wise/physics-inputs'
 
 /*
 type FactorInputValues = {
@@ -27,14 +27,15 @@ const operations = [
 const correctOperationIndex = operations.findIndex(operation => operation.name === 'Multiplication')
 */
 
-type FormTestInputValues = /* FactorInputValues & { operation: MultipleChoiceInputValue } & */ { precision: PrecisionNumberInputValue, unit: UnitInputValue }
-type FormTestDomainValues = /* Record<keyof FactorInputValues, number> & { operation: MultipleChoiceSelection } & */ { precision: PrecisionNumber, unit: Unit }
+type FormTestInputValues = /* FactorInputValues & { operation: MultipleChoiceInputValue } & */ { precision: PrecisionNumberInputValue, unit: UnitInputValue, quantity: QuantityInputValue }
+type FormTestDomainValues = /* Record<keyof FactorInputValues, number> & { operation: MultipleChoiceSelection } & */ { precision: PrecisionNumber, unit: Unit, quantity: Quantity }
 type FormTestSubmission = FormSubmission<FormTestInputValues, FormTestDomainValues>
 
 function interpretInputValue(inputValue: FormTestInputValues[keyof FormTestInputValues]) {
 	// if (inputValue.type === IntegerType) return integerInputValueAdapter.interpret(inputValue)
 	// if (inputValue.type === MultipleChoiceType) return multipleChoiceInputValueAdapter.interpret(inputValue)
 	if (inputValue.type === PrecisionNumberType) return precisionNumberInputValueAdapter.interpret(inputValue)
+	if (inputValue.type === QuantityType) return quantityInputValueAdapter.interpret(inputValue)
 	return unitInputValueAdapter.interpret(inputValue)
 }
 
@@ -66,7 +67,7 @@ export function FormTest() {
 }
 
 function getFeedback({ domainValues }: FormTestSubmission): GradingFeedbackSnapshot['feedback'] {
-	const { precision, unit } = domainValues
+	const { precision, unit, quantity } = domainValues
 	/*
 	const { firstFactor, secondFactor, operation } = domainValues
 	if (typeof operation !== 'number') return {}
@@ -101,6 +102,7 @@ function getFeedback({ domainValues }: FormTestSubmission): GradingFeedbackSnaps
 			message: precisionCorrect ? 'Exactly two significant digits.' : 'Use exactly two significant digits.',
 		},
 		unit: getUnitFeedback(unit),
+		quantity: getQuantityFeedback(quantity),
 	}
 }
 
@@ -108,6 +110,13 @@ function getUnitFeedback({ numerator, denominator }: Unit) {
 	if (numerator.length && denominator.length) return { correct: true, message: 'The unit has a numerator and a denominator.' }
 	if (!numerator.length && !denominator.length) return { correct: false, message: 'The unit is missing both a numerator and a denominator.' }
 	return { correct: false, message: numerator.length ? 'The unit is missing a denominator.' : 'The unit is missing a numerator.' }
+}
+
+function getQuantityFeedback(quantity: Quantity) {
+	if (!unitsCompatible(quantity.unit, 'm')) return { correct: false, message: 'Use a unit of length.' }
+	const meters = quantity.setUnit('m').number
+	const correct = Math.abs(meters - 10) <= 0.5
+	return { correct, message: correct ? 'This quantity is within 0.5 m of 10 m.' : 'Enter a length between 9.5 m and 10.5 m.' }
 }
 
 function FormTestFields() {
@@ -122,6 +131,8 @@ function FormTestFields() {
 		<PrecisionNumberResult />
 		<UnitInput fieldId="unit" label="Fill in a unit here" required={false} readOnly={isSubmitting} />
 		<UnitResult />
+		<QuantityInput fieldId="quantity" label="Enter a quantity equal to 10 m" readOnly={isSubmitting} />
+		<QuantityResult />
 		<Button type="submit" variant="contained" disabled={isSubmitting}>{isSubmitting ? 'Submitting…' : 'Check answers'}</Button>
 	</Stack>
 }
@@ -162,4 +173,18 @@ function UnitResult() {
 		<Typography variant="body2"><code>toString() = {unit.toString()}</code></Typography>
 		<Typography variant="body2"><code>toTex() = {unit.toTex()}</code></Typography>
 	</div>
+}
+
+function QuantityResult() {
+	const quantity = useFieldDomainValue<Quantity>('quantity')
+	if (!quantity) return <Typography variant="body2">No quantity available.</Typography>
+
+	try {
+		return <div>
+			<Typography variant="body2"><code>toString() = {quantity.toString()}</code></Typography>
+			<Typography variant="body2"><code>toTex() = {quantity.toTex()}</code></Typography>
+		</div>
+	} catch {
+		return <Typography variant="body2">The quantity could not be formatted.</Typography>
+	}
 }

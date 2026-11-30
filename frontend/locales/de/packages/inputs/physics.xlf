@@ -119,5 +119,25 @@
 				</segment>
 			</unit>
 		</group>
+		<group id="quantity">
+			<unit id="placeholder">
+				<segment>
+					<source>Enter a number with a unit</source>
+					<target swi18n:sourceContentFingerprint="23bf63690d88fdb7" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Gib eine Zahl mit einer Einheit ein</target>
+				</segment>
+			</unit>
+			<unit id="invalid">
+				<segment>
+					<source>Enter a valid quantity.</source>
+					<target swi18n:sourceContentFingerprint="dd86e49aa706c636" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Gib eine gültige Größe ein.</target>
+				</segment>
+			</unit>
+			<unit id="numberKeyboard">
+				<segment>
+					<source>Number</source>
+					<target swi18n:sourceContentFingerprint="037139bad097622b" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Zahl</target>
+				</segment>
+			</unit>
+		</group>
 	</file>
 </xliff>

@@ -1,0 +1,34 @@
+import type { FormFieldDefinition } from '@step-wise/form'
+import { Translation } from '@step-wise/i18n'
+import type { Quantity } from '@step-wise/physics-core'
+import { type QuantityInputValue, QuantityType } from '@step-wise/physics-value-types'
+
+import type { EditingOptions } from '../PrecisionNumberInput/editing.ts'
+import { getPrecisionNumberValidationFeedback, hydratePrecisionNumber, normalizePrecisionNumber } from '../PrecisionNumberInput/fieldDefinition.tsx'
+import { hydrateUnit, normalizeUnit } from '../UnitInput/draft.ts'
+import { getUnitValidationFeedback } from '../UnitInput/fieldDefinition.tsx'
+
+import type { QuantityDraft } from './editing.ts'
+
+export const quantityMessages = { folder: ['packages', 'inputs'], catalog: 'physics', group: ['quantity'], allowMissingProvider: true } as const
+
+type QuantityFieldDefinition = FormFieldDefinition<QuantityDraft, QuantityInputValue, Quantity>
+export type QuantityDomainValidator = NonNullable<QuantityFieldDefinition['validateDomainValue']>
+
+export function createQuantityFieldDefinition(options: EditingOptions & { requireUnit: boolean }, validateDomainValue?: QuantityDomainValidator): QuantityFieldDefinition {
+	return {
+		defaultInputValue: { type: QuantityType, value: { value: {} } },
+		hydrateInput: ({ value }) => ({ precision: hydratePrecisionNumber(value.value), unit: hydrateUnit(value.unit ?? {}) }),
+		normalizeInput: ({ precision, unit }) => {
+			const normalizedUnit = normalizeUnit(unit)
+			return { type: QuantityType, value: { value: normalizePrecisionNumber(precision), ...(Object.keys(normalizedUnit).length && { unit: normalizedUnit }) } }
+		},
+		isInputValueEmpty: ({ value: { value, unit } }) => !value.number && !value.power && !unit?.numerator?.length && !unit?.denominator?.length,
+		getInterpretationErrorFeedback: () => <Translation {...quantityMessages} id="invalid">Enter a valid quantity.</Translation>,
+		validateDomainValue: data => {
+			const feedback = getPrecisionNumberValidationFeedback(data.domainValue.value, data.inputState.precision, options)
+				?? getUnitValidationFeedback(data.domainValue.unit, data.inputValue.value.unit ?? {}, options.requireUnit)
+			return feedback ? { valid: false, feedback } : validateDomainValue?.(data) ?? { valid: true }
+		},
+	}
+}

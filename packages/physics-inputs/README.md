@@ -33,6 +33,15 @@ Copy and paste unit text, products, and fractions. Pasting at the caret preserve
 Incomplete drafts such as `m * ^2` can also round-trip through the clipboard. A faded question mark marks each empty slot while its text position has no caret. The slot keeps the same width when its marker hides. Unknown symbols and invalid exponents are marked as you type. Submit-time validation displays a message. Pass `required={false}` to accept an empty, dimensionless unit, or `validateDomainValue` to add a domain check.
 
 
+## QuantityInput
+
+`QuantityInput` edits a precision number and a unit in one field. Set the form interpreter to `quantityInputValueAdapter.interpret` from `@step-wise/physics-value-types`. The field uses the existing `QuantityInputValue` format and interprets to a `Quantity` from `@step-wise/physics-core`.
+
+Place the field under a `VirtualKeyboardProvider`. Type a space after the number to move to the unit, or use the number, unit, and letter tabs. You can select, copy, and cut across the number, exponent, and unit. A combined paste such as `3 * 10^45 m` goes to both editing regions in a single edit.
+
+The field requires a unit by default. Use `requireUnit={false}` to allow dimensionless quantities, `positive` to require a non-negative number, or `allowPower={false}` to disable scientific notation. Use `validateDomainValue` to add submit-time checks.
+
+
 ## Related packages
 
 - [`@step-wise/physics-value-types`](../physics-value-types/README.md) provides the input-value adapter.

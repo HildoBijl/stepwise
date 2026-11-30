@@ -40,6 +40,13 @@ function enterPrecision(text: string) {
 
 const getUnitEditor = () => screen.getByRole('textbox', { name: 'Fill in a unit here' })
 
+function enterQuantity(text: string) {
+	const editor = screen.getByRole('textbox', { name: 'Enter a quantity equal to 10 m' })
+	fireEvent.keyDown(editor, { key: 'a', ctrlKey: true })
+	fireEvent.paste(editor, { clipboardData: { getData: () => text } })
+	return editor
+}
+
 function enterUnit(text: string) {
 	const editor = getUnitEditor()
 	fireEvent.keyDown(editor, { key: 'a', ctrlKey: true })
@@ -357,6 +364,7 @@ it.each([
 ])('grades unit %j after validation', async (unit, message) => {
 	renderForm()
 	enterPrecision('2.0')
+	enterQuantity('10 m')
 	const editor = unit ? enterUnit(unit) : getUnitEditor()
 
 	fireEvent.click(screen.getByRole('button', { name: 'Check answers' }))
@@ -508,6 +516,7 @@ it('locks the form while grading and matches feedback against submitted values a
 it('validates the precision number on submit and grades its significant digits separately', async () => {
 	renderForm()
 	enterUnit('m')
+	enterQuantity('10 m')
 	const precision = enterPrecision('1.0')
 	expect(feedbackText(precision)).toBeUndefined()
 
@@ -520,6 +529,32 @@ it('validates the precision number on submit and grades its significant digits s
 	fireEvent.click(submit)
 	await screen.findByText('Use exactly two significant digits.', undefined, gradingWaitOptions)
 	expect(precision.hasAttribute('aria-invalid')).toBe(false)
+})
+
+it('previews the interpreted quantity as plain text and TeX', () => {
+	renderForm()
+	expect(screen.getByText('No quantity available.')).toBeTruthy()
+	const editor = enterQuantity('10 m')
+	expect(screen.getByText('toString() = 10 m')).toBeTruthy()
+	expect(screen.getByText('toTex() = 10\\ {\\color{#044488} {\\rm m}}')).toBeTruthy()
+	act(() => editor.focus())
+	expect(screen.getByRole('button', { name: 'Number' }).textContent).toBe('12,3')
+})
+
+it.each([
+	['10,4 m', 'This quantity is within 0.5 m of 10 m.'],
+	['9,6 m', 'This quantity is within 0.5 m of 10 m.'],
+	['1040 cm', 'This quantity is within 0.5 m of 10 m.'],
+	['10,6 m', 'Enter a length between 9.5 m and 10.5 m.'],
+	['10 s', 'Use a unit of length.'],
+])('grades %s against 10 m after successful validation', async (quantity, message) => {
+	renderForm()
+	enterPrecision('2.0')
+	const editor = enterQuantity(quantity)
+	fireEvent.click(screen.getByRole('button', { name: 'Check answers' }))
+	await screen.findByText(message, undefined, gradingWaitOptions)
+	expect(feedbackText(editor)).toBe(message)
+	expect(editor.hasAttribute('aria-invalid')).toBe(false)
 })
 
 /*

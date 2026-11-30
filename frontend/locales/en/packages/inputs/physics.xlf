@@ -100,5 +100,22 @@
 				</segment>
 			</unit>
 		</group>
+		<group id="quantity">
+			<unit id="placeholder">
+				<segment>
+					<source>Enter a number with a unit</source>
+				</segment>
+			</unit>
+			<unit id="invalid">
+				<segment>
+					<source>Enter a valid quantity.</source>
+				</segment>
+			</unit>
+			<unit id="numberKeyboard">
+				<segment>
+					<source>Number</source>
+				</segment>
+			</unit>
+		</group>
 	</file>
 </xliff>
