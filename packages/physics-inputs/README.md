@@ -26,7 +26,7 @@ Typing or pasting an alias from `@step-wise/physics-core` replaces it with its u
 
 To enter a power before filling in a unit symbol, press `^` to move to the exponent first. Starting a power inside a unit symbol splits the symbol into two factors. For example, typing `2` between `kg` and `m` creates `kg^2 * m`. Typing a letter after an exponent digit starts a new factor and moves any remaining exponent digits to it.
 
-Backspace, Delete, and Cut can remove selections across factors. The editor joins surviving text or exponent digits when they can form one factor, and keeps the multiplication separator when they still need to be separate. Typing over a selection replaces it only if the key works at the resulting caret. Deleting a fraction bar joins the two lists of factors. A selection that also cuts into the unit symbols on both sides can merge those symbols into one factor.
+Backspace, Delete, and Cut use the same rules to remove unit text and separators. The editor joins surviving symbols or exponent digits when they fit into one factor, including for an unknown unit symbol. Validation handles unknown symbols. A multiplication sign remains where the two parts need separate factors. Typing over a selection replaces it only if the key works at the resulting caret.
 
 Copy and paste unit text, products, and fractions. Pasting at the caret preserves the surrounding unit text and places the caret after the insertion. In an exponent, leading digits extend it and a following symbol starts another factor. A fraction cannot be pasted into the denominator or add a second fraction bar. A rejected paste flashes the frame.
 

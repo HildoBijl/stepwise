@@ -75,7 +75,8 @@ export function replaceUnitDraft(state: EditorState, text: string, offset = text
 	return update(state, text, caretAt(offset), true)
 }
 
-function replace(state: EditorState, text: string, start: number, end: number, insertion: string): EditorState {
+function replace(state: EditorState, start: number, end: number, insertion: string): EditorState {
+	const text = state.draft
 	return update(state, text.slice(0, start) + insertion + text.slice(end), caretAt(start + insertion.length))
 }
 
@@ -90,8 +91,8 @@ export function editUnit(state: EditorState, key: string, { extend = false, vert
 	if (key === 'ArrowLeft' || key === 'ArrowRight' || key === 'Home' || key === 'End') {
 		const first = extend ? getUnitSelectionStart(text) : 0
 		let target: number
-		if (key === 'Home') target = first
-		else if (key === 'End') target = text.length
+		if (key === 'Home') target = slash >= 0 && selectionFocus > slash + 1 ? slash + 1 : first
+		else if (key === 'End') target = slash >= 0 && selectionFocus < slash ? slash : text.length
 		else {
 			const left = key === 'ArrowLeft'
 			target = !extend && anchor !== selectionFocus ? (left ? start : end) : Math.max(first, Math.min(text.length, selectionFocus + (left ? -1 : 1)))
@@ -116,19 +117,12 @@ export function editUnit(state: EditorState, key: string, { extend = false, vert
 		if (anchor !== selectionFocus) return deleteUnitSelection(state)
 		const from = key === 'Backspace' ? Math.max(0, focus - 1) : focus
 		const to = key === 'Delete' ? Math.min(text.length, focus + 1) : focus
-		const removed = text.slice(from, to)
-		const populatedRight = text[to] && !separator.test(text[to])
-		if (removed === '*' && populatedRight) {
-			if (text[to] === '^') {
-				const joined = deleteUnitRange(state, text, from, to)
-				if (joined.draft !== text) return joined
-			}
-			const leftFactor = getFactorBounds(text, from)
-			if (leftFactor.unitTextEnd + 1 < from) return update(state, text, caretAt(key === 'Backspace' ? from : to))
-			return replace(state, text, leftFactor.unitTextEnd, to, '')
+		const deleted = deleteUnitRange(state, from, to)
+		// A single-character deletion can step across a marker that still separates parts.
+		if (deleted.draft === text && from < to && (text[from] === '*' || text[from] === '^')) {
+			return updateUnitSelection(state, caretAt(key === 'Backspace' ? from : to))
 		}
-		if (removed === '^' && /\d/.test(text[to] ?? '')) return update(state, text, caretAt(key === 'Backspace' ? from : to))
-		return deleteUnitRange(state, text, from, to)
+		return deleted
 	}
 
 	const atCaret = anchor === selectionFocus ? state : deleteUnitSelection(state)
@@ -163,12 +157,12 @@ function insertUnitKey(state: EditorState, key: string): EditorState {
 
 	if (key === '^' && focus === factor.unitTextEnd) {
 		if (factor.unitTextEnd < factor.end) return update(state, text, caretAt(factor.unitTextEnd + 1))
-		return replace(state, text, factor.end, factor.end, '^')
+		return replace(state, factor.end, factor.end, '^')
 	}
 
 	if (focus > factor.unitTextEnd && unitSymbolPattern.test(key)) {
 		const powerStart = factor.unitTextEnd + 1
-		if (focus === powerStart) return replace(state, text, factor.unitTextEnd, factor.unitTextEnd, key)
+		if (focus === powerStart) return replace(state, factor.unitTextEnd, factor.unitTextEnd, key)
 		const remainingPower = text.slice(focus, factor.end)
 		const nextFactor = remainingPower ? `*${key}^${remainingPower}` : `*${key}`
 		return update(state, text.slice(0, focus) + nextFactor + text.slice(factor.end), caretAt(focus + 1 + key.length))
@@ -182,9 +176,8 @@ function insertUnitKey(state: EditorState, key: string): EditorState {
 export function deleteUnitSelection(state: EditorState): EditorState {
 	const { anchor, focus } = state.selection
 	if (anchor === focus) return state
-	const text = state.draft
 	const start = Math.max(0, Math.min(anchor, focus))
-	return deleteUnitRange(state, text, start, Math.max(anchor, focus))
+	return deleteUnitRange(state, start, Math.max(anchor, focus))
 }
 
 export function replaceUnitSelection(state: EditorState, insertion: string): EditorState {
@@ -197,72 +190,53 @@ export function replaceUnitSelection(state: EditorState, insertion: string): Edi
 		if (end === start && start > factor.start && start <= factor.unitTextEnd) {
 			const hasPower = factor.unitTextEnd < factor.end
 			const position = factor.unitTextEnd + Number(hasPower)
-			return replace(state, text, position, position, hasPower ? insertion : `^${insertion}`)
+			return replace(state, position, position, hasPower ? insertion : `^${insertion}`)
 		}
-		if (start > factor.unitTextEnd) return replace(state, text, start, end, insertion)
+		if (start > factor.unitTextEnd) return replace(state, start, end, insertion)
 	}
-	if (unitSymbolPattern.test(insertion) && end <= factor.unitTextEnd) return replace(state, text, start, end, insertion)
+	if (unitSymbolPattern.test(insertion) && end <= factor.unitTextEnd) return replace(state, start, end, insertion)
 	return state
 }
 
-function deleteUnitRange(state: EditorState, text: string, start: number, end: number): EditorState {
-	const slash = text.indexOf('/', start)
-	if (slash >= 0 && slash < end) return joinFractionRows(state, text, start, end, slash)
-	const factor = getFactorBounds(text, start)
-	if (end > factor.end) {
-		const rightFactor = getFactorBounds(text, end)
-		const left = text.slice(0, start)
-		const leftHasPower = start > factor.unitTextEnd
-		const rightHasPowerOnly = end >= rightFactor.unitTextEnd && end < rightFactor.end
-		const right = (rightHasPowerOnly && end > rightFactor.unitTextEnd ? '^' : '') + text.slice(end)
-		if (rightHasPowerOnly) {
-			const joined = joinPowerSuffix(left, factor.unitTextEnd, right)
-			if (joined !== undefined) return update(state, joined, caretAt(start))
+function deleteUnitRange(state: EditorState, start: number, end: number): EditorState {
+	const text = state.draft
+	const leftFactor = getFactorBounds(text, start)
+	if (end <= leftFactor.end) {
+		if (start <= leftFactor.unitTextEnd && end > leftFactor.unitTextEnd && end < leftFactor.end) {
+			// A surviving exponent needs its marker, even if the selection covered it.
+			return update(state, text.slice(0, start) + '^' + text.slice(end), caretAt(start))
 		}
-		// Keep the boundary when the remaining text cannot form one factor.
-		const dot = start > factor.start && end < rightFactor.end && leftHasPower ? '*' : ''
-		const offset = left.endsWith('^') ? start : start + dot.length
-		return update(state, left + dot + right, caretAt(offset))
+		const removesWholePower = start === leftFactor.unitTextEnd + 1 && start < end && end === leftFactor.end
+		return replace(state, removesWholePower ? leftFactor.unitTextEnd : start, end, '')
 	}
-	if (start <= factor.unitTextEnd && end > factor.unitTextEnd && end < factor.end) {
-		// A surviving exponent needs its marker, even if the selection covered it.
-		return update(state, text.slice(0, start) + '^' + text.slice(end), caretAt(start))
-	}
-	const removesWholePower = start < end && start === factor.unitTextEnd + 1 && end === factor.end
-	return replace(state, text, removesWholePower ? factor.unitTextEnd : start, end, '')
-}
 
-function joinFractionRows(state: EditorState, text: string, start: number, end: number, slash: number): EditorState {
+	const slash = text.indexOf('/', start)
+	const crossesFraction = slash >= 0 && slash < end
 	const prefix = text.slice(0, start)
 	const suffix = text.slice(end)
-	const leftFactor = getFactorBounds(text, start)
 	const rightFactor = getFactorBounds(text, end)
-	if (start > leftFactor.start && end >= rightFactor.unitTextEnd && end < rightFactor.end) {
-		const rightPower = end === rightFactor.unitTextEnd ? suffix : `^${suffix}`
-		const joined = joinPowerSuffix(prefix, leftFactor.unitTextEnd, rightPower)
-		if (joined !== undefined) return update(state, joined, caretAt(start))
+	const leftHasPower = start > leftFactor.unitTextEnd
+	const rightHasPowerOnly = end >= rightFactor.unitTextEnd && end < rightFactor.end
+	if (rightHasPowerOnly) {
+		const power = end === rightFactor.unitTextEnd ? suffix.slice(1) : suffix
+		// A minus can only survive at the start of the joined exponent.
+		if (start <= leftFactor.unitTextEnd + 1 || !power.startsWith('-')) {
+			return update(state, prefix + (leftHasPower ? '' : '^') + power, caretAt(start))
+		}
 	}
-	const removesBarOnly = start === slash && end === slash + 1
-	if (removesBarOnly && start === leftFactor.unitTextEnd && start > leftFactor.start && end < rightFactor.unitTextEnd) {
-		const joinedSymbol = text.slice(leftFactor.start, start) + text.slice(end, rightFactor.unitTextEnd)
-		if (interpretPrefixAndUnitDefinitionString(joinedSymbol).valid) return replace(state, text, start, end, '')
-	}
-	// Trim leftover delimiters where the selection removed a factor or its exponent.
-	const left = start < slash ? prefix.replace(/[*^]$/, '') : prefix
-	const startsInsidePower = end > rightFactor.unitTextEnd && end < rightFactor.end
-	const right = startsInsidePower ? `^${suffix}` : end > slash + 1 ? suffix.replace(/^\*/, '') : suffix
-	// A selection that cuts into both symbols can join the remaining text.
-	const mergeSymbols = start > leftFactor.start && start < leftFactor.end && start <= leftFactor.unitTextEnd		&& end > rightFactor.start && end < rightFactor.unitTextEnd
-	const dot = left && right && !mergeSymbols ? '*' : ''
-	return update(state, left + dot + right, caretAt(left.length))
-}
 
-function joinPowerSuffix(prefix: string, unitTextEnd: number, suffixWithMarker: string): string | undefined {
-	if (prefix.length <= unitTextEnd) return prefix + suffixWithMarker
-	const suffix = suffixWithMarker.slice(1)
-	// A minus can only survive at the start of the joined exponent.
-	if (prefix.length > unitTextEnd + 1 && suffix.startsWith('-')) return undefined
-	return prefix + suffix
+	// When removing a fraction, coalesce multiplication signs left at the ends of the two rows.
+	const left = crossesFraction && start < slash ? prefix.replace(/\*$/, '') : prefix
+	const remainingRight = crossesFraction && end > slash + 1 ? suffix.replace(/^\*/, '') : suffix
+	const right = rightHasPowerOnly && end > rightFactor.unitTextEnd ? `^${remainingRight}` : remainingRight
+	const existingDot = left !== prefix || remainingRight !== suffix
+	const removesBoundaryOnly = start === leftFactor.end && end === start + 1
+	const dropsEmptyPower = removesBoundaryOnly && left.endsWith('^') && end < rightFactor.end
+	const keptLeft = dropsEmptyPower ? left.slice(0, -1) : left
+	const needsDot = existingDot || (leftHasPower && !dropsEmptyPower && end < rightFactor.end)
+	const dot = keptLeft && right && needsDot ? '*' : ''
+	const beforeDot = keptLeft.endsWith('^') || (crossesFraction && !removesBoundaryOnly)
+	return update(state, keptLeft + dot + right, caretAt(keptLeft.length + (beforeDot ? 0 : dot.length)))
 }
 
 function moveFactorAcrossFraction(state: EditorState, factor: FactorBounds, focus: number): EditorState {

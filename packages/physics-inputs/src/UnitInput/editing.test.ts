@@ -41,12 +41,31 @@ it('keeps a left-hand power intact when deleting a multiplication boundary', () 
 })
 
 it.each([
-	['kg/m*s', 3, 'Backspace', 'kg*m*s', 2],
-	['kg/m*s', 2, 'Delete', 'kg*m*s', 2],
+	['Home', 9, 5, 0],
+	['End', 2, 4, 10],
+])('uses %s to reach the current row edge before crossing the fraction', (key, start, edge, end) => {
+	const state = { draft: 'kg*m/s^2*g', selection: caretAt(start) }
+	const atEdge = editUnit(state, key)
+	expect(atEdge.selection).toEqual(caretAt(edge))
+	expect(editUnit(atEdge, key).selection).toEqual(caretAt(end))
+	expect(editUnit(editUnit(atEdge, key), key).selection).toEqual(caretAt(end))
+})
+
+it('extends to the numerator end before extending into the denominator with Shift+End', () => {
+	const state = { draft: 'kg*m/s^2', selection: caretAt(2) }
+	const numerator = editUnit(state, 'End', { extend: true })
+	expect(numerator.selection).toEqual({ anchor: 2, focus: 4 })
+	expect(editUnit(numerator, 'End', { extend: true }).selection).toEqual({ anchor: 2, focus: 8 })
+})
+
+it.each([
+	['kg/m*s', 3, 'Backspace', 'kgm*s', 2],
+	['kg/m', 2, 'Delete', 'kgm', 2],
+	['m^2/s', 4, 'Backspace', 'm^2*s', 4],
 	['ms', 1, '/', 'm/s', 2],
 	['m/s', 2, 'Backspace', 'ms', 1],
 	['m/s', 1, 'Delete', 'ms', 1],
-	['m^2*s/kg^3', 6, 'Backspace', 'm^2*s*kg^3', 5],
+	['m^2*s/kg^3', 6, 'Backspace', 'm^2*skg^3', 5],
 	['/s^2', 1, 'Backspace', 's^2', 0],
 	['m/', 1, 'Delete', 'm', 1],
 	['', 0, '*', '*', 1],
@@ -97,7 +116,7 @@ it.each([['', 0], ['m*', 2], ['m**s', 2], ['m*^2', 2], ['m/', 2]])('ignores digi
 })
 
 it.each([
-	['kg/m*s', 2, 3, 'kg*m*s'],
+	['kg/m*s', 2, 3, 'kgm*s'],
 	['kg*m/s^2*g', 3, 8, 'kg*g'],
 	['kg/s^123*m', 2, 6, 'kg^23*m'],
 ])('joins the remaining factors after deleting a selection across %s', (text, anchor, focus, expected) => {

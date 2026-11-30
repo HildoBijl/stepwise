@@ -295,7 +295,7 @@ it('can remove a power and merge the factors with Backspace', () => {
 	expect(screen.getByText('toString() = ms')).toBeTruthy()
 })
 
-it('can split a product into a fraction and join it again by deleting the bar', () => {
+it('joins unit symbols when deleting a fraction bar even if the result is unknown', () => {
 	renderForm()
 	const editor = enterUnit('kg * m * s')
 	act(() => editor.focus())
@@ -307,11 +307,12 @@ it('can split a product into a fraction and join it again by deleting the bar', 
 	expect(screen.getByText('toString() = kg / m * s')).toBeTruthy()
 
 	key('Backspace')
-	expect(screen.getByText('toString() = kg * m * s')).toBeTruthy()
+	expect(editor.textContent).toBe('kgm · s')
+	expect(screen.getByText('No unit available.')).toBeTruthy()
 	key('/')
 	key('ArrowLeft', true)
 	key('Delete')
-	expect(screen.getByText('toString() = kg * m * s')).toBeTruthy()
+	expect(editor.textContent).toBe('kgm · s')
 })
 
 it('loads the dock, shared keys, and field tab labels from the package catalogs', async () => {
