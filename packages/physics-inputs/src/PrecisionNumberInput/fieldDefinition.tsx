@@ -18,8 +18,14 @@ export function normalizePrecisionNumber({ number, power }: EditorDraft): Precis
 	return { ...(number && { number }), ...(power && { power }) }
 }
 
+export function getPrecisionNumberInterpretationErrorFeedback(code: unknown) {
+	if (code === 'Empty') return <Translation {...precisionNumberMessages} id="required">Enter a number.</Translation>
+	if (code === 'OutOfRange') return <Translation {...precisionNumberMessages} id="outOfRange">Enter a number within the supported range.</Translation>
+	return <Translation {...precisionNumberMessages} id="invalid">Enter a valid number.</Translation>
+}
+
 export function getPrecisionNumberValidationFeedback(value: PrecisionNumber, draft: EditorDraft, { positive, allowPower }: EditingOptions) {
-	if (!Number.isFinite(value.number)) return <Translation {...precisionNumberMessages} id="outOfRange">Enter a number within the supported range.</Translation>
+	if (!Number.isFinite(value.number)) return getPrecisionNumberInterpretationErrorFeedback('OutOfRange')
 	if (positive && draft.number.startsWith('-')) return <Translation {...precisionNumberMessages} id="nonNegative">Enter zero or a positive number.</Translation>
 	if (!allowPower && draft.power) return <Translation {...precisionNumberMessages} id="powerNotAllowed">Enter a number without a power of ten.</Translation>
 }
@@ -31,7 +37,7 @@ export function createPrecisionNumberFieldDefinition(positive: boolean, allowPow
 		hydrateInput: ({ value }) => hydratePrecisionNumber(value),
 		normalizeInput: draft => ({ type: PrecisionNumberType, value: normalizePrecisionNumber(draft) }),
 		isInputValueEmpty: ({ value }) => !value.number && !value.power,
-		getInterpretationErrorFeedback: () => <Translation {...precisionNumberMessages} id="invalid">Enter a valid number.</Translation>,
+		getInterpretationErrorFeedback: error => getPrecisionNumberInterpretationErrorFeedback(error instanceof Error && 'code' in error ? error.code : undefined),
 		validateDomainValue: data => {
 			const feedback = getPrecisionNumberValidationFeedback(data.domainValue, data.inputState, { positive, allowPower })
 			return feedback ? { valid: false, feedback } : validateDomainValue?.(data) ?? { valid: true }

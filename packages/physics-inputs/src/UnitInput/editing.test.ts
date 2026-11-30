@@ -2,7 +2,7 @@ import { expect, it } from 'vitest'
 
 import { copyUnitSelection, pasteUnit } from './clipboard.ts'
 import { hydrateUnit, normalizeUnit } from './draft.ts'
-import { caretAt, editUnit } from './editing.ts'
+import { caretAt, editUnit, updateUnitSelection } from './editing.ts'
 
 it('preserves the stored unit shape and canonicalizes recognized aliases', () => {
 	const stored = { numerator: [{ text: 'kΩ' }], denominator: [{ text: 's', power: '2' }] }
@@ -31,6 +31,20 @@ it('builds a fraction with powers and moves a powered factor across the bar with
 	const transferred = editUnit(state, '-')
 	expect(transferred.draft).toBe('kg*m*s^2')
 	expect(editUnit(transferred, 'ArrowUp')).toBe(transferred)
+})
+
+it.each(['ArrowLeft', 'ArrowUp'])('clears the empty denominator on %s', key => {
+	const numerator = { draft: 'm', selection: caretAt(1) }
+	const fraction = editUnit(numerator, '/')
+	expect(fraction).toEqual({ draft: 'm/', selection: caretAt(2) })
+	expect(editUnit(fraction, key)).toEqual(numerator)
+	expect(editUnit(fraction, key, { extend: true })).toEqual({ draft: 'm/', selection: { anchor: 2, focus: 1 } })
+})
+
+it('clears the empty denominator when the selection moves to the numerator', () => {
+	expect(updateUnitSelection({ draft: 'm/^', selection: caretAt(3) }, caretAt(1))).toEqual({ draft: 'm', selection: caretAt(1) })
+	expect(updateUnitSelection({ draft: '/', selection: caretAt(1) }, { anchor: -1, focus: 0 })).toEqual({ draft: '', selection: caretAt(0) })
+	expect(updateUnitSelection({ draft: 'm/*', selection: caretAt(3) }, caretAt(1))).toEqual({ draft: 'm/*', selection: caretAt(1) })
 })
 
 it('keeps a left-hand power intact when deleting a multiplication boundary', () => {

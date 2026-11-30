@@ -19,6 +19,11 @@ export function getUnitSelectionStart(text: string): number {
 	return text.startsWith('/') ? implicitNumeratorStart : 0
 }
 
+// Find the fraction bar of an empty denominator, allowing for an empty exponent being edited there.
+export function getEmptyDenominatorStart(text: string): number {
+	return text.search(/\/\^?$/)
+}
+
 // For the given text, and the cursor offset, find the factor which the cursor is in and return its bounds.
 type FactorBounds = { start: number, end: number, unitTextEnd: number }
 export function getFactorBounds(text: string, offset: number): FactorBounds {
@@ -36,13 +41,19 @@ function update(state: EditorState, text: string, selection: Selection, replaceA
 	let nextAnchor = anchor
 	let nextFocus = focus
 	// An empty exponent is an editing position that only exists while the selection touches it.
-	const draft = text.replace(/\^(?=[*/]|$)/g, (marker, index: number) => {
+	let draft = text.replace(/\^(?=[*/]|$)/g, (marker, index: number) => {
 		const powerStart = index + 1
 		if (anchor === powerStart || focus === powerStart) return marker
 		if (anchor > powerStart) nextAnchor--
 		if (focus > powerStart) nextFocus--
 		return ''
 	})
+	// An empty denominator also disappears when neither selection endpoint is in it.
+	if (draft.endsWith('/') && nextAnchor < draft.length && nextFocus < draft.length) {
+		draft = draft.slice(0, -1)
+		nextAnchor = Math.max(0, nextAnchor)
+		nextFocus = Math.max(0, nextFocus)
+	}
 	if (draft === state.draft && nextAnchor === state.selection.anchor && nextFocus === state.selection.focus) return state
 	return { draft, selection: { anchor: nextAnchor, focus: nextFocus } }
 }
@@ -109,7 +120,6 @@ export function editUnit(state: EditorState, key: string, { extend = false, vert
 	if (key === 'ArrowUp') {
 		if (slash < 0 || focus <= slash) return state
 		const target = verticalOffset ?? slash
-		if (slash === text.length - 1 && !extend) return update(state, text.slice(0, -1), caretAt(target))
 		return update(state, text, { anchor: extend ? anchor : target, focus: target })
 	}
 

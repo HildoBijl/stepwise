@@ -1,7 +1,7 @@
 import { isPlainObject, InterpretationError, hasOnlyKeys } from '@step-wise/js-utils'
 
 import { PrecisionNumber } from './PrecisionNumber.ts'
-import { countSignificantDigits } from './interpreting.ts'
+import { countSignificantDigits, isNumberString } from './interpreting.ts'
 
 export type PrecisionNumberInputData = {
 	number?: string
@@ -25,14 +25,17 @@ function inputValueToStorageValue(value: PrecisionNumberInputData) {
 	if (number === '' || number === undefined) throw new InterpretationError('Could not interpret an empty string into a number.', 'Empty')
 	if (number === '-' || number === '-.') throw new InterpretationError('Could not interpret a number consisting of only a minus sign.', 'MinusSign')
 	if (number === '.') throw new InterpretationError('Could not interpret a number consisting of only a decimal separator.', 'DecimalSeparator')
+	if (!isNumberString(number)) throw new InterpretationError(`Could not interpret the number "${number}".`, 'InvalidNumber')
 	if (power === '-') throw new InterpretationError('Could not interpret a power consisting of only a minus sign.', 'MinusSign')
 
 	// Interpret the input.
 	power = power === undefined || power === '' ? '0' : power
 	if (!/^-?\d+$/.test(power)) throw new InterpretationError(`Could not interpret the power "${power}" as an integer.`, 'InvalidPower')
 	const parsedPower = parseInt(power)
+	const numericValue = parseFloat(number) * Math.pow(10, parsedPower)
+	if (!Number.isFinite(numericValue) || !Number.isFinite(parsedPower)) throw new InterpretationError('The number is outside the supported range.', 'OutOfRange')
 	return {
-		number: parseFloat(number) * Math.pow(10, parsedPower),
+		number: numericValue,
 		significantDigits: countSignificantDigits(number),
 		power: parsedPower,
 	}

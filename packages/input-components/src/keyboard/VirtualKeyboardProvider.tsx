@@ -42,6 +42,7 @@ export function VirtualKeyboardProvider({ children, defaultOpen = false, open, o
 		const { currentTarget, relatedTarget } = event
 		if (containsFocusTarget(currentTarget, relatedTarget) || !target || containsFocusTarget(target.anchor, relatedTarget)) return
 		actions.deactivate(target.id)
+		target.onFocusLeave?.()
 	}, [actions, target])
 
 	// Open or close the virtual keyboard panel, and if closing, return focus to the target element if it is still focused.

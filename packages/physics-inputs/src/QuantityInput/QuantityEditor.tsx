@@ -7,7 +7,7 @@ import { useVirtualKeyboard, useVirtualKeyboardTarget } from '@step-wise/input-c
 import type { EditingOptions } from '../PrecisionNumberInput/editing.ts'
 import { PrecisionNumberExpression, precisionNumberSelectionStyles } from '../PrecisionNumberInput/PrecisionNumberExpression.tsx'
 import { PrecisionNumberKeyboard } from '../PrecisionNumberInput/PrecisionNumberKeyboard.tsx'
-import { getUnitSelectionStart } from '../UnitInput/editing.ts'
+import { getEmptyDenominatorStart, getUnitSelectionStart } from '../UnitInput/editing.ts'
 import { unitMessages } from '../UnitInput/fieldDefinition.tsx'
 import { getVerticalOffset } from '../UnitInput/selection.ts'
 import { UnitExpression } from '../UnitInput/UnitExpression.tsx'
@@ -168,6 +168,19 @@ export function QuantityEditor({ draft, setDraft, placeholder, ariaLabel, labelI
 	const keyboard = useVirtualKeyboardTarget<HTMLDivElement>({
 		tabs,
 		onKeyPress: key => pressKey(key, { restoreFocus: true }),
+		onFocusLeave: () => {
+			setFocused(false)
+			const numeratorEnd = getEmptyDenominatorStart(draft.unit)
+			if (editable && numeratorEnd >= 0) {
+				const next = cleanQuantitySelection({ draft, selection: caretAt({ part: 'unit', offset: numeratorEnd }) })
+				pendingSelection.current = undefined
+				setSelection(next.draft.unit ? next.selection : caretAt(precisionEnd(next.draft)))
+				setDraft(next.draft)
+			} else if (empty || (!draft.value.power && (anchor.part === 'power' || focus.part === 'power'))) {
+				pendingSelection.current = undefined
+				setSelection(caretAt(precisionEnd(draft)))
+			}
+		},
 		disabled: !editable,
 	})
 
@@ -216,11 +229,7 @@ export function QuantityEditor({ draft, setDraft, placeholder, ariaLabel, labelI
 		aria-describedby={describedBy} aria-readonly={readOnly || undefined} aria-disabled={disabled || undefined}
 		data-placeholder={empty && !showPower && !showUnit ? placeholder : undefined}
 		onFocus={event => { setFocused(true); keyboard.onFocus(event) }}
-		onBlur={event => {
-			setFocused(false)
-			if (empty) setSelection(caretAt(start))
-			keyboard.onBlur(event)
-		}}
+		onBlur={keyboard.onBlur}
 		onClick={event => {
 			const unit = unitRef.current
 			if (editable && !draft.unit && unit && event.clientX > unit.getBoundingClientRect().right &&

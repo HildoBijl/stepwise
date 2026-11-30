@@ -151,6 +151,8 @@ export function Example() {
 
 The provider remembers the open preference as focus moves between editors. The panel and its toggle share a focus region, so keyboard users can tab to the keys. Pointer presses on `VirtualKeyboardKey` retain editor focus, and the button can also be activated through native keyboard interaction. Pass `disabled` on individual keys as needed.
 
+Pass `onFocusLeave` to the target hook to run cleanup when focus leaves both the editor and the panel.
+
 Use `NumericKeyboardKeyIcon` inside a key to render a digit, decimal separator, minus sign, power-of-ten symbol, left or right arrow, or backspace. The icon is decorative. The surrounding button provides the accessible name.
 
 Wrap multiple keys in `VirtualKeyboardGrid` and pass the number of `columns` for the layout. It uses 44 px square keys and 8 px gaps at full size. Use CSS grid placement for keys that span columns. With `halfKeyColumns`, a standard key spans two tracks, which lets rows start halfway between adjacent key positions and lets wider keys span three tracks.

@@ -9,6 +9,8 @@ Physics input fields for `@step-wise/form`. The package uses the shared input fr
 
 Place the field under a `VirtualKeyboardProvider` with an application-rendered panel. Type `e`, `^`, or `*`, or press the power-of-ten key to create an exponent at the caret or jump to the end of the existing exponent. Creating the exponent moves the text to the right of the caret into it, dropping any decimal separator. An empty exponent is visible while the selection touches it. Pass `allowPower={false}` to disable exponent entry. Pass `positive` to allow non-negative numbers and keep signed exponents.
 
+An empty exponent closes when focus leaves both the editor and the virtual keyboard.
+
 The power-of-ten separator counts as one character when selecting and copies as `* 10^`. Removing it with Backspace, Delete, or Cut joins the remaining digits into the number. Pasting scientific notation without an existing separator splits the number at the insertion, moving the suffix to the exponent. Scientific notation copies as plain text like `2.0 * 10^3`. Both decimal dots and commas are accepted. Supply `validateDomainValue` for additional submit-time checks.
 
 
@@ -19,6 +21,8 @@ The power-of-ten separator counts as one character when selecting and copies as 
 The field's `InputState` is an editable string such as `kg*m/s^2`. A `validateDomainValue` callback can read that string from `inputState` or the normalized factors from `inputValue.value`.
 
 Type `*` or Space to add a factor, `/` to enter the denominator, and `^` or a digit after a symbol to enter its exponent. Inserting multiplication or division inside an exponent moves the digits after the caret into the new factor's exponent. Empty slots created by multiplication or division must be filled or removed before submitting. A minus sign in an exponent moves the factor to the other side of the fraction. The virtual keyboard offers unit and letter tabs.
+
+An empty denominator is removed when the caret or selection moves out of it, or when focus leaves both the editor and the virtual keyboard.
 
 The Units keyboard puts the digits above its unit keys on narrow screens and moves them into a numpad beside the unit keys from the theme's `sm` breakpoint up.
 
@@ -40,6 +44,8 @@ Incomplete drafts such as `m * ^2` can also round-trip through the clipboard. A 
 Place the field under a `VirtualKeyboardProvider`. Type a space after the number to move to the unit, or use the number, unit, and letter tabs. You can select, copy, and cut across the number, exponent, and unit. A combined paste such as `3 * 10^45 m` goes to both editing regions in a single edit.
 
 The field requires a unit by default. Use `requireUnit={false}` to allow dimensionless quantities, `positive` to require a non-negative number, or `allowPower={false}` to disable scientific notation. Use `validateDomainValue` to add submit-time checks.
+
+Validation shows one message at a time. If both parts fail interpretation, it shows the number error first. QuantityInput reuses the number and unit feedback from the standalone fields.
 
 In a `validateDomainValue` callback, `inputState.value` holds the editable number and power strings, and `inputState.unit` holds the unit draft string.
 

@@ -542,6 +542,30 @@ it('previews the interpreted quantity as plain text and TeX', () => {
 })
 
 it.each([
+	['Precision number', '12', 'e', '[data-part="power"]'],
+	['Fill in a unit here', 'm', '/', '[data-unit-fraction]'],
+	['Enter a quantity equal to 10 m', '12', 'e', '[data-part="power"]'],
+	['Enter a quantity equal to 10 m', '12 m', '/', '[data-unit-fraction]'],
+])('closes an empty part of %s when focus leaves the editor and dock', (name, text, key, selector) => {
+	renderForm()
+	const editor = screen.getByRole('textbox', { name })
+	const submit = screen.getByRole('button', { name: 'Check answers' })
+	act(() => editor.focus())
+	fireEvent.paste(editor, { clipboardData: { getData: () => text } })
+	fireEvent.keyDown(editor, { key })
+	expect(editor.querySelector(selector)).toBeTruthy()
+
+	act(() => screen.getByRole('button', { name: 'Keyboard' }).focus())
+	expect(editor.querySelector(selector)).toBeTruthy()
+	act(() => submit.focus())
+	expect(document.activeElement).toBe(submit)
+	expect(editor.querySelector(selector)).toBeNull()
+
+	act(() => editor.focus())
+	expect(editor.querySelector(selector)).toBeNull()
+})
+
+it.each([
 	['10,4 m', 'This quantity is within 0.5 m of 10 m.'],
 	['9,6 m', 'This quantity is within 0.5 m of 10 m.'],
 	['1040 cm', 'This quantity is within 0.5 m of 10 m.'],

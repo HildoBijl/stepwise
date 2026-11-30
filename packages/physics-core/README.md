@@ -215,6 +215,8 @@ The package provides editable input-value types and conversions for integration 
 
 For each domain type, `is...InputValue` validates an unknown value, `interpret...InputValue` creates the domain object, and `...ToInputValue` converts a domain object back to its editable representation. Type guards return `false` for malformed data; interpretation functions throw when syntactically valid-looking input cannot be interpreted.
 
+`interpretQuantityInputValue` reports component interpretation failures as a `QuantityInterpretationError` with `part` set to `value` or `unit`. It preserves the original error's code and attaches that error as its cause. The numeric value is interpreted first.
+
 
 ## Serialization
 

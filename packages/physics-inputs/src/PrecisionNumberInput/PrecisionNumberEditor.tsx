@@ -45,6 +45,7 @@ export function PrecisionNumberEditor({ draft, setDraft, positive, allowPower, p
 		const editor = editorRef.current
 		if (!editor) return
 		const syncSelection = () => {
+			if (editor.ownerDocument.activeElement !== editor) return
 			const current = readEditorSelection(editor, draft)
 			if (current) setSelection(previous => sameSelection(previous, current) ? previous : current)
 		}
@@ -118,6 +119,13 @@ export function PrecisionNumberEditor({ draft, setDraft, positive, allowPower, p
 	const keyboard = useVirtualKeyboardTarget<HTMLDivElement>({
 		layout: <PrecisionNumberKeyboard {...options} isKeyDisabled={key => editPrecisionNumber(keyboardState, key, options) === keyboardState} />,
 		onKeyPress: key => pressKey(key, { restoreFocus: true }),
+		onFocusLeave: () => {
+			setFocused(false)
+			if (!draft.power && (selection.anchor.part === 'power' || selection.focus.part === 'power')) {
+				pendingSelection.current = undefined
+				setSelection(caretAt('number', draft.number.length))
+			}
+		},
 		disabled: !editable,
 	})
 
@@ -172,10 +180,7 @@ export function PrecisionNumberEditor({ draft, setDraft, positive, allowPower, p
 			setFocused(true)
 			keyboard.onFocus(event)
 		}}
-		onBlur={event => {
-			setFocused(false)
-			keyboard.onBlur(event)
-		}}
+		onBlur={keyboard.onBlur}
 		onKeyDown={onKeyDown}
 		onPaste={event => {
 			event.preventDefault()

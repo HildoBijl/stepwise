@@ -182,6 +182,17 @@ describe('Quantity', () => {
 			})
 			expect(x.toString()).toBe('3.140 * 10^2 kg * m / s^2')
 		})
+		test.each([
+			{ value: { number: '1', power: 'x' }, part: 'value' },
+			{ value: { number: '1' }, part: 'unit' },
+		])('identifies the failing $part even when the error code is shared', ({ value, part }) => {
+			expect(() => interpretQuantityInputValue({ value, unit: { numerator: [{ text: 'm', power: 'x' }] } })).toThrow(expect.objectContaining({
+				name: 'QuantityInterpretationError',
+				part,
+				code: 'InvalidPower',
+				cause: expect.objectContaining({ code: 'InvalidPower' }),
+			}))
+		})
 		test('turns Quantitys back into input values', () => {
 			expect(quantityToInputValue(new Quantity('3.14 m / s^2'))).toEqual({
 				value: { number: '3.14' },

@@ -7,7 +7,7 @@ import { useVirtualKeyboardTarget } from '@step-wise/input-components'
 import { physicsEditorStyles } from '../editorStyles.ts'
 import { useEditorBeforeInput } from '../useEditorBeforeInput.ts'
 
-import { type EditorState, type Selection, caretAt, deleteUnitSelection, editUnit, getUnitSelectionStart, unitSymbolPattern, updateUnitSelection } from './editing.ts'
+import { type EditorState, type Selection, caretAt, deleteUnitSelection, editUnit, getEmptyDenominatorStart, getUnitSelectionStart, unitSymbolPattern, updateUnitSelection } from './editing.ts'
 import { copyUnitSelection, pasteUnit } from './clipboard.ts'
 import { readEditorSelection, restoreEditorSelection, getVerticalOffset } from './selection.ts'
 import { unitMessages } from './fieldDefinition.tsx'
@@ -136,6 +136,15 @@ export function UnitEditor({ draft, setDraft, placeholder, ariaLabel, labelId, i
 			{ id: 'letters', label: alphabetLabel, icon: 'abc', layout: <UnitKeyboard alphabetic isKeyDisabled={isKeyDisabled} /> },
 		],
 		onKeyPress: key => pressKey(key, { restoreFocus: true }),
+		onFocusLeave: () => {
+			setFocused(false)
+			const numeratorEnd = getEmptyDenominatorStart(draft)
+			if (!editable || numeratorEnd < 0) return
+			const next = updateUnitSelection({ draft, selection }, caretAt(numeratorEnd))
+			pendingSelection.current = undefined
+			setSelection(next.selection)
+			setDraft(next.draft)
+		},
 		disabled: !editable,
 	})
 
@@ -181,10 +190,7 @@ export function UnitEditor({ draft, setDraft, placeholder, ariaLabel, labelId, i
 			setFocused(true)
 			keyboard.onFocus(event)
 		}}
-		onBlur={event => {
-			setFocused(false)
-			keyboard.onBlur(event)
-		}}
+		onBlur={keyboard.onBlur}
 		onKeyDown={onKeyDown}
 		onCopy={copySelection}
 		onCut={event => {

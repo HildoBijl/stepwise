@@ -246,10 +246,38 @@ it('places the caret inside the unit text at the number–unit boundary', () => 
 	expect(unitText(editor, 1)).toBe('N')
 })
 
+it('clears the empty unit denominator when the caret returns to the number', () => {
+	const { editor } = renderQuantity({ value: { number: '12' }, unit: { numerator: [{ text: 'm' }] } })
+	select(unit(editor), 2)
+	fireEvent.keyDown(editor, { key: '/' })
+	expect(editor.querySelector('[data-unit-fraction]')).toBeTruthy()
+
+	select(number(editor), 2)
+	expect(editor.querySelector('[data-unit-fraction]')).toBeNull()
+	expect(unitText(editor)).toBe('m')
+	expect(document.getSelection()?.focusNode).toBe(number(editor))
+})
+
 it('requires a unit by default', async () => {
 	const { onSubmit } = renderQuantity({ value: { number: '12' } })
 	fireEvent.click(screen.getByRole('button', { name: 'Submit' }))
 	await screen.findByText('Enter a unit.')
+	expect(onSubmit).not.toHaveBeenCalled()
+})
+
+it.each([
+	{ value: {}, factors: [{ text: 'm' }, { text: '' }], message: 'Enter a number.' },
+	{ value: { number: '-' }, factors: [{ text: 'qq' }], message: 'Enter a valid number.' },
+	{ value: { number: '12x' }, factors: [{ text: 'm' }], message: 'Enter a valid number.' },
+	{ value: { number: '12', power: '500' }, factors: [{ text: 'm' }], message: 'Enter a number within the supported range.' },
+	{ value: { number: '12' }, factors: [{ text: 'qq' }], message: 'Enter a valid unit.' },
+	{ value: { number: '12' }, factors: [{ text: 'm' }, { text: '' }], message: 'Fill in the missing unit factor.' },
+	{ value: { number: '12' }, factors: [{ text: 'm', power: '0' }], message: 'Enter a positive whole number as the unit exponent.' },
+])('shows "$message" for an invalid quantity', async ({ value, factors, message }) => {
+	const { editor, onSubmit } = renderQuantity({ value, unit: { numerator: factors } })
+	fireEvent.click(screen.getByRole('button', { name: 'Submit' }))
+	const feedback = await screen.findByText(message)
+	expect(document.getElementById(editor.getAttribute('aria-describedby') ?? '')).toBe(feedback)
 	expect(onSubmit).not.toHaveBeenCalled()
 })
 

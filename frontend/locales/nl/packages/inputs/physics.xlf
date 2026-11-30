@@ -8,6 +8,12 @@
 					<target swi18n:sourceContentFingerprint="3a92a3e301773c8e" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Vul een getal in</target>
 				</segment>
 			</unit>
+			<unit id="required">
+				<segment>
+					<source>Enter a number.</source>
+					<target swi18n:sourceContentFingerprint="80821f1e67db5520" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Vul een getal in.</target>
+				</segment>
+			</unit>
 			<unit id="invalid">
 				<segment>
 					<source>Enter a valid number.</source>

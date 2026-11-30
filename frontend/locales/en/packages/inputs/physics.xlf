@@ -7,6 +7,11 @@
 					<source>Enter a number</source>
 				</segment>
 			</unit>
+			<unit id="required">
+				<segment>
+					<source>Enter a number.</source>
+				</segment>
+			</unit>
 			<unit id="invalid">
 				<segment>
 					<source>Enter a valid number.</source>

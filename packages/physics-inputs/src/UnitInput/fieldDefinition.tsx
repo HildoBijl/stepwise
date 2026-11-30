@@ -10,10 +10,18 @@ export const unitMessages = { folder: ['packages', 'inputs'], catalog: 'physics'
 type UnitFieldDefinition = FormFieldDefinition<string, UnitInputValue, Unit>
 export type UnitDomainValidator = NonNullable<UnitFieldDefinition['validateDomainValue']>
 
+export function getUnitInterpretationErrorFeedback(code: unknown) {
+	if (code === 'EmptyUnitFactor') return <Translation {...unitMessages} id="missingFactor">Fill in the missing unit factor.</Translation>
+	if (code === 'InvalidPower' || code === 'MinusSign') {
+		return <Translation {...unitMessages} id="invalidPower">Enter a positive whole number as the unit exponent.</Translation>
+	}
+	return <Translation {...unitMessages} id="invalid">Enter a valid unit.</Translation>
+}
+
 export function getUnitValidationFeedback(unit: Unit, { numerator = [], denominator = [] }: UnitInputData, required: boolean) {
 	if (required && unit.isEmpty()) return <Translation {...unitMessages} id="required">Enter a unit.</Translation>
 	if ([...numerator, ...denominator].some(({ power }) => power && !isFactorPowerValid(power))) {
-		return <Translation {...unitMessages} id="invalidPower">Enter a positive whole number as the unit exponent.</Translation>
+		return getUnitInterpretationErrorFeedback('InvalidPower')
 	}
 }
 
@@ -24,14 +32,7 @@ export function createUnitFieldDefinition(required: boolean, validateDomainValue
 		hydrateInput: ({ value }) => hydrateUnit(value),
 		normalizeInput: draft => ({ type: UnitType, value: normalizeUnit(draft) }),
 		isInputValueEmpty: ({ value }) => !value.numerator?.length && !value.denominator?.length,
-		getInterpretationErrorFeedback: error => {
-			const code = error instanceof Error && 'code' in error ? error.code : undefined
-			if (code === 'EmptyUnitFactor') return <Translation {...unitMessages} id="missingFactor">Fill in the missing unit factor.</Translation>
-			if (code === 'InvalidPower' || code === 'MinusSign') {
-				return <Translation {...unitMessages} id="invalidPower">Enter a positive whole number as the unit exponent.</Translation>
-			}
-			return <Translation {...unitMessages} id="invalid">Enter a valid unit.</Translation>
-		},
+		getInterpretationErrorFeedback: error => getUnitInterpretationErrorFeedback(error instanceof Error && 'code' in error ? error.code : undefined),
 		validateDomainValue: data => {
 			const feedback = getUnitValidationFeedback(data.domainValue, data.inputValue.value, required)
 			return feedback ? { valid: false, feedback } : validateDomainValue?.(data) ?? { valid: true }
