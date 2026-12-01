@@ -154,7 +154,7 @@ it('copies scientific notation with an asterisk and pastes it back', () => {
 	expect(part(editor, 'power')?.textContent).toBe('3')
 })
 
-it('restarts the warning flash on each rejected paste without changing the selection or validation', () => {
+it('flashes on rejected paste and preserves the draft, caret, and validation', () => {
 	const { editor } = renderEditor({}, { number: '789' })
 	const editorFrame = editor.closest('.InputFrame-editor')!
 	const flash = () => editorFrame.querySelector('.InputFrame-warningFlash')
@@ -166,23 +166,10 @@ it('restarts the warning flash on each rejected paste without changing the selec
 	expect(part(editor, 'number')?.textContent).toBe('7589')
 
 	paste('2e3.0')
-	const firstFlash = flash()!
-	expect(firstFlash.getAttribute('aria-hidden')).toBe('true')
-	expect(getComputedStyle(firstFlash).backgroundColor).toMatch(/^rgba\(.+, 0\.\d+\)$/)
-	const firstColorAnimation = getComputedStyle(editorFrame.parentElement!).animation
-	expect(firstColorAnimation).toContain('InputFrame-warningColor-')
+	expect(flash()).toBeTruthy()
 	expect(part(editor, 'number')?.textContent).toBe('7589')
 	expect(document.getSelection()!.focusOffset).toBe(2)
 	expect(editor.hasAttribute('aria-invalid')).toBe(false)
-
-	paste('2e3.0')
-	expect(flash()).toBeTruthy()
-	expect(flash()).not.toBe(firstFlash)
-	expect(getComputedStyle(editorFrame.parentElement!).animation).not.toBe(firstColorAnimation)
-
-	// jsdom has no AnimationEvent constructor, so React listens for the prefixed event.
-	fireEvent(editorFrame.parentElement!, new Event('webkitAnimationEnd', { bubbles: true }))
-	expect(flash()).toBeNull()
 })
 
 it('shows an empty exponent only while editing it and disables keys based on the caret', () => {

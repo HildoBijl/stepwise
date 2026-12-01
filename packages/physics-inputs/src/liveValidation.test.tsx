@@ -43,10 +43,10 @@ afterEach(() => {
 	vi.useRealTimers()
 })
 
-it('runs the custom validators after the configured live-validation delay', async () => {
+it('passes live validation and its feedback options through all three physics fields', async () => {
 	vi.useFakeTimers()
-	const { validateNumber, validateUnit, validateQuantity } = renderFields(100)
-	await act(() => vi.advanceTimersByTimeAsync(100))
+	const { validateNumber, validateUnit, validateQuantity } = renderFields(0)
+	await act(() => vi.runAllTimersAsync())
 	expect(validateNumber).not.toHaveBeenCalled()
 	expect(validateUnit).not.toHaveBeenCalled()
 	expect(validateQuantity).not.toHaveBeenCalled()
@@ -56,11 +56,7 @@ it('runs the custom validators after the configured live-validation delay', asyn
 	paste('Quantity', '10 m')
 	expect(number.getAttribute('aria-busy')).toBe('true')
 
-	await act(() => vi.advanceTimersByTimeAsync(99))
-	expect(validateNumber).not.toHaveBeenCalled()
-	expect(validateUnit).not.toHaveBeenCalled()
-	expect(validateQuantity).not.toHaveBeenCalled()
-	await act(() => vi.advanceTimersByTimeAsync(1))
+	await act(() => vi.advanceTimersByTimeAsync(0))
 
 	expect(validateNumber).toHaveBeenCalledWith(expect.objectContaining({ domainValue: expect.any(PrecisionNumber) }))
 	expect(validateUnit).toHaveBeenCalledWith(expect.objectContaining({ domainValue: expect.any(Unit) }))

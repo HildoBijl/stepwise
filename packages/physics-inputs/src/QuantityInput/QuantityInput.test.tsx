@@ -14,7 +14,7 @@ import { QuantityInput } from './QuantityInput.tsx'
 function Panel() {
 	const { layout, tabs, selectTab, panelProps } = useVirtualKeyboard()
 	return <div {...panelProps}>
-		{tabs?.map(tab => <button key={tab.id} onClick={() => selectTab(tab.id)}>{tab.label}</button>)}
+		{tabs?.map(tab => <button key={tab.id} type="button" aria-label={tab.label} onClick={() => selectTab(tab.id)}>{tab.icon}</button>)}
 		{layout}
 	</div>
 }
@@ -189,6 +189,7 @@ it('keeps both parts and the caret when the unit portion of a combined paste fai
 
 it('uses the same numeric caret across all three keyboard tabs', () => {
 	const { editor } = renderQuantity({ value: { number: '12' } })
+	expect(screen.getByRole('button', { name: 'Number' }).textContent).toBe('12,3')
 	select(number(editor), 1)
 	for (const [tab, digit] of [['Number', '4'], ['Letters', '5'], ['Units', '6']]) {
 		fireEvent.click(screen.getByRole('button', { name: tab }))

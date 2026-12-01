@@ -5,14 +5,16 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { VirtualKeyboardProvider, VirtualKeyboardKey, useVirtualKeyboard, useVirtualKeyboardTarget } from './index.ts'
 
-function Editor({ name, onKeyPress, disabled = false }: {
+function Editor({ name, onKeyPress, onFocusLeave, disabled = false }: {
 	name: string
 	onKeyPress: (key: string) => void
+	onFocusLeave?: () => void
 	disabled?: boolean
 }) {
 	const target = useVirtualKeyboardTarget<HTMLInputElement>({
 		layout: <VirtualKeyboardKey keyValue={name}>{name} key</VirtualKeyboardKey>,
 		onKeyPress,
+		onFocusLeave,
 		disabled,
 	})
 	return <input {...target} aria-label={name} readOnly={disabled} />
@@ -108,10 +110,11 @@ describe('virtual keyboard', () => {
 
 	it('preserves the target while focus is in the panel and returns focus when it closes', () => {
 		const onKeyPress = vi.fn()
+		const onFocusLeave = vi.fn()
 		const onSubmit = vi.fn(event => event.preventDefault())
 		render(<form onSubmit={onSubmit}>
 			<VirtualKeyboardProvider>
-				<Editor name="Answer" onKeyPress={onKeyPress} />
+				<Editor name="Answer" onKeyPress={onKeyPress} onFocusLeave={onFocusLeave} />
 				<Panel />
 				<button type="button">Outside</button>
 			</VirtualKeyboardProvider>
@@ -127,15 +130,18 @@ describe('virtual keyboard', () => {
 		fireEvent.click(key)
 		expect(onKeyPress).toHaveBeenCalledExactlyOnceWith('Answer')
 		expect(onSubmit).not.toHaveBeenCalled()
+		expect(onFocusLeave).not.toHaveBeenCalled()
 
 		fireEvent.click(toggle)
 		expect(document.activeElement).toBe(editor)
 		expect(screen.queryByRole('button', { name: 'Answer key' })).toBeNull()
+		expect(onFocusLeave).not.toHaveBeenCalled()
 
 		fireEvent.click(toggle)
 		act(() => screen.getByRole('button', { name: 'Answer key' }).focus())
 		act(() => screen.getByRole('button', { name: 'Outside' }).focus())
 		expect(screen.queryByRole('button', { name: 'Toggle keyboard' })).toBeNull()
+		expect(onFocusLeave).toHaveBeenCalledTimes(1)
 	})
 
 	it('releases an active editor when it is disabled or removed', () => {

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { cleanup, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { InputFrame } from '../index.ts'
@@ -125,5 +125,31 @@ describe('InputFrame', () => {
 		rerender(<Frame stale={false} />)
 		expect(screen.getByText('Try again')).toBeTruthy()
 		expect(container.querySelector('svg')).toBeTruthy()
+	})
+
+	it('restarts the warning animation on a new flash and clears it when the animation ends', () => {
+		function Frame({ warningFlashKey }: { warningFlashKey?: number }) {
+			return <InputFrame warningFlashKey={warningFlashKey}><input aria-label="Answer" /></InputFrame>
+		}
+		const { container, rerender } = render(<Frame />)
+		const flash = () => container.querySelector('.InputFrame-warningFlash')
+		const field = screen.getByRole('textbox').closest('.InputFrame-editor')!.parentElement!
+		expect(flash()).toBeNull()
+
+		rerender(<Frame warningFlashKey={1} />)
+		const firstFlash = flash()!
+		expect(firstFlash.getAttribute('aria-hidden')).toBe('true')
+		expect(getComputedStyle(firstFlash).backgroundColor).toMatch(/^rgba\(.+, 0\.\d+\)$/)
+		const firstAnimation = getComputedStyle(field).animation
+		expect(firstAnimation).toContain('InputFrame-warningColor-')
+
+		rerender(<Frame warningFlashKey={2} />)
+		expect(flash()).toBeTruthy()
+		expect(flash()).not.toBe(firstFlash)
+		expect(getComputedStyle(field).animation).not.toBe(firstAnimation)
+
+		// jsdom has no AnimationEvent constructor, so React listens for the prefixed event.
+		fireEvent(field, new Event('webkitAnimationEnd', { bubbles: true }))
+		expect(flash()).toBeNull()
 	})
 })
