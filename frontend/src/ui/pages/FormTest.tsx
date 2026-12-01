@@ -1,20 +1,21 @@
 import { useState } from 'react'
 import { Button, Stack, Typography } from '@mui/material'
 
-// import { type IntegerInputValue, type MultipleChoiceInputValue, type MultipleChoiceSelection, IntegerType, MultipleChoiceType, integerInputValueAdapter, multipleChoiceInputValueAdapter } from '@step-wise/value-types'
+import { type IntegerInputValue, IntegerType, integerInputValueAdapter } from '@step-wise/value-types'
+// import { type MultipleChoiceInputValue, type MultipleChoiceSelection, MultipleChoiceType, multipleChoiceInputValueAdapter } from '@step-wise/value-types'
 import { type PrecisionNumber, type Quantity, type Unit, unitsCompatible } from '@step-wise/physics-core'
 import { type PrecisionNumberInputValue, type QuantityInputValue, type UnitInputValue, PrecisionNumberType, QuantityType, precisionNumberInputValueAdapter, quantityInputValueAdapter, unitInputValueAdapter } from '@step-wise/physics-value-types'
 import { type FormSubmission, Form, useFieldDomainValue, useFormSnapshot } from '@step-wise/form'
 // import { useFormDomainValues } from '@step-wise/form'
 import { type GradingFeedbackSnapshot, FeedbackProvider } from '@step-wise/input-components'
-// import { M } from '@step-wise/math-display'
-// import { isPrime } from '@step-wise/math-tools'
-// import { IntegerInput, MultipleChoiceInput } from '@step-wise/basic-inputs'
+import { M } from '@step-wise/math-display'
+import { isPrime } from '@step-wise/math-tools'
+import { IntegerInput } from '@step-wise/basic-inputs'
+// import { MultipleChoiceInput } from '@step-wise/basic-inputs'
 import { type PrecisionNumberDomainValidator, PrecisionNumberInput, QuantityInput, UnitInput } from '@step-wise/physics-inputs'
 
 /*
 type FactorInputValues = {
-	firstFactor: IntegerInputValue
 	secondFactor: IntegerInputValue
 }
 
@@ -27,12 +28,12 @@ const operations = [
 const correctOperationIndex = operations.findIndex(operation => operation.name === 'Multiplication')
 */
 
-type FormTestInputValues = /* FactorInputValues & { operation: MultipleChoiceInputValue } & */ { precision: PrecisionNumberInputValue, unit: UnitInputValue, quantity: QuantityInputValue }
-type FormTestDomainValues = /* Record<keyof FactorInputValues, number> & { operation: MultipleChoiceSelection } & */ { precision: PrecisionNumber, unit: Unit, quantity: Quantity }
+type FormTestInputValues = /* FactorInputValues & { operation: MultipleChoiceInputValue } & */ { firstFactor: IntegerInputValue, precision: PrecisionNumberInputValue, unit: UnitInputValue, quantity: QuantityInputValue }
+type FormTestDomainValues = /* Record<keyof FactorInputValues, number> & { operation: MultipleChoiceSelection } & */ { firstFactor: number, precision: PrecisionNumber, unit: Unit, quantity: Quantity }
 type FormTestSubmission = FormSubmission<FormTestInputValues, FormTestDomainValues>
 
 function interpretInputValue(inputValue: FormTestInputValues[keyof FormTestInputValues]) {
-	// if (inputValue.type === IntegerType) return integerInputValueAdapter.interpret(inputValue)
+	if (inputValue.type === IntegerType) return integerInputValueAdapter.interpret(inputValue)
 	// if (inputValue.type === MultipleChoiceType) return multipleChoiceInputValueAdapter.interpret(inputValue)
 	if (inputValue.type === PrecisionNumberType) return precisionNumberInputValueAdapter.interpret(inputValue)
 	if (inputValue.type === QuantityType) return quantityInputValueAdapter.interpret(inputValue)
@@ -43,14 +44,12 @@ const validatePrecision: PrecisionNumberDomainValidator = ({ domainValue }) => d
 	? { valid: true }
 	: { valid: false, feedback: 'Enter a number greater than 1.0.' }
 
-/*
 function validatePrime({ domainValue }: { domainValue: number }) {
 	// Keep the demo responsive even when testing the largest accepted integer inputs.
 	if (domainValue > 1_000_000) return { valid: false, feedback: 'Use a number no greater than 1,000,000 for this test.' } as const
 	if (domainValue < 2 || !isPrime(domainValue)) return { valid: false, feedback: 'Enter a prime number.' } as const
 	return { valid: true } as const
 }
-*/
 
 export function FormTest() {
 	const [grading, setGrading] = useState<GradingFeedbackSnapshot>()
@@ -67,23 +66,23 @@ export function FormTest() {
 }
 
 function getFeedback({ domainValues }: FormTestSubmission): GradingFeedbackSnapshot['feedback'] {
-	const { precision, unit, quantity } = domainValues
+	const { firstFactor, precision, unit, quantity } = domainValues
 	/*
-	const { firstFactor, secondFactor, operation } = domainValues
+	const { secondFactor, operation } = domainValues
 	if (typeof operation !== 'number') return {}
 	const selectedOperation = operations[operation]
 	if (!selectedOperation) return {}
-	const firstCorrect = firstFactor % 2 === 0
 	const secondCorrect = secondFactor % 3 === 0
 	*/
+	const firstCorrect = firstFactor % 2 === 0
 	const precisionCorrect = precision.significantDigits === 2
 
 	return {
-		/*
 		firstFactor: {
 			correct: firstCorrect,
 			message: firstCorrect ? <>Your input <M>x</M> is even.</> : <>Your input <M>x</M> must be even.</>,
 		},
+		/*
 		secondFactor: {
 			correct: secondCorrect,
 			message: secondCorrect ? <>Your input <M>y</M> is divisible by <M>3</M>.</> : <>Your input <M>y</M> must be divisible by <M>3</M>.</>,
@@ -123,8 +122,8 @@ function FormTestFields() {
 	const { isSubmitting } = useFormSnapshot()
 
 	return <Stack direction="column" spacing={1} sx={{ alignItems: 'flex-start' }}>
-		{/* <IntegerInput fieldId="firstFactor" label="First number" prefix={<M>x=</M>} readOnly={isSubmitting} staleFeedback="keep" validateDomainValue={validatePrime} liveValidation />
-		<IntegerInput fieldId="secondFactor" aria-label="Second number" prefix={<M>y=</M>} readOnly={isSubmitting} feedbackDependencies={['operation']} validateDomainValue={validatePrime} />
+		<IntegerInput fieldId="firstFactor" label="First number" prefix={<M>x=</M>} readOnly={isSubmitting} staleFeedback="keep" validateDomainValue={validatePrime} liveValidation />
+		{/* <IntegerInput fieldId="secondFactor" aria-label="Second number" prefix={<M>y=</M>} readOnly={isSubmitting} feedbackDependencies={['operation']} validateDomainValue={validatePrime} />
 		<MultipleChoiceInput fieldId="operation" aria-label="Operation" choices={operations.map(operation => operation.name)} readOnly={isSubmitting} />
 		<OperationResult /> */}
 		<PrecisionNumberInput fieldId="precision" label="Precision number" readOnly={isSubmitting} validateDomainValue={validatePrecision} />

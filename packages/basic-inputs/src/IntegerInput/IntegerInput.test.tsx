@@ -4,7 +4,7 @@ import type { ReactNode } from 'react'
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { type FieldValidationResult, Form } from '@step-wise/form'
+import { type FieldValidationResult, Form, useFormStore } from '@step-wise/form'
 import { VirtualKeyboardProvider, useVirtualKeyboard } from '@step-wise/input-components'
 import { type IntegerInputValue, integerInputValueAdapter } from '@step-wise/value-types'
 
@@ -22,6 +22,11 @@ function KeyboardExample({ children }: { children: ReactNode }) {
 		<Form<InputValues> interpretInputValue={integerInputValueAdapter.interpret} onSubmit={() => {}}>{children}</Form>
 		<Panel />
 	</VirtualKeyboardProvider>
+}
+
+function editNatively(input: HTMLInputElement, value: string, inputType: string) {
+	fireEvent(input, new InputEvent('beforeinput', { inputType, bubbles: true, cancelable: true }))
+	fireEvent.input(input, { target: { value }, inputType })
 }
 
 afterEach(cleanup)
@@ -200,6 +205,56 @@ describe('IntegerInput', () => {
 		fireEvent.click(backspace)
 		expect(input.value).toBe('')
 		expect(backspace.disabled).toBe(true)
+	})
+
+	it('groups native typing with virtual typing and groups deletion separately', () => {
+		render(<KeyboardExample><IntegerInput fieldId="answer" label="Answer" /></KeyboardExample>)
+		const input = screen.getByRole<HTMLInputElement>('textbox', { name: 'Answer' })
+		act(() => input.focus())
+		editNatively(input, '1', 'insertText')
+		fireEvent.click(screen.getByRole('button', { name: '2' }))
+		editNatively(input, '123', 'insertText')
+		editNatively(input, '12', 'deleteContentBackward')
+		for (const digit of ['4', '5']) fireEvent.click(screen.getByRole('button', { name: digit }))
+		expect(input.value).toBe('1245')
+
+		for (const text of ['12', '123', '']) {
+			expect(fireEvent.keyDown(input, { key: 'z', ctrlKey: true })).toBe(false)
+			expect(input.value).toBe(text)
+		}
+		for (const text of ['123', '12', '1245']) {
+			expect(fireEvent.keyDown(input, { key: 'y', ctrlKey: true })).toBe(false)
+			expect(input.value).toBe(text)
+		}
+	})
+
+	it('restores the original selection after undoing a native paste', () => {
+		render(<KeyboardExample><IntegerInput fieldId="answer" label="Answer" /></KeyboardExample>)
+		const input = screen.getByRole<HTMLInputElement>('textbox', { name: 'Answer' })
+		act(() => input.focus())
+		editNatively(input, '1234', 'insertText')
+		input.setSelectionRange(1, 3, 'backward')
+		editNatively(input, '194', 'insertFromPaste')
+		expect(fireEvent(input, new InputEvent('beforeinput', { inputType: 'historyUndo', bubbles: true, cancelable: true }))).toBe(false)
+		expect(input.value).toBe('1234')
+		expect([input.selectionStart, input.selectionEnd, input.selectionDirection]).toEqual([1, 3, 'backward'])
+
+		fireEvent.keyDown(input, { key: '-' })
+		expect(input.value).toBe('−1234')
+		expect([input.selectionStart, input.selectionEnd, input.selectionDirection]).toEqual([2, 4, 'backward'])
+	})
+
+	it('clears history when the form replaces the field value', () => {
+		function InsertSolution() {
+			const store = useFormStore()
+			return <button type="button" onClick={() => store.setFieldInputValue('answer', { type: 'Integer', value: '42' })}>Insert solution</button>
+		}
+		render(<KeyboardExample><IntegerInput fieldId="answer" label="Answer" /><InsertSolution /></KeyboardExample>)
+		const input = screen.getByRole<HTMLInputElement>('textbox', { name: 'Answer' })
+		editNatively(input, '123', 'insertText')
+		fireEvent.click(screen.getByRole('button', { name: 'Insert solution' }))
+		fireEvent.keyDown(input, { key: 'z', ctrlKey: true })
+		expect(input.value).toBe('42')
 	})
 
 	it('reads the settled native selection after focus without waiting for mouse-up', () => {

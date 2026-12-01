@@ -31,6 +31,10 @@ const theme = createTheme()
 const feedbackText = (input: HTMLElement) => document.getElementById(input.getAttribute('aria-describedby') ?? '')?.textContent
 const gradingWaitOptions = { timeout: 2500 }
 
+function enterFirstFactor() {
+	fireEvent.change(screen.getByRole('textbox', { name: 'First number' }), { target: { value: '2' } })
+}
+
 function enterPrecision(text: string) {
 	const editor = screen.getByRole('textbox', { name: 'Precision number' })
 	fireEvent.keyDown(editor, { key: 'a', ctrlKey: true })
@@ -334,6 +338,7 @@ it('loads the dock, shared keys, and field tab labels from the package catalogs'
 
 it('shows a unit validation message on submission for an unrecognized symbol', async () => {
 	renderForm()
+	enterFirstFactor()
 	enterPrecision('2.0')
 	const editor = getUnitEditor()
 	fireEvent.keyDown(editor, { key: 'q' })
@@ -345,6 +350,7 @@ it('shows a unit validation message on submission for an unrecognized symbol', a
 
 it.each(['*m', 'm**s', 'm*', 'm/s*', 'm/'])('blocks submission for a missing unit factor in %j', async unit => {
 	renderForm()
+	enterFirstFactor()
 	enterPrecision('2.0')
 	const editor = enterUnit(unit)
 	expect(screen.getByText('No unit available.')).toBeTruthy()
@@ -363,6 +369,7 @@ it.each([
 	['m/s', 'The unit has a numerator and a denominator.'],
 ])('grades unit %j after validation', async (unit, message) => {
 	renderForm()
+	enterFirstFactor()
 	enterPrecision('2.0')
 	enterQuantity('10 m')
 	const editor = unit ? enterUnit(unit) : getUnitEditor()
@@ -515,6 +522,7 @@ it('locks the form while grading and matches feedback against submitted values a
 
 it('validates the precision number on submit and grades its significant digits separately', async () => {
 	renderForm()
+	enterFirstFactor()
 	enterUnit('m')
 	enterQuantity('10 m')
 	const precision = enterPrecision('1.0')
@@ -573,6 +581,7 @@ it.each([
 	['10 s', 'Use a unit of length.'],
 ])('grades %s against 10 m after successful validation', async (quantity, message) => {
 	renderForm()
+	enterFirstFactor()
 	enterPrecision('2.0')
 	const editor = enterQuantity(quantity)
 	fireEvent.click(screen.getByRole('button', { name: 'Check answers' }))

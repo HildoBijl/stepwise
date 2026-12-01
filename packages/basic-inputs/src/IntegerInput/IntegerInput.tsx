@@ -1,10 +1,10 @@
-import { type ComponentPropsWithRef, type ReactNode, useCallback, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { type ComponentPropsWithRef, type ReactNode, useCallback, useEffectEvent, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 
 import type { FormFieldId, FormSectionId, LiveValidationOptions } from '@step-wise/form'
 import { withTranslation } from '@step-wise/i18n'
-import { type InputFieldFeedbackOptions, type InputFrameProps, InputFrame, getFeedbackPresentation, useInputField, useVirtualKeyboardTarget } from '@step-wise/input-components'
+import { type InputFieldFeedbackOptions, type InputFrameProps, type InputHistoryEditKind, InputFrame, getFeedbackPresentation, useInputField, useInputHistory, useVirtualKeyboardTarget } from '@step-wise/input-components'
 
-import { type IntegerEditState, editInteger, isAllowedIntegerInputState, isCaretBeforeMinus } from './editing.ts'
+import { type IntegerEditState, type IntegerSelection, editInteger, isAllowedIntegerInputState, isCaretBeforeMinus } from './editing.ts'
 import { useIntegerInputText } from './messages.tsx'
 import { type IntegerDomainValidator, getIntegerFieldDefinition } from './fieldDefinition.ts'
 import { IntegerKeyboard } from './IntegerKeyboard.tsx'
@@ -56,43 +56,80 @@ function IntegerInputBase({
 	// Track the native selection separately from the form's normalized value.
 	const inputRef = useRef<HTMLInputElement>(null)
 	const pendingEdit = useRef<IntegerEditState>(undefined)
-	const [selection, setSelection] = useState({ start: 0, end: 0 })
+	const nativeEdit = useRef<{ before: IntegerEditState, inputType: string }>(undefined)
+	const [selection, setSelection] = useState<IntegerSelection>({ anchor: 0, focus: 0 })
+	const lastSelection = useRef(selection)
 	const syncSelection = useCallback((input: HTMLInputElement) => {
-		const { start, end } = readSelection(input)
-		setSelection(current => current.start === start && current.end === end ? current : { start, end })
+		const next = readSelection(input)
+		if (sameSelection(lastSelection.current, next)) return false
+		lastSelection.current = next
+		setSelection(next)
+		return true
 	}, [])
+
+	// Handler to apply an edit state (snapshot) to the input field.
+	const applySnapshot = (snapshot: IntegerEditState) => {
+		const input = inputRef.current
+		if (!input) return
+		nativeEdit.current = undefined
+		if (snapshot.text === text) {
+			writeSelection(input, snapshot.selection)
+			syncSelection(input)
+		} else {
+			pendingEdit.current = snapshot
+			setInputState(snapshot.text)
+		}
+	}
+
+	// Set up a history manager for undos.
+	const history = useInputHistory<IntegerEditState>({
+		restore: applySnapshot,
+		areSnapshotsEqual: (first, second) => first.text === second.text && sameSelection(first.selection, second.selection),
+	})
+	const resetHistory = useEffectEvent(history.reset)
 
 	// Restore the selection after React commits an edit that changes the displayed value.
 	useLayoutEffect(() => {
 		const input = inputRef.current
 		const edit = pendingEdit.current
 		pendingEdit.current = undefined
+		nativeEdit.current = undefined
+		if (edit?.text !== text) resetHistory()
 		if (!input) return
-		if (edit?.text === text) input.setSelectionRange(edit.start, edit.end)
+		if (edit?.text === text) writeSelection(input, edit.selection)
 		syncSelection(input)
-	}, [text, syncSelection])
+	}, [text, fieldId, sectionId, syncSelection])
+
+	// Capture the selection before the browser applies a native edit.
+	useLayoutEffect(() => {
+		const input = inputRef.current
+		if (!input || readOnly || disabled) return
+		const beforeInput = (event: InputEvent) => {
+			if (history.handleBeforeInput(event) || event.defaultPrevented) return
+			nativeEdit.current = { before: { text, selection: readSelection(input) }, inputType: event.inputType }
+		}
+		input.addEventListener('beforeinput', beforeInput)
+		return () => input.removeEventListener('beforeinput', beforeInput)
+	}, [text, readOnly, disabled, history.handleBeforeInput])
 
 	// Handle key presses to edit the input value.
 	const onKeyPress = (key: string) => {
 		const input = inputRef.current
 		if (!input || disabled || readOnly) return
-		const current = { text, ...readSelection(input) }
+		const current = { text, selection: readSelection(input) }
 		const edit = editInteger(current, key, positive)
 		if (edit === current) return
-		if (edit.text === text) {
-			input.setSelectionRange(edit.start, edit.end)
-			syncSelection(input)
-		} else {
-			pendingEdit.current = edit
-			setInputState(edit.text)
-		}
+		if (edit.text === text) history.breakGroup()
+		else history.recordEdit({ before: current, after: edit, kind: getEditKind(current, edit, key) })
+		applySnapshot(edit)
 	}
 
 	// Connect the input to the page's virtual keyboard.
-	const editorState = { text, ...selection }
+	const editorState = { text, selection }
 	const keyboardProps = useVirtualKeyboardTarget<HTMLInputElement>({
 		layout: <IntegerKeyboard isKeyDisabled={key => editInteger(editorState, key, positive) === editorState} />,
 		onKeyPress,
+		onFocusLeave: history.breakGroup,
 		disabled: disabled || readOnly,
 	})
 
@@ -129,23 +166,29 @@ function IntegerInputBase({
 				if (inputRef.current === input && input.ownerDocument.activeElement === input) syncSelection(input)
 			})
 		},
-		onSelect: event => syncSelection(event.currentTarget),
+		onSelect: event => {
+			if (syncSelection(event.currentTarget)) history.breakGroup()
+		},
 		onChange: event => {
 			const input = event.currentTarget
+			const native = nativeEdit.current
+			nativeEdit.current = undefined
 			const nextText = input.value.replaceAll(mathematicalMinus, '-')
 			if (disabled || readOnly || !isAllowedIntegerInputState(nextText, positive)) return
 
-			const displayText = nextText.replace('-', mathematicalMinus)
-			if (displayText !== input.value && nextText !== text) {
-				pendingEdit.current = { text: nextText, ...readSelection(input) }
-			}
+			const before = native?.before.text === text ? native.before : { text, selection: lastSelection.current }
+			const after = { text: nextText, selection: readSelection(input) }
+			const inputType = native?.inputType || (event.nativeEvent as InputEvent).inputType
 			syncSelection(input)
-			setInputState(nextText)
+			if (nextText === text) return
+			history.recordEdit({ before, after, kind: getEditKind(before, after, inputType) })
+			applySnapshot(after)
 		},
 		onKeyDown: event => {
-			if (event.ctrlKey || event.altKey || event.metaKey || event.nativeEvent.isComposing || readOnly || disabled) return
+			if (readOnly || disabled || history.handleKeyDown(event)) return
+			if (event.ctrlKey || event.altKey || event.metaKey || event.nativeEvent.isComposing) return
 			const { key, currentTarget } = event
-			const digitBeforeMinus = /^\d$/.test(key) && isCaretBeforeMinus({ text, ...readSelection(currentTarget) })
+			const digitBeforeMinus = /^\d$/.test(key) && isCaretBeforeMinus({ text, selection: readSelection(currentTarget) })
 			if (key !== '-' && !digitBeforeMinus) return
 			event.preventDefault()
 			onKeyPress(key)
@@ -165,8 +208,27 @@ function IntegerInputBase({
 	</InputFrame>
 }
 
-function readSelection(input: HTMLInputElement) {
-	return { start: input.selectionStart ?? input.value.length, end: input.selectionEnd ?? input.value.length }
+function readSelection(input: HTMLInputElement): IntegerSelection {
+	const start = input.selectionStart ?? input.value.length
+	const end = input.selectionEnd ?? input.value.length
+	return input.selectionDirection === 'backward' ? { anchor: end, focus: start } : { anchor: start, focus: end }
+}
+
+function writeSelection(input: HTMLInputElement, { anchor, focus }: IntegerSelection): void {
+	const direction = anchor === focus ? 'none' : focus < anchor ? 'backward' : 'forward'
+	input.setSelectionRange(Math.min(anchor, focus), Math.max(anchor, focus), direction)
+}
+
+function sameSelection(first: IntegerSelection, second: IntegerSelection): boolean {
+	return first.anchor === second.anchor && first.focus === second.focus
+}
+
+function getEditKind(before: IntegerEditState, after: IntegerEditState, key: string | undefined): InputHistoryEditKind {
+	if (before.selection.anchor !== before.selection.focus) return 'atomic'
+	if (key === 'Backspace' || key === 'deleteContentBackward' || key === 'deleteContentForward') return 'deleting'
+	if (key === 'insertText' && before.text.startsWith('-') === after.text.startsWith('-')) return 'typing'
+	if (key && /^\d$/.test(key)) return 'typing'
+	return 'atomic'
 }
 
 // Wrap the input in a translation HOC to provide translated props.
