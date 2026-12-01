@@ -7,12 +7,26 @@ type Snapshot<Draft, Selection> = { draft: Draft, selection: Selection }
 export function usePhysicsEditorHistory<Draft, Selection>(
 	draft: Draft,
 	setDraft: (draft: Draft) => void,
-	restore: (state: Snapshot<Draft, Selection>) => void,
+	applySelection: (selection: Selection, afterRender: boolean) => void,
 	sameSelection: (first: Selection, second: Selection) => boolean,
 ) {
-	// Connect to the input history hook.
 	const expectedDraft = useRef(draft)
-	const history = useInputHistory({ restore, areSnapshotsEqual: (first, second) => Object.is(first.draft, second.draft) && sameSelection(first.selection, second.selection) })
+
+	// Write a new draft to the history.
+	const writeDraft = (next: Draft) => {
+		expectedDraft.current = next
+		setDraft(next)
+	}
+
+	// Apply the same draft and selection for fresh edits and history restores.
+	const applySnapshot = (next: Snapshot<Draft, Selection>) => {
+		const draftChanged = !Object.is(draft, next.draft)
+		applySelection(next.selection, draftChanged)
+		if (draftChanged) writeDraft(next.draft)
+	}
+
+	// Connect to the input history hook.
+	const history = useInputHistory({ restore: applySnapshot, areSnapshotsEqual: (first, second) => Object.is(first.draft, second.draft) && sameSelection(first.selection, second.selection) })
 	const reset = useEffectEvent(history.reset)
 
 	// When the form overwrites the draft, reset the history.
@@ -22,12 +36,6 @@ export function usePhysicsEditorHistory<Draft, Selection>(
 		reset()
 	}, [draft])
 
-	// Write a new draft to the history.
-	const writeDraft = (next: Draft) => {
-		expectedDraft.current = next
-		setDraft(next)
-	}
-
 	// Record an edit into the history, with associated type.
 	const recordEdit = (before: Snapshot<Draft, Selection>, after: Snapshot<Draft, Selection>, kind?: InputHistoryEditKind) => {
 		if (kind) history.recordEdit({ before, after, kind })
@@ -35,7 +43,7 @@ export function usePhysicsEditorHistory<Draft, Selection>(
 	}
 
 	// Return the history interface with the defined methods.
-	return { writeDraft, recordEdit, breakGroup: history.breakGroup, handleKeyDown: history.handleKeyDown, handleBeforeInput: history.handleBeforeInput }
+	return { applySnapshot, writeDraft, recordEdit, breakGroup: history.breakGroup, handleKeyDown: history.handleKeyDown, handleBeforeInput: history.handleBeforeInput }
 }
 
 export function getEditorKeyEditKind(key: string, hasSelection: boolean, structureChanged: boolean): InputHistoryEditKind | undefined {

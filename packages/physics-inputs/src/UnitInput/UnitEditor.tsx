@@ -1,11 +1,13 @@
-import { type ClipboardEvent, type KeyboardEvent, type MouseEvent, useLayoutEffect, useRef, useState } from 'react'
+import { type ClipboardEvent, type MouseEvent, useLayoutEffect, useRef, useState } from 'react'
 import { Box } from '@mui/material'
 
 import { useTextTranslation } from '@step-wise/i18n'
 import { type InputHistoryEditKind, useVirtualKeyboardTarget } from '@step-wise/input-components'
 
+import { createEditorKeyDownHandler } from '../editorKeyDown.ts'
 import { physicsEditorStyles } from '../editorStyles.ts'
 import { useEditorBeforeInput } from '../useEditorBeforeInput.ts'
+import { useEditorSelectionChange } from '../useEditorSelectionChange.ts'
 import { getUnitKeyEditKind, usePhysicsEditorHistory } from '../usePhysicsEditorHistory.ts'
 
 import { type EditorState, type Selection, caretAt, deleteUnitSelection, editUnit, getEmptyDenominatorStart, getUnitSelectionStart, unitSymbolPattern, updateUnitSelection } from './editing.ts'
@@ -29,7 +31,6 @@ type UnitEditorProps = {
 	onRejectedPaste: () => void
 }
 
-const editorKeys = /^(?:Arrow(?:Left|Right|Up|Down)|Home|End|Backspace|Delete|[0-9^*/ ·×-])$/
 const sameSelection = (first: Selection, second: Selection) => first.anchor === second.anchor && first.focus === second.focus
 
 // Render the editor through which the unit can be adjusted.
@@ -62,49 +63,38 @@ export function UnitEditor({ draft, setDraft, placeholder, ariaLabel, labelId, i
 	}
 
 	// Apply a given selection, both in the browser and in the React state.
-	const select = (next: Selection) => {
+	const applySelection = (next: Selection) => {
 		pendingSelection.current = next
 		setSelection(next)
 	}
-
-	// Connect to the history hook.
-	const applySnapshot = (next: EditorState) => {
-		select(next.selection)
-		if (next.draft !== draft) history.writeDraft(next.draft)
-	}
-	const history = usePhysicsEditorHistory(draft, setDraft, applySnapshot, sameSelection)
-
-	// Keep the browser as the source of pointer selection and track its state.
-	useLayoutEffect(() => {
-		const editor = editorRef.current
-		if (!editor) return
-		const sync = () => {
-			if (pendingSelection.current || editor.ownerDocument.activeElement !== editor) return
-			const next = readEditorSelection(editor)
-			if (!next) return
-			if (!sameSelection(selection, next)) history.breakGroup()
-			const updated = editable ? updateUnitSelection({ draft, selection: next }, next) : { draft, selection: next }
-			if (updated.draft !== draft) pendingSelection.current = updated.selection
-			setSelection(current => sameSelection(current, updated.selection) ? current : updated.selection)
-			if (updated.draft !== draft) history.writeDraft(updated.draft)
-		}
-		editor.ownerDocument.addEventListener('selectionchange', sync)
-		return () => editor.ownerDocument.removeEventListener('selectionchange', sync)
-	}, [draft, editable, selection, history.breakGroup, history.writeDraft])
 
 	// Apply a selection while also running a clean-up of the unit.
 	const moveSelection = (next: Selection) => {
 		const state = currentState()
 		const updated = editable ? updateUnitSelection(state, next) : { draft, selection: next }
 		history.recordEdit(state, updated)
-		applySnapshot(updated)
+		history.applySnapshot(updated)
 	}
+
+	// Connect to the history hook.
+	const history = usePhysicsEditorHistory(draft, setDraft, applySelection, sameSelection)
+
+	// Keep the browser as the source of pointer selection and track its state.
+	useEditorSelectionChange(editorRef, pendingSelection, editor => {
+		const next = readEditorSelection(editor)
+		if (!next) return
+		if (!sameSelection(selection, next)) history.breakGroup()
+		const updated = editable ? updateUnitSelection({ draft, selection: next }, next) : { draft, selection: next }
+		if (updated.draft !== draft) pendingSelection.current = updated.selection
+		setSelection(current => sameSelection(current, updated.selection) ? current : updated.selection)
+		if (updated.draft !== draft) history.writeDraft(updated.draft)
+	})
 
 	// Apply a new version of the editor state.
 	const applyEdit = (state: EditorState, next: EditorState, kind?: InputHistoryEditKind) => {
 		if (!editable || next === state) return
 		history.recordEdit(state, next, kind)
-		applySnapshot(next)
+		history.applySnapshot(next)
 	}
 
 	// Apply a key press.
@@ -162,35 +152,12 @@ export function UnitEditor({ draft, setDraft, placeholder, ariaLabel, labelId, i
 	})
 
 	// Deal with other special key presses.
-	const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-		const { key } = event
-
-		// Let the history hook handle undo/redo and other special keys.
-		if (editable && history.handleKeyDown(event)) return
-
-		// Ctrl+a selects all.
-		if ((event.ctrlKey || event.metaKey) && key.toLowerCase() === 'a') {
-			event.preventDefault()
-			moveSelection({ anchor: getUnitSelectionStart(draft), focus: draft.length })
-			return
-		}
-
-		// Other special keys are ignored.
-		if (!editable || event.ctrlKey || event.metaKey || event.altKey || event.nativeEvent.isComposing) return
-
-		// Enters try to submit the form.
-		if (key === 'Enter') {
-			event.preventDefault()
-			event.currentTarget.closest('form')?.requestSubmit()
-			return
-		}
-
-		// Other keys might still be applied.
-		if (editorKeys.test(key) || unitSymbolPattern.test(key) && key.length === 1) {
-			event.preventDefault()
-			pressKey(key, { extend: event.shiftKey })
-		}
-	}
+	const editorKeys = /^(?:Arrow(?:Left|Right|Up|Down)|Home|End|Backspace|Delete|[0-9^*/ ·×-])$/
+	const onKeyDown = createEditorKeyDownHandler({
+		editable, handleHistory: history.handleKeyDown, pressKey,
+		acceptsKey: key => editorKeys.test(key) || (unitSymbolPattern.test(key) && key.length === 1),
+		selectAll: () => moveSelection({ anchor: getUnitSelectionStart(draft), focus: draft.length }),
+	})
 
 	// Render the editor.
 	return <Box

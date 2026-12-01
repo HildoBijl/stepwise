@@ -1,8 +1,10 @@
-import { type ReactNode, useId, useMemo, useState } from 'react'
+import { type ReactNode, useMemo } from 'react'
 
 import type { FormFieldId, FormSectionId, LiveValidation } from '@step-wise/form'
 import { useTextTranslation, withTranslation } from '@step-wise/i18n'
-import { type InputFieldFeedbackOptions, type InputFrameProps, InputFrame, getFeedbackPresentation, useInputField } from '@step-wise/input-components'
+import { type InputFieldFeedbackOptions, type InputFrameProps, InputFrame, useInputField } from '@step-wise/input-components'
+
+import { usePhysicsInputFrame } from '../usePhysicsInputFrame.ts'
 
 import { type PrecisionNumberDomainValidator, createPrecisionNumberFieldDefinition, precisionNumberMessages } from './fieldDefinition.tsx'
 import { PrecisionNumberEditor } from './PrecisionNumberEditor.tsx'
@@ -25,50 +27,31 @@ export interface PrecisionNumberInputProps extends InputFieldFeedbackOptions {
 }
 
 function PrecisionNumberInputBase({ fieldId, sectionId, label, prefix, placeholder, 'aria-label': ariaLabel, fullWidth, positive = false, allowPower = true, readOnly = false, disabled = false, feedbackDependencies, liveValidation = false, staleFeedback, validateDomainValue }: PrecisionNumberInputProps) {
-	// Set up field IDs.
-	const id = useId()
-	const labelId = label == null || label === '' ? undefined : `${id}-label`
-	const feedbackId = `${id}-feedback`
-
 	// Set up the field definition and register the field.
 	const definition = useMemo(() => createPrecisionNumberFieldDefinition({ positive, allowPower, liveValidation }, validateDomainValue), [positive, allowPower, liveValidation, validateDomainValue])
 	const { inputState, setInputState, feedback, validationState } = useInputField({ fieldId, sectionId, definition, readOnly, disabled, feedbackDependencies })
-	const { message, tone, invalid, stale } = getFeedbackPresentation(feedback)
 
 	// Set up a (translated) placeholder.
 	const defaultPlaceholder = useTextTranslation({ ...precisionNumberMessages, id: 'placeholder', source: 'Enter a number' })
 
-	// Upon certain errors we can flash the border of the input frame.
-	const [warningFlashKey, setWarningFlashKey] = useState<number>()
+	const { frameProps, editorProps } = usePhysicsInputFrame({ label, ariaLabel, placeholder, defaultPlaceholder, feedback, validationState })
 
 	// Render the editor within an input frame.
 	return <InputFrame
+		{...frameProps}
 		prefix={prefix}
-		label={label}
-		labelId={labelId}
 		fullWidth={fullWidth}
 		disabled={disabled}
 		filled={!!(inputState.number || inputState.power)}
-		feedback={message}
-		feedbackId={feedbackId}
-		feedbackTone={tone}
-		feedbackStale={stale}
-		staleFeedback={staleFeedback}
-		warningFlashKey={warningFlashKey}>
+		staleFeedback={staleFeedback}>
 		<PrecisionNumberEditor
+			{...editorProps}
 			draft={inputState}
 			setDraft={setInputState}
 			positive={positive}
 			allowPower={allowPower}
 			readOnly={readOnly}
-			disabled={disabled}
-			placeholder={placeholder ?? defaultPlaceholder}
-			ariaLabel={ariaLabel ?? (labelId ? undefined : defaultPlaceholder)}
-			labelId={ariaLabel ? undefined : labelId}
-			invalid={invalid}
-			validating={validationState.status === 'validating'}
-			describedBy={!stale && message != null && message !== false && message !== '' ? feedbackId : undefined}
-			onRejectedPaste={() => setWarningFlashKey(key => (key ?? 0) + 1)} />
+			disabled={disabled} />
 	</InputFrame>
 }
 
