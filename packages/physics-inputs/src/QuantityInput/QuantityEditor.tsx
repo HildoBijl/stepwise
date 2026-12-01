@@ -27,6 +27,7 @@ type EditorProps = EditingOptions & {
 	ariaLabel?: string
 	labelId?: string
 	invalid: boolean
+	validating: boolean
 	describedBy?: string
 	readOnly: boolean
 	disabled: boolean
@@ -36,7 +37,7 @@ type EditorProps = EditingOptions & {
 const editorKeys = /^(?:Arrow(?:Left|Right|Up|Down)|Home|End|Backspace|Delete|[\p{L}°∘%0-9.,^*/ ·×-])$/u
 const start: Position = { part: 'number', offset: 0 }
 
-export function QuantityEditor({ draft, setDraft, placeholder, ariaLabel, labelId, invalid, describedBy, readOnly, disabled, onRejectedPaste, positive, allowPower }: EditorProps) {
+export function QuantityEditor({ draft, setDraft, placeholder, ariaLabel, labelId, invalid, validating, describedBy, readOnly, disabled, onRejectedPaste, positive, allowPower }: EditorProps) {
 	const editorRef = useRef<HTMLDivElement>(null)
 	const numberRef = useRef<HTMLSpanElement>(null)
 	const unitRef = useRef<HTMLSpanElement>(null)
@@ -226,6 +227,7 @@ export function QuantityEditor({ draft, setDraft, placeholder, ariaLabel, labelI
 	return <Box ref={editorRef} role="textbox" tabIndex={disabled ? -1 : 0} contentEditable={editable}
 		suppressContentEditableWarning inputMode="none" spellCheck={false} dir="ltr"
 		aria-label={ariaLabel} aria-labelledby={labelId} aria-placeholder={placeholder} aria-invalid={invalid || undefined}
+		aria-busy={validating || undefined}
 		aria-describedby={describedBy} aria-readonly={readOnly || undefined} aria-disabled={disabled || undefined}
 		data-placeholder={empty && !showPower && !showUnit ? placeholder : undefined}
 		onFocus={event => { setFocused(true); keyboard.onFocus(event) }}

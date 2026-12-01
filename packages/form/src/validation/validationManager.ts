@@ -1,6 +1,6 @@
 import { deduplicate } from '@step-wise/js-utils'
 
-import { type FieldValidationResult, type FormFieldId, type FormInputValue, areFieldInputValuesEqual } from '../fields/index.ts'
+import { type FieldValidationResult, type FormFieldId, type FormInputValue, type LiveValidation, areFieldInputValuesEqual } from '../fields/index.ts'
 import type { FormInputValues } from '../input/index.ts'
 import type { FormDomainValues, ValidInterpretation } from '../interpretation/index.ts'
 
@@ -171,7 +171,7 @@ export function createValidationManager({ registry, inputManager, interpretation
 		if (lastCompleted && areFieldInputValuesEqual(definition, lastCompleted.inputValue, inputValue)) return lastCompleted
 		const pending = validations.get(fieldId)
 		if (liveValidationTimers.has(fieldId) || (pending && areFieldInputValuesEqual(definition, pending.inputValue, inputValue))) {
-			const previousInvalid = definition.liveValidation && lastCompleted?.status === 'invalid' ? lastCompleted : undefined
+			const previousInvalid = getLiveValidationDelay(definition.liveValidation) !== undefined && lastCompleted?.status === 'invalid' ? lastCompleted : undefined
 			return { status: 'validating', inputValue, ...(previousInvalid ? { previousInvalid } : {}) }
 		}
 		return { status: 'unvalidated' }
@@ -188,17 +188,16 @@ export function createValidationManager({ registry, inputManager, interpretation
 
 		// If the field has already been validated, or if it does not have live validation enabled, do not schedule a new validation.
 		const field = registry.getField(fieldId)
-		const live = field?.definition.liveValidation
-		if (!field?.registrationCount || !live || getFieldValidationState(fieldId).status !== 'unvalidated') return
+		const debounceMs = getLiveValidationDelay(field?.definition.liveValidation)
+		if (!field?.registrationCount || debounceMs === undefined || getFieldValidationState(fieldId).status !== 'unvalidated') return
 
 		// Schedule live validation for the field after a debounce period.
 		if (field.definition.isInputValueEmpty?.(inputManager.getFieldInputValue(fieldId) as never)) return
-		const debounceMs = live === true ? undefined : live.debounceMs
 		liveValidationTimers.set(fieldId, setTimeout(() => {
 			liveValidationTimers.delete(fieldId)
 			if (!registry.getField(fieldId)?.registrationCount) return
 			void validateField(fieldId).catch(error => console.error('Live field validation failed:', error))
-		}, debounceMs ?? DEFAULT_LIVE_VALIDATION_DEBOUNCE_MS))
+		}, debounceMs))
 	}
 
 	// Publish changes when a check begins and again when it settles.
@@ -234,6 +233,12 @@ export function createValidationManager({ registry, inputManager, interpretation
 		invalidateField,
 		invalidateAll,
 	}
+}
+
+// Resolve the delay without treating zero as disabled.
+function getLiveValidationDelay(live: LiveValidation | undefined): number | undefined {
+	if (live === true) return DEFAULT_LIVE_VALIDATION_DEBOUNCE_MS
+	return typeof live === 'number' ? live : undefined
 }
 
 // Create a FormValidationResult from the provided field IDs, input values, domain values, and validation states.

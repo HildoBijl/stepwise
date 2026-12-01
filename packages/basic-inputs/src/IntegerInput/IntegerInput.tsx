@@ -1,6 +1,6 @@
 import { type ComponentPropsWithRef, type ReactNode, useCallback, useEffectEvent, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 
-import type { FormFieldId, FormSectionId, LiveValidationOptions } from '@step-wise/form'
+import type { FormFieldId, FormSectionId, LiveValidation } from '@step-wise/form'
 import { withTranslation } from '@step-wise/i18n'
 import { type InputFieldFeedbackOptions, type InputFrameProps, type InputHistoryEditKind, InputFrame, getFeedbackPresentation, useInputField, useInputHistory, useVirtualKeyboardTarget } from '@step-wise/input-components'
 
@@ -29,7 +29,7 @@ export interface IntegerInputProps extends InputFieldFeedbackOptions {
 	readonly disabled?: boolean
 	readonly autoFocus?: boolean
 
-	readonly liveValidation?: boolean | LiveValidationOptions
+	readonly liveValidation?: LiveValidation
 	readonly staleFeedback?: InputFrameProps['staleFeedback']
 	readonly validateDomainValue?: IntegerDomainValidator
 }
@@ -47,9 +47,7 @@ function IntegerInputBase({
 	const feedbackId = `${inputId}-feedback`
 
 	// Set up the field definition and register it to the form.
-	const liveValidationEnabled = !!liveValidation
-	const debounceMs = typeof liveValidation === 'object' ? liveValidation.debounceMs : undefined
-	const definition = useMemo(() => getIntegerFieldDefinition(positive, liveValidationEnabled, debounceMs, validateDomainValue), [positive, liveValidationEnabled, debounceMs, validateDomainValue])
+	const definition = useMemo(() => getIntegerFieldDefinition(positive, liveValidation, validateDomainValue), [positive, liveValidation, validateDomainValue])
 	const { inputState: text, setInputState, validationState, feedback: fieldFeedback } = useInputField({ fieldId, sectionId, definition, readOnly, disabled, feedbackDependencies })
 	const { message: feedback, tone: feedbackTone, invalid, stale: staleValidation } = getFeedbackPresentation(fieldFeedback)
 

@@ -2,6 +2,8 @@
 
 Physics input fields for `@step-wise/form`. The package uses the shared input frame, feedback, and virtual keyboard. Its default messages use the `packages/inputs/physics` catalog with English fallbacks.
 
+All three fields validate on submit by default. Pass `liveValidation` to validate nonempty edits with the default 250 ms debounce, or pass a delay in milliseconds such as `liveValidation={500}`. Use `liveValidation={0}` to schedule a check without a debounce delay. Live validation runs the same built-in checks and custom `validateDomainValue` callback as submit validation. The default `staleFeedback="keep"` fades the previous warning while a new check is pending. Use `staleFeedback="hide"` to hide it instead.
+
 
 ## PrecisionNumberInput
 
@@ -11,7 +13,7 @@ Place the field under a `VirtualKeyboardProvider` with an application-rendered p
 
 An empty exponent closes when focus leaves both the editor and the virtual keyboard.
 
-The power-of-ten separator counts as one character when selecting and copies as `* 10^`. Removing it with Backspace, Delete, or Cut joins the remaining digits into the number. Pasting scientific notation without an existing separator splits the number at the insertion, moving the suffix to the exponent. Scientific notation copies as plain text like `2.0 * 10^3`. Both decimal dots and commas are accepted. Supply `validateDomainValue` for additional submit-time checks.
+The power-of-ten separator counts as one character when selecting and copies as `* 10^`. Removing it with Backspace, Delete, or Cut joins the remaining digits into the number. Pasting scientific notation without an existing separator splits the number at the insertion, moving the suffix to the exponent. Scientific notation copies as plain text like `2.0 * 10^3`. Both decimal dots and commas are accepted. Supply `validateDomainValue` for additional checks.
 
 
 ## UnitInput
@@ -43,7 +45,7 @@ Incomplete drafts such as `m * ^2` can also round-trip through the clipboard. A 
 
 Place the field under a `VirtualKeyboardProvider`. Type a space after the number to move to the unit, or use the number, unit, and letter tabs. You can select, copy, and cut across the number, exponent, and unit. A combined paste such as `3 * 10^45 m` goes to both editing regions in a single edit.
 
-The field requires a unit by default. Use `requireUnit={false}` to allow dimensionless quantities, `positive` to require a non-negative number, or `allowPower={false}` to disable scientific notation. Use `validateDomainValue` to add submit-time checks.
+The field requires a unit by default. Use `requireUnit={false}` to allow dimensionless quantities, `positive` to require a non-negative number, or `allowPower={false}` to disable scientific notation. Use `validateDomainValue` to add domain checks.
 
 Validation shows one message at a time. If both parts fail interpretation, it shows the number error first. QuantityInput reuses the number and unit feedback from the standalone fields.
 

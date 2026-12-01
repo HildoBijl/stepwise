@@ -18,6 +18,7 @@ type EditorProps = EditingOptions & {
 	ariaLabel: string | undefined
 	labelId: string | undefined
 	invalid: boolean
+	validating: boolean
 	describedBy: string | undefined
 	readOnly: boolean
 	disabled: boolean
@@ -26,7 +27,7 @@ type EditorProps = EditingOptions & {
 
 const editorKeys = /^[0-9.,-]$|^(?:ArrowLeft|ArrowRight|Home|End|Backspace|Delete)$/
 
-export function PrecisionNumberEditor({ draft, setDraft, positive, allowPower, placeholder, ariaLabel, labelId, invalid, describedBy, readOnly, disabled, onRejectedPaste }: EditorProps) {
+export function PrecisionNumberEditor({ draft, setDraft, positive, allowPower, placeholder, ariaLabel, labelId, invalid, validating, describedBy, readOnly, disabled, onRejectedPaste }: EditorProps) {
 	const editorRef = useRef<HTMLDivElement>(null)
 	const pendingSelection = useRef<EditorSelection>(undefined)
 
@@ -172,6 +173,7 @@ export function PrecisionNumberEditor({ draft, setDraft, positive, allowPower, p
 		aria-labelledby={labelId}
 		aria-placeholder={placeholder}
 		aria-invalid={invalid || undefined}
+		aria-busy={validating || undefined}
 		aria-describedby={describedBy}
 		aria-readonly={readOnly || undefined}
 		aria-disabled={disabled || undefined}

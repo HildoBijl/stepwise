@@ -1,4 +1,4 @@
-import type { FormFieldDefinition } from '@step-wise/form'
+import type { FormFieldDefinition, LiveValidation } from '@step-wise/form'
 import { type IntegerInputValue, IntegerType } from '@step-wise/value-types'
 
 import { invalidIntegerFeedback, nonNegativeIntegerFeedback } from './messages.tsx'
@@ -15,26 +15,22 @@ const integerFieldDefinition: FormFieldDefinition<string, IntegerInputValue, num
 // The field definition to be given to the form for non-negative integers.
 const nonNegativeIntegerFieldDefinition: FormFieldDefinition<string, IntegerInputValue, number> = {
 	...integerFieldDefinition,
-	validateDomainValue: ({ domainValue }) => domainValue < 0
-		? { valid: false, feedback: nonNegativeIntegerFeedback }
-		: { valid: true },
+	validateDomainValue: ({ domainValue }) => domainValue < 0 ? { valid: false, feedback: nonNegativeIntegerFeedback } : { valid: true },
 }
 
 type IntegerFieldDefinition = FormFieldDefinition<string, IntegerInputValue, number>
 export type IntegerDomainValidator = NonNullable<IntegerFieldDefinition['validateDomainValue']>
 
-export function getIntegerFieldDefinition(positive: boolean, liveValidation: boolean, debounceMs: number | undefined, validateDomainValue?: IntegerDomainValidator): IntegerFieldDefinition {
+export function getIntegerFieldDefinition(positive: boolean, liveValidation: LiveValidation, validateDomainValue?: IntegerDomainValidator): IntegerFieldDefinition {
 	const base = positive ? nonNegativeIntegerFieldDefinition : integerFieldDefinition
-	if (!liveValidation && !validateDomainValue) return base
-
 	return {
 		...base,
-		...(liveValidation && { liveValidation: { debounceMs } }),
+		liveValidation,
 		...(validateDomainValue && {
 			validateDomainValue: data => {
 				if (positive && data.domainValue < 0) return { valid: false, feedback: nonNegativeIntegerFeedback }
 				return validateDomainValue(data)
-			},
+			}
 		}),
 	}
 }

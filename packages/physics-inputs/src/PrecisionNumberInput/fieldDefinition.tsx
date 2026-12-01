@@ -1,4 +1,4 @@
-import type { FormFieldDefinition } from '@step-wise/form'
+import type { FormFieldDefinition, LiveValidation } from '@step-wise/form'
 import { Translation } from '@step-wise/i18n'
 import type { PrecisionNumber, PrecisionNumberInputData } from '@step-wise/physics-core'
 import { type PrecisionNumberInputValue, PrecisionNumberType } from '@step-wise/physics-value-types'
@@ -31,15 +31,16 @@ export function getPrecisionNumberValidationFeedback(value: PrecisionNumber, dra
 }
 
 // Set up a definition for the input field, based on various options.
-export function createPrecisionNumberFieldDefinition(positive: boolean, allowPower: boolean, validateDomainValue?: PrecisionNumberDomainValidator): PrecisionNumberFieldDefinition {
+export function createPrecisionNumberFieldDefinition({ liveValidation, ...editing }: EditingOptions & { liveValidation: LiveValidation }, validateDomainValue?: PrecisionNumberDomainValidator): PrecisionNumberFieldDefinition {
 	return {
 		defaultInputValue: { type: PrecisionNumberType, value: {} },
 		hydrateInput: ({ value }) => hydratePrecisionNumber(value),
 		normalizeInput: draft => ({ type: PrecisionNumberType, value: normalizePrecisionNumber(draft) }),
 		isInputValueEmpty: ({ value }) => !value.number && !value.power,
+		liveValidation,
 		getInterpretationErrorFeedback: error => getPrecisionNumberInterpretationErrorFeedback(error instanceof Error && 'code' in error ? error.code : undefined),
 		validateDomainValue: data => {
-			const feedback = getPrecisionNumberValidationFeedback(data.domainValue, data.inputState, { positive, allowPower })
+			const feedback = getPrecisionNumberValidationFeedback(data.domainValue, data.inputState, editing)
 			return feedback ? { valid: false, feedback } : validateDomainValue?.(data) ?? { valid: true }
 		},
 	}

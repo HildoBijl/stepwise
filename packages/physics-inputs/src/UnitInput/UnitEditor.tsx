@@ -21,6 +21,7 @@ type UnitEditorProps = {
 	ariaLabel: string | undefined
 	labelId: string | undefined
 	invalid: boolean
+	validating: boolean
 	describedBy: string | undefined
 	readOnly: boolean
 	disabled: boolean
@@ -31,7 +32,7 @@ const editorKeys = /^(?:Arrow(?:Left|Right|Up|Down)|Home|End|Backspace|Delete|[0
 const sameSelection = (first: Selection, second: Selection) => first.anchor === second.anchor && first.focus === second.focus
 
 // Render the editor through which the unit can be adjusted.
-export function UnitEditor({ draft, setDraft, placeholder, ariaLabel, labelId, invalid, describedBy, readOnly, disabled, onRejectedPaste }: UnitEditorProps) {
+export function UnitEditor({ draft, setDraft, placeholder, ariaLabel, labelId, invalid, validating, describedBy, readOnly, disabled, onRejectedPaste }: UnitEditorProps) {
 	const editorRef = useRef<HTMLDivElement>(null)
 	const pendingSelection = useRef<Selection>(undefined)
 
@@ -184,6 +185,7 @@ export function UnitEditor({ draft, setDraft, placeholder, ariaLabel, labelId, i
 		contentEditable={editable}
 		suppressContentEditableWarning inputMode="none" spellCheck={false} dir="ltr"
 		aria-label={ariaLabel} aria-labelledby={labelId} aria-placeholder={placeholder} aria-invalid={invalid || undefined}
+		aria-busy={validating || undefined}
 		aria-describedby={describedBy} aria-readonly={readOnly || undefined} aria-disabled={disabled || undefined}
 		data-placeholder={!hasUnitContent && (!focused || !draft) ? placeholder : undefined}
 		onFocus={event => {

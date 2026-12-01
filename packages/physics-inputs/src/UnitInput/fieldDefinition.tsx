@@ -1,4 +1,4 @@
-import type { FormFieldDefinition } from '@step-wise/form'
+import type { FormFieldDefinition, LiveValidation } from '@step-wise/form'
 import { Translation } from '@step-wise/i18n'
 import type { Unit, UnitInputData } from '@step-wise/physics-core'
 import { type UnitInputValue, UnitType } from '@step-wise/physics-value-types'
@@ -26,12 +26,13 @@ export function getUnitValidationFeedback(unit: Unit, { numerator = [], denomina
 }
 
 // Set up the definition for a UnitField to give to the Form.
-export function createUnitFieldDefinition(required: boolean, validateDomainValue?: UnitDomainValidator): UnitFieldDefinition {
+export function createUnitFieldDefinition({ required, liveValidation }: { required: boolean, liveValidation: LiveValidation }, validateDomainValue?: UnitDomainValidator): UnitFieldDefinition {
 	return {
 		defaultInputValue: { type: UnitType, value: {} },
 		hydrateInput: ({ value }) => hydrateUnit(value),
 		normalizeInput: draft => ({ type: UnitType, value: normalizeUnit(draft) }),
 		isInputValueEmpty: ({ value }) => !value.numerator?.length && !value.denominator?.length,
+		liveValidation,
 		getInterpretationErrorFeedback: error => getUnitInterpretationErrorFeedback(error instanceof Error && 'code' in error ? error.code : undefined),
 		validateDomainValue: data => {
 			const feedback = getUnitValidationFeedback(data.domainValue, data.inputValue.value, required)

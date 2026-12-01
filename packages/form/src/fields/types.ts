@@ -51,9 +51,7 @@ export type FormFieldDomainValidator<
  * Full field definition.
  */
 
-export type LiveValidationOptions = {
-	debounceMs?: number
-}
+export type LiveValidation = boolean | number
 
 export type FormFieldDefinition<
 	TInputState = unknown,
@@ -68,7 +66,7 @@ export type FormFieldDefinition<
 	areInputValuesEqual?: AreInputValuesEqual<TInputValue>
 	isInputValueEmpty?: (inputValue: TInputValue) => boolean
 	getInterpretationErrorFeedback?: (error: unknown) => ReactNode
-	liveValidation?: boolean | LiveValidationOptions
+	liveValidation?: LiveValidation
 	validateDomainValue?: FormFieldDomainValidator<TInputState, TInputValue, TDomainValue, TInputValues, TDomainValues>
 	retainOnUnmount?: boolean
 }
@@ -80,7 +78,7 @@ export type AnyFormFieldDefinition = {
 	areInputValuesEqual?: (first: never, second: never) => boolean
 	isInputValueEmpty?: (inputValue: never) => boolean
 	getInterpretationErrorFeedback?: (error: unknown) => ReactNode
-	liveValidation?: boolean | LiveValidationOptions
+	liveValidation?: LiveValidation
 	validateDomainValue?: (data: never) => Awaitable<FieldValidationResult>
 	retainOnUnmount?: boolean
 }

@@ -80,7 +80,7 @@ describe('form store', () => {
 			})
 			const store = createStore()
 			store.registerField('answer', createDefinition({
-				liveValidation: { debounceMs: 50 },
+				liveValidation: 50,
 				isInputValueEmpty: value => value.value === '',
 				validateDomainValue,
 			}))
@@ -103,6 +103,32 @@ describe('form store', () => {
 			expect(validateDomainValue).toHaveBeenCalledTimes(2)
 			store.setFieldInputState('answer', { value: '1' })
 			expect(store.getSnapshot().validationStates.answer).toMatchObject({ status: 'invalid', feedback: 'Use a larger number.' })
+		} finally {
+			vi.useRealTimers()
+		}
+	})
+
+	it.each([
+		{ liveValidation: true, delay: 250 },
+		{ liveValidation: 0, delay: 0 },
+	])('runs liveValidation $liveValidation after $delay ms and keeps stale feedback while queued', async ({ liveValidation, delay }) => {
+		vi.useFakeTimers()
+		try {
+			const validateDomainValue = vi.fn(({ domainValue }: { domainValue: number }): FieldValidationResult => domainValue === 1
+				? { valid: false, feedback: 'Use a larger number.' }
+				: { valid: true })
+			const store = createStore()
+			store.registerField('answer', createDefinition({ liveValidation, validateDomainValue }))
+			await store.validateField('answer')
+			store.setFieldInputState('answer', { value: '2' })
+			expect(store.getSnapshot().validationStates.answer).toMatchObject({
+				status: 'validating', previousInvalid: { feedback: 'Use a larger number.' },
+			})
+			if (delay > 0) await vi.advanceTimersByTimeAsync(delay - 1)
+			expect(validateDomainValue).toHaveBeenCalledTimes(1)
+			await vi.advanceTimersByTimeAsync(delay > 0 ? 1 : 0)
+			expect(validateDomainValue).toHaveBeenLastCalledWith(expect.objectContaining({ domainValue: 2 }))
+			expect(store.getSnapshot().validationStates.answer).toMatchObject({ status: 'valid' })
 		} finally {
 			vi.useRealTimers()
 		}

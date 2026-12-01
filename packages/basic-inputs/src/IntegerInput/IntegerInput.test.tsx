@@ -92,7 +92,7 @@ describe('IntegerInput', () => {
 		let finishValidation!: (result: FieldValidationResult) => void
 		const onSubmit = vi.fn()
 		render(<Form<InputValues> interpretInputValue={integerInputValueAdapter.interpret} onSubmit={onSubmit}>
-			<IntegerInput fieldId="answer" label="Answer" liveValidation staleFeedback="hide" validateDomainValue={({ domainValue }) => {
+			<IntegerInput fieldId="answer" label="Answer" liveValidation={0} staleFeedback="hide" validateDomainValue={({ domainValue }) => {
 				if (domainValue === 4) return { valid: false, feedback: 'Four is invalid.' }
 				return new Promise(resolve => { finishValidation = resolve })
 			}} />

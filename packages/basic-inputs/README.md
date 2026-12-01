@@ -57,7 +57,7 @@ The field is 300 px wide by default, including its prefix, and fills the availab
 
 To show grading feedback, supply an entry for the field ID in the enclosing `FeedbackProvider`. Integer entries use a `correct` flag and an optional `message`. Set `feedbackDependencies` on the input if its grading depends on other fields. Form validation feedback takes precedence.
 
-Set `liveValidation` to check edits as they happen, or pass `liveValidation={{ debounceMs: 250 }}` to tune the delay. Empty edits are skipped during live validation and checked on submit. `IntegerInput` forwards the `InputFrame` option `staleFeedback`. The default `"keep"` fades the previous warning while a check is pending, and `"hide"` clears the message and icon immediately. Both options still validate the current value on submit. Supply a stable `validateDomainValue` callback for additional checks, such as a prime-number requirement. When `positive` is set, the non-negative check runs first.
+Set `liveValidation` to check edits with the default 250 ms debounce, or pass a delay in milliseconds such as `liveValidation={500}`. Use `liveValidation={0}` to schedule checks without a debounce delay. Empty edits are skipped during live validation and checked on submit. `IntegerInput` forwards the `InputFrame` option `staleFeedback`. The default `"keep"` fades the previous warning while a check is pending, and `"hide"` clears the message and icon immediately. Both options still validate the current value on submit. Supply a stable `validateDomainValue` callback for additional checks, such as a prime-number requirement. When `positive` is set, the non-negative check runs first.
 
 
 ## MultipleChoiceInput
