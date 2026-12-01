@@ -12,6 +12,11 @@ export type EditingOptions = { positive: boolean, allowPower: boolean }
 // Physical and virtual keyboard keys for opening the exponent.
 export const exponentKey = /^(?:[eE^*]|TenPower)$/
 
+// Check if exponent is visible in the given draft.
+export function hasExponent(power: string, selection: { anchor: { part: string }, focus: { part: string } }): boolean {
+	return !!power || selection.anchor.part === 'power' || selection.focus.part === 'power'
+}
+
 // Get the caret (the selection) placed at the given position.
 export const caretAt = (part: EditorPosition['part'], offset: number): EditorSelection => {
 	const position = { part, offset }

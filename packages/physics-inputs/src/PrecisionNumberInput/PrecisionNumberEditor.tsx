@@ -1,12 +1,13 @@
 import { type ClipboardEvent, type KeyboardEvent, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Box } from '@mui/material'
 
-import { useVirtualKeyboardTarget } from '@step-wise/input-components'
+import { type InputHistoryEditKind, useVirtualKeyboardTarget } from '@step-wise/input-components'
 
 import { physicsEditorStyles } from '../editorStyles.ts'
 import { useEditorBeforeInput } from '../useEditorBeforeInput.ts'
+import { getEditorKeyEditKind, usePhysicsEditorHistory } from '../usePhysicsEditorHistory.ts'
 
-import { type EditingOptions, type EditorDraft, type EditorSelection, type EditorState, caretAt, clampSelection, copyPrecisionNumber, editPrecisionNumber, exponentKey, pastePrecisionNumber, sameSelection } from './editing.ts'
+import { type EditingOptions, type EditorDraft, type EditorSelection, type EditorState, caretAt, clampSelection, copyPrecisionNumber, editPrecisionNumber, exponentKey, hasExponent, pastePrecisionNumber, samePosition, sameSelection } from './editing.ts'
 import { readEditorSelection, restoreEditorSelection } from './selection.ts'
 import { PrecisionNumberExpression, precisionNumberSelectionStyles } from './PrecisionNumberExpression.tsx'
 import { PrecisionNumberKeyboard } from './PrecisionNumberKeyboard.tsx'
@@ -38,21 +39,8 @@ export function PrecisionNumberEditor({ draft, setDraft, positive, allowPower, p
 	// Process the given options and properties.
 	const editable = !readOnly && !disabled
 	const options = { positive, allowPower }
-	const showPower = !!draft.power || (allowPower && editable && focused && (selection.anchor.part === 'power' || selection.focus.part === 'power'))
+	const showPower = !!draft.power || (allowPower && editable && focused && hasExponent(draft.power, selection))
 	const separatorSelected = focused && selection.anchor.part !== selection.focus.part
-
-	// Keep the browser as the source of pointer selection and reflect it in keypad availability.
-	useEffect(() => {
-		const editor = editorRef.current
-		if (!editor) return
-		const syncSelection = () => {
-			if (editor.ownerDocument.activeElement !== editor) return
-			const current = readEditorSelection(editor, draft)
-			if (current) setSelection(previous => sameSelection(previous, current) ? previous : current)
-		}
-		editor.ownerDocument.addEventListener('selectionchange', syncSelection)
-		return () => editor.ownerDocument.removeEventListener('selectionchange', syncSelection)
-	}, [draft])
 
 	// Restore the logical selection when a controlled edit changes the rendered spans.
 	useLayoutEffect(() => {
@@ -64,7 +52,7 @@ export function PrecisionNumberEditor({ draft, setDraft, positive, allowPower, p
 	// Retrieve the current state of the field: the draft and its selection.
 	const currentState = (): EditorState => {
 		const nativeSelection = editorRef.current && readEditorSelection(editorRef.current, draft)
-		return { draft, selection: clampSelection(draft, nativeSelection || selection) }
+		return { draft, selection: clampSelection(draft, pendingSelection.current ?? nativeSelection ?? selection) }
 	}
 
 	// Apply a given selection, both in the browser and in the React state.
@@ -75,19 +63,46 @@ export function PrecisionNumberEditor({ draft, setDraft, positive, allowPower, p
 		setSelection(next)
 	}
 
-	// Apply a new version of the editor state.
-	const applyEdit = (previous: EditorState, next: EditorState) => {
-		if (!editable || next === previous) return
-		const changed = next.draft !== previous.draft
+	// Connect to the history hook.
+	const applySnapshot = (next: EditorState) => {
+		const changed = next.draft !== draft
 		select(next.selection, changed)
-		if (changed) setDraft(next.draft)
+		if (changed) history.writeDraft(next.draft)
+	}
+	const history = usePhysicsEditorHistory(draft, setDraft, applySnapshot, sameSelection)
+
+	// Keep the browser as the source of pointer selection and track its state.
+	useEffect(() => {
+		const editor = editorRef.current
+		if (!editor) return
+		const syncSelection = () => {
+			if (pendingSelection.current || editor.ownerDocument.activeElement !== editor) return
+			const current = readEditorSelection(editor, draft)
+			if (!current || sameSelection(selection, current)) return
+			history.breakGroup()
+			setSelection(current)
+		}
+		editor.ownerDocument.addEventListener('selectionchange', syncSelection)
+		return () => editor.ownerDocument.removeEventListener('selectionchange', syncSelection)
+	}, [draft, selection, history.breakGroup])
+
+	// Apply a new version of the editor state.
+	const applyEdit = (previous: EditorState, next: EditorState, kind?: InputHistoryEditKind) => {
+		if (!editable || next === previous) return
+		history.recordEdit(previous, next, kind)
+		applySnapshot(next)
 	}
 
 	// Apply a key press.
 	const pressKey = (key: string, { extend = false, restoreFocus = false } = {}) => {
 		const state = currentState()
 		if (restoreFocus) editorRef.current?.focus()
-		applyEdit(state, editPrecisionNumber(state, key, options, extend))
+		const next = editPrecisionNumber(state, key, options, extend)
+		const hadExponent = hasExponent(state.draft.power, state.selection)
+		const hasNextExponent = hasExponent(next.draft.power, next.selection)
+		const structureChanged = hadExponent !== hasNextExponent
+		const kind = state.draft !== next.draft || (structureChanged && hasNextExponent) ? getEditorKeyEditKind(key, !samePosition(state.selection.anchor, state.selection.focus), structureChanged) : undefined
+		applyEdit(state, next, kind)
 	}
 
 	// Apply a paste to the input field.
@@ -95,7 +110,7 @@ export function PrecisionNumberEditor({ draft, setDraft, positive, allowPower, p
 		const state = currentState()
 		const next = pastePrecisionNumber(state, text, options)
 		if (!next) return false
-		applyEdit(state, next)
+		applyEdit(state, next, state.draft !== next.draft ? 'atomic' : undefined)
 		return true
 	}
 
@@ -110,9 +125,12 @@ export function PrecisionNumberEditor({ draft, setDraft, positive, allowPower, p
 	}
 
 	// Route browser text editing through the same rules used by physical and virtual keys.
-	useEditorBeforeInput(editorRef, editable, pressKey, text => {
-		if (text.length === 1) pressKey(text)
-		else paste(text)
+	useEditorBeforeInput(editorRef, editable, pressKey, {
+		handleHistory: history.handleBeforeInput,
+		insertText: text => {
+			if (text.length === 1) pressKey(text)
+			else paste(text)
+		},
 	})
 
 	// Set up the virtual keyboard for this input field.
@@ -121,6 +139,7 @@ export function PrecisionNumberEditor({ draft, setDraft, positive, allowPower, p
 		layout: <PrecisionNumberKeyboard {...options} isKeyDisabled={key => editPrecisionNumber(keyboardState, key, options) === keyboardState} />,
 		onKeyPress: key => pressKey(key, { restoreFocus: true }),
 		onFocusLeave: () => {
+			history.breakGroup()
 			setFocused(false)
 			if (!draft.power && (selection.anchor.part === 'power' || selection.focus.part === 'power')) {
 				pendingSelection.current = undefined
@@ -134,9 +153,13 @@ export function PrecisionNumberEditor({ draft, setDraft, positive, allowPower, p
 	const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
 		const { key } = event
 
+		// Let the history hook handle undo/redo and other special keys.
+		if (editable && history.handleKeyDown(event)) return
+
 		// Ctrl+a selects all.
 		if ((event.ctrlKey || event.metaKey) && key.toLowerCase() === 'a') {
 			event.preventDefault()
+			history.breakGroup()
 			const lastPart = showPower ? 'power' : 'number'
 			select({ anchor: { part: 'number', offset: 0 }, focus: { part: lastPart, offset: draft[lastPart].length } })
 			return
@@ -194,7 +217,9 @@ export function PrecisionNumberEditor({ draft, setDraft, positive, allowPower, p
 			if (!editable) return
 			const state = copySelection(event)
 			event.preventDefault()
-			if (state) applyEdit(state, editPrecisionNumber(state, 'Delete', options))
+			if (!state) return
+			const next = editPrecisionNumber(state, 'Delete', options)
+			applyEdit(state, next, state.draft !== next.draft ? 'atomic' : undefined)
 		}}
 		sx={{
 			...physicsEditorStyles(disabled, focused, !!labelId),
@@ -205,6 +230,7 @@ export function PrecisionNumberEditor({ draft, setDraft, positive, allowPower, p
 			onSeparatorClick={({ part, offset }) => {
 				if (!editable || !allowPower) return
 				editorRef.current?.focus()
+				history.breakGroup()
 				select(caretAt(part, offset))
 			}} />
 	</Box>

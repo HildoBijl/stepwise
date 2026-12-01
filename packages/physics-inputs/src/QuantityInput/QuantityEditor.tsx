@@ -2,9 +2,9 @@ import { type ClipboardEvent, type KeyboardEvent, type MouseEvent, useCallback, 
 import { Box } from '@mui/material'
 
 import { useTextTranslation } from '@step-wise/i18n'
-import { useVirtualKeyboard, useVirtualKeyboardTarget } from '@step-wise/input-components'
+import { type InputHistoryEditKind, useVirtualKeyboard, useVirtualKeyboardTarget } from '@step-wise/input-components'
 
-import type { EditingOptions } from '../PrecisionNumberInput/editing.ts'
+import { type EditingOptions, hasExponent } from '../PrecisionNumberInput/editing.ts'
 import { PrecisionNumberExpression, precisionNumberSelectionStyles } from '../PrecisionNumberInput/PrecisionNumberExpression.tsx'
 import { PrecisionNumberKeyboard } from '../PrecisionNumberInput/PrecisionNumberKeyboard.tsx'
 import { getEmptyDenominatorStart, getUnitSelectionStart } from '../UnitInput/editing.ts'
@@ -15,6 +15,7 @@ import { UnitKeyboard } from '../UnitInput/UnitKeyboard.tsx'
 
 import { physicsEditorStyles } from '../editorStyles.ts'
 import { useEditorBeforeInput } from '../useEditorBeforeInput.ts'
+import { getUnitKeyEditKind, usePhysicsEditorHistory } from '../usePhysicsEditorHistory.ts'
 
 import { type EditorState, type Position, type QuantityDraft, type Selection, boundSelection, caretAt, cleanQuantitySelection, copyQuantitySelection, deleteQuantitySelection, editQuantity, pasteQuantity, precisionEnd, sameSelection } from './editing.ts'
 import { quantityMessages } from './fieldDefinition.tsx'
@@ -57,18 +58,18 @@ export function QuantityEditor({ draft, setDraft, placeholder, ariaLabel, labelI
 	const editable = !readOnly && !disabled
 	const options = { positive, allowPower }
 	const empty = !draft.value.number && !draft.value.power && !draft.unit
-	const showPower = !!draft.value.power || (allowPower && focused && (anchor.part === 'power' || focus.part === 'power'))
+	const showPower = !!draft.value.power || (allowPower && focused && hasExponent(draft.value.power, currentSelection))
 	const showUnit = !!draft.unit || unitSelection !== undefined
 
 	// Retrieve the current state of the field: the draft and its selection.
 	const currentState = (): EditorState => ({ draft, selection: pendingSelection.current ?? readSelection() ?? currentSelection })
 
 	// Apply a new version of the editor state.
-	const applyEdit = (state: EditorState, next: EditorState) => {
+	const applyEdit = (state: EditorState, next: EditorState, kind?: InputHistoryEditKind) => {
 		if (next === state) return
-		pendingSelection.current = next.selection
-		setSelection(next.selection)
-		if (next.draft !== state.draft) setDraft(next.draft)
+		if (kind === 'typing' && state.selection.focus.part !== 'unit' && next.selection.focus.part === 'unit') history.breakGroup()
+		history.recordEdit(state, next, kind)
+		applySnapshot(next)
 	}
 
 	// Apply a given selection, both in the browser and in the React state.
@@ -86,7 +87,15 @@ export function QuantityEditor({ draft, setDraft, placeholder, ariaLabel, labelI
 		return editor && number ? readEditorSelection(editor, number, unit, draft) : undefined
 	}, [draft])
 
-	// Keep the browser as the source of pointer selection and reflect it in keypad availability.
+	// Connect to the history hook.
+	const applySnapshot = (next: EditorState) => {
+		pendingSelection.current = next.selection
+		setSelection(next.selection)
+		if (next.draft !== draft) history.writeDraft(next.draft)
+	}
+	const history = usePhysicsEditorHistory(draft, setDraft, applySnapshot, sameSelection)
+
+	// Keep the browser as the source of pointer selection and track its state.
 	useLayoutEffect(() => {
 		const editor = editorRef.current
 		if (!editor) return
@@ -94,17 +103,18 @@ export function QuantityEditor({ draft, setDraft, placeholder, ariaLabel, labelI
 			if (pendingSelection.current || editor.ownerDocument.activeElement !== editor) return
 			const read = readSelection()
 			if (!read) return
+			if (!sameSelection(currentSelection, read)) history.breakGroup()
 			const state = { draft, selection: read }
 			const next = editable ? cleanQuantitySelection(state) : state
 			setSelection(previous => sameSelection(previous, next.selection) ? previous : next.selection)
 			if (next.draft !== draft) {
 				pendingSelection.current = next.selection
-				setDraft(next.draft)
+				history.writeDraft(next.draft)
 			}
 		}
 		editor.ownerDocument.addEventListener('selectionchange', sync)
 		return () => editor.ownerDocument.removeEventListener('selectionchange', sync)
-	}, [draft, editable, readSelection, setDraft])
+	}, [draft, editable, readSelection, currentSelection, history.breakGroup, history.writeDraft])
 
 	// Restore the logical selection when a controlled edit changes the rendered spans.
 	useLayoutEffect(() => {
@@ -118,7 +128,14 @@ export function QuantityEditor({ draft, setDraft, placeholder, ariaLabel, labelI
 		const position = state.selection.focus
 		const verticalOffset = position.part === 'unit' && unitRef.current && (key === 'ArrowUp' || key === 'ArrowDown') ? getVerticalOffset(unitRef.current, position.offset, draft.unit.indexOf('/')) : undefined
 		if (restoreFocus) editorRef.current?.focus()
-		applyEdit(state, cleanQuantitySelection(editQuantity(state, key, options, extend, verticalOffset)))
+		const next = cleanQuantitySelection(editQuantity(state, key, options, extend, verticalOffset))
+		const hadExponent = hasExponent(state.draft.value.power, state.selection)
+		const hasNextExponent = hasExponent(next.draft.value.power, next.selection)
+		const powerChanged = hadExponent !== hasNextExponent
+		const collapsed = sameSelection(state.selection, caretAt(position))
+		const enteringUnitPower = key === '^' && position.part === 'unit' && next.selection.focus.part === 'unit'
+		const kind = state.draft !== next.draft || (powerChanged && hasNextExponent) || enteringUnitPower ? getUnitKeyEditKind(key, !collapsed, state.draft.unit, next.draft.unit, powerChanged) : undefined
+		applyEdit(state, next, kind)
 	}
 
 	// Copy the contents to the clipboard.
@@ -135,7 +152,7 @@ export function QuantityEditor({ draft, setDraft, placeholder, ariaLabel, labelI
 	const paste = (text: string) => {
 		const state = currentState()
 		const next = pasteQuantity(state, text, options)
-		if (next) applyEdit(state, next)
+		if (next) applyEdit(state, next, state.draft !== next.draft ? 'atomic' : undefined)
 		else onRejectedPaste()
 	}
 
@@ -147,9 +164,12 @@ export function QuantityEditor({ draft, setDraft, placeholder, ariaLabel, labelI
 	}
 
 	// Route browser text editing through the same rules used by physical and virtual keys.
-	useEditorBeforeInput(editorRef, editable, pressKey, text => {
-		if (text.length === 1) pressKey(text)
-		else paste(text)
+	useEditorBeforeInput(editorRef, editable, pressKey, {
+		handleHistory: history.handleBeforeInput,
+		insertText: text => {
+			if (text.length === 1) pressKey(text)
+			else paste(text)
+		},
 	})
 
 	// Set up the virtual keyboard for this input field.
@@ -170,13 +190,14 @@ export function QuantityEditor({ draft, setDraft, placeholder, ariaLabel, labelI
 		tabs,
 		onKeyPress: key => pressKey(key, { restoreFocus: true }),
 		onFocusLeave: () => {
+			history.breakGroup()
 			setFocused(false)
 			const numeratorEnd = getEmptyDenominatorStart(draft.unit)
 			if (editable && numeratorEnd >= 0) {
 				const next = cleanQuantitySelection({ draft, selection: caretAt({ part: 'unit', offset: numeratorEnd }) })
 				pendingSelection.current = undefined
 				setSelection(next.draft.unit ? next.selection : caretAt(precisionEnd(next.draft)))
-				setDraft(next.draft)
+				history.writeDraft(next.draft)
 			} else if (empty || (!draft.value.power && (anchor.part === 'power' || focus.part === 'power'))) {
 				pendingSelection.current = undefined
 				setSelection(caretAt(precisionEnd(draft)))
@@ -197,6 +218,9 @@ export function QuantityEditor({ draft, setDraft, placeholder, ariaLabel, labelI
 	// Handle physical keys and browser shortcuts.
 	const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
 		const { key } = event
+
+		// Let the history hook handle undo/redo and other special keys.
+		if (editable && history.handleKeyDown(event)) return
 
 		// Ctrl+a selects all.
 		if ((event.ctrlKey || event.metaKey) && key.toLowerCase() === 'a') {
@@ -244,7 +268,9 @@ export function QuantityEditor({ draft, setDraft, placeholder, ariaLabel, labelI
 		onCut={event => {
 			const state = editable ? copySelection(event) : undefined
 			event.preventDefault()
-			if (state) applyEdit(state, deleteQuantitySelection(state, options))
+			if (!state) return
+			const next = deleteQuantitySelection(state, options)
+			applyEdit(state, next, state.draft !== next.draft ? 'atomic' : undefined)
 		}}
 		onPaste={event => {
 			event.preventDefault()
