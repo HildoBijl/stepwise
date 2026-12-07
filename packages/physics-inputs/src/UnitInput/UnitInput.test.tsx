@@ -196,8 +196,19 @@ it('keeps empty factors visible between repeated multiplication keys', () => {
 	const markers = [...editor.querySelectorAll('[data-unit-missing-base]')]
 	const opacities = () => markers.map(marker => getComputedStyle(marker).opacity)
 	expect(opacities()).toEqual(['0.35', '0.35', '0'])
+	const widths = () => markers.map(marker => getComputedStyle(marker.parentElement!).width)
+	const initialWidths = widths()
+	expect(getComputedStyle(markers[2].parentElement!).textAlign).toBe('center')
+	expect(editor.querySelector('[data-unit-active-slot]')).toBe(markers[2].parentElement)
+	expect(document.getSelection()?.focusNode?.parentElement).toBe(markers[2].previousElementSibling)
 	key('ArrowLeft')
 	expect(opacities()).toEqual(['0.35', '0', '0.35'])
+	expect(widths()).toEqual(initialWidths)
+	expect(editor.querySelector('[data-unit-active-slot]')).toBe(markers[1].parentElement)
+	expect(document.getSelection()?.focusNode?.parentElement).toBe(markers[1].previousElementSibling)
+	fireEvent.keyDown(editor, { key: 'ArrowRight', shiftKey: true })
+	expect(opacities()).toEqual(['0.35', '0.35', '0.35'])
+	expect(editor.querySelector('[data-unit-active-slot]')).toBeNull()
 })
 
 it('enables digits in an empty unit factor after moving into its exponent', () => {

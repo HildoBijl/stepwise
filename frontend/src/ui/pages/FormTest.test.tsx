@@ -32,8 +32,8 @@ const theme = createTheme()
 const feedbackText = (input: HTMLElement) => document.getElementById(input.getAttribute('aria-describedby') ?? '')?.textContent
 const gradingWaitOptions = { timeout: 2500 }
 
-function enterFirstFactor() {
-	fireEvent.change(screen.getByRole('textbox', { name: 'First number' }), { target: { value: '2' } })
+function enterExpression() {
+	fireEvent.paste(screen.getByRole('textbox', { name: 'Expression' }), { clipboardData: { getData: () => '2' } })
 }
 
 function enterPrecision(text: string) {
@@ -77,18 +77,15 @@ it('previews the normalized input value and its interpreted expression', () => {
 	expect(screen.getByText('toString() = tan(x)')).toBeTruthy()
 })
 
-// Re-enable these scenarios when the previous demo fields are restored.
-const previousDemo = it.skip
-
-previousDemo('previews a pasted unit in plain text and TeX', () => {
+it('previews a pasted unit in plain text and TeX', () => {
 	renderForm()
 	expect(screen.getByText('toString() = 1')).toBeTruthy()
-	const editor = enterUnit('kg · m / s²')
+	enterUnit('kg · m / s²')
 	expect(screen.getByText('toString() = kg * m / s^2')).toBeTruthy()
 	expect(screen.getByText((_, element) => element?.tagName === 'CODE' && element.textContent!.startsWith('toTex() = \\frac{'))).toBeTruthy()
 })
 
-previousDemo('loads the dock, shared keys, and field tab labels from the package catalogs', async () => {
+it('loads the dock, shared keys, and field tab labels from the package catalogs', async () => {
 	renderForm('nl')
 	act(() => getUnitEditor().focus())
 
@@ -98,14 +95,14 @@ previousDemo('loads the dock, shared keys, and field tab labels from the package
 	await screen.findByRole('button', { name: 'Cursor naar links verplaatsen' })
 })
 
-previousDemo.each([
+it.each([
 	['', 'The unit is missing both a numerator and a denominator.'],
 	['m', 'The unit is missing a denominator.'],
 	['/s', 'The unit is missing a numerator.'],
 	['m/s', 'The unit has a numerator and a denominator.'],
 ])('grades unit %j after validation', async (unit, message) => {
 	renderForm()
-	enterFirstFactor()
+	enterExpression()
 	enterPrecision('2.0')
 	enterQuantity('10 m')
 	const editor = unit ? enterUnit(unit) : getUnitEditor()
@@ -117,7 +114,7 @@ previousDemo.each([
 	expect(editor.hasAttribute('aria-invalid')).toBe(false)
 })
 
-previousDemo('previews the precision number in plain text and TeX as it is edited', () => {
+it('previews the precision number in plain text and TeX as it is edited', () => {
 	renderForm()
 	expect(screen.getByText('No precision number available.')).toBeTruthy()
 
@@ -256,9 +253,9 @@ it('locks the form while grading and matches feedback against submitted values a
 })
 */
 
-previousDemo('validates the precision number on submit and grades its significant digits separately', async () => {
+it('validates the precision number on submit and grades its significant digits separately', async () => {
 	renderForm()
-	enterFirstFactor()
+	enterExpression()
 	enterUnit('m')
 	enterQuantity('10 m')
 	const precision = enterPrecision('1.0')
@@ -275,7 +272,7 @@ previousDemo('validates the precision number on submit and grades its significan
 	expect(precision.hasAttribute('aria-invalid')).toBe(false)
 })
 
-previousDemo('previews the interpreted quantity as plain text and TeX', () => {
+it('previews the interpreted quantity as plain text and TeX', () => {
 	renderForm()
 	expect(screen.getByText('No quantity available.')).toBeTruthy()
 	enterQuantity('10 m')
@@ -283,7 +280,7 @@ previousDemo('previews the interpreted quantity as plain text and TeX', () => {
 	expect(screen.getByText('toTex() = 10\\ {\\color{#044488} {\\rm m}}')).toBeTruthy()
 })
 
-previousDemo.each([
+it.each([
 	['10,4 m', 'This quantity is within 0.5 m of 10 m.'],
 	['9,6 m', 'This quantity is within 0.5 m of 10 m.'],
 	['1040 cm', 'This quantity is within 0.5 m of 10 m.'],
@@ -291,7 +288,7 @@ previousDemo.each([
 	['10 s', 'Use a unit of length.'],
 ])('grades %s against 10 m after successful validation', async (quantity, message) => {
 	renderForm()
-	enterFirstFactor()
+	enterExpression()
 	enterPrecision('2.0')
 	const editor = enterQuantity(quantity)
 	fireEvent.click(screen.getByRole('button', { name: 'Check answers' }))

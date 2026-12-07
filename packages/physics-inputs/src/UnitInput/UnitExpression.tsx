@@ -59,7 +59,7 @@ function UnitFactor({ factor, offset, selection, onDecorationClick, showEmptyMar
 	const powerStart = offset + text.length + 1
 	const showPower = power !== undefined && (!!power || selection?.anchor === powerStart || selection?.focus === powerStart)
 	const base = !text && showEmptyMarker
-		? <EmptyUnitText offset={offset} active={selection?.focus === offset} onDecorationClick={onDecorationClick} />
+		? <EmptyUnitText offset={offset} active={selection?.anchor === offset && selection.focus === offset} onDecorationClick={onDecorationClick} />
 		: <UnitText offset={offset} text={text} caretAnchor={leadingCaretAnchor} />
 	return <Box component="span" sx={{ color: text && !valid ? 'error.main' : 'info.main' }}>
 		{valid && prefix.original
@@ -76,16 +76,16 @@ function UnitFactor({ factor, offset, selection, onDecorationClick, showEmptyMar
 }
 
 function EmptyUnitText({ offset, active, onDecorationClick }: { offset: number, active: boolean, onDecorationClick: SelectionProps['onDecorationClick'] }) {
-	return <Box component="span" sx={{ display: 'inline-block', position: 'relative', width: '0.5em', textAlign: 'center' }}
-		onClick={event => onDecorationClick(event, offset)}>
+	return <Box component="span" data-unit-active-slot={active || undefined} sx={{ display: 'inline-block', position: 'relative', width: '0.75em', textAlign: 'center' }} onClick={event => onDecorationClick(event, offset)}>
 		<UnitText offset={offset} text="" />
-		<Box component="span" data-unit-missing-base data-unit-decoration aria-hidden="true" contentEditable={false}
-			sx={{ position: 'absolute', inset: 0, opacity: active ? 0 : 0.35, pointerEvents: 'none', userSelect: 'none', '&::before': { content: '"?"' } }} />
+		<Box component="span" data-unit-missing-base data-unit-decoration aria-hidden="true" contentEditable={false} sx={{
+			position: 'absolute', inset: 0, opacity: active ? 0 : 0.35, pointerEvents: 'none', userSelect: 'none',
+			'&::before': { content: '"□"', fontFamily: 'KaTeX_AMS, serif' }
+		}} />
 	</Box>
 }
 
 function UnitText({ offset, text, faded = false, caretAnchor = false }: { offset: number, text: string, faded?: boolean, caretAnchor?: boolean }) {
-	// Offset zero can paint at the end of the preceding segment. Give it an interior text position.
 	const hasCaretAnchor = caretAnchor || !text
 	return <span data-unit-offset={offset} data-unit-length={text.length} data-unit-empty={!text || undefined}
 		data-unit-caret-anchor={hasCaretAnchor || undefined} style={faded ? { opacity: 0.8 } : undefined}>

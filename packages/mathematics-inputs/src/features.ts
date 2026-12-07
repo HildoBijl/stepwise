@@ -22,9 +22,9 @@ export type MathFeatures = Record<keyof typeof basic, boolean>
 
 // Expand to more advanced settings.
 const arithmetic: MathFeatures = { ...basic, division: true, multiplication: true, brackets: true }
-const algebra: MathFeatures = { ...arithmetic, algebra: true, powers: true, roots: true, subscripts: true }
-const full: MathFeatures = { ...algebra, trigonometry: true, logarithms: true, pi: true, euler: true, accents: true }
-const numeric: MathFeatures = { ...full, algebra: false, subscripts: false, accents: false }
+const algebra: MathFeatures = { ...arithmetic, algebra: true, powers: true, roots: true }
+const full: MathFeatures = { ...algebra, trigonometry: true, logarithms: true, pi: true, euler: true, subscripts: true }
+const numeric: MathFeatures = { ...full, algebra: false, subscripts: false }
 
 // Bundle the settings in a preset list.
 const presets = { basic, arithmetic, algebra, numeric, full }

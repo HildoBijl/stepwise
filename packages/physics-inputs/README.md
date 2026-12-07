@@ -38,7 +38,7 @@ Backspace, Delete, and Cut use the same rules to remove unit text and separators
 
 Copy and paste unit text, products, and fractions. Pasting at the caret preserves the surrounding unit text and places the caret after the insertion. In an exponent, leading digits extend it and a following symbol starts another factor. A fraction cannot be pasted into the denominator or add a second fraction bar. A rejected paste flashes the frame.
 
-Incomplete drafts such as `m * ^2` can also round-trip through the clipboard. A faded question mark marks each empty slot while its text position has no caret. The slot keeps the same width when its marker hides. Unknown symbols and invalid exponents are marked as you type. Submit-time validation displays a message. Pass `required={false}` to accept an empty, dimensionless unit, or `validateDomainValue` to add a domain check.
+Incomplete drafts such as `m * ^2` can also round-trip through the clipboard. A faded square marks each empty unit slot. When the caret is in the slot, the square hides and the caret sits in the middle of the reserved space. Unknown symbols and invalid exponents are marked as you type. Submit-time validation displays a message. Pass `required={false}` to accept an empty, dimensionless unit, or `validateDomainValue` to add a domain check.
 
 
 ## QuantityInput
