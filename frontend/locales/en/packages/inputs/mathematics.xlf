@@ -44,13 +44,6 @@
 					<source>Enter an equation</source>
 				</segment>
 			</unit>
-		</group>
-		<group id="equation">
-			<unit id="placeholder">
-				<segment>
-					<source>Enter an equation</source>
-				</segment>
-			</unit>
 			<unit id="missingEquals">
 				<segment>
 					<source>Enter an equation with an equals sign.</source>
