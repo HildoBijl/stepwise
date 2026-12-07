@@ -29,6 +29,8 @@ ExpressionInput accepts `features` to enable or disable groups of keys, and sepa
 
 The editor uses the existing structured expression format. It supports fractions, square and indexed roots, logarithm bases, scripts and accents. Move with the arrow keys, extend a selection with Shift, or drag to select. Shift+Left and Shift+Right cross a whole construct in one step when the selection starts outside it. A selection that starts inside a construct returns through the original slot when you reverse direction. Undo and redo retain the selection and group typing into steps.
 
+The math keypad uses the `2 + 3` tab. The `abc` keypad includes a number row and a row of math operators. Set `features={{ decimal: true }}` to allow decimal entry. Both keypads and the expression display use the locale's decimal separator. The stored value and copied text use a period. Set `features={{ eMath: true }}` to enable the dedicated Euler key. The regular `e` remains available when letter input is enabled. Type `dot(` or `hat(` to insert an accent.
+
 Copy and cut write canonical plain-text math. Paste uses the shared `math-input-value` parser and recognizes canonical construct names. Localized construct shortcuts are available while typing. The field's feature settings also apply to pasted input. A space separates a fraction from a neighboring factor, as in `x 2/3` or `2/3 x`. Spaces immediately around the slash are ignored. Parentheses group compound operands, as in `(x+1)/3`. Clipboard text can use `□` for an empty slot when needed.
 
 

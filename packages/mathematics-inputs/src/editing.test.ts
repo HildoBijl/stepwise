@@ -16,6 +16,15 @@ const selectAll = (state: EditorState) => ({ ...state, selection: { anchor: at([
 const type = (text: string, initial = empty) => Array.from(text).reduce((state, key) => editExpression(state, key, options), initial)
 
 describe('Expression editing', () => {
+	it('replaces pm with plus/minus independently of Greek shortcuts', () => {
+		const before = type('2p')
+		const enabled = { ...options, features: { ...defaultMathFeatures, greek: false } }
+		const disabled = { ...options, features: { ...defaultMathFeatures, plusMinus: false } }
+		expect(editExpression(before, 'm', enabled)).toEqual({ draft: ['2±'], selection: caretAt(at([], 0, 2)) })
+		expect(editExpression(before, 'm', disabled).draft).toEqual(['2pm'])
+		expect(type('apm').draft).toEqual(['apm'])
+	})
+
 	it('captures both factors without swallowing the next term', () => {
 		const state = type('23+5')
 		const fraction = editExpression({ ...state, selection: caretAt(at([], 0, 1)) }, '/', options)
@@ -217,5 +226,14 @@ describe('Expression editing', () => {
 		], () => false)
 		expect(html).not.toContain('katex-error')
 		expect(markers.filter(marker => marker.closingMarker !== undefined)).toHaveLength(2)
+	})
+
+	it.each(['+', '-', '*', '±'])('keeps binary spacing around a trailing %s', operator => {
+		const html = (text: string) => renderMath([text], () => false).html.split('class="katex-html"')[1]
+		const spacing = (text: string) => html(text).match(/margin-right:0\.2222em/g)?.length
+		expect(spacing(`2${operator}`)).toBe(2)
+		expect(spacing(`2${operator}3`)).toBe(2)
+		expect(spacing(`(2${operator})`)).toBe(2)
+		expect(spacing(`${operator}2`)).toBeUndefined()
 	})
 })

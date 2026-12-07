@@ -4,13 +4,12 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 
 import { Form, useFieldInputValue } from '@step-wise/form'
-import { VirtualKeyboardProvider } from '@step-wise/input-components'
+import { VirtualKeyboardDock, VirtualKeyboardProvider } from '@step-wise/input-components'
 import type { ExpressionInputValue } from '@step-wise/math-input-value'
 
-import { ExpressionInput, MathNotationProvider, interpretExpressionInputValue } from './index.ts'
+import { type ExpressionInputProps, ExpressionInput, MathNotationProvider, interpretExpressionInputValue } from './index.ts'
 
 const polish = { textFunctions: { tan: { preferred: 'tg', aliases: ['tangens'] } } } as const
-const english = {}
 const initial: { expression: ExpressionInputValue } = { expression: { type: 'Expression', value: ['tan(x)'] } }
 
 function Value() {
@@ -18,19 +17,135 @@ function Value() {
 	return <output data-testid="canonical-input">{JSON.stringify(value?.value)}</output>
 }
 
-function Scenario({ locale, loaded = false }: { locale: 'en' | 'pl', loaded?: boolean }) {
-	return <MathNotationProvider locale={locale} notation={locale === 'pl' ? polish : english}>
-		<VirtualKeyboardProvider>
+function Scenario({ locale, loaded = false, keyboard = false, features }: {
+	locale: 'en' | 'nl' | 'de' | 'pl', loaded?: boolean, keyboard?: boolean, features?: ExpressionInputProps['features']
+}) {
+	return <MathNotationProvider locale={locale} notation={locale === 'pl' ? polish : undefined}>
+		<VirtualKeyboardProvider defaultOpen={keyboard}>
 			<Form<{ expression: ExpressionInputValue }> initialInputValues={loaded ? initial : undefined} interpretInputValue={interpretExpressionInputValue} onSubmit={() => {}}>
-				<ExpressionInput fieldId="expression" label="Expression" />
+				<ExpressionInput fieldId="expression" label="Expression" features={features} />
 				<Value />
 			</Form>
+			{keyboard && <VirtualKeyboardDock />}
 		</VirtualKeyboardProvider>
 	</MathNotationProvider>
 }
 
 const canonical = () => screen.getByTestId('canonical-input').textContent
 const displayed = () => screen.getByRole('textbox').querySelector('.katex-html')?.textContent?.replaceAll('\u200b', '')
+
+it('shows the math layout and leaves plain e available on the Letters keyboard', () => {
+	render(<Scenario locale="en" keyboard />)
+	const editor = screen.getByRole('textbox')
+	act(() => editor.focus())
+	const mathTab = screen.getByRole('button', { name: 'Math' })
+	expect(mathTab.textContent).toBe('2 + 3')
+	const keypad = document.getElementById(mathTab.getAttribute('aria-controls')!)!
+	const keys = [...keypad.querySelectorAll('button')]
+	expect(keys).toHaveLength(39)
+	expect(keys[0].dataset.keyTone).toBe('secondary')
+	expect(keys[10].textContent).toBe('4')
+	expect(keys[18].getAttribute('aria-label')).toBe('log')
+	expect(keys[35].style.gridColumn).toBe('span 2')
+	expect(keys[35].childElementCount).toBe(0)
+	expect((screen.getByRole('button', { name: 'Euler’s number' }) as HTMLButtonElement).disabled).toBe(true)
+
+	fireEvent.click(screen.getByRole('button', { name: 'Letters' }))
+	const key = (name: string) => screen.getByRole('button', { name })
+	expect(key('Decimal separator').style.gridRow).toBe('1')
+	expect(key('Backspace').style.gridRow).toBe('2')
+	expect(key('Backspace').style.gridColumnEnd).toBe('span 3')
+	expect(key('Equals').style.gridRow).toBe('3')
+	expect(key('a').style.gridColumnStart).toBe('2')
+	expect(key('Space').style.gridColumnEnd).toBe('span 7')
+	expect(key('Space').childElementCount).toBe(0)
+	expect(key('Multiply').style.gridRow).toBe('5')
+	expect(key('e').querySelector('text')?.getAttribute('font-family')).toBe('KaTeX_Main, serif')
+	fireEvent.click(screen.getByRole('button', { name: 'e' }))
+	expect(canonical()).toBe('["e"]')
+})
+
+it('inserts the same e from the opt-in Euler key even with the Letters keyboard disabled', () => {
+	render(<Scenario locale="en" keyboard features={{ eMath: true, letters: false }} />)
+	act(() => screen.getByRole('textbox').focus())
+	const euler = screen.getByRole('button', { name: 'Euler’s number' }) as HTMLButtonElement
+	expect(euler.disabled).toBe(false)
+	expect(euler.querySelector('text')?.getAttribute('font-family')).toBe('KaTeX_Math, serif')
+	expect(euler.querySelector('text')?.getAttribute('font-style')).toBe('italic')
+	fireEvent.click(euler)
+	expect(canonical()).toBe('["e"]')
+})
+
+it.each([['en', '.'], ['nl', ','], ['de', ',']] as const)('uses the %s decimal separator on both keypads and keeps a canonical period', (locale, separator) => {
+	render(<Scenario locale={locale} keyboard features={{ decimal: true }} />)
+	const editor = screen.getByRole('textbox')
+	act(() => editor.focus())
+	const decimalKey = () => screen.getByRole('button', { name: 'Decimal separator' })
+	expect(decimalKey().textContent).toBe(separator)
+	fireEvent.click(decimalKey())
+	fireEvent.keyDown(editor, { key: '5' })
+	expect(displayed()).toBe(`${separator}5`)
+	expect(canonical()).toBe('[".5"]')
+
+	fireEvent.click(screen.getByRole('button', { name: 'Letters' }))
+	expect(decimalKey().textContent).toBe(separator)
+	fireEvent.keyDown(editor, { key: 'a', ctrlKey: true })
+	fireEvent.click(screen.getByRole('button', { name: '1' }))
+	fireEvent.click(decimalKey())
+	fireEvent.keyDown(editor, { key: '5' })
+	expect(displayed()).toBe(`1${separator}5`)
+	expect(canonical()).toBe('["1.5"]')
+	const setData = vi.fn()
+	fireEvent.keyDown(editor, { key: 'a', ctrlKey: true })
+	fireEvent.copy(editor, { clipboardData: { setData } })
+	expect(setData).toHaveBeenCalledWith('text/plain', '1.5')
+
+	fireEvent.keyDown(editor, { key: '1' })
+	fireEvent.keyDown(editor, { key: ',' })
+	fireEvent.keyDown(editor, { key: '5' })
+	expect(displayed()).toBe(`1${separator}5`)
+	expect(canonical()).toBe('["1.5"]')
+})
+
+it('disables decimal entry by default on both keypads, physical keys, and paste', () => {
+	render(<Scenario locale="nl" keyboard />)
+	const editor = screen.getByRole('textbox')
+	act(() => editor.focus())
+	const decimalKey = () => screen.getByRole<HTMLButtonElement>('button', { name: 'Decimal separator' })
+	expect(decimalKey().disabled).toBe(true)
+	fireEvent.click(screen.getByRole('button', { name: 'Letters' }))
+	expect(decimalKey().disabled).toBe(true)
+	for (const key of ['1', '.', ',', '5']) fireEvent.keyDown(editor, { key })
+	expect(canonical()).toBe('["15"]')
+	fireEvent.paste(editor, { clipboardData: { getData: () => '1,5' } })
+	expect(canonical()).toBe('["15"]')
+})
+
+it('lays the Greek keypad out in three rows with wide Backspace and Shift', () => {
+	render(<Scenario locale="en" keyboard />)
+	act(() => screen.getByRole('textbox').focus())
+	const tab = screen.getByRole('button', { name: 'Greek' })
+	fireEvent.click(tab)
+	const keypad = document.getElementById(tab.getAttribute('aria-controls')!)!
+	const row = (index: number) => [...keypad.querySelectorAll('button')]
+		.filter(key => key.style.gridRow === String(index)).map(key => key.getAttribute('aria-label'))
+	expect(row(1)).toEqual([...('αβγδεζηθι'), 'Backspace'])
+	expect(row(2)).toEqual([...('κλμνξοπρσ'), 'Move caret up'])
+	expect(row(3)).toEqual(['Shift', ...('τυφχψω'), 'Move caret left', 'Move caret down', 'Move caret right'])
+	const backspace = screen.getByRole('button', { name: 'Backspace' })
+	expect(backspace.style.gridColumn).toBe('10 / span 2')
+	const shift = screen.getByRole('button', { name: 'Shift' })
+	expect(shift.style.gridColumn).toBe('1 / span 2')
+	for (const key of [backspace, shift, screen.getByRole('button', { name: 'α' })]) {
+		const icon = getComputedStyle(key.querySelector('svg')!)
+		expect(icon.width).toBe('26.4px')
+		expect(icon.height).toBe('26.4px')
+	}
+	fireEvent.click(shift)
+	fireEvent.click(screen.getByRole('button', { name: 'Γ' }))
+	expect(canonical()).toBe('["Γ"]')
+	expect(shift.getAttribute('aria-pressed')).toBe('false')
+})
 
 it.each(['dot', 'hat'])('centers the caret in an empty %s accent and shortens it', accent => {
 	vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
@@ -45,12 +160,12 @@ it.each(['dot', 'hat'])('centers the caret in an empty %s accent and shortens it
 	const placeholder = editor.querySelector('.MathEditor-emptySlot')!
 	expect(getComputedStyle(placeholder).visibility).toBe('hidden')
 	expect(caret().left).toBe('16px')
-	expect(caret().top).toBe('7px')
+	expect(caret().top).toBe('8px')
 	expect(caret().height).toBe('15px')
 
 	fireEvent.keyDown(editor, { key: 'x' })
 	expect(caret().left).toBe('22px')
-	expect(caret().top).toBe('7px')
+	expect(caret().top).toBe('8px')
 	expect(caret().height).toBe('15px')
 })
 
@@ -92,6 +207,43 @@ it('uses Up after a closing bracket to enter the exponent outside the brackets',
 	}
 	expect(canonical()).toContain('"numerator":["2"]')
 	expect(canonical()).toContain('"superscript":["72"]')
+})
+
+it('keeps regular function spacing with scalable brackets and individual letter markers', () => {
+	render(<Scenario locale="en" />)
+	const editor = screen.getByRole('textbox')
+	fireEvent.paste(editor, { clipboardData: { getData: () => 'sin(3+5)+x' } })
+	const name = editor.querySelector('.katex-html .mop')!
+	expect(name.textContent).toBe('sin')
+	expect([...name.querySelectorAll('[data-math-marker]')].map(marker => marker.textContent)).toEqual(['s', 'i', 'n'])
+	expect(name.nextElementSibling?.classList.contains('mopen')).toBe(true)
+	expect(name.nextElementSibling?.nextElementSibling?.querySelector('.minner .mopen')?.textContent).toBe('(')
+	const plusSigns = [...editor.querySelectorAll('.katex-html .mbin')]
+	expect(plusSigns.map(plus => plus.textContent)).toEqual(['+', '+'])
+})
+
+it('enables Up and Down for an adjacent fraction and disables both across intervening text', () => {
+	vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
+		if (this.hasAttribute('data-math-marker') && this.textContent === '2') return new DOMRect(10, 0, 10, 10)
+		if (this.hasAttribute('data-math-marker') && this.textContent === '3') return new DOMRect(10, 30, 10, 10)
+		return new DOMRect(25, 15, 10, 10)
+	})
+	render(<Scenario locale="en" keyboard />)
+	const editor = screen.getByRole('textbox')
+	act(() => editor.focus())
+	fireEvent.paste(editor, { clipboardData: { getData: () => '2/3+4+5' } })
+	const up = () => screen.getByRole<HTMLButtonElement>('button', { name: 'Move caret up' })
+	const down = () => screen.getByRole<HTMLButtonElement>('button', { name: 'Move caret down' })
+	fireEvent.keyDown(editor, { key: 'ArrowLeft' })
+	expect(up().disabled).toBe(true)
+	expect(down().disabled).toBe(true)
+
+	fireEvent.keyDown(editor, { key: 'Home' })
+	expect(up().disabled).toBe(false)
+	expect(down().disabled).toBe(false)
+	fireEvent.click(down())
+	fireEvent.keyDown(editor, { key: '7' })
+	expect(canonical()).toMatch(/"denominator":\["(?:73|37)"\]/)
 })
 
 afterEach(() => {
@@ -164,7 +316,7 @@ it('centers the caret in the active root slot and keeps the other slot visible',
 	expect(activeSlot()).not.toBe(degree)
 	const caret = getComputedStyle(editor.querySelector('[data-math-caret]')!)
 	expect(parseFloat(caret.left)).toBeCloseTo(8.8)
-	expect(caret.height).toBe('17px')
+	expect(caret.height).toBe('16px')
 	act(() => editor.blur())
 	expect(slots().map(slot => getComputedStyle(slot).visibility)).toEqual(['visible', 'visible'])
 })
@@ -179,14 +331,14 @@ it('shortens the caret throughout a filled radicand and uses the local height in
 	const height = () => getComputedStyle(editor.querySelector('[data-math-caret]')!).height
 	expect(height()).toBe('20px')
 	fireEvent.keyDown(editor, { key: 'ArrowLeft' })
-	expect(height()).toBe('17px')
+	expect(height()).toBe('16px')
 	fireEvent.keyDown(editor, { key: 'ArrowLeft' })
 	expect(height()).toBe('20px')
 	fireEvent.keyDown(editor, { key: 'Home' })
 	expect(height()).toBe('20px')
 	for (const key of ['Home', 'ArrowRight', 'ArrowRight']) {
 		fireEvent.keyDown(editor, { key })
-		expect(height()).toBe('17px')
+		expect(height()).toBe('16px')
 	}
 })
 

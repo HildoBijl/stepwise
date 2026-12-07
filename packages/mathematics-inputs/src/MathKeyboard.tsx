@@ -1,20 +1,27 @@
 import { useState } from 'react'
-import { Box } from '@mui/material'
 
 import { useTextTranslation } from '@step-wise/i18n'
-import { NumericKeyboardKeyIcon, VirtualKeyboardGrid, VirtualKeyboardKey } from '@step-wise/input-components'
+import { KeyboardShiftIcon, KeyboardTextKeyIcon, NumericKeyboardKeyIcon, TextKeyboard, VirtualKeyboardGrid, VirtualKeyboardKey } from '@step-wise/input-components'
 
 import type { ResolvedMathNotation } from './notation.ts'
 
-const mathKeys = [
-	'1', '2', '3', '+', '-', 'sin(', 'asin(', 'sqrt(', 'root(', 'MathPi',
-	'4', '5', '6', '*', '/', 'cos(', 'acos(', 'ln(', 'dot(', 'Euler',
-	'7', '8', '9', '^', '_', 'tan(', 'atan(', 'log(', 'hat(', '±',
-	'0', '.', '(', ')', ' ', 'ArrowLeft', 'ArrowUp', 'ArrowDown', 'ArrowRight', 'Backspace',
+const mathRows = [
+	['1', '2', '3', '+', '-', 'sin(', 'asin(', 'sqrt(', 'root(', 'MathPi'],
+	['4', '5', '6', '*', '/', 'cos(', 'acos(', 'ln(', 'log(', 'Euler'],
+	['7', '8', '9', '^', '_', 'tan(', 'atan(', '±', 'ArrowUp', 'Backspace'],
+	['=', '0', '.', '(', ')', ' ', 'ArrowLeft', 'ArrowDown', 'ArrowRight'],
 ]
-const letterKeys = [...'qwertyuiopasdfghjklzxcvbnm', 'Shift', '(', ')', 'ArrowLeft', 'ArrowRight', 'Backspace']
-const greekKeys = [...'αβγδεζηθικλμνξοπρστυφχψω', 'Shift', '(', ')', 'ArrowLeft', 'ArrowRight', 'Backspace']
-const keySymbols: Record<string, string> = { '*': '×', '/': '÷', 'sqrt(': '√', 'root(': 'ⁿ√', 'dot(': 'ẋ', 'hat(': 'x̂', ' ': '␣', MathPi: 'π', Euler: 'e' }
+const greekRows = [
+	[...'αβγδεζηθι', 'Backspace'],
+	[...'κλμνξοπρσ', 'ArrowUp'],
+	['Shift', ...'τυφχψω', 'ArrowLeft', 'ArrowDown', 'ArrowRight'],
+]
+const keyLabels: Readonly<Partial<Record<string, string>>> = {
+	'+': 'Plus', '-': 'Minus', '*': 'Multiply', '/': 'Divide', '^': 'Power', '_': 'Subscript',
+	'=': 'Equals', '.': 'Decimal separator', '(': 'Open parenthesis', ')': 'Close parenthesis',
+	'±': 'Plus or minus', ' ': 'Space', ArrowUp: 'Move caret up', ArrowDown: 'Move caret down',
+	'sqrt(': 'Square root', 'root(': 'Indexed root', MathPi: 'Pi', Euler: 'Euler’s number',
+}
 
 export const mathMessages = { folder: ['packages', 'inputs'], catalog: 'mathematics', group: ['expression'], allowMissingProvider: true } as const
 
@@ -23,40 +30,59 @@ export function useMathKeyboardTabs(notation: ResolvedMathNotation, letters: boo
 	const lettersLabel = useTextTranslation({ ...mathMessages, id: 'lettersKeyboard', source: 'Letters' })
 	const greekLabel = useTextTranslation({ ...mathMessages, id: 'greekKeyboard', source: 'Greek' })
 	return [
-		{ id: 'math', label: mathLabel, icon: 'ƒ(x)', layout: <MathKeyboard keys={mathKeys} notation={notation} isKeyDisabled={isKeyDisabled} decimal={decimal} /> },
-		...(letters ? [{ id: 'letters', label: lettersLabel, icon: 'abc', layout: <MathKeyboard keys={letterKeys} notation={notation} isKeyDisabled={isKeyDisabled} /> }] : []),
-		...(greek ? [{ id: 'greek', label: greekLabel, icon: 'αβγ', layout: <MathKeyboard keys={greekKeys} notation={notation} isKeyDisabled={isKeyDisabled} /> }] : []),
+		{ id: 'math', label: mathLabel, icon: '2 + 3', layout: <MathKeyboard notation={notation} isKeyDisabled={isKeyDisabled} decimal={decimal} /> },
+		...(letters ? [{ id: 'letters', label: lettersLabel, icon: 'abc', layout: <TextKeyboard layout="withOperators" decimal={decimal} isKeyDisabled={isKeyDisabled} /> }] : []),
+		...(greek ? [{ id: 'greek', label: greekLabel, icon: 'αβγ', layout: <GreekKeyboard isKeyDisabled={isKeyDisabled} /> }] : []),
 	]
 }
 
-function MathKeyboard({ keys, notation, isKeyDisabled, decimal = '.' }: {
-	keys: string[], notation: ResolvedMathNotation, isKeyDisabled: (key: string) => boolean, decimal?: string
+function MathKeyboard({ notation, isKeyDisabled, decimal }: {
+	notation: ResolvedMathNotation, isKeyDisabled: (key: string) => boolean, decimal: string
 }) {
-	const [shift, setShift] = useState(false)
-	return <Box sx={{ fontFamily: 'KaTeX_Main, serif', fontSize: '1.15rem' }}>
-		<VirtualKeyboardGrid columns={10}>
-			{keys.map(key => {
-				if (key === 'Shift') return <VirtualKeyboardKey key={key} keyValue="Shift" aria-pressed={shift} onClick={event => {
-					event.preventDefault()
-					setShift(current => !current)
-				}}>⇧</VirtualKeyboardKey>
-				const letter = /^\p{L}$/u.test(key)
-				return <MathKey key={key} value={shift && letter ? key.toUpperCase() : key} notation={notation} isKeyDisabled={isKeyDisabled}
-					decimal={decimal} onPress={letter ? () => setShift(false) : undefined} />
-			})}
-		</VirtualKeyboardGrid>
-	</Box>
+	return <VirtualKeyboardGrid columns={10}>
+		{mathRows.flatMap(row => row.map((key, column) => {
+			const command = key.length > 1 && key.endsWith('(')
+			const keyValue = command ? notation.hydrate(key) : key
+			const symbol = command ? keyValue.slice(0, -1) : key === '.' ? decimal : key
+			return <VirtualKeyboardKey key={key} keyValue={keyValue} disabled={isKeyDisabled(keyValue)}
+				tone={column < 3 ? 'secondary' : undefined} aria-label={keyLabels[key] ?? (command ? symbol : undefined)}
+				style={key === ' ' ? { gridColumn: 'span 2' } : undefined}>
+				{key !== ' ' && <MathKeyIcon keyValue={key} symbol={symbol} />}
+			</VirtualKeyboardKey>
+		}))}
+	</VirtualKeyboardGrid>
 }
 
-function MathKey({ value, notation, isKeyDisabled, decimal, onPress }: {
-	value: string, notation: ResolvedMathNotation, isKeyDisabled: (key: string) => boolean, decimal: string, onPress?: () => void
-}) {
-	const keyValue = value.endsWith('(') ? notation.hydrate(value) : value
-	const label = keyValue.endsWith('(') ? keyValue.slice(0, -1) || '(' : value === '.' ? decimal ?? value : value
-	return <VirtualKeyboardKey keyValue={keyValue} aria-label={value.length === 1 || value.startsWith('Arrow') || value === 'Backspace' ? undefined : keySymbols[value] ?? label}
-		disabled={isKeyDisabled(keyValue)} onClick={onPress}>
-		{value.startsWith('Arrow') || value === 'Backspace' || value === '-'
-			? <NumericKeyboardKeyIcon keyValue={value} />
-			: keySymbols[value] ?? label}
-	</VirtualKeyboardKey>
+function MathKeyIcon({ keyValue, symbol }: { keyValue: string, symbol: string }) {
+	if (keyValue === 'Euler') return <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+		<text x="12" y="19.4" textAnchor="middle" fontSize="21" fontFamily="KaTeX_Math, serif" fontStyle="italic">e</text>
+	</svg>
+	if (keyValue === 'sqrt(' || keyValue === 'root(') return <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+		<path d="M2 14l3-2 4 8 7-16h7" fill="none" stroke="currentColor" strokeWidth="1.6" />
+		{keyValue === 'root(' && <text x="7" y="9" textAnchor="middle" fontSize="10" fontFamily="KaTeX_Math, serif" fontStyle="italic">n</text>}
+	</svg>
+	if (keyValue === 'MathPi') return <NumericKeyboardKeyIcon keyValue="π" />
+	return symbol === keyValue || symbol.length === 1 ? <NumericKeyboardKeyIcon keyValue={symbol} /> : <KeyboardTextKeyIcon text={symbol} />
+}
+
+function GreekKeyboard({ isKeyDisabled }: { isKeyDisabled: (key: string) => boolean }) {
+	const [shifted, setShifted] = useState(false)
+	return <VirtualKeyboardGrid columns={11}>
+		{greekRows.flatMap((row, rowIndex) => row.map(key => {
+			const gridRow = rowIndex + 1
+			if (key === 'Shift') return <VirtualKeyboardKey key={key} keyValue={key} aria-label="Shift" aria-pressed={shifted}
+				style={{ gridRow, gridColumn: '1 / span 2' }}
+				onClick={event => {
+					event.preventDefault()
+					setShifted(current => !current)
+				}}><KeyboardShiftIcon shifted={shifted} /></VirtualKeyboardKey>
+			const letter = /^\p{L}$/u.test(key)
+			const value = shifted && letter ? key.toUpperCase() : key
+			return <VirtualKeyboardKey key={key} keyValue={value} aria-label={keyLabels[key] ?? (letter ? value : undefined)}
+				style={{ gridRow, gridColumn: key === 'Backspace' ? '10 / span 2' : undefined }}
+				disabled={isKeyDisabled(value)} onClick={letter ? () => setShifted(false) : undefined}>
+				<NumericKeyboardKeyIcon keyValue={value} />
+			</VirtualKeyboardKey>
+		}))}
+	</VirtualKeyboardGrid>
 }

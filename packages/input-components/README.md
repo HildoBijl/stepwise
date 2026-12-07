@@ -169,6 +169,8 @@ Use `NumericKeyboardKeyIcon` inside a key to render a digit, decimal separator, 
 
 Wrap multiple keys in `VirtualKeyboardGrid` and pass the number of `columns` for the layout. It uses 44 px square keys and 8 px gaps at full size. Use CSS grid placement for keys that span columns. With `halfKeyColumns`, a standard key spans two tracks, which lets rows start halfway between adjacent key positions and lets wider keys span three tracks.
 
+Pass `tone="secondary"` to `VirtualKeyboardKey` for a key that uses the theme's secondary colors. `TextKeyboard` provides a compact `abc` layout. Use `layout="withOperators"` for a separate row of math operators. The `decimal` prop sets the decimal key's displayed symbol in that layout. Pass the editor's `isKeyDisabled` callback and optional `keyLabels` overrides.
+
 `VirtualKeyboardProvider` loads shared accessible key names from the `packages/inputs/keyboard` catalog. The dock's toggle label uses the same catalog. Both fall back to English without an `I18nProvider`. Pass a `keyLabels` map to the provider to override shared names, keyed by `keyValue`. An individual key can supply `aria-label` or `aria-labelledby` to override the shared name.
 
 Pass `defaultOpen` to set the initial preference, or pass `open` and `onOpenChange` to control it from the application. For example, the application can restore a saved preference and fall back to the viewport width. The panel opens only while an editor is active.

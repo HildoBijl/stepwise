@@ -3,6 +3,8 @@ import { Box, darken } from '@mui/material'
 
 import { keyboardKeySize } from './VirtualKeyboardGrid.tsx'
 
+const keyIconSize = `${keyboardKeySize * 0.6}px`
+
 type VirtualKeyboardKeypadProps = {
 	id: string
 	expanded: boolean
@@ -53,7 +55,10 @@ export function VirtualKeyboardKeypad({ id, expanded, interactive, contentRef, h
 						'@media (hover: hover)': { '&:hover:not(:disabled)': { bgcolor: darken(theme.palette.primary.light, 0.08) } },
 						'&:active:not(:disabled)': { bgcolor: 'primary.dark' },
 						'&:disabled': { bgcolor: 'primary.dark', color: 'primary.main', pointerEvents: 'none' },
-						'& svg': { display: 'block', width: '60%', height: '60%', overflow: 'visible' },
+						'&[data-key-tone="secondary"]:not(:disabled)': { bgcolor: 'secondary.main', color: 'secondary.contrastText' },
+						'&[data-key-tone="secondary"]:hover:not(:disabled)': { bgcolor: 'secondary.dark' },
+						'&[data-key-tone="secondary"]:disabled': { bgcolor: 'secondary.dark', color: 'secondary.light' },
+						'& svg': { display: 'block', width: keyIconSize, height: keyIconSize, overflow: 'visible' },
 					},
 				})}>{children}</Box>
 			</Box>

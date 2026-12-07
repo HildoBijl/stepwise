@@ -6,12 +6,12 @@ import { type EditorState, type Position, type Slot, at, caretAt, endOf, getGrou
 export type MathFeatures = {
 	divide: boolean, power: boolean, subscript: boolean, root: boolean, logarithms: boolean,
 	trigonometry: boolean, accent: boolean, greek: boolean, letters: boolean, plusMinus: boolean,
-	plus: boolean, minus: boolean, times: boolean, brackets: boolean, pi: boolean, eMath: boolean,
+	plus: boolean, minus: boolean, times: boolean, brackets: boolean, decimal: boolean, pi: boolean, eMath: boolean,
 }
 export const defaultMathFeatures: MathFeatures = {
 	divide: true, power: true, subscript: true, root: true, logarithms: true,
 	trigonometry: true, accent: true, greek: true, letters: true, plusMinus: true,
-	plus: true, minus: true, times: true, brackets: true, pi: true, eMath: true,
+	plus: true, minus: true, times: true, brackets: true, decimal: false, pi: true, eMath: false,
 }
 export type EditOptions = { notation: ResolvedMathNotation, features: MathFeatures }
 export const editableText = /^[\p{L}\p{N}.,+\-±*/^_()[\] ]+$/u
@@ -36,7 +36,8 @@ export function textAllowed(text: string, { notation, features }: EditOptions, i
 	return (features.greek || !greek.test(features.pi ? letters.replaceAll('π', '') : letters)) &&
 		(features.letters || !/\p{Script=Latin}/u.test(features.eMath ? letters.replace(/(?<!\p{L})e(?!\p{L})/gu, '') : letters)) &&
 		(features.plusMinus || !text.includes('±')) && (features.plus || !text.includes('+')) &&
-		(features.minus || !text.includes('-')) && (features.times || !text.includes('*'))
+		(features.minus || !text.includes('-')) && (features.times || !text.includes('*')) &&
+		(features.decimal || !/[.,]/.test(text))
 }
 
 const asCursor = (position: Position) => ({ part: position.part, cursor: position.offset })
@@ -234,6 +235,7 @@ export function editExpression(state: EditorState, key: string, options: EditOpt
 	if (key === 'MathPi' && !features.pi || key === 'Euler' && !features.eMath) return state
 	if (key === 'MathPi') key = 'π'
 	if (key === 'Euler') key = 'e'
+	if (key === ',') key = '.'
 	const { anchor, focus } = state.selection
 	if (key === 'ArrowLeft' || key === 'ArrowRight') return moveHorizontally(state, key === 'ArrowLeft', extend)
 	if (key === 'Home' || key === 'End') {
@@ -292,9 +294,12 @@ export function editExpression(state: EditorState, key: string, options: EditOpt
 	}
 	if (!features.brackets && /^[()[\]]$/.test(key)) return state
 	if (key.length !== 1 || !editableText.test(key) || !textAllowed(key, options)) return state
-	if (features.greek && /\p{L}/u.test(key)) {
-		const word = `${before}${key}`.match(/\p{L}+$/u)?.[0] as keyof typeof greekLetters | undefined
-		if (word && Object.hasOwn(greekLetters, word)) return replaceRange(state, { ...start, offset: start.offset - word.length + 1 }, end, [greekLetters[word]])
+	if ((features.greek || features.plusMinus) && /\p{L}/u.test(key)) {
+		const word = `${before}${key}`.match(/\p{L}+$/u)?.[0]
+		if (word === 'pm' && features.plusMinus) return replaceRange(state, { ...start, offset: start.offset - 1 }, end, ['±'])
+		if (word && features.greek && Object.hasOwn(greekLetters, word)) {
+			return replaceRange(state, { ...start, offset: start.offset - word.length + 1 }, end, [greekLetters[word as keyof typeof greekLetters]])
+		}
 	}
 	return replaceRange(state, start, end, [key])
 }

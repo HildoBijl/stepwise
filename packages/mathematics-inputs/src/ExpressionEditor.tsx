@@ -114,7 +114,7 @@ export function ExpressionEditor({ draft, setDraft, placeholder, ariaLabel, labe
 
 	const getNext = (key: string, extend = false): EditorState => {
 		if (key !== 'ArrowUp' && key !== 'ArrowDown') return editExpression(state, key, options, extend)
-		const target = verticalPosition(geometry.carets, currentSelection.focus, key === 'ArrowUp')
+		const target = verticalPosition(draft, geometry.carets, currentSelection.focus, key === 'ArrowUp')
 		return target ? { draft, selection: extend ? { ...currentSelection, focus: target } : caretAt(target) } : state
 	}
 

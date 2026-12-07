@@ -1,5 +1,7 @@
+import type { ExpressionValue } from '@step-wise/math-input-value'
+
 import type { renderMath } from './renderMath.ts'
-import { type Path, type Position, positionKey, samePath, samePosition } from './tree.ts'
+import { type Path, type Position, at, getGroup, positionKey, samePath, samePosition } from './tree.ts'
 
 type Rectangle = { x: number, y: number, width: number, height: number }
 type Caret = { position: Position, rect: Rectangle, bracketScope?: number }
@@ -96,7 +98,7 @@ function enterFractionRow(carets: Caret[], row: Path, from: Caret, entrySlot: 'n
 	return enterFractionRow(carets, entry, from, entrySlot)
 }
 
-export function verticalPosition(carets: Caret[], from: Position, up: boolean): Position | undefined {
+export function verticalPosition(draft: ExpressionValue, carets: Caret[], from: Position, up: boolean): Position | undefined {
 	const current = carets.find(caret => samePosition(caret.position, from))
 	if (!current) return undefined
 	const sourceSlot = up ? 'denominator' : 'numerator'
@@ -109,10 +111,34 @@ export function verticalPosition(carets: Caret[], from: Position, up: boolean): 
 	}
 	const slot = from.path.at(-1)?.slot
 	if (slot === 'numerator' || slot === 'denominator') return undefined
-	const inDirection = carets.filter(({ rect, bracketScope }) => {
+	const neighbors = getVerticalNeighbors(draft, from)
+	const inDirection = carets.filter(({ position, rect, bracketScope }) => {
+		if (!neighbors(position)) return false
 		if (bracketScope !== current.bracketScope) return false
 		const candidateY = rect.y + rect.height / 2
 		return up ? candidateY < midpoint - 3 : candidateY > midpoint + 3
 	})
 	return hitTest(inDirection, current.rect.x, midpoint)
+}
+
+function getVerticalNeighbors(draft: ExpressionValue, from: Position): (position: Position) => boolean {
+	const group = getGroup(draft, from.path)
+	const left = from.offset === 0 ? from.part - 1 : undefined
+	const right = from.offset === (group[from.part] as string).length ? from.part + 1 : undefined
+	const step = from.path.at(-1)
+	const parent = from.path.slice(0, -1)
+	const parentEdges = step ? [
+		at(parent, step.part - 1, (getGroup(draft, parent)[step.part - 1] as string).length),
+		at(parent, step.part + 1),
+	] : []
+
+	return position => {
+		// Enter a construct only from an adjacent edge in the same expression group.
+		const child = position.path[from.path.length]
+		if (child && samePath(position.path.slice(0, from.path.length), from.path)) return child.part === left || child.part === right
+		if (!step || !samePath(position.path.slice(0, parent.length), parent)) return false
+		const sibling = position.path[parent.length]
+		if (sibling) return sibling.part === step.part && sibling.slot !== step.slot
+		return parentEdges.some(edge => samePosition(edge, position))
+	}
 }

@@ -9,7 +9,7 @@ export type MathNotation = {
 const canonicalConstructs = { SquareRoot: 'sqrt', Root: 'root', Logarithm: 'log', dot: 'dot', hat: 'hat' } as const
 type Command = { kind: 'function', name: TextFunctionName } | { kind: 'construct', name: MathConstructName }
 export const functionCall = /(?<!\p{L})\p{L}+(?=\()/gu
-export const normalizeDecimalPoints = (text: string) => text.replace(/(?<=\d),(?=\d)/g, '.')
+export const normalizeDecimalPoints = (text: string) => text.replace(/(?<=\d),|,(?=\d)/g, '.')
 
 export function resolveMathNotation(notation: MathNotation = {}) {
 	const commands = new Map<string, Command>()

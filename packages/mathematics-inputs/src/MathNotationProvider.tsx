@@ -8,7 +8,7 @@ const MathNotationContext = createContext(english)
 type MathNotationProviderProps = PropsWithChildren<{ locale?: string, notation?: MathNotation }>
 
 export function MathNotationProvider({ locale = 'en', notation, children }: MathNotationProviderProps) {
-	const value = useMemo(() => notation ? { locale, notation: resolveMathNotation(notation) } : english, [locale, notation])
+	const value = useMemo(() => ({ locale, notation: notation ? resolveMathNotation(notation) : english.notation }), [locale, notation])
 	return <MathNotationContext value={value}>{children}</MathNotationContext>
 }
 

@@ -5,15 +5,17 @@ import { useVirtualKeyboard } from './useVirtualKeyboard.ts'
 
 type VirtualKeyboardKeyProps = Omit<ComponentPropsWithoutRef<'button'>, 'type'> & {
 	keyValue: string
+	tone?: 'secondary'
 }
 
 // A button that represents a key on the virtual keyboard. When clicked, it calls the pressKey function from the virtual keyboard context with the specified keyValue.
-export function VirtualKeyboardKey({ keyValue, disabled, onMouseDown, onClick, 'aria-label': ariaLabel, ...props }: VirtualKeyboardKeyProps) {
+export function VirtualKeyboardKey({ keyValue, tone, disabled, onMouseDown, onClick, 'aria-label': ariaLabel, ...props }: VirtualKeyboardKeyProps) {
 	const keyboard = useVirtualKeyboard()
 	const label = ariaLabel ?? (props['aria-labelledby'] ? undefined : getKeyLabel(keyValue, keyboard.keyLabels))
 	return <button
 		{...props}
 		type="button"
+		data-key-tone={tone}
 		aria-label={label}
 		disabled={disabled || !keyboard.isOpen}
 		onMouseDown={event => {
