@@ -17,9 +17,12 @@ export function useKeyboardViewport(): KeyboardViewport | undefined {
 		update()
 		window.addEventListener('resize', update)
 		visual?.addEventListener('resize', update)
+		// Panning the visual viewport can change its bottom edge without resizing it.
+		visual?.addEventListener('scroll', update)
 		return () => {
 			window.removeEventListener('resize', update)
 			visual?.removeEventListener('resize', update)
+			visual?.removeEventListener('scroll', update)
 		}
 	}, [])
 	return viewport
