@@ -17,13 +17,13 @@ function Value() {
 	return <output data-testid="canonical-input">{JSON.stringify(value?.value)}</output>
 }
 
-function Scenario({ locale, loaded = false, keyboard = false, features }: {
-	locale: 'en' | 'nl' | 'de' | 'pl', loaded?: boolean, keyboard?: boolean, features?: ExpressionInputProps['features']
+function Scenario({ locale, loaded = false, keyboard = false, preset, features }: {
+	locale: 'en' | 'nl' | 'de' | 'pl', loaded?: boolean, keyboard?: boolean, preset?: ExpressionInputProps['preset'], features?: ExpressionInputProps['features']
 }) {
 	return <MathNotationProvider locale={locale} notation={locale === 'pl' ? polish : undefined}>
 		<VirtualKeyboardProvider defaultOpen={keyboard}>
 			<Form<{ expression: ExpressionInputValue }> initialInputValues={loaded ? initial : undefined} interpretInputValue={interpretExpressionInputValue} onSubmit={() => {}}>
-				<ExpressionInput fieldId="expression" label="Expression" features={features} />
+				<ExpressionInput fieldId="expression" label="Expression" preset={preset} features={features} />
 				<Value />
 			</Form>
 			{keyboard && <VirtualKeyboardDock />}
@@ -45,10 +45,12 @@ it('shows the math layout and leaves plain e available on the Letters keyboard',
 	expect(keys).toHaveLength(39)
 	expect(keys[0].dataset.keyTone).toBe('secondary')
 	expect(keys[10].textContent).toBe('4')
-	expect(keys[18].getAttribute('aria-label')).toBe('log')
+	expect(keys[18].getAttribute('aria-label')).toBe('Logarithm with editable base')
 	expect(keys[35].style.gridColumn).toBe('span 2')
 	expect(keys[35].childElementCount).toBe(0)
-	expect((screen.getByRole('button', { name: 'Euler’s number' }) as HTMLButtonElement).disabled).toBe(true)
+	expect(screen.getByRole<HTMLButtonElement>('button', { name: 'Euler’s number' }).disabled).toBe(false)
+	expect(screen.getByRole<HTMLButtonElement>('button', { name: 'Plus or minus' }).disabled).toBe(true)
+	expect(screen.queryByRole('button', { name: 'Greek' })).toBeNull()
 
 	fireEvent.click(screen.getByRole('button', { name: 'Letters' }))
 	const key = (name: string) => screen.getByRole('button', { name })
@@ -65,15 +67,32 @@ it('shows the math layout and leaves plain e available on the Letters keyboard',
 	expect(canonical()).toBe('["e"]')
 })
 
-it('inserts the same e from the opt-in Euler key even with the Letters keyboard disabled', () => {
-	render(<Scenario locale="en" keyboard features={{ eMath: true, letters: false }} />)
+it('keeps the numeric keypad and constants available without letter tabs', () => {
+	render(<Scenario locale="en" keyboard preset="numeric" />)
 	act(() => screen.getByRole('textbox').focus())
+	expect(screen.queryByRole('button', { name: 'Letters' })).toBeNull()
+	expect(screen.queryByRole('button', { name: 'Greek' })).toBeNull()
+	for (const name of ['sin', 'Square root', 'Base-10 logarithm', 'Logarithm with editable base', 'Pi']) {
+		expect(screen.getByRole<HTMLButtonElement>('button', { name }).disabled).toBe(false)
+	}
 	const euler = screen.getByRole('button', { name: 'Euler’s number' }) as HTMLButtonElement
 	expect(euler.disabled).toBe(false)
 	expect(euler.querySelector('text')?.getAttribute('font-family')).toBe('KaTeX_Math, serif')
 	expect(euler.querySelector('text')?.getAttribute('font-style')).toBe('italic')
 	fireEvent.click(euler)
 	expect(canonical()).toBe('["e"]')
+})
+
+it('applies overrides over the preset without taking away physical letter keys', () => {
+	render(<Scenario locale="en" keyboard preset="basic" features={{ roots: true, addition: false, plusMinus: true }} />)
+	const editor = screen.getByRole('textbox')
+	act(() => editor.focus())
+	expect(screen.queryByRole('button', { name: 'Letters' })).toBeNull()
+	expect(screen.getByRole<HTMLButtonElement>('button', { name: 'Plus' }).disabled).toBe(true)
+	expect(screen.getByRole<HTMLButtonElement>('button', { name: 'Plus or minus' }).disabled).toBe(false)
+	expect(screen.getByRole<HTMLButtonElement>('button', { name: 'Euler’s number' }).disabled).toBe(true)
+	for (const key of 'sqrt(2') fireEvent.keyDown(editor, { key })
+	expect(canonical()).toContain('"radicand":["2"]')
 })
 
 it.each([['en', '.'], ['nl', ','], ['de', ',']] as const)('uses the %s decimal separator on both keypads and keeps a canonical period', (locale, separator) => {
@@ -122,7 +141,7 @@ it('disables decimal entry by default on both keypads, physical keys, and paste'
 })
 
 it('lays the Greek keypad out in three rows with wide Backspace and Shift', () => {
-	render(<Scenario locale="en" keyboard />)
+	render(<Scenario locale="en" keyboard features={{ greek: true }} />)
 	act(() => screen.getByRole('textbox').focus())
 	const tab = screen.getByRole('button', { name: 'Greek' })
 	fireEvent.click(tab)

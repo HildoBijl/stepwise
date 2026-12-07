@@ -7,7 +7,7 @@ import type { ResolvedMathNotation } from './notation.ts'
 
 const mathRows = [
 	['1', '2', '3', '+', '-', 'sin(', 'asin(', 'sqrt(', 'root(', 'MathPi'],
-	['4', '5', '6', '*', '/', 'cos(', 'acos(', 'ln(', 'log(', 'Euler'],
+	['4', '5', '6', '*', '/', 'cos(', 'acos(', 'Log10', 'log(', 'Euler'],
 	['7', '8', '9', '^', '_', 'tan(', 'atan(', '±', 'ArrowUp', 'Backspace'],
 	['=', '0', '.', '(', ')', ' ', 'ArrowLeft', 'ArrowDown', 'ArrowRight'],
 ]
@@ -20,18 +20,19 @@ const keyLabels: Readonly<Partial<Record<string, string>>> = {
 	'+': 'Plus', '-': 'Minus', '*': 'Multiply', '/': 'Divide', '^': 'Power', '_': 'Subscript',
 	'=': 'Equals', '.': 'Decimal separator', '(': 'Open parenthesis', ')': 'Close parenthesis',
 	'±': 'Plus or minus', ' ': 'Space', ArrowUp: 'Move caret up', ArrowDown: 'Move caret down',
-	'sqrt(': 'Square root', 'root(': 'Indexed root', MathPi: 'Pi', Euler: 'Euler’s number',
+	'sqrt(': 'Square root', 'root(': 'Indexed root', Log10: 'Base-10 logarithm', 'log(': 'Logarithm with editable base',
+	MathPi: 'Pi', Euler: 'Euler’s number',
 }
 
 export const mathMessages = { folder: ['packages', 'inputs'], catalog: 'mathematics', group: ['expression'], allowMissingProvider: true } as const
 
-export function useMathKeyboardTabs(notation: ResolvedMathNotation, letters: boolean, greek: boolean, isKeyDisabled: (key: string) => boolean, decimal = '.') {
+export function useMathKeyboardTabs(notation: ResolvedMathNotation, algebra: boolean, greek: boolean, isKeyDisabled: (key: string) => boolean, decimal = '.') {
 	const mathLabel = useTextTranslation({ ...mathMessages, id: 'mathKeyboard', source: 'Math' })
 	const lettersLabel = useTextTranslation({ ...mathMessages, id: 'lettersKeyboard', source: 'Letters' })
 	const greekLabel = useTextTranslation({ ...mathMessages, id: 'greekKeyboard', source: 'Greek' })
 	return [
 		{ id: 'math', label: mathLabel, icon: '2 + 3', layout: <MathKeyboard notation={notation} isKeyDisabled={isKeyDisabled} decimal={decimal} /> },
-		...(letters ? [{ id: 'letters', label: lettersLabel, icon: 'abc', layout: <TextKeyboard layout="withOperators" decimal={decimal} isKeyDisabled={isKeyDisabled} /> }] : []),
+		...(algebra ? [{ id: 'letters', label: lettersLabel, icon: 'abc', layout: <TextKeyboard layout="withOperators" decimal={decimal} isKeyDisabled={isKeyDisabled} /> }] : []),
 		...(greek ? [{ id: 'greek', label: greekLabel, icon: 'αβγ', layout: <GreekKeyboard isKeyDisabled={isKeyDisabled} /> }] : []),
 	]
 }
@@ -62,6 +63,10 @@ function MathKeyIcon({ keyValue, symbol }: { keyValue: string, symbol: string })
 		{keyValue === 'root(' && <text x="7" y="9" textAnchor="middle" fontSize="10" fontFamily="KaTeX_Math, serif" fontStyle="italic">n</text>}
 	</svg>
 	if (keyValue === 'MathPi') return <NumericKeyboardKeyIcon keyValue="π" />
+	if (keyValue === 'Log10') return <KeyboardTextKeyIcon text="log" />
+	if (keyValue === 'log(') return <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+		<text x="0" y="17" fontSize="16" fontFamily="KaTeX_Main, serif">log<tspan dy="4" fontSize="10" fontFamily="KaTeX_Math, serif" fontStyle="italic">n</tspan></text>
+	</svg>
 	return symbol === keyValue || symbol.length === 1 ? <NumericKeyboardKeyIcon keyValue={symbol} /> : <KeyboardTextKeyIcon text={symbol} />
 }
 

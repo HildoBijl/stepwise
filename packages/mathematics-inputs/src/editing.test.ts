@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 
 import { copyExpression, pasteExpression } from './clipboard.ts'
-import { defaultMathFeatures, editExpression } from './editing.ts'
+import { editExpression } from './editing.ts'
+import { resolveMathFeatures } from './features.ts'
 import { resolveMathNotation } from './notation.ts'
 import { renderMath } from './renderMath.ts'
 import { type EditorState, at, caretAt, endOf, getStops } from './tree.ts'
@@ -10,7 +11,7 @@ const notation = resolveMathNotation({
 	textFunctions: { tan: { preferred: 'tg', aliases: ['tangens'] } },
 	constructs: { Root: ['wortel', 'wurzel'] },
 })
-const options = { notation, features: defaultMathFeatures }
+const options = { notation, features: resolveMathFeatures() }
 const empty: EditorState = { draft: [''], selection: caretAt(at([])) }
 const selectAll = (state: EditorState) => ({ ...state, selection: { anchor: at([]), focus: endOf(state.draft) } })
 const type = (text: string, initial = empty) => Array.from(text).reduce((state, key) => editExpression(state, key, options), initial)
@@ -18,11 +19,49 @@ const type = (text: string, initial = empty) => Array.from(text).reduce((state, 
 describe('Expression editing', () => {
 	it('replaces pm with plus/minus independently of Greek shortcuts', () => {
 		const before = type('2p')
-		const enabled = { ...options, features: { ...defaultMathFeatures, greek: false } }
-		const disabled = { ...options, features: { ...defaultMathFeatures, plusMinus: false } }
+		const enabled = { ...options, features: resolveMathFeatures('full', { plusMinus: true }) }
+		const disabled = options
 		expect(editExpression(before, 'm', enabled)).toEqual({ draft: ['2±'], selection: caretAt(at([], 0, 2)) })
 		expect(editExpression(before, 'm', disabled).draft).toEqual(['2pm'])
 		expect(type('apm').draft).toEqual(['apm'])
+	})
+
+	it('enables pi on its own and includes it when Greek is enabled', () => {
+		const pi = (features: typeof options.features) => editExpression(type('p'), 'i', { notation, features }).draft
+		const alpha = (features: typeof options.features) => editExpression(type('alph'), 'a', { notation, features }).draft
+		const basic = resolveMathFeatures('basic')
+		const piOnly = resolveMathFeatures('basic', { pi: true })
+		const greek = resolveMathFeatures('basic', { greek: true, pi: false })
+		expect([pi(basic), alpha(basic)]).toEqual([['pi'], ['alpha']])
+		expect([pi(piOnly), alpha(piOnly)]).toEqual([['π'], ['alpha']])
+		expect([pi(greek), alpha(greek)]).toEqual([['π'], ['α']])
+	})
+
+	it('allows enabled function calls with the abc tab and grouping brackets off', () => {
+		const settings = { notation, features: resolveMathFeatures('basic', { roots: true, logarithms: true, trigonometry: true }) }
+		expect(editExpression(type('sqrt'), '(', settings).draft[1]).toMatchObject({ type: 'SquareRoot' })
+		expect(editExpression(type('sin'), '(', settings).draft).toEqual(['sin()'])
+		expect(editExpression(empty, '(', settings)).toBe(empty)
+		expect(pasteExpression(empty, '(2+3)', settings)).toBeUndefined()
+		expect(pasteExpression(empty, 'sin((2))', settings)).toBeUndefined()
+		expect(pasteExpression(empty, 'sin(2)', settings)?.draft).toEqual(['sin(2)'])
+		expect(pasteExpression(empty, 'log[2](3)', settings)?.draft[1]).toMatchObject({ type: 'Logarithm', base: ['2'] })
+	})
+
+	it('starts the base-10 logarithm in its argument and the indexed logarithm in its base', () => {
+		const base10 = editExpression(empty, 'Log10', options)
+		expect(type('3', base10).draft).toEqual(['', { type: 'Logarithm', alias: 'log(', base: ['10'] }, '3)'])
+		const indexed = editExpression(empty, 'log(', options)
+		expect(type('3', indexed).draft).toEqual(['', { type: 'Logarithm', alias: 'log(', base: ['3'] }, ')'])
+		expect(type('ln(').draft).toEqual(['ln()'])
+	})
+
+	it.each([
+		['/', '2/3'], ['^', '2^3'], ['_', 'x_1'], ['*', '2*3'], ['.', '2.3'], ['±', '2±3'], ['sin(', 'sin(2)'], ['Log10', 'log(2)'],
+	])('restricts %s on typing and paste in the basic preset', (key, pasted) => {
+		const basic = { notation, features: resolveMathFeatures('basic') }
+		expect(editExpression(empty, key, basic)).toBe(empty)
+		expect(pasteExpression(empty, pasted, basic)).toBeUndefined()
 	})
 
 	it('captures both factors without swallowing the next term', () => {
@@ -194,7 +233,7 @@ describe('Expression editing', () => {
 		const state = pasteExpression(empty, '2*tg(x)/cos(x)', options)!
 		expect(copyExpression(selectAll(state), options)).toContain('tan(x)')
 		expect(copyExpression(selectAll(state), options)).not.toContain('tg(x)')
-		const restricted = { ...options, features: { ...defaultMathFeatures, trigonometry: false, root: false } }
+		const restricted = { ...options, features: resolveMathFeatures('full', { trigonometry: false, roots: false }) }
 		expect(pasteExpression(empty, 'tg(x)', restricted)).toBeUndefined()
 		expect(pasteExpression(empty, 'wortel(x)', restricted)).toBeUndefined()
 	})

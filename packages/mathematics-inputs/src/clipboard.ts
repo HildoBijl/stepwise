@@ -118,17 +118,40 @@ function parseClipboard(text: string): ExpressionValue {
 }
 
 function fragmentAllowed(value: ExpressionValue, options: EditOptions): boolean {
+	if (!options.features.brackets && hasGroupingBrackets(value, options.notation)) return false
 	return value.every(part => {
-		if (typeof part === 'string') return textAllowed(part, options, true)
-		if (part.type === 'Fraction' && !options.features.divide) return false
-		if (part.type === 'SubSup' && (part.subscript !== undefined && !options.features.subscript || part.superscript !== undefined && !options.features.power)) return false
+		if (typeof part === 'string') return textAllowed(part, options)
+		if (part.type === 'Fraction' && !options.features.division) return false
+		if (part.type === 'SubSup' && (part.subscript !== undefined && !options.features.subscripts || part.superscript !== undefined && !options.features.powers)) return false
 		if (part.type === 'Accent' && !constructAllowed(part.name, options.features)) return false
 		if ((part.type === 'Root' || part.type === 'SquareRoot' || part.type === 'Logarithm') && !constructAllowed(part.type, options.features)) return false
 		return getSlots(part).every(slot => {
 			const value = getSlotValue(part, slot)
-			return typeof value === 'string' ? textAllowed(value, options) : fragmentAllowed(value, options)
+			return typeof value === 'string'
+				? (options.features.brackets || !/[()[\]]/.test(value)) && textAllowed(value, options)
+				: fragmentAllowed(value, options)
 		})
 	})
+}
+
+function hasGroupingBrackets(value: ExpressionValue, notation: EditOptions['notation']): boolean {
+	let argumentsOpen = 0
+	for (const part of value) {
+		if (typeof part !== 'string') {
+			// A structured logarithm opens its argument in the following text.
+			if (part.type === 'Logarithm') argumentsOpen++
+			continue
+		}
+		for (const [token] of part.matchAll(/\p{L}+\(|[()[\]]/gu)) {
+			if (token === ')') {
+				if (argumentsOpen === 0) return true
+				argumentsOpen--
+			} else if (token.endsWith('(') && notation.command(token.slice(0, -1))) {
+				argumentsOpen++
+			} else return true
+		}
+	}
+	return false
 }
 
 export function pasteExpression(state: EditorState, clipboard: string, options: EditOptions): EditorState | undefined {

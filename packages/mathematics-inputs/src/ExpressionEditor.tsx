@@ -150,7 +150,7 @@ export function ExpressionEditor({ draft, setDraft, placeholder, ariaLabel, labe
 		return () => editor.removeEventListener('beforeinput', handle)
 	}, [])
 
-	const tabs = useMathKeyboardTabs(notation, features.letters, features.greek, key => getNext(key) === state, decimal)
+	const tabs = useMathKeyboardTabs(notation, features.algebra, features.greek, key => getNext(key) === state, decimal)
 	const keyboard = useVirtualKeyboardTarget<HTMLDivElement>({
 		tabs,
 		disabled: !editable,

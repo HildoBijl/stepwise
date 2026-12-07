@@ -22,14 +22,31 @@ function Example() {
 }
 ```
 
-ExpressionInput accepts `features` to enable or disable groups of keys, and separate `interpretationSettings` and `expressionSettings` for the stored value. Validation runs on submit by default. Supply `liveValidation` or `validateDomainValue` for additional checks.
+ExpressionInput accepts separate `interpretationSettings` and `expressionSettings` for the stored value. Validation runs on submit by default. Supply `liveValidation` or `validateDomainValue` for additional checks.
+
+
+## Presets and features
+
+| Preset | Enabled features |
+| --- | --- |
+| `basic` | Addition and subtraction |
+| `arithmetic` | Basic plus multiplication, division, and grouping brackets |
+| `algebra` | Arithmetic plus the `abc` tab, powers, roots, and subscripts |
+| `numeric` | Arithmetic plus powers, roots, trigonometry, logarithms, π, and Euler's number |
+| `full` (default) | Numeric plus the `abc` tab, subscripts, and accents |
+
+Use `features` to override individual settings. For example, `preset="numeric" features={{ decimal: true, trigonometry: false }}` enables decimal entry and disables trigonometry. Every preset starts with `decimal`, `plusMinus`, and `greek` off. Enabling `greek` adds the Greek tab and enables Greek shortcuts, including `pi`. Enabling just `pi` adds the π key and the `pi` shortcut. Set `plusMinus: true` to enable the ± key and the `pm` shortcut.
+
+The `algebra` option controls the `abc` tab. Latin letters remain available on a physical keyboard, including in the numeric preset, so users can type commands like `sqrt(`. Use domain validation if an answer must evaluate to a number. The `brackets` option controls grouping brackets. Enabled functions can still insert their argument parentheses.
+
+The `logarithms` option enables the base-10 and editable-base keys, as well as typing `ln(`.
 
 
 ## Editing
 
 The editor uses the existing structured expression format. It supports fractions, square and indexed roots, logarithm bases, scripts and accents. Move with the arrow keys, extend a selection with Shift, or drag to select. Shift+Left and Shift+Right cross a whole construct in one step when the selection starts outside it. A selection that starts inside a construct returns through the original slot when you reverse direction. Undo and redo retain the selection and group typing into steps.
 
-The math keypad uses the `2 + 3` tab. The `abc` keypad includes a number row and a row of math operators. Set `features={{ decimal: true }}` to allow decimal entry. Both keypads and the expression display use the locale's decimal separator. The stored value and copied text use a period. Set `features={{ eMath: true }}` to enable the dedicated Euler key. The regular `e` remains available when letter input is enabled. Type `dot(` or `hat(` to insert an accent.
+The math keypad uses the `2 + 3` tab. The `abc` keypad includes a number row and a row of math operators. Both keypads and the expression display use the locale's decimal separator. The stored value and copied text use a period. The `euler` setting controls the dedicated Euler key. The regular `e` behaves like other Latin letters. When accents are enabled, type `dot(` or `hat(` to insert one.
 
 Copy and cut write canonical plain-text math. Paste uses the shared `math-input-value` parser and recognizes canonical construct names. Localized construct shortcuts are available while typing. The field's feature settings also apply to pasted input. A space separates a fraction from a neighboring factor, as in `x 2/3` or `2/3 x`. Spaces immediately around the slash are ignored. Parentheses group compound operands, as in `(x+1)/3`. Clipboard text can use `□` for an empty slot when needed.
 

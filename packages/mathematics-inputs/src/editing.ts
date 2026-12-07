@@ -1,18 +1,9 @@
-import { type InputValuePart, type ExpressionValue, type FractionInputValue, findClosingBracket, findEndOfExponent, findEndOfFactor, isEmptyExpressionValue, mergeAdjacentTextParts } from '@step-wise/math-input-value'
+import { type InputValuePart, type ExpressionValue, type FractionInputValue, constructDefinitions, findClosingBracket, findEndOfExponent, findEndOfFactor, isEmptyExpressionValue, mergeAdjacentTextParts } from '@step-wise/math-input-value'
 
+import type { MathFeatures } from './features.ts'
 import { type MathConstructName, type ResolvedMathNotation, greekLetters } from './notation.ts'
 import { type EditorState, type Position, type Slot, at, caretAt, endOf, getGroup, getStops, replaceRange, samePath, samePosition, selectedRange, slice } from './tree.ts'
 
-export type MathFeatures = {
-	divide: boolean, power: boolean, subscript: boolean, root: boolean, logarithms: boolean,
-	trigonometry: boolean, accent: boolean, greek: boolean, letters: boolean, plusMinus: boolean,
-	plus: boolean, minus: boolean, times: boolean, brackets: boolean, decimal: boolean, pi: boolean, eMath: boolean,
-}
-export const defaultMathFeatures: MathFeatures = {
-	divide: true, power: true, subscript: true, root: true, logarithms: true,
-	trigonometry: true, accent: true, greek: true, letters: true, plusMinus: true,
-	plus: true, minus: true, times: true, brackets: true, decimal: false, pi: true, eMath: false,
-}
 export type EditOptions = { notation: ResolvedMathNotation, features: MathFeatures }
 export const editableText = /^[\p{L}\p{N}.,+\-±*/^_()[\] ]+$/u
 const greek = /\p{Script=Greek}/u
@@ -20,23 +11,21 @@ const scriptSlot = { '^': 'superscript', _: 'subscript' } as const
 const textSlot = (position: Position) => ['subscript', 'value'].includes(position.path.at(-1)?.slot ?? '')
 
 export function constructAllowed(name: MathConstructName, features: MathFeatures) {
-	if (name === 'Root' || name === 'SquareRoot') return features.root
+	if (name === 'Root' || name === 'SquareRoot') return features.roots
 	if (name === 'Logarithm') return features.logarithms
-	return features.accent
+	return features.accents
 }
 
-export function textAllowed(text: string, { notation, features }: EditOptions, insideCommand = false): boolean {
+export function textAllowed(text: string, { notation, features }: EditOptions): boolean {
 	for (const match of text.matchAll(/\p{L}+(?=\()/gu)) {
 		const command = notation.command(match[0])
 		if (!command) continue
 		if (command.kind === 'construct' && !constructAllowed(command.name, features)) return false
 		if (command.kind === 'function' && !(command.name === 'ln' ? features.logarithms : features.trigonometry)) return false
 	}
-	const letters = insideCommand ? text.replace(/\p{L}+(?=\()/gu, word => notation.command(word) ? '' : word) : text
-	return (features.greek || !greek.test(features.pi ? letters.replaceAll('π', '') : letters)) &&
-		(features.letters || !/\p{Script=Latin}/u.test(features.eMath ? letters.replace(/(?<!\p{L})e(?!\p{L})/gu, '') : letters)) &&
-		(features.plusMinus || !text.includes('±')) && (features.plus || !text.includes('+')) &&
-		(features.minus || !text.includes('-')) && (features.times || !text.includes('*')) &&
+	return (features.greek || !greek.test(features.pi ? text.replaceAll('π', '') : text)) &&
+		(features.plusMinus || !text.includes('±')) && (features.addition || !text.includes('+')) &&
+		(features.subtraction || !text.includes('-')) && (features.multiplication || !text.includes('*')) &&
 		(features.decimal || !/[.,]/.test(text))
 }
 
@@ -45,11 +34,14 @@ const fromCursor = (position: Position, cursor: ReturnType<typeof asCursor>) => 
 const enter = (state: EditorState, position: Position, slot: Slot) => ({ ...state, selection: caretAt(at([...position.path, { part: position.part + 1, slot }])) })
 const shell = (node: InputValuePart): ExpressionValue => ['', node, '']
 
-function insertConstruct(state: EditorState, start: Position, end: Position, name: MathConstructName, alias: string): EditorState {
+function insertConstruct(state: EditorState, start: Position, end: Position, name: MathConstructName, alias: string, logarithmBase?: string): EditorState {
 	const inner = slice(getGroup(state.draft, start.path), start, end)
 	if (name === 'SquareRoot') return enter(replaceRange(state, start, end, shell({ type: name, alias, radicand: inner })), start, 'radicand')
 	if (name === 'Root') return enter(replaceRange(state, start, end, shell({ type: name, alias, degree: [''], radicand: inner })), start, 'degree')
-	if (name === 'Logarithm') return enter(replaceRange(state, start, end, ['', { type: name, alias, base: [''] }, ...inner, ')']), start, 'base')
+	if (name === 'Logarithm') {
+		const next = replaceRange(state, start, end, ['', { type: name, alias, base: [logarithmBase ?? ''] }, ...inner, ')'])
+		return logarithmBase === undefined ? enter(next, start, 'base') : { ...next, selection: caretAt(at(start.path, start.part + 2)) }
+	}
 	if (inner.some(part => typeof part !== 'string')) return state
 	return enter(replaceRange(state, start, end, shell({ type: 'Accent', name, alias, value: inner.join('') })), start, 'value')
 }
@@ -232,7 +224,7 @@ export function moveHorizontally(state: EditorState, left: boolean, extend: bool
 
 export function editExpression(state: EditorState, key: string, options: EditOptions, extend = false): EditorState {
 	const { features, notation } = options
-	if (key === 'MathPi' && !features.pi || key === 'Euler' && !features.eMath) return state
+	if (key === 'MathPi' && !features.pi || key === 'Euler' && !features.euler) return state
 	if (key === 'MathPi') key = 'π'
 	if (key === 'Euler') key = 'e'
 	if (key === ',') key = '.'
@@ -262,15 +254,16 @@ export function editExpression(state: EditorState, key: string, options: EditOpt
 		return { ...state, selection: caretAt(at(focus.path.slice(0, -1), step.part + 1)) }
 	}
 	if (collapsed && key === ')' && after.startsWith(')')) return { ...state, selection: caretAt({ ...start, offset: start.offset + 1 }) }
-	if (collapsed && key === ')' && !after && focus.path.length && (!before.includes('(') || before.endsWith(')'))) {
+	if (features.brackets && collapsed && key === ')' && !after && focus.path.length && (!before.includes('(') || before.endsWith(')'))) {
 		const step = focus.path.at(-1)!
 		return { ...state, selection: caretAt(at(focus.path.slice(0, -1), step.part + 1)) }
 	}
 	if (textSlot(start)) return /^[\p{L}\p{N}.+\-]$/u.test(key) && textAllowed(key, options) ? replaceRange(state, start, end, [key]) : state
-	if (key === '/') return features.divide ? insertFraction(state, start, end) : state
-	if (key === '^' || key === '_') return features[key === '^' ? 'power' : 'subscript'] ? insertScript(state, start, end, scriptSlot[key]) : state
-	if (key === '(' || /^\p{L}+\($/u.test(key)) {
-		const match = key === '(' ? before.match(/\p{L}+$/u)?.[0] : key.slice(0, -1)
+	if (key === '/') return features.division ? insertFraction(state, start, end) : state
+	if (key === '^' || key === '_') return features[key === '^' ? 'powers' : 'subscripts'] ? insertScript(state, start, end, scriptSlot[key]) : state
+	const base10 = key === 'Log10'
+	if (key === '(' || /^\p{L}+\($/u.test(key) || base10) {
+		const match = base10 ? 'log' : key === '(' ? before.match(/\p{L}+$/u)?.[0] : key.slice(0, -1)
 		const command = match ? notation.command(match) : undefined
 		if (command?.kind === 'construct') {
 			if (!constructAllowed(command.name, features)) return state
@@ -281,11 +274,11 @@ export function editExpression(state: EditorState, key: string, options: EditOpt
 			const inserted = replaceRange(state, commandStart, hasClosing ? fromCursor(end, { ...closing, cursor: closing.cursor + 1 }) : end, [''])
 			const replacement = inserted.selection.focus
 			const withContent = replaceRange(inserted, replacement, replacement, content)
-			return insertConstruct(withContent, replacement, withContent.selection.focus, command.name, `${match}(`)
+			return insertConstruct(withContent, replacement, withContent.selection.focus, command.name, `${match}(`, base10 ? constructDefinitions.Logarithm.defaultBase : undefined)
 		}
 		const typed = key === '(' ? `${match ?? ''}(` : key
 		if (!command && !features.brackets) return state
-		if (!textAllowed(typed, options, true)) return state
+		if (!textAllowed(typed, options)) return state
 		if (command?.kind === 'function' || key === '(') {
 			const inner = slice(group, start, end)
 			const prefix = replaceRange(state, start, end, [key])
@@ -294,9 +287,10 @@ export function editExpression(state: EditorState, key: string, options: EditOpt
 	}
 	if (!features.brackets && /^[()[\]]$/.test(key)) return state
 	if (key.length !== 1 || !editableText.test(key) || !textAllowed(key, options)) return state
-	if ((features.greek || features.plusMinus) && /\p{L}/u.test(key)) {
+	if ((features.greek || features.pi || features.plusMinus) && /\p{L}/u.test(key)) {
 		const word = `${before}${key}`.match(/\p{L}+$/u)?.[0]
 		if (word === 'pm' && features.plusMinus) return replaceRange(state, { ...start, offset: start.offset - 1 }, end, ['±'])
+		if (word === 'pi' && features.pi) return replaceRange(state, { ...start, offset: start.offset - 1 }, end, ['π'])
 		if (word && features.greek && Object.hasOwn(greekLetters, word)) {
 			return replaceRange(state, { ...start, offset: start.offset - word.length + 1 }, end, [greekLetters[word as keyof typeof greekLetters]])
 		}
