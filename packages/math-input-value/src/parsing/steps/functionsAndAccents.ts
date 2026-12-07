@@ -1,7 +1,7 @@
-import { isLetter } from '@step-wise/js-utils'
+import { isLetter, removeWhitespace } from '@step-wise/js-utils'
 
 import { type InterpretationSettings } from '../../settings/index.ts'
-import { accentNames, constructDefinitions, getConstructTypeByAlias } from '../../definitions/index.ts'
+import { constructDefinitions, getConstructTypeByAlias, isAccentName } from '../../definitions/index.ts'
 import { type ExpressionValue, type ExpressionTextCursor, isTextPart } from '../../types/index.ts'
 import { getExpressionStartCursor, getExpressionEndCursor, sliceExpressionValue, shiftExpressionTextCursorLeft, shiftExpressionTextCursorRight, mergeAdjacentTextParts } from '../../utils/index.ts'
 
@@ -10,14 +10,20 @@ import { squareBrackets, getTopLevelBracketMatches, findCursorAtBracketDepthZero
 // Turn occurrences of brackets (when relevant) into constructs, like roots, logarithms and accents.
 export function parseFunctionsAndAccents(value: ExpressionValue, settings: InterpretationSettings, parseExpressionValue: (value: ExpressionValue, settings: InterpretationSettings) => ExpressionValue): ExpressionValue {
 	const result: ExpressionValue = []
-	const bracketMatches = getTopLevelBracketMatches(value)
+	const opensScript = ({ part, cursor }: ExpressionTextCursor) => {
+		const text = value[part]
+		return isTextPart(text) && text[cursor] === '(' && ['^', '_'].includes(text[cursor - 1])
+	}
+	const bracketMatches = getTopLevelBracketMatches(value, true, opensScript)
 	let lastCursor = getExpressionStartCursor(value)
 
 	// Walk through the brackets to turn them into functions/accents.
 	bracketMatches.forEach(({ opening, closing }) => {
+		// Skip cases where we defer the interpretation.
 		if (!closing || opening.cursor === undefined) return
 		const openingText = value[opening.part]
 		if (!isTextPart(openingText) || openingText[opening.cursor] === '[') return
+		if (opensScript(opening)) return
 
 		// Retrieve optional arguments between square brackets, working backwards from the opening round bracket.
 		let end: ExpressionTextCursor = { part: opening.part, cursor: opening.cursor }
@@ -42,7 +48,7 @@ export function parseFunctionsAndAccents(value: ExpressionValue, settings: Inter
 		end = { ...end, cursor: movingCursor }
 
 		// On a recognized construct, apply it.
-		const constructType = getConstructTypeByAlias(alias)
+		const constructType = getConstructTypeByAlias(alias) ?? (isAccentName(functionName) ? functionName : undefined)
 		if (constructType === 'SquareRoot' || constructType === 'Root' || constructType === 'Logarithm') {
 			const maxOptionalArguments = constructType === 'SquareRoot' ? 0 : 1
 			if (parsedOptionalArguments.length > maxOptionalArguments) throw new Error(`Invalid optional parameters: "${functionName}" received ${parsedOptionalArguments.length}, but allows at most ${maxOptionalArguments}.`)
@@ -64,11 +70,11 @@ export function parseFunctionsAndAccents(value: ExpressionValue, settings: Inter
 		}
 
 		// On a recognized accent, apply it.
-		if (accentNames.includes(functionName as typeof accentNames[number])) {
+		if (constructType && isAccentName(constructType)) {
 			if (parsedOptionalArguments.length > 0) throw new Error(`Invalid accent "${functionName}": accents cannot have optional parameters.`)
 			if (opening.part !== closing.part) throw new Error(`Invalid accent "${functionName}": its parameter must be plain text.`)
 			result.push(...sliceExpressionValue(value, lastCursor, end) as ExpressionValue)
-			result.push({ type: 'Accent', name: functionName as typeof accentNames[number], alias, value: openingText.substring(opening.cursor + 1, closing.cursor) })
+			result.push({ type: 'Accent', name: constructType, alias, value: removeWhitespace(openingText.substring(opening.cursor + 1, closing.cursor)) })
 			lastCursor = shiftExpressionTextCursorRight(closing)
 			return
 		}

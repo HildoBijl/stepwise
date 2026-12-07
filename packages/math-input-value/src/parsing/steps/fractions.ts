@@ -1,11 +1,9 @@
-import { first, last } from '@step-wise/js-utils'
-
 import { type InterpretationSettings } from '../../settings/index.ts'
 import { constructDefinitions } from '../../definitions/index.ts'
 import type { ExpressionValue, ExpressionTextCursor } from '../../types/index.ts'
 import { getExpressionStartCursor, getExpressionEndCursor, sliceExpressionValue, shiftExpressionTextCursorRight } from '../../utils/index.ts'
 
-import { findEndOfFactor } from '../support.ts'
+import { findClosingBracket, findEndOfFactor } from '../support.ts'
 
 // Turn slashes into fractions.
 export function parseFractions(value: ExpressionValue, settings: InterpretationSettings, parseExpressionValue: (value: ExpressionValue, settings: InterpretationSettings) => ExpressionValue): ExpressionValue {
@@ -22,7 +20,7 @@ function replaceSlashWithFraction(value: ExpressionValue, cursor: ExpressionText
 	const start = getExpressionStartCursor(value)
 	const beforeSymbol = cursor
 	const afterSymbol = shiftExpressionTextCursorRight(cursor)
-	const leftSide = findEndOfFactor(value, beforeSymbol, false, false)
+	const leftSide = findEndOfFactor(value, beforeSymbol, false)
 	const rightSide = findEndOfFactor(value, afterSymbol, true, true)
 	const end = getExpressionEndCursor(value)
 	const numerator = removeSurroundingBrackets(parseExpressionValue(sliceExpressionValue(value, leftSide, beforeSymbol) as ExpressionValue, settings))
@@ -34,12 +32,12 @@ function replaceSlashWithFraction(value: ExpressionValue, cursor: ExpressionText
 	]
 }
 
-// Remove potential brackets around a given expression value.
+// Remove a matching pair that encloses the entire operand.
 function removeSurroundingBrackets(value: ExpressionValue): ExpressionValue {
-	const start = first(value)
-	if (typeof start !== 'string' || start.slice(0, 1) !== '(') return value
-	const end = last(value)
-	if (typeof end !== 'string' || end.slice(-1) !== ')') return value
-	if (start === end) return [start.slice(1, -1)]
-	return [start.slice(1), ...value.slice(1, -1), end.slice(0, -1)]
+	if (typeof value[0] !== 'string' || !value[0].startsWith('(')) return value
+	const afterOpening = { part: 0, cursor: 1 }
+	const closing = findClosingBracket(value, afterOpening)
+	const end = getExpressionEndCursor(value)
+	if (closing.part !== end.part || closing.cursor !== end.cursor - 1) return value
+	return sliceExpressionValue(value, afterOpening, closing)
 }

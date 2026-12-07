@@ -17,8 +17,7 @@ describe('parseExpressionNode', () => {
 		expect(areNodesEqual(parseExpressionNode('xy', { allowMultiCharacterVariables: true }), variable('xy'), false)).toBe(true)
 	})
 
-	test('rejects unmatched brackets', () => {
-		expect(() => parseExpressionNode('(x+1')).toThrow()
-		expect(() => parseExpressionNode('(x+1]')).toThrow()
+	test.each(['(x+1', '(x+1]', '(2/3', 'x^(a', 'x^(sqrt(a)', 'x_(a', 'x_(a[)'])('rejects unmatched brackets in %s', source => {
+		expect(() => parseExpressionNode(source)).toThrow(/missing (opening|closing) bracket/i)
 	})
 })

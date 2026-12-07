@@ -25,6 +25,23 @@ describe('parseExpressionInputValue', () => {
 		expect(parseExpressionInputValue('x/y')).toEqual(expression('', { type: 'Fraction', alias: '/', numerator: ['x'], denominator: ['y'] }, ''))
 	})
 
+	test('uses spaces to separate factors from fractions in expressions and equations', () => {
+		const fraction = { type: 'Fraction', alias: '/', numerator: ['2'], denominator: ['3'] }
+		expect(parseExpressionInputValue('x 2 / 3 y')).toEqual(expression('x', fraction, 'y'))
+		expect(parseExpressionInputValue('2 / 3 * x')).toEqual(expression('', fraction, '*x'))
+		expect(parseExpressionInputValue('2/3y')).toEqual(expression('', { ...fraction, denominator: ['3y'] }, ''))
+		expect(parseEquationInputValue('2/3 x = 1').value).toEqual(['', fraction, 'x=1'])
+	})
+
+	test('keeps unmatched brackets in fractions and unfinished scripts', () => {
+		expect(parseExpressionInputValue('(2/3')).toEqual(expression('(', { type: 'Fraction', alias: '/', numerator: ['2'], denominator: ['3'] }, ''))
+		expect(parseExpressionInputValue('x^(a')).toEqual(expression('x', { type: 'SubSup', superscript: ['(a'] }, ''))
+		expect(parseExpressionInputValue('x^(sqrt(a)')).toEqual(expression('x', {
+			type: 'SubSup', superscript: ['(', { type: 'SquareRoot', alias: 'sqrt(', radicand: ['a'] }, ''],
+		}, ''))
+		expect(parseExpressionInputValue('x_(a')).toEqual(expression('x_(a'))
+	})
+
 	test('parses nested fractions', () => {
 		expect(parseExpressionInputValue('x/(y/z)')).toEqual(expression('', {
 			type: 'Fraction',

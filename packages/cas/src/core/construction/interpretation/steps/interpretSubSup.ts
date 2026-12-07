@@ -1,5 +1,5 @@
 import { InterpretationError, last } from '@step-wise/js-utils'
-import { type SubSupInputValue } from '@step-wise/math-input-value'
+import { type SubSupInputValue, getTopLevelBracketMatches } from '@step-wise/math-input-value'
 
 import { ExpressionNode, Power, Variable } from '../../nodes/index.ts'
 
@@ -14,6 +14,7 @@ export function interpretSubSup(element: SubSupInputValue, result: ExpressionNod
 
 	// Fix the subscript.
 	if (subscript !== undefined) {
+		getTopLevelBracketMatches([subscript])
 		if (!(previousTerm instanceof Variable)) throw new InterpretationError(`Could not interpret the subscript "${subscript}".`, 'MisplacedSubscript', JSON.stringify(subscript))
 		result[result.length - 1] = new Variable(previousTerm.symbol, subscript, previousTerm.accent)
 	}

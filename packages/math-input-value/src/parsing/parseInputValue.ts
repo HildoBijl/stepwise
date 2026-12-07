@@ -17,12 +17,11 @@ export function parseEquationInputValue(source: string, interpretationSettings?:
 }
 
 function parseExpressionValue(source: string, settings: InterpretationSettings): ExpressionValue {
-	return parseExpressionValueParts([removeWhitespace(source)], settings)
-}
-
-function parseExpressionValueParts(value: ExpressionValue, settings: InterpretationSettings): ExpressionValue {
-	value = parseFunctionsAndAccents(value, settings, parseExpressionValueParts)
-	value = parseSubSups(value, settings, parseExpressionValue)
-	value = parseFractions(value, settings, parseExpressionValueParts)
-	return value
+	const parseParts = (value: ExpressionValue, settings: InterpretationSettings): ExpressionValue => {
+		value = parseFunctionsAndAccents(value, settings, parseParts)
+		value = parseSubSups(value, settings, (inner, settings) => parseParts([inner], settings))
+		return parseFractions(value, settings, parseParts).map(part => typeof part === 'string' ? removeWhitespace(part) : part)
+	}
+	const text = source.trim().replace(/\s+/g, ' ').replace(/ *\/ */g, '/').replace(/([_^]) +/g, '$1')
+	return parseParts([text], settings)
 }

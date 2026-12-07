@@ -84,7 +84,7 @@ The structure can represent incomplete editing states. For example, a newly inse
 
 ## Parsing syntax
 
-Parsing removes whitespace and recognizes visual syntax including:
+Parsing recognizes visual syntax including:
 
 ```ts
 parseExpressionInputValue('x/y')        // Fraction
@@ -99,9 +99,9 @@ parseExpressionInputValue('hat(x)')     // Accent
 
 Unknown text functions such as `sin(x)` remain text. This lets a learner change the function name without first dismantling a rigid expression-tree node.
 
-Parsing runs functions and accents first, then scripts, then fractions. Fraction operands extend to factor boundaries: explicit operators delimit an operand, while grouped or adjacent input can remain part of it. Parentheses surrounding a complete numerator or denominator are removed from that operand.
+Parsing runs functions and accents first, then scripts, then fractions. Spaces separate fraction operands from neighboring factors. For example, `2/3 x` keeps `x` outside the fraction, while `2/3x` keeps `3x` in the denominator. Spaces immediately around `/` are ignored, and remaining whitespace is removed after parsing. Parentheses surrounding a complete numerator or denominator are removed from that operand.
 
-Round and square brackets must match by type. Missing, extra and mismatched brackets throw an `InterpretationError`. Empty subscripts and superscripts also throw instead of creating malformed script constructs.
+Unmatched round and square brackets survive parsing so incomplete drafts can be edited. The CAS checks bracket matching during interpretation. A superscript such as `x^(a` keeps `(a` inside the superscript. A bare script marker with no operand still throws.
 
 
 ## Creating and inspecting values

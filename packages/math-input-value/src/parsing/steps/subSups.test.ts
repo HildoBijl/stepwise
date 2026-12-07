@@ -34,7 +34,12 @@ describe('parseSubSups', () => {
 		expect(() => parseSubSups([source], defaultInterpretationSettings, parse)).toThrow()
 	})
 
-	it.each(['x_(a', 'x^(a'])('rejects unmatched parentheses in %s', source => {
-		expect(() => parseSubSups([source], defaultInterpretationSettings, parse)).toThrow('missing closing bracket')
+	it.each([
+		['x_(a', ['x_(a']],
+		['x^(a', ['x', { type: 'SubSup', superscript: ['(a'] }, '']],
+		['x^sin(x)', ['x', { type: 'SubSup', superscript: ['s'] }, 'in(x)']],
+		['x^xy', ['x', { type: 'SubSup', superscript: ['x'] }, 'y']],
+	] as const)('preserves script boundaries in %s', (source, expected) => {
+		expect(parseSubSups([source], defaultInterpretationSettings, parse)).toEqual(expected)
 	})
 })

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" xmlns:swi18n="https://step-wise.com/ns/i18n" version="2.1" srcLang="en" trgLang="de">
+	<file id="catalog">
+		<group id="expression">
+			<unit id="placeholder">
+				<segment>
+					<source>Enter an expression</source>
+					<target swi18n:sourceContentFingerprint="0ed3dd2e172b5a4b" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Gib einen Ausdruck ein</target>
+				</segment>
+			</unit>
+			<unit id="mathKeyboard">
+				<segment>
+					<source>Math</source>
+					<target swi18n:sourceContentFingerprint="10744148de66923a" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Mathematik</target>
+				</segment>
+			</unit>
+			<unit id="lettersKeyboard">
+				<segment>
+					<source>Letters</source>
+					<target swi18n:sourceContentFingerprint="d5cadb1a12c81a73" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Buchstaben</target>
+				</segment>
+			</unit>
+			<unit id="greekKeyboard">
+				<segment>
+					<source>Greek</source>
+					<target swi18n:sourceContentFingerprint="6a6c61ecbc4c3090" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Griechisch</target>
+				</segment>
+			</unit>
+			<unit id="empty">
+				<segment>
+					<source>Enter an expression or fill in the missing part.</source>
+					<target swi18n:sourceContentFingerprint="a8b7fd6d64ec0e78" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Gib einen Ausdruck ein oder erg?nze den fehlenden Teil.</target>
+				</segment>
+			</unit>
+			<unit id="brackets">
+				<segment>
+					<source>Check that every opening bracket has a matching closing bracket.</source>
+					<target swi18n:sourceContentFingerprint="4147a920ae1b7805" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Pr?fe, ob jede ?ffnende Klammer eine passende schlie?ende Klammer hat.</target>
+				</segment>
+			</unit>
+			<unit id="invalid">
+				<segment>
+					<source>Enter a valid mathematical expression.</source>
+					<target swi18n:sourceContentFingerprint="e05050b0c830cf3b" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Gib einen g?ltigen mathematischen Ausdruck ein.</target>
+				</segment>
+			</unit>
+		</group>
+	</file>
+</xliff>

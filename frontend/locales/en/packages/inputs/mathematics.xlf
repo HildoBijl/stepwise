@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" xmlns:swi18n="https://step-wise.com/ns/i18n" version="2.1" srcLang="en">
+	<file id="catalog">
+		<group id="expression">
+			<unit id="placeholder">
+				<segment>
+					<source>Enter an expression</source>
+				</segment>
+			</unit>
+			<unit id="mathKeyboard">
+				<segment>
+					<source>Math</source>
+				</segment>
+			</unit>
+			<unit id="lettersKeyboard">
+				<segment>
+					<source>Letters</source>
+				</segment>
+			</unit>
+			<unit id="greekKeyboard">
+				<segment>
+					<source>Greek</source>
+				</segment>
+			</unit>
+			<unit id="empty">
+				<segment>
+					<source>Enter an expression or fill in the missing part.</source>
+				</segment>
+			</unit>
+			<unit id="brackets">
+				<segment>
+					<source>Check that every opening bracket has a matching closing bracket.</source>
+				</segment>
+			</unit>
+			<unit id="invalid">
+				<segment>
+					<source>Enter a valid mathematical expression.</source>
+				</segment>
+			</unit>
+		</group>
+	</file>
+</xliff>

@@ -115,6 +115,7 @@ export function createFormStore<
 	// Set the input state or value of a specific field, or set/patch/reset the input values of the form, while managing validation and emitting state changes as necessary.
 	const setFieldInputState = (fieldId: FormFieldId, update: InputStateUpdater): void => applyInputUpdates([inputManager.setFieldInputState(fieldId, update)])
 	const setFieldInputValue = (fieldId: FormFieldId, inputValue: FormInputValue): void => applyInputUpdates([inputManager.setFieldInputValue(fieldId, inputValue)])
+	const rehydrateFieldInput = (fieldId: FormFieldId): void => applyInputUpdates([inputManager.rehydrateFieldInput(fieldId)])
 	const setInputValues = (inputValues: FormInputValues): void => applyInputUpdates(inputManager.setInputValues(inputValues))
 	const patchInputValues = (inputValues: FormInputValues): void => applyInputUpdates(inputManager.patchInputValues(inputValues))
 	const resetInputValues = (inputValues?: FormInputValues): void => applyInputUpdates(inputManager.resetInputValues(inputValues))
@@ -172,6 +173,7 @@ export function createFormStore<
 		getFormDomainValues,
 		setFieldInputState,
 		setFieldInputValue,
+		rehydrateFieldInput,
 		setInputValues,
 		patchInputValues,
 		resetInputValues,

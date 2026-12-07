@@ -45,6 +45,7 @@ export type FormStore<
 	getFormDomainValues: (inputValues?: FormInputValues) => Partial<TDomainValues>
 	setFieldInputState: (fieldId: FormFieldId, update: InputStateUpdater) => void
 	setFieldInputValue: (fieldId: FormFieldId, inputValue: FormInputValue) => void
+	rehydrateFieldInput: (fieldId: FormFieldId) => void
 	setInputValues: (inputValues: FormInputValues) => void
 	patchInputValues: (inputValues: FormInputValues) => void
 	resetInputValues: (inputValues?: FormInputValues) => void

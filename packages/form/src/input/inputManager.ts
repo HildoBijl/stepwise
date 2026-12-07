@@ -70,6 +70,16 @@ export function createInputManager({ registry, initialInputValues = {} }: FormIn
 		return applyFieldInputValue(fieldId, nextInputValue)
 	}
 
+	// Rebuild the editor state when its hydration rules change.
+	const rehydrateFieldInput: FormInputManager['rehydrateFieldInput'] = fieldId => {
+		const { definition } = registry.requireField(fieldId)
+		const previous = initializeField(fieldId)
+		const next = hydrateFieldInput(definition, previous.inputValue)
+		const inputStateChanged = !Object.is(next, previous.inputState)
+		if (inputStateChanged) inputStates.set(fieldId, next)
+		return { fieldId, inputStateChanged, inputValueChanged: false }
+	}
+
 	// Update the input values for multiple fields, applying the provided values and returning snapshots of the changes.
 	const setInputValues: FormInputManager['setInputValues'] = nextInputValues => {
 		const replacementInputValues = { ...nextInputValues }
@@ -152,6 +162,7 @@ export function createInputManager({ registry, initialInputValues = {} }: FormIn
 		getInputValues,
 		setFieldInputState,
 		setFieldInputValue,
+		rehydrateFieldInput,
 		setInputValues,
 		patchInputValues,
 		resetInputValues,

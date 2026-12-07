@@ -14,6 +14,13 @@ describe('parseFractions', () => {
 		expect(parseFractions(['(x)/(y)'], defaultInterpretationSettings, parse)).toEqual(['', fraction(['x'], ['y']), ''])
 	})
 
+	it('removes only a matched pair around the whole operand', () => {
+		expect(parseFractions(['(a(b+c)d)/((x+1)sin(x))'], defaultInterpretationSettings, parse))
+			.toEqual(['', fraction(['a(b+c)d'], ['(x+1)sin(x)']), ''])
+		expect(parseFractions(['(x+1)sin(x)/(a+b)(c+d)'], defaultInterpretationSettings, parse))
+			.toEqual(['', fraction(['(x+1)sin(x)'], ['(a+b)(c+d)']), ''])
+	})
+
 	it('uses factor operators as operand boundaries', () => {
 		expect(parseFractions(['a+x/y-b'], defaultInterpretationSettings, parse)).toEqual(['a+', fraction(['x'], ['y']), '-b'])
 	})

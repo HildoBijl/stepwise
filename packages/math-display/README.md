@@ -11,7 +11,7 @@ npm install @step-wise/math-display @mui/material @emotion/react @emotion/styled
 
 React, React DOM, Material UI, and Emotion are peer dependencies. KaTeX is installed by this package. Import its stylesheet once in the consuming application's browser entry point.
 
-KaTeX is intentionally pinned to version 0.12 because the current Step-Wise mathematics input inspects its generated DOM. Upgrade KaTeX only together with that input implementation and its character-matching tests.
+Keep the KaTeX version and stylesheet aligned with the consuming application. The new mathematics editor uses explicit KaTeX markers for caret placement.
 
 
 ## Usage
@@ -61,4 +61,4 @@ The package also exports `latexMinus`, `zeroWidthSpace`, and `zeroWidthSpaceRegE
 ## Related packages
 
 - `@step-wise/react-components` provides the `HorizontalScroller` used for block content.
-- A future mathematics-input package can render through `MathContent` while retaining its editing and cursor logic separately.
+- [`@step-wise/mathematics-inputs`](../mathematics-inputs/README.md) provides the editable expression field.

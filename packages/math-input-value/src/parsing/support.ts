@@ -78,7 +78,7 @@ export function findClosingBracket(value: InputValuePart[], cursor: ExpressionTe
 }
 
 export function findEndOfFactor(value: InputValuePart[], cursor: ExpressionTextCursor, searchRight = true, skipStartingCursor = false): ExpressionTextCursor {
-	const endOfFactorCharacters = ['=', '+', '-', '±', '*', '/', searchRight ? ')' : '(']
+	const endOfFactorCharacters = ['=', '+', '-', '±', '*', '/', ' ', searchRight ? ')' : '(']
 	return findCursorAtBracketDepthZero(value, cursor, endOfFactorCharacters, searchRight, skipStartingCursor)
 }
 
@@ -87,24 +87,37 @@ export function findEndOfExponent(value: InputValuePart[], cursor: ExpressionTex
 	return findCursorAtBracketDepthZero(value, cursor, endOfExponentCharacters, true, true)
 }
 
-// Return top-level matching brackets; nested brackets are assumed to match.
-export function getTopLevelBracketMatches(value: InputValuePart[]): BracketMatch[] {
-	const brackets: Partial<BracketMatch>[] = []
-	const openingBrackets: { bracket: typeof roundBrackets[0] | typeof squareBrackets[0], cursor: ExpressionTextCursor }[] = []
+type OpeningBracket = {
+	bracket: '(' | '['
+	opening: ExpressionTextCursor
+	closing?: ExpressionTextCursor
+	parent?: OpeningBracket
+}
+
+export function getTopLevelBracketMatches(value: InputValuePart[], allowUnmatched = false, skipUnmatchedGroup?: (opening: ExpressionTextCursor) => boolean): BracketMatch[] {
+	const brackets: OpeningBracket[] = []
+	const openingBrackets: OpeningBracket[] = []
 
 	// Define handlers to register bracket cursors.
 	const noteOpeningBracket = (bracket: typeof roundBrackets[0] | typeof squareBrackets[0], cursor: ExpressionTextCursor) => {
-		if (openingBrackets.length === 0) brackets.push({ opening: cursor })
-		openingBrackets.push({ bracket, cursor })
+		const opening = { bracket, opening: cursor, parent: openingBrackets.at(-1) }
+		brackets.push(opening)
+		openingBrackets.push(opening)
 	}
 	const noteClosingBracket = (bracket: typeof roundBrackets[1] | typeof squareBrackets[1], cursor: ExpressionTextCursor) => {
-		if (openingBrackets.length === 0) throw new InterpretationError('Could not interpret the expression due to a missing opening bracket.', 'UnmatchedClosingBracket', cursor)
+		if (openingBrackets.length === 0) {
+			if (allowUnmatched) return
+			throw new InterpretationError('Could not interpret the expression due to a missing opening bracket.', 'UnmatchedClosingBracket', cursor)
+		}
 
 		const openingBracket = last(openingBrackets)
 		const expectedClosingBracket = openingBracket.bracket === roundBrackets[0] ? roundBrackets[1] : squareBrackets[1]
-		if (bracket !== expectedClosingBracket) throw new InterpretationError('Could not interpret the expression part due to a missing closing bracket.', 'UnmatchedOpeningBracket', openingBracket.cursor)
+		if (bracket !== expectedClosingBracket) {
+			if (allowUnmatched) return
+			throw new InterpretationError('Could not interpret the expression part due to a missing closing bracket.', 'UnmatchedOpeningBracket', openingBracket.opening)
+		}
 
-		if (openingBrackets.length === 1) last(brackets).closing = cursor
+		openingBracket.closing = cursor
 		openingBrackets.pop()
 	}
 
@@ -126,6 +139,12 @@ export function getTopLevelBracketMatches(value: InputValuePart[]): BracketMatch
 	})
 
 	// Finalize the bracket pairing.
-	if (openingBrackets.length > 0) throw new InterpretationError('Could not interpret the expression part due to a missing closing bracket.', 'UnmatchedOpeningBracket', last(openingBrackets).cursor)
-	return brackets as BracketMatch[]
+	if (!allowUnmatched && openingBrackets.length > 0) throw new InterpretationError('Could not interpret the expression part due to a missing closing bracket.', 'UnmatchedOpeningBracket', last(openingBrackets).opening)
+	return brackets.flatMap(({ opening, closing, parent }) => {
+		if (!closing) return []
+		for (let ancestor = parent; ancestor; ancestor = ancestor.parent) {
+			if (ancestor.closing || skipUnmatchedGroup?.(ancestor.opening)) return []
+		}
+		return [{ opening, closing }]
+	})
 }

@@ -1,4 +1,4 @@
-import { indexOfAnyCharacter, InterpretationError } from '@step-wise/js-utils'
+import { indexOfAnyCharacter, InterpretationError, removeWhitespace } from '@step-wise/js-utils'
 
 import { type InterpretationSettings } from '../../settings/index.ts'
 import type { ExpressionValue, InputValuePart, SubSupInputValue } from '../../types/index.ts'
@@ -18,13 +18,15 @@ function parseSubSupsInTextPart(part: InputValuePart, settings: InterpretationSe
 	// Find the next subscript or superscript symbol from the current parsing position.
 	const findNextSymbol = () => position = indexOfAnyCharacter(part, ['_', '^'], position)
 
-	const getSubscript = (): string => {
+	const getSubscript = (): string | undefined => {
 		let subscript: string
 
 		// In x_(...), take all text between the brackets. In x_1, take only the single character after the underscore.
 		if (part[position + 1] === '(') {
 			const end = findClosingParenthesisIndex(part, position + 1)
-			subscript = part.substring(position + 2, end)
+			// An unfinished subscript remains source text so bracket validation can report it later.
+			if (end === undefined) return undefined
+			subscript = removeWhitespace(part.substring(position + 2, end))
 			position = end + 1
 		} else {
 			if (position + 1 >= part.length) throw new InterpretationError('Could not interpret the expression due to a subscript with no character after it.', 'EmptySubscript', position)
@@ -40,8 +42,9 @@ function parseSubSupsInTextPart(part: InputValuePart, settings: InterpretationSe
 		// Bracketed superscripts may contain full nested expressions.
 		if (part[position + 1] === '(') {
 			const end = findClosingParenthesisIndex(part, position + 1)
-			superscript = parseExpressionString(part.substring(position + 2, end), settings)
-			position = end + 1
+			// Keep the opening bracket in an unfinished superscript for display and CAS validation.
+			superscript = parseExpressionString(part.slice(position + (end === undefined ? 1 : 2), end), settings)
+			position = end === undefined ? part.length : end + 1
 		} else {
 			// Unbracketed numeric powers consume the complete number, including a possible minus sign and decimal part.
 			const match = part.substring(position + 1).match(/^-?(?:\d+(?:\.\d*)?|\.\d+)/)
@@ -64,11 +67,17 @@ function parseSubSupsInTextPart(part: InputValuePart, settings: InterpretationSe
 		result.push(part.substring(previousPosition, position))
 		const subSup: SubSupInputValue = { type: 'SubSup' }
 		if (part[position] === '_') {
-			subSup.subscript = getSubscript()
+			const subscript = getSubscript()
+			if (subscript === undefined) return [...result.slice(0, -1), part.substring(previousPosition)]
+			subSup.subscript = subscript
 			if (part[position] === '^') subSup.superscript = getSuperscript()
 		} else {
 			subSup.superscript = getSuperscript()
-			if (part[position] === '_') subSup.subscript = getSubscript()
+			if (part[position] === '_') {
+				const subscript = getSubscript()
+				if (subscript === undefined) return [...result, subSup, part.substring(position)]
+				subSup.subscript = subscript
+			}
 		}
 		result.push(subSup)
 		previousPosition = position
@@ -80,7 +89,7 @@ function parseSubSupsInTextPart(part: InputValuePart, settings: InterpretationSe
 	return result
 }
 
-function findClosingParenthesisIndex(source: string, openingIndex: number): number {
+function findClosingParenthesisIndex(source: string, openingIndex: number): number | undefined {
 	if (source[openingIndex] !== '(') throw new Error(`Invalid findClosingParenthesisIndex call: expected "(" at index ${openingIndex} in "${source}".`)
 
 	// Walk through nested brackets, returning when the bracket at `openingIndex` is balanced.
@@ -91,5 +100,5 @@ function findClosingParenthesisIndex(source: string, openingIndex: number): numb
 		if (counter === 0) return nextBracket
 		nextBracket = indexOfAnyCharacter(source, ['(', ')'], nextBracket + 1)
 	}
-	throw new Error('Invalid brackets: missing closing bracket.')
+	return undefined
 }

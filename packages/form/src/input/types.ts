@@ -44,6 +44,7 @@ export type FormInputManager = {
 	getInputValues: (options?: FieldRegistryOptions) => FormInputValues
 	setFieldInputState: (fieldId: FormFieldId, update: InputStateUpdater) => FieldInputUpdate
 	setFieldInputValue: (fieldId: FormFieldId, inputValue: FormInputValue) => FieldInputUpdate
+	rehydrateFieldInput: (fieldId: FormFieldId) => FieldInputUpdate
 	setInputValues: (inputValues: FormInputValues) => FieldInputUpdate[]
 	patchInputValues: (inputValues: FormInputValues) => FieldInputUpdate[]
 	resetInputValues: (inputValues?: FormInputValues) => FieldInputUpdate[]

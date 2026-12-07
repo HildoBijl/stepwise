@@ -27,6 +27,8 @@ InputState <--hydrateInput---- InputValue
 
 Validation is associated with normalized InputValues. Editor-only changes therefore preserve cached validation when normalization produces an equal InputValue.
 
+If a field's hydration rules change, call `store.rehydrateFieldInput(fieldId)` to rebuild its InputState from its current InputValue. To keep the current draft and reapply normalization, use `store.setFieldInputState(fieldId, current => current)`.
+
 
 ## Defining a field
 

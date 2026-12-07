@@ -1,4 +1,4 @@
-import { type InterpretationSettings } from '@step-wise/math-input-value'
+import type { InterpretationSettings, TextFunctionName } from '@step-wise/math-input-value'
 
 import { type ExpressionNode, Ln, Sin, Cos, Tan, Arcsin, Arccos, Arctan } from '../nodes/index.ts'
 
@@ -16,8 +16,8 @@ export const textFunctionComponents = {
 	arcsin: Arcsin,
 	arccos: Arccos,
 	arctan: Arctan,
-} satisfies Record<string, TextFunctionConstructor>
-export type TextFunctionName = keyof typeof textFunctionComponents
+} satisfies Record<TextFunctionName, TextFunctionConstructor>
+export type { TextFunctionName } from '@step-wise/math-input-value'
 export const textFunctions = Object.keys(textFunctionComponents) as TextFunctionName[]
 
 // Divide the functions into categories that may or may not be interpreted.

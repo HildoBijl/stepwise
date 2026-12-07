@@ -24,6 +24,7 @@
 		{ "path": "./packages/i18n/tsconfig.build.json" },
 		{ "path": "./packages/interpolation/tsconfig.build.json" },
 		{ "path": "./packages/math-display/tsconfig.build.json" },
+		{ "path": "./packages/mathematics-inputs/tsconfig.build.json" },
 		{ "path": "./packages/math-input-value/tsconfig.build.json" },
 		{ "path": "./packages/math-tools/tsconfig.build.json" },
 		{ "path": "./packages/mathematics-value-types/tsconfig.build.json" },
