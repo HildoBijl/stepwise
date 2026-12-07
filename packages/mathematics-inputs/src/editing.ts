@@ -4,8 +4,8 @@ import type { MathFeatures } from './features.ts'
 import { type MathConstructName, type ResolvedMathNotation, greekLetters } from './notation.ts'
 import { type EditorState, type Position, type Slot, at, caretAt, endOf, getGroup, getStops, replaceRange, samePath, samePosition, selectedRange, slice } from './tree.ts'
 
-export type EditOptions = { notation: ResolvedMathNotation, features: MathFeatures }
-export const editableText = /^[\p{L}\p{N}.,+\-±*/^_()[\] ]+$/u
+export type EditOptions = { notation: ResolvedMathNotation, features: MathFeatures, allowEquals?: boolean }
+export const editableText = /^[\p{L}\p{N}.,+\-±*/=^_()[\] ]+$/u
 const greek = /\p{Script=Greek}/u
 const scriptSlot = { '^': 'superscript', _: 'subscript' } as const
 const textSlot = (position: Position) => ['subscript', 'value'].includes(position.path.at(-1)?.slot ?? '')
@@ -16,7 +16,7 @@ export function constructAllowed(name: MathConstructName, features: MathFeatures
 	return features.accents
 }
 
-export function textAllowed(text: string, { notation, features }: EditOptions): boolean {
+export function textAllowed(text: string, { notation, features, allowEquals }: EditOptions): boolean {
 	for (const match of text.matchAll(/\p{L}+(?=\()/gu)) {
 		const command = notation.command(match[0])
 		if (!command) continue
@@ -26,7 +26,7 @@ export function textAllowed(text: string, { notation, features }: EditOptions): 
 	return (features.greek || !greek.test(features.pi ? text.replaceAll('π', '') : text)) &&
 		(features.plusMinus || !text.includes('±')) && (features.addition || !text.includes('+')) &&
 		(features.subtraction || !text.includes('-')) && (features.multiplication || !text.includes('*')) &&
-		(features.decimal || !/[.,]/.test(text))
+		(features.decimal || !/[.,]/.test(text)) && (allowEquals || !text.includes('='))
 }
 
 const asCursor = (position: Position) => ({ part: position.part, cursor: position.offset })
@@ -51,7 +51,7 @@ function insertFraction(state: EditorState, start: Position, end: Position): Edi
 	const collapsed = samePosition(start, end)
 	const left = collapsed ? fromCursor(start, findEndOfFactor(group, asCursor(start), false)) : start
 	const text = group[end.part] as string
-	const right = collapsed && !/^[+±*/)]/.test(text.slice(end.offset))
+	const right = collapsed && !/^[+±*/=)]/.test(text.slice(end.offset))
 		? fromCursor(end, findEndOfFactor(group, asCursor(end), true, true)) : end
 	const numerator = slice(group, left, collapsed ? start : end)
 	const denominator = collapsed ? slice(group, end, right) : ['']
@@ -97,6 +97,8 @@ function mergeIntoFraction(state: EditorState, position: Position, backwards: bo
 	if (!samePosition(position, inside)) return undefined
 
 	const edge = backwards ? before : after
+	const text = outer[edge.part] as string
+	if (text[edge.offset - (backwards ? 1 : 0)] === '=') return undefined
 	const boundary = fromCursor(edge, findEndOfFactor(outer, asCursor(edge), !backwards, true))
 	const pulledIn = backwards ? slice(outer, boundary, before) : slice(outer, after, boundary)
 	if (isEmptyExpressionValue(pulledIn)) return undefined
@@ -258,7 +260,7 @@ export function editExpression(state: EditorState, key: string, options: EditOpt
 		const step = focus.path.at(-1)!
 		return { ...state, selection: caretAt(at(focus.path.slice(0, -1), step.part + 1)) }
 	}
-	if (textSlot(start)) return /^[\p{L}\p{N}.+\-]$/u.test(key) && textAllowed(key, options) ? replaceRange(state, start, end, [key]) : state
+	if (textSlot(start)) return /^[\p{L}\p{N}.+\-=]$/u.test(key) && textAllowed(key, options) ? replaceRange(state, start, end, [key]) : state
 	if (key === '/') return features.division ? insertFraction(state, start, end) : state
 	if (key === '^' || key === '_') return features[key === '^' ? 'powers' : 'subscripts'] ? insertScript(state, start, end, scriptSlot[key]) : state
 	const base10 = key === 'Log10'

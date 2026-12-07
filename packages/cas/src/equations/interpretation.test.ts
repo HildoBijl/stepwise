@@ -36,8 +36,24 @@ describe('equation interpretation', () => {
 		expect(equation.right.isVariable()).toBe(true)
 	})
 
-	test('rejects missing and repeated equals signs', () => {
-		expect(() => asEquation('x+1')).toThrow()
-		expect(() => asEquation('x=1=2')).toThrow()
+	test.each([
+		['x+1', 'MissingEqualsSign'],
+		['x=1=2', 'MultipleEqualsSigns'],
+		['(x=1)', 'NestedEqualsSign'],
+		['x=(1=2)', 'NestedEqualsSign'],
+		['(x=1)/2', 'NestedEqualsSign'],
+		['x=sqrt(1=2)', 'NestedEqualsSign'],
+		['log[2](x=1)', 'NestedEqualsSign'],
+		['x^(1=2)=3', 'NestedEqualsSign'],
+		['=2', 'MissingEquationLeftSide'],
+		['x=', 'MissingEquationRightSide'],
+	])('rejects %s with %s', (source, code) => {
+		expect(() => asEquation(source)).toThrow(expect.objectContaining({ code }))
+	})
+
+	test('ignores equals signs in subscripts and allows brackets on each side', () => {
+		const equation = asEquation('x_(a=b)=(2+3)')
+		expect(equation.left.subscript).toBe('a=b')
+		expect(equation.right.value).toBe(5)
 	})
 })

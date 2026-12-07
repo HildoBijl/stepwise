@@ -20,7 +20,7 @@ function texCharacter(character: string): string {
 	if (character === '^') return '\\hat{}'
 	if (character === 'ο') return 'o'
 	if ('ΑΒΕΖΗΙΚΜΝΟΡΤΧ'.includes(character)) return 'ABEZHIKMNOPTX'['ΑΒΕΖΗΙΚΜΝΟΡΤΧ'.indexOf(character)]
-	if (/^[\p{L}\p{N}.,+\-±*/()[\]]$/u.test(character)) return character
+	if (/^[\p{L}\p{N}.,+\-±*/=()[\]]$/u.test(character)) return character
 	return '\\text{?}'
 }
 

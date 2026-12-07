@@ -161,7 +161,7 @@ export function pasteExpression(state: EditorState, clipboard: string, options: 
 	const [start, end] = selectedRange(state.draft, state.selection)
 	const slot = start.path.at(-1)?.slot
 	if (slot === 'subscript' || slot === 'value') {
-		if (!/^[\p{L}\p{N}.+\-]+$/u.test(text) || !textAllowed(text, options)) return undefined
+		if (!/^[\p{L}\p{N}.+\-=]+$/u.test(text) || !textAllowed(text, options)) return undefined
 		return replaceRange(state, start, end, [text])
 	}
 

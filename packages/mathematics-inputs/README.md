@@ -1,6 +1,6 @@
 # @step-wise/mathematics-inputs
 
-Structured React expression editing for `@step-wise/form`. The field uses the shared input frame, feedback, and virtual keyboard. Import the stylesheet matching the installed version of KaTeX once in the application.
+Structured React expression and equation editing for `@step-wise/form`. Both fields use the shared input frame, feedback, and virtual keyboard. Import the stylesheet matching the installed version of KaTeX once in the application.
 
 ```tsx
 import { Form } from '@step-wise/form'
@@ -22,7 +22,14 @@ function Example() {
 }
 ```
 
-ExpressionInput accepts separate `interpretationSettings` and `expressionSettings` for the stored value. Validation runs on submit by default. Supply `liveValidation` or `validateDomainValue` for additional checks.
+Both fields accept separate `interpretationSettings` and `expressionSettings` for the stored value. Validation runs on submit by default. Supply `liveValidation` or `validateDomainValue` for additional checks.
+
+
+## EquationInput
+
+Use `EquationInput` in a form that interprets `EquationInputValue` with `interpretEquationInputValue`. A form with both kinds of fields can dispatch to the appropriate interpreter using the value's `type`. A valid equation is delivered as a CAS `Equation`.
+
+The field is full-width and centers the equation while it fits. Longer equations scroll horizontally. The equals key is enabled in every preset. Validation requires one outermost equals sign and a complete expression on each side. An equals sign in a subscript is treated as part of the variable's name. Nested equals signs elsewhere are reported as validation errors.
 
 
 ## Presets and features
@@ -31,9 +38,9 @@ ExpressionInput accepts separate `interpretationSettings` and `expressionSetting
 | --- | --- |
 | `basic` | Addition and subtraction |
 | `arithmetic` | Basic plus multiplication, division, and grouping brackets |
-| `algebra` | Arithmetic plus the `abc` tab, powers, roots, and subscripts |
+| `algebra` | Arithmetic plus the `abc` tab, powers, and roots |
 | `numeric` | Arithmetic plus powers, roots, trigonometry, logarithms, π, and Euler's number |
-| `full` (default) | Numeric plus the `abc` tab, subscripts, and accents |
+| `full` (default) | Numeric plus the `abc` tab and subscripts |
 
 Use `features` to override individual settings. For example, `preset="numeric" features={{ decimal: true, trigonometry: false }}` enables decimal entry and disables trigonometry. Every preset starts with `decimal`, `plusMinus`, and `greek` off. Enabling `greek` adds the Greek tab and enables Greek shortcuts, including `pi`. Enabling just `pi` adds the π key and the `pi` shortcut. Set `plusMinus: true` to enable the ± key and the `pm` shortcut.
 

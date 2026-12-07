@@ -45,5 +45,55 @@
 				</segment>
 			</unit>
 		</group>
+		<group id="equation">
+			<unit id="placeholder">
+				<segment>
+					<source>Enter an equation</source>
+					<target swi18n:sourceContentFingerprint="ad24def46709af77" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Voer een vergelijking in</target>
+				</segment>
+			</unit>
+			<unit id="missingEquals">
+				<segment>
+					<source>Enter an equation with an equals sign.</source>
+					<target swi18n:sourceContentFingerprint="a604b1e2a3352812" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Voer een vergelijking met een gelijkteken in.</target>
+				</segment>
+			</unit>
+			<unit id="multipleEquals">
+				<segment>
+					<source>Use exactly one equals sign.</source>
+					<target swi18n:sourceContentFingerprint="648768561465696b" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Gebruik precies één gelijkteken.</target>
+				</segment>
+			</unit>
+			<unit id="nestedEquals">
+				<segment>
+					<source>Put the equals sign between the two sides of the equation.</source>
+					<target swi18n:sourceContentFingerprint="825f88ba46c29b67" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Zet het gelijkteken tussen de twee kanten van de vergelijking.</target>
+				</segment>
+			</unit>
+			<unit id="missingLeft">
+				<segment>
+					<source>Enter an expression to the left of the equals sign.</source>
+					<target swi18n:sourceContentFingerprint="2afdd6483095c198" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Voer links van het gelijkteken een uitdrukking in.</target>
+				</segment>
+			</unit>
+			<unit id="missingRight">
+				<segment>
+					<source>Enter an expression to the right of the equals sign.</source>
+					<target swi18n:sourceContentFingerprint="ed7814e3108fcb67" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Voer rechts van het gelijkteken een uitdrukking in.</target>
+				</segment>
+			</unit>
+			<unit id="empty">
+				<segment>
+					<source>Fill in the missing part of the equation.</source>
+					<target swi18n:sourceContentFingerprint="c53ef810c073d20e" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Vul het ontbrekende deel van de vergelijking in.</target>
+				</segment>
+			</unit>
+			<unit id="invalid">
+				<segment>
+					<source>Enter a valid equation.</source>
+					<target swi18n:sourceContentFingerprint="c6f83f1f6ee8eca9" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Voer een geldige vergelijking in.</target>
+				</segment>
+			</unit>
+		</group>
 	</file>
 </xliff>

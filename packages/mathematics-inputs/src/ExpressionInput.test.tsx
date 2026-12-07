@@ -171,7 +171,7 @@ it.each(['dot', 'hat'])('centers the caret in an empty %s accent and shortens it
 		if (this.hasAttribute('data-math-marker') && this.closest('.katex-accent')) return new DOMRect(10, 4, 12, 20)
 		return new DOMRect(0, 0, 80, 30)
 	})
-	render(<Scenario locale="en" />)
+	render(<Scenario locale="en" features={{ accents: true }} />)
 	const editor = screen.getByRole('textbox')
 	act(() => editor.focus())
 	for (const key of `${accent}(`) fireEvent.keyDown(editor, { key })

@@ -13,6 +13,7 @@ import { renderMath } from './renderMath.ts'
 import { type EditorState, type Position, at, boundSelection, caretAt, cleanEmptyScripts, endOf, getGroup, getStops, positionKey, samePosition, sameSelection, selectedRange } from './tree.ts'
 
 type Props = EditOptions & {
+	centered: boolean
 	draft: ExpressionValue
 	setDraft: (value: ExpressionValue) => void
 	placeholder: string
@@ -29,7 +30,7 @@ type Props = EditOptions & {
 
 const emptyGeometry: Geometry = { carets: [], highlights: [] }
 
-export function ExpressionEditor({ draft, setDraft, placeholder, ariaLabel, labelId, describedBy, invalid, validating, readOnly, disabled, onRejectedPaste, notation, features, decimal }: Props) {
+export function ExpressionEditor({ draft, setDraft, placeholder, ariaLabel, labelId, describedBy, invalid, validating, readOnly, disabled, onRejectedPaste, notation, features, decimal, centered, allowEquals }: Props) {
 	const editorRef = useRef<HTMLDivElement>(null)
 	const contentRef = useRef<HTMLSpanElement>(null)
 	const expectedDraft = useRef(draft)
@@ -37,7 +38,7 @@ export function ExpressionEditor({ draft, setDraft, placeholder, ariaLabel, labe
 	const [focused, setFocused] = useState(false)
 	const [selection, setSelection] = useState(() => caretAt(endOf(draft)))
 	const [geometry, setGeometry] = useState(emptyGeometry)
-	const options = { notation, features }
+	const options = { notation, features, allowEquals }
 	const editable = !readOnly && !disabled
 	const currentSelection = useMemo(() => boundSelection(draft, selection), [draft, selection])
 	const state = { draft, selection: currentSelection }
@@ -122,7 +123,7 @@ export function ExpressionEditor({ draft, setDraft, placeholder, ariaLabel, labe
 		const next = getNext(key, extend)
 		const removing = key === 'Backspace' || key === 'Delete'
 		const newSlot = next.selection.focus.path.length > currentSelection.focus.path.length
-		const kind = !collapsed || newSlot || key === ' ' ? 'atomic' : removing ? 'deleting' : 'typing'
+		const kind = !collapsed || newSlot || key === ' ' || key === '=' && currentSelection.focus.path.length === 0 ? 'atomic' : removing ? 'deleting' : 'typing'
 		applyEdit(next, kind)
 	}
 
@@ -255,10 +256,12 @@ export function ExpressionEditor({ draft, setDraft, placeholder, ariaLabel, labe
 		}}
 		sx={theme => ({
 			position: 'relative', width: '100%', minWidth: 0, minHeight: '1.6em', py: '0.2em',
+			...(centered && { display: 'flex', alignItems: 'center' }),
 			overflowX: 'auto', scrollbarWidth: 'none', whiteSpace: 'nowrap', outline: 0,
 			caretColor: 'transparent', userSelect: 'none', cursor: disabled ? 'default' : 'text', touchAction: 'pan-y',
 			'&[data-placeholder]::before': {
 				content: 'attr(data-placeholder)', position: 'absolute', pointerEvents: 'none',
+				...(centered && { insetInline: 0, textAlign: 'center' }),
 				opacity: labelId && !focused ? 0 : 0.3,
 				transition: theme.transitions.create('opacity', { duration: 200 }),
 			},
@@ -267,7 +270,10 @@ export function ExpressionEditor({ draft, setDraft, placeholder, ariaLabel, labe
 			...(activePlaceholder >= 0 && { [`& [data-math-marker="${activePlaceholder}"] .MathEditor-emptySlot`]: { visibility: 'hidden' } }),
 			'@keyframes mathCaretBlink': { '50%': { opacity: 0 } },
 		})}>
-		<Box ref={contentRef} component="span" sx={{ position: 'relative', display: 'inline-block', verticalAlign: 'middle' }}>
+		<Box ref={contentRef} component="span" sx={{
+			position: 'relative', display: 'inline-block', verticalAlign: 'middle',
+			...(centered && { flexShrink: 0, marginInline: 'auto' }),
+		}}>
 			<Box component="span" contentEditable={false} dangerouslySetInnerHTML={markup} />
 			{highlights.map(({ rect }, index) => <Box key={index} aria-hidden="true" sx={{
 				position: 'absolute', pointerEvents: 'none', bgcolor: 'Highlight', opacity: 0.23,

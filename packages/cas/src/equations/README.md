@@ -5,7 +5,7 @@
 
 ## Construction and settings
 
-`asEquation` accepts an existing equation, an equation input value, a string containing one equals sign or an object with `left` and `right` values.
+`asEquation` accepts an existing equation, an equation input value, a string containing an equation or an object with `left` and `right` values. Text and equation input values require one outermost equals sign with an expression on each side. Equals signs inside subscripts are part of the variable's name. Equals signs elsewhere inside brackets or constructs are invalid.
 
 Both sides must use the equation's resolved expression settings. Construction and mapping convert side results where needed so that `equation.settings`, `equation.left.settings` and `equation.right.settings` remain compatible.
 

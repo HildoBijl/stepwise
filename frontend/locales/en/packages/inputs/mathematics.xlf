@@ -38,5 +38,54 @@
 				</segment>
 			</unit>
 		</group>
+		<group id="equation">
+			<unit id="placeholder">
+				<segment>
+					<source>Enter an equation</source>
+				</segment>
+			</unit>
+		</group>
+		<group id="equation">
+			<unit id="placeholder">
+				<segment>
+					<source>Enter an equation</source>
+				</segment>
+			</unit>
+			<unit id="missingEquals">
+				<segment>
+					<source>Enter an equation with an equals sign.</source>
+				</segment>
+			</unit>
+			<unit id="multipleEquals">
+				<segment>
+					<source>Use exactly one equals sign.</source>
+				</segment>
+			</unit>
+			<unit id="nestedEquals">
+				<segment>
+					<source>Put the equals sign between the two sides of the equation.</source>
+				</segment>
+			</unit>
+			<unit id="missingLeft">
+				<segment>
+					<source>Enter an expression to the left of the equals sign.</source>
+				</segment>
+			</unit>
+			<unit id="missingRight">
+				<segment>
+					<source>Enter an expression to the right of the equals sign.</source>
+				</segment>
+			</unit>
+			<unit id="empty">
+				<segment>
+					<source>Fill in the missing part of the equation.</source>
+				</segment>
+			</unit>
+			<unit id="invalid">
+				<segment>
+					<source>Enter a valid equation.</source>
+				</segment>
+			</unit>
+		</group>
 	</file>
 </xliff>

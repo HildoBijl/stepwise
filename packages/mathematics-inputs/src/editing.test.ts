@@ -208,9 +208,21 @@ describe('Expression editing', () => {
 	})
 
 	it.each(['x^(sqrt(y))', 'x^(sqrt(y)', 'x^(a', 'root[3](x_(n)^(2))', '□/3', '2/', '/3', '(2/3)/(4/5)', '2/3 ^(2)', 'log[2](x)+hat(v)+dot(m)'])('round-trips %s through plain text', source => {
-		const parsed = pasteExpression(empty, source, options)!
-		const copied = copyExpression(selectAll(parsed), options)
-		expect(pasteExpression(empty, copied, options)?.draft).toEqual(parsed.draft)
+		const features = resolveMathFeatures('full', { accents: true })
+		const settings = { ...options, features }
+		const parsed = pasteExpression(empty, source, settings)!
+		const copied = copyExpression(selectAll(parsed), settings)
+		expect(pasteExpression(empty, copied, settings)?.draft).toEqual(parsed.draft)
+	})
+
+	it('keeps the equation separator outside adjacent fraction edits', () => {
+		const settings = { ...options, allowEquals: true }
+		const draft = ['x=2']
+		const fraction = editExpression({ draft, selection: caretAt(at([], 0, 1)) }, '/', settings)
+		expect(fraction.draft).toEqual(['', { type: 'Fraction', alias: '/', numerator: ['x'], denominator: [''] }, '=2'])
+		expect(editExpression(fraction, 'Delete', settings).draft).toEqual(fraction.draft)
+		expect(editExpression(empty, '=', options)).toBe(empty)
+		expect(pasteExpression(empty, 'x=2', options)).toBeUndefined()
 	})
 
 	it.each([

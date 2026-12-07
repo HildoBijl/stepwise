@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { useTextTranslation } from '@step-wise/i18n'
 import { KeyboardShiftIcon, KeyboardTextKeyIcon, NumericKeyboardKeyIcon, TextKeyboard, VirtualKeyboardGrid, VirtualKeyboardKey } from '@step-wise/input-components'
 
+import { expressionMessages } from './messages.ts'
 import type { ResolvedMathNotation } from './notation.ts'
 
 const mathRows = [
@@ -24,12 +25,10 @@ const keyLabels: Readonly<Partial<Record<string, string>>> = {
 	MathPi: 'Pi', Euler: 'Euler’s number',
 }
 
-export const mathMessages = { folder: ['packages', 'inputs'], catalog: 'mathematics', group: ['expression'], allowMissingProvider: true } as const
-
 export function useMathKeyboardTabs(notation: ResolvedMathNotation, algebra: boolean, greek: boolean, isKeyDisabled: (key: string) => boolean, decimal = '.') {
-	const mathLabel = useTextTranslation({ ...mathMessages, id: 'mathKeyboard', source: 'Math' })
-	const lettersLabel = useTextTranslation({ ...mathMessages, id: 'lettersKeyboard', source: 'Letters' })
-	const greekLabel = useTextTranslation({ ...mathMessages, id: 'greekKeyboard', source: 'Greek' })
+	const mathLabel = useTextTranslation({ ...expressionMessages, id: 'mathKeyboard', source: 'Math' })
+	const lettersLabel = useTextTranslation({ ...expressionMessages, id: 'lettersKeyboard', source: 'Letters' })
+	const greekLabel = useTextTranslation({ ...expressionMessages, id: 'greekKeyboard', source: 'Greek' })
 	return [
 		{ id: 'math', label: mathLabel, icon: '2 + 3', layout: <MathKeyboard notation={notation} isKeyDisabled={isKeyDisabled} decimal={decimal} /> },
 		...(algebra ? [{ id: 'letters', label: lettersLabel, icon: 'abc', layout: <TextKeyboard layout="withOperators" decimal={decimal} isKeyDisabled={isKeyDisabled} /> }] : []),
