@@ -1,5 +1,5 @@
 import { ensureString, isPlainObject } from '@step-wise/js-utils'
-import { type Rectangle, type Vector, type VectorLike, Vector as VectorClass, ensureVector, isVectorLike } from '@step-wise/geometry'
+import { type Rectangle, type Transformation, type Vector, type VectorLike, Vector as VectorClass, ensureVector, isVectorLike } from '@step-wise/geometry'
 
 import type { DrawingCoordinateSystem } from '../transforms/index.ts'
 
@@ -38,9 +38,9 @@ export type GetDrawingTargetBounds = (target: string) => Rectangle | undefined
  */
 
 // Generally, resolve a position to a Vector in the pixel coordinate system.
-export function resolvePosition(position: Position, coordinateSystem: DrawingCoordinateSystem, getTargetBounds?: GetDrawingTargetBounds): Vector | undefined {
+export function resolvePosition(position: Position, coordinateSystem: DrawingCoordinateSystem, getTargetBounds?: GetDrawingTargetBounds, contentTransform?: Transformation): Vector | undefined {
 	// If the position is a vector-like object, treat it as a drawing position and resolve it accordingly.
-	if (isVectorLike(position)) return coordinateSystem.drawingToPixel(ensureVector(position, { dimension: 2 }))
+	if (isVectorLike(position)) return resolveDrawingPosition({ position }, coordinateSystem, contentTransform)
 
 	// Check which type of position is provided.
 	if (!isPlainObject(position)) throw new Error('Invalid position: expected a drawing position, a pixel position, a target position, a calculated position, or a two-dimensional vector.')
@@ -51,16 +51,16 @@ export function resolvePosition(position: Position, coordinateSystem: DrawingCoo
 	if (Number(hasPosition) + Number(hasPixelPosition) + Number(hasTarget) + Number(isCalculated) !== 1) throw new Error('Invalid position: expected exactly one drawing position, pixel position, target position, or calculated position.')
 
 	// Resolve the position based on its type.
-	if (hasPosition) return resolveDrawingPosition(position as DrawingPosition, coordinateSystem)
+	if (hasPosition) return resolveDrawingPosition(position as DrawingPosition, coordinateSystem, contentTransform)
 	if (hasPixelPosition) return resolvePixelPosition(position as PixelPosition, coordinateSystem)
 	if (hasTarget) return resolveTargetPosition(position as TargetPosition, coordinateSystem, getTargetBounds)
-	return resolveCalculatedPosition(position as CalculatedPosition, coordinateSystem, getTargetBounds)
+	return resolveCalculatedPosition(position as CalculatedPosition, coordinateSystem, getTargetBounds, contentTransform)
 }
 
 // For a drawing position, convert the drawing coordinates to pixel coordinates.
-function resolveDrawingPosition(position: DrawingPosition, coordinateSystem: DrawingCoordinateSystem): Vector {
+function resolveDrawingPosition(position: DrawingPosition, coordinateSystem: DrawingCoordinateSystem, contentTransform?: Transformation): Vector {
 	const drawingPosition = ensureVector(position.position, { dimension: 2 })
-	const pixelPosition = coordinateSystem.drawingToPixel(drawingPosition)
+	const pixelPosition = coordinateSystem.drawingToPixel(contentTransform?.transform(drawingPosition) ?? drawingPosition)
 	const pixelOffset = position.pixelOffset === undefined ? undefined : ensureVector(position.pixelOffset, { dimension: 2 })
 	return pixelOffset ? pixelPosition.add(pixelOffset) : pixelPosition
 }
@@ -92,12 +92,12 @@ function resolveTargetPosition(position: TargetPosition, coordinateSystem: Drawi
 
 
 // For a calculated position, resolve all the individual positions and then apply the provided calculation function.
-function resolveCalculatedPosition(position: CalculatedPosition, coordinateSystem: DrawingCoordinateSystem, getTargetBounds?: GetDrawingTargetBounds): Vector | undefined {
+function resolveCalculatedPosition(position: CalculatedPosition, coordinateSystem: DrawingCoordinateSystem, getTargetBounds?: GetDrawingTargetBounds, contentTransform?: Transformation): Vector | undefined {
 	if (!Array.isArray(position.positions) || position.positions.length === 0) throw new Error('Invalid calculated position: expected a non-empty positions array.')
 	if (typeof position.calculate !== 'function') throw new Error('Invalid calculated position: expected a calculate function.')
 	const resolvedPositions: Vector[] = []
 	for (const input of position.positions) {
-		const resolved = resolvePosition(input, coordinateSystem, getTargetBounds)
+		const resolved = resolvePosition(input, coordinateSystem, getTargetBounds, contentTransform)
 		if (!resolved) return undefined
 		resolvedPositions.push(resolved)
 	}

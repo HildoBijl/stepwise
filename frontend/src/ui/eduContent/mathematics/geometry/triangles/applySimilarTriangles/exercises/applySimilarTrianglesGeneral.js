@@ -105,7 +105,7 @@ function ExerciseFigure() {
 	if (reflection) pretransform = Transformation.fromHyperplaneReflection(Vector.getUnitVector(0, 2)).then(pretransform)
 
 	// Render the figure.
-	return <DrawingFigure view={{ type: 'fit', points: [...triangle1, ...triangle2], pretransform, maxWidth: 300, maxHeight: 300, margin: 20 }}>
+	return <DrawingFigure view={{ type: 'fit', contentTransform: pretransform, points: [...triangle1, ...triangle2], maxWidth: 300, maxHeight: 300, margin: 20 }}>
 		<Polygon positions={triangle1} style={{ fill: '#aaccff' }} />
 		<RightAngle positions={triangle1} size={{ pixelDistance: 10 }} />
 

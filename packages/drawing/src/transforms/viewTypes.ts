@@ -29,6 +29,7 @@ export type BoundsView = SizedViewOptions & {
 export type ScaleView = ViewOptions & {
 	type: 'scale'
 	points: PointCollection
+	contentTransform?: TransformationLike
 	scale?: Scale
 	margin?: Margin
 	pretransform?: TransformationLike
@@ -37,6 +38,7 @@ export type ScaleView = ViewOptions & {
 export type FitView = ViewOptions & {
 	type: 'fit'
 	points: PointCollection
+	contentTransform?: TransformationLike
 	maxWidth?: number
 	maxHeight?: number
 	maxScale?: Scale

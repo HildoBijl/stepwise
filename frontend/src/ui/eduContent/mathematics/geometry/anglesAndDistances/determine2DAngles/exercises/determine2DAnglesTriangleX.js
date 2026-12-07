@@ -96,7 +96,7 @@ function ExerciseFigure({ showAlpha = 0, showBeta = 0, showGamma = 0 }) {
 	if (reflection) pretransform = Transformation.fromHyperplaneReflection(Vector.getUnitVector(0, 2)).then(pretransform)
 
 	// Render the figure.
-	return <DrawingFigure view={{ type: 'fit', points, pretransform, maxWidth: size, maxHeight: size, margin: 20 }}>
+	return <DrawingFigure view={{ type: 'fit', contentTransform: pretransform, points, maxWidth: size, maxHeight: size, margin: 20 }}>
 		<Polygon positions={[right, topRight, middle]} style={{ fill: '#aaccff' }} />
 		<Polygon positions={[left, bottomLeft, middle]} style={{ fill: '#ffaabb' }} />
 		<BoundedLine through={[left, right]} style={{ strokeWidth: 2 }} />

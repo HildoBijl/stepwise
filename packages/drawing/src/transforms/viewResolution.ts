@@ -48,7 +48,7 @@ export function resolveBoundsView(view: BoundsView): DrawingCoordinateSystem {
 // For a given set of points, apply a scaling, add a margin, and determine the subsequent transformation plus width/height.
 export function resolveScaleView(view: ScaleView): DrawingCoordinateSystem {
 	// Set up the transformed points (also incorporating scale) and determine their bounds.
-	const points = resolvePoints(view.points)
+	const points = resolveContentPoints(view)
 	const scale = resolveScale(view.scale)
 	const pretransform = resolvePretransform(view.pretransform)
 	const scaleTransformation = Transformation.fromScale([...scale])
@@ -75,7 +75,7 @@ export function resolveScaleView(view: ScaleView): DrawingCoordinateSystem {
 // For a given set of points, determine the transformation that fits them within the given maximum width/height/scaling.
 export function resolveFitView(view: FitView): DrawingCoordinateSystem {
 	// Pretransform points and determine their bounds.
-	const points = resolvePoints(view.points)
+	const points = resolveContentPoints(view)
 	const pretransform = resolvePretransform(view.pretransform)
 	const transformedBounds = getPointBounds(points.map(point => pretransform.transform(point)))
 
@@ -126,4 +126,11 @@ function ensureMaximum(value: number | undefined, name: string): number {
 function getFittingScale(size: number, availableSize: number, maxScale: number, dimension: string): number {
 	if (availableSize !== Infinity) ensureAvailableSize(availableSize, dimension)
 	return Math.min(size === 0 ? Infinity : availableSize / size, maxScale)
+}
+
+function resolveContentPoints(view: FitView | ScaleView) {
+	const points = resolvePoints(view.points)
+	if (view.contentTransform === undefined) return points
+	const transform = resolvePretransform(view.contentTransform)
+	return points.map(point => transform.transform(point))
 }
