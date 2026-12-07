@@ -9,7 +9,6 @@ type Highlight = { start: Position, end: Position, rect: Rectangle }
 export type Geometry = { carets: Caret[], highlights: Highlight[] }
 
 function measureCaret(position: Position, { y, height }: Rectangle, x: number): Caret {
-	// Leave room above the caret for the radical or accent mark.
 	const slot = position.path.at(-1)?.slot
 	const trimTop = slot === 'radicand' || slot === 'value' ? height * 0.2 : 0
 	const trimBottom = slot === 'value' ? height * 0.05 : 0

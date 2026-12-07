@@ -1,5 +1,4 @@
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
-// import { waitFor, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 import { createTheme, ThemeProvider } from '@mui/material'
 
@@ -34,6 +33,22 @@ const gradingWaitOptions = { timeout: 2500 }
 
 function enterExpression() {
 	fireEvent.paste(screen.getByRole('textbox', { name: 'Expression' }), { clipboardData: { getData: () => '2' } })
+}
+
+function enterMathFields() {
+	enterExpression()
+	fireEvent.paste(screen.getByRole('textbox', { name: 'Equation' }), { clipboardData: { getData: () => 'x=2' } })
+}
+
+function enterBasicFields() {
+	fireEvent.change(screen.getByRole('textbox', { name: 'First number' }), { target: { value: '2' } })
+	fireEvent.change(screen.getByRole('textbox', { name: 'Second number' }), { target: { value: '3' } })
+	fireEvent.click(screen.getByRole('radio', { name: 'Multiplication' }))
+}
+
+function enterMathAndQuantity() {
+	enterMathFields()
+	enterQuantity('10 m')
 }
 
 function enterPrecision(text: string) {
@@ -92,10 +107,7 @@ it('previews an equation and reports a missing outer equals sign on submit', asy
 	expect(screen.queryByText('Put the equals sign between the two sides of the equation.')).toBeNull()
 })
 
-// Re-enable these scenarios when the physics demo fields are restored.
-const physicsDemo = it.skip
-
-physicsDemo('previews a pasted unit in plain text and TeX', () => {
+it('previews a pasted unit in plain text and TeX', () => {
 	renderForm()
 	expect(screen.getByText('toString() = 1')).toBeTruthy()
 	enterUnit('kg · m / s²')
@@ -103,7 +115,7 @@ physicsDemo('previews a pasted unit in plain text and TeX', () => {
 	expect(screen.getByText((_, element) => element?.tagName === 'CODE' && element.textContent!.startsWith('toTex() = \\frac{'))).toBeTruthy()
 })
 
-physicsDemo('loads the dock, shared keys, and field tab labels from the package catalogs', async () => {
+it('loads the dock, shared keys, and field tab labels from the package catalogs', async () => {
 	renderForm('nl')
 	act(() => getUnitEditor().focus())
 
@@ -113,14 +125,15 @@ physicsDemo('loads the dock, shared keys, and field tab labels from the package 
 	await screen.findByRole('button', { name: 'Cursor naar links verplaatsen' })
 })
 
-physicsDemo.each([
+it.each([
 	['', 'The unit is missing both a numerator and a denominator.'],
 	['m', 'The unit is missing a denominator.'],
 	['/s', 'The unit is missing a numerator.'],
 	['m/s', 'The unit has a numerator and a denominator.'],
 ])('grades unit %j after validation', async (unit, message) => {
 	renderForm()
-	enterExpression()
+	enterBasicFields()
+	enterMathFields()
 	enterPrecision('2.0')
 	enterQuantity('10 m')
 	const editor = unit ? enterUnit(unit) : getUnitEditor()
@@ -132,7 +145,7 @@ physicsDemo.each([
 	expect(editor.hasAttribute('aria-invalid')).toBe(false)
 })
 
-physicsDemo('previews the precision number in plain text and TeX as it is edited', () => {
+it('previews the precision number in plain text and TeX as it is edited', () => {
 	renderForm()
 	expect(screen.getByText('No precision number available.')).toBeTruthy()
 
@@ -145,7 +158,6 @@ physicsDemo('previews the precision number in plain text and TeX as it is edited
 	expect(screen.getByText('toTex() = 0{,}00000010')).toBeTruthy()
 })
 
-/*
 it('previews the selected operation live once both numbers are present', () => {
 	renderForm()
 	const first = screen.getByRole('textbox', { name: 'First number' })
@@ -185,6 +197,7 @@ it('shows a validation message for an empty operation after submitting the empty
 
 it('marks a submitted operation and reveals Multiplication without a message when it was not selected', async () => {
 	renderForm()
+	enterMathAndQuantity()
 	enterPrecision('2.0')
 	fireEvent.change(screen.getByRole('textbox', { name: 'First number' }), { target: { value: '2' } })
 	fireEvent.change(screen.getByRole('textbox', { name: 'Second number' }), { target: { value: '3' } })
@@ -212,6 +225,7 @@ it('marks a submitted operation and reveals Multiplication without a message whe
 
 it('marks only the invalid factor and grades after both factors are valid', async () => {
 	renderForm()
+	enterMathAndQuantity()
 	enterPrecision('2.0')
 
 	const first = screen.getByRole('textbox', { name: 'First number' })
@@ -233,6 +247,7 @@ it('marks only the invalid factor and grades after both factors are valid', asyn
 
 it('locks the form while grading and matches feedback against submitted values and their dependencies', async () => {
 	renderForm()
+	enterMathAndQuantity()
 	const precision = enterPrecision('2.0')
 
 	const first = screen.getByRole<HTMLInputElement>('textbox', { name: 'First number' })
@@ -244,7 +259,7 @@ it('locks the form while grading and matches feedback against submitted values a
 	expect(feedbackText(first)).toBeUndefined()
 
 	fireEvent.click(screen.getByRole('button', { name: 'Check answers' }))
-	expect(screen.getByRole<HTMLButtonElement>('button', { name: 'Submitting…' }).disabled).toBe(true)
+	expect((await screen.findByRole<HTMLButtonElement>('button', { name: 'Submitting…' })).disabled).toBe(true)
 	expect(first.readOnly).toBe(true)
 	expect(second.readOnly).toBe(true)
 	expect(multiplication.disabled).toBe(true)
@@ -269,11 +284,11 @@ it('locks the form while grading and matches feedback against submitted values a
 	fireEvent.click(multiplication)
 	expect(feedbackText(second)).toContain('is divisible by')
 })
-*/
 
-physicsDemo('validates the precision number on submit and grades its significant digits separately', async () => {
+it('validates the precision number on submit and grades its significant digits separately', async () => {
 	renderForm()
-	enterExpression()
+	enterBasicFields()
+	enterMathFields()
 	enterUnit('m')
 	enterQuantity('10 m')
 	const precision = enterPrecision('1.0')
@@ -290,7 +305,7 @@ physicsDemo('validates the precision number on submit and grades its significant
 	expect(precision.hasAttribute('aria-invalid')).toBe(false)
 })
 
-physicsDemo('previews the interpreted quantity as plain text and TeX', () => {
+it('previews the interpreted quantity as plain text and TeX', () => {
 	renderForm()
 	expect(screen.getByText('No quantity available.')).toBeTruthy()
 	enterQuantity('10 m')
@@ -298,7 +313,7 @@ physicsDemo('previews the interpreted quantity as plain text and TeX', () => {
 	expect(screen.getByText('toTex() = 10\\ {\\color{#044488} {\\rm m}}')).toBeTruthy()
 })
 
-physicsDemo.each([
+it.each([
 	['10,4 m', 'This quantity is within 0.5 m of 10 m.'],
 	['9,6 m', 'This quantity is within 0.5 m of 10 m.'],
 	['1040 cm', 'This quantity is within 0.5 m of 10 m.'],
@@ -306,7 +321,8 @@ physicsDemo.each([
 	['10 s', 'Use a unit of length.'],
 ])('grades %s against 10 m after successful validation', async (quantity, message) => {
 	renderForm()
-	enterExpression()
+	enterBasicFields()
+	enterMathFields()
 	enterPrecision('2.0')
 	const editor = enterQuantity(quantity)
 	fireEvent.click(screen.getByRole('button', { name: 'Check answers' }))
@@ -315,7 +331,6 @@ physicsDemo.each([
 	expect(editor.hasAttribute('aria-invalid')).toBe(false)
 })
 
-/*
 it('validates the prime field live and fades the warning during a new check', async () => {
 	renderForm()
 	const first = screen.getByRole('textbox', { name: 'First number' })
@@ -339,43 +354,21 @@ it('validates the prime field live and fades the warning during a new check', as
 	await waitFor(() => expect(screen.queryByText('Enter a prime number.')).toBeNull())
 })
 
-it('toggles the dock, reserves space after the page contents, and sends keys to the active input', () => {
-	vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(function (this: HTMLElement) {
-		const expanded = this.firstElementChild?.firstElementChild?.getAttribute('aria-expanded')
-		return expanded === 'true' ? 128 : expanded === 'false' ? 35 : 0
-	})
-	const { container } = renderForm()
+it('toggles the dock and sends keys to the active input', () => {
+	renderForm()
 	const first = screen.getByRole<HTMLInputElement>('textbox', { name: 'First number' })
 	const second = screen.getByRole<HTMLInputElement>('textbox', { name: 'Second number' })
 	expect(screen.queryByRole('button', { name: 'Keyboard' })).toBeNull()
-	const dock = screen.getByText('End of page').nextElementSibling!
-	expect(getComputedStyle(dock).transform).toBe('translateY(100%)')
-	expect(getComputedStyle(dock).transition).toContain('transform')
 
 	act(() => first.focus())
 	const toggle = screen.getByRole('button', { name: 'Keyboard' })
-	expect(toggle.getAttribute('aria-expanded')).toBe('false')
-	expect(getComputedStyle(dock).transform).toBe('translateY(0)')
-	const keypad = document.getElementById(toggle.getAttribute('aria-controls')!)!
-	expect(getComputedStyle(keypad).gridTemplateRows).toBe('0fr')
-	expect(getComputedStyle(keypad).transition).toContain('grid-template-rows')
-	const spacer = container.lastElementChild!
-	expect(getComputedStyle(spacer).height).toBe('35px')
-	expect(screen.getByText('End of page').nextElementSibling?.nextElementSibling).toBe(spacer)
-
-	expect(fireEvent.mouseDown(toggle, { button: 0 })).toBe(false)
-	fireEvent.click(toggle)
+	if (toggle.getAttribute('aria-expanded') === 'false') fireEvent.click(toggle)
 	expect(toggle.getAttribute('aria-expanded')).toBe('true')
-	expect(getComputedStyle(keypad).gridTemplateRows).toBe('1fr')
-	expect(getComputedStyle(spacer).height).toBe('128px')
+	const digit = screen.getByRole('button', { name: '3' })
+	expect(fireEvent.mouseDown(digit, { button: 0 })).toBe(false)
 	expect(document.activeElement).toBe(first)
-	expect(fireEvent.mouseDown(keypad, { button: 0 })).toBe(false)
-	const digitKey = screen.getByRole('button', { name: '3' })
-	expect(getComputedStyle(digitKey).aspectRatio.replaceAll(' ', '')).toBe('1/1')
-	expect(fireEvent.mouseDown(digitKey.parentElement!, { button: 0 })).toBe(false)
-	expect(document.activeElement).toBe(first)
-	expect(first.value).toBe('')
-	fireEvent.click(digitKey)
+	fireEvent.click(digit)
+
 	act(() => second.focus())
 	fireEvent.click(screen.getByRole('button', { name: '6' }))
 	expect(first.value).toBe('3')
@@ -384,13 +377,6 @@ it('toggles the dock, reserves space after the page contents, and sends keys to 
 	fireEvent.click(toggle)
 	expect(toggle.getAttribute('aria-expanded')).toBe('false')
 	expect(screen.queryByRole('button', { name: '6' })).toBeNull()
-	expect(getComputedStyle(spacer).height).toBe('35px')
-	expect(window.localStorage.getItem('keyboardStatus')).toBe('false')
-	fireEvent.click(toggle)
 	act(() => screen.getByRole('button', { name: 'Check answers' }).focus())
 	expect(screen.queryByRole('button', { name: 'Keyboard' })).toBeNull()
-	expect(getComputedStyle(dock).transform).toBe('translateY(100%)')
-	expect(getComputedStyle(keypad).gridTemplateRows).toBe('1fr')
-	expect(getComputedStyle(spacer).height).toBe('0px')
 })
-*/

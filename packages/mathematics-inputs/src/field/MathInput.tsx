@@ -4,10 +4,10 @@ import { type FormFieldId, type FormSectionId, type LiveValidation, useFormStore
 import { type InputFieldFeedbackOptions, type InputFrameProps, InputFrame, getFeedbackPresentation, useInputField } from '@step-wise/input-components'
 import { isEmptyExpressionValue } from '@step-wise/math-input-value'
 
-import { ExpressionEditor } from './ExpressionEditor.tsx'
-import { type MathFeatures, type MathPreset, resolveMathFeatures } from './features.ts'
+import { type MathFeatures, type MathPreset, resolveMathFeatures, useMathNotation } from '../settings/index.ts'
+import { MathEditor } from '../editor/index.ts'
+
 import { type MathDomainValidator, type MathInputKind, type MathInputSettings, createMathFieldDefinition } from './fieldDefinition.tsx'
-import { useMathNotation } from './MathNotationProvider.tsx'
 
 export interface MathInputProps<TKind extends MathInputKind> extends InputFieldFeedbackOptions, MathInputSettings {
 	readonly fieldId: FormFieldId
@@ -52,15 +52,35 @@ export function MathInput<TKind extends MathInputKind>({ kind, defaultPlaceholde
 	const describedBy = !stale && message != null && message !== false && message !== '' ? feedbackId : undefined
 	const [warningFlashKey, setWarningFlashKey] = useState<number>()
 
-	return <InputFrame label={label} labelId={labelId} prefix={prefix} fullWidth={equation || fullWidth} disabled={disabled}
+	return <InputFrame
+		label={label}
+		labelId={labelId}
+		prefix={prefix}
+		fullWidth={equation || fullWidth}
+		disabled={disabled}
 		filled={!isEmptyExpressionValue(inputState.value)}
-		feedback={message} feedbackId={feedbackId} feedbackTone={tone} feedbackStale={stale}
-		staleFeedback={staleFeedback} warningFlashKey={warningFlashKey}>
-		<ExpressionEditor centered={equation} allowEquals={equation} draft={inputState.value} setDraft={value => setInputState(current => ({ ...current, value, edited: true }))}
-			notation={math.notation} features={resolveMathFeatures(preset, features)} readOnly={readOnly} disabled={disabled}
-			ariaLabel={ariaLabel ?? (labelId ? undefined : defaultPlaceholder)} labelId={ariaLabel ? undefined : labelId}
-			placeholder={placeholder ?? defaultPlaceholder} describedBy={describedBy} invalid={invalid}
-			validating={validationState.status === 'validating'} onRejectedPaste={() => setWarningFlashKey(key => (key ?? 0) + 1)}
+		feedback={message}
+		feedbackId={feedbackId}
+		feedbackTone={tone}
+		feedbackStale={stale}
+		staleFeedback={staleFeedback}
+		warningFlashKey={warningFlashKey}>
+		<MathEditor
+			centered={equation}
+			allowEquals={equation}
+			draft={inputState.value}
+			setDraft={value => setInputState(current => ({ ...current, value, edited: true }))}
+			notation={math.notation}
+			features={resolveMathFeatures(preset, features)}
+			readOnly={readOnly}
+			disabled={disabled}
+			ariaLabel={ariaLabel ?? (labelId ? undefined : defaultPlaceholder)}
+			labelId={ariaLabel ? undefined : labelId}
+			placeholder={placeholder ?? defaultPlaceholder}
+			describedBy={describedBy}
+			invalid={invalid}
+			validating={validationState.status === 'validating'}
+			onRejectedPaste={() => setWarningFlashKey(key => (key ?? 0) + 1)}
 			decimal={new Intl.NumberFormat(math.locale).formatToParts(1.1).find(part => part.type === 'decimal')?.value ?? '.'} />
 	</InputFrame>
 }

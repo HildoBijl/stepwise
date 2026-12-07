@@ -7,7 +7,7 @@ import { Form, useFieldInputValue } from '@step-wise/form'
 import { VirtualKeyboardDock, VirtualKeyboardProvider } from '@step-wise/input-components'
 import type { ExpressionInputValue } from '@step-wise/math-input-value'
 
-import { type ExpressionInputProps, ExpressionInput, MathNotationProvider, interpretExpressionInputValue } from './index.ts'
+import { type ExpressionInputProps, ExpressionInput, MathNotationProvider, interpretExpressionInputValue } from '../index.ts'
 
 const polish = { textFunctions: { tan: { preferred: 'tg', aliases: ['tangens'] } } } as const
 const initial: { expression: ExpressionInputValue } = { expression: { type: 'Expression', value: ['tan(x)'] } }
@@ -46,6 +46,10 @@ it('shows the math layout and leaves plain e available on the Letters keyboard',
 	expect(keys[0].dataset.keyTone).toBe('secondary')
 	expect(keys[10].textContent).toBe('4')
 	expect(keys[18].getAttribute('aria-label')).toBe('Logarithm with editable base')
+	const base10Label = screen.getByRole('button', { name: 'Base-10 logarithm' }).querySelector('text')!
+	const indexedLabel = keys[18].querySelector('text')!
+	expect(indexedLabel.getAttribute('font-size')).toBe(base10Label.getAttribute('font-size'))
+	expect(indexedLabel.querySelector('tspan')?.textContent).toBe('n')
 	expect(keys[35].style.gridColumn).toBe('span 2')
 	expect(keys[35].childElementCount).toBe(0)
 	expect(screen.getByRole<HTMLButtonElement>('button', { name: 'Euler’s number' }).disabled).toBe(false)

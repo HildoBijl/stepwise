@@ -1,7 +1,6 @@
-export type { MathNotation, MathConstructName } from './notation.ts'
-export { MathNotationProvider } from './MathNotationProvider.tsx'
-export type { MathFeatures, MathPreset } from './features.ts'
-export type { ExpressionDomainValidator, EquationDomainValidator } from './fieldDefinition.tsx'
-export { type ExpressionInputProps, ExpressionInput } from './ExpressionInput.tsx'
-export { type EquationInputProps, EquationInput } from './EquationInput.tsx'
 export { inputValueToExpression as interpretExpressionInputValue, inputValueToEquation as interpretEquationInputValue } from '@step-wise/cas'
+
+export { type MathFeatures, type MathPreset, type MathNotation, type MathConstructName, MathNotationProvider } from './settings/index.ts'
+export type { ExpressionDomainValidator, EquationDomainValidator } from './field/index.ts'
+export { type ExpressionInputProps, ExpressionInput } from './ExpressionInput/index.ts'
+export { type EquationInputProps, EquationInput } from './EquationInput/index.ts'

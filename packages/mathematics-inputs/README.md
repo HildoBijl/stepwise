@@ -61,3 +61,10 @@ Copy and cut write canonical plain-text math. Paste uses the shared `math-input-
 ## Localized notation
 
 Wrap the fields in `MathNotationProvider` to supply the active locale and a typed `MathNotation` configuration. Canonical names always work. A text function can have several input aliases and an optional preferred display spelling. A construct can have several input aliases. Form stores canonical text functions, and structured nodes retain their typed command for Backspace. On a locale change, edited drafts are re-normalized and untouched drafts are rehydrated.
+
+
+## Source layout
+
+`ExpressionInput/` and `EquationInput/` contain the public components and their tests. Both use `field/` for form integration and validation feedback, `editor/` for rendering and interaction, and `settings/` for presets and localized notation.
+
+Subfolder indexes define the imports available to other folders in the package. The root index explicitly selects the package's public exports.

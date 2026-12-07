@@ -7,7 +7,7 @@ import { type InputHistoryEditKind, useInputHistory, useVirtualKeyboardTarget } 
 
 import { copyExpression, pasteExpression } from './clipboard.ts'
 import { type EditOptions, editExpression } from './editing.ts'
-import { type Geometry, hitTest, measureEditor, verticalPosition } from './editorGeometry.ts'
+import { type Geometry, hitTest, measureEditor, verticalPosition } from './geometry.ts'
 import { useMathKeyboardTabs } from './MathKeyboard.tsx'
 import { renderMath } from './renderMath.ts'
 import { type EditorState, type Position, at, boundSelection, caretAt, cleanEmptyScripts, endOf, getGroup, getStops, positionKey, samePosition, sameSelection, selectedRange } from './tree.ts'
@@ -30,7 +30,7 @@ type Props = EditOptions & {
 
 const emptyGeometry: Geometry = { carets: [], highlights: [] }
 
-export function ExpressionEditor({ draft, setDraft, placeholder, ariaLabel, labelId, describedBy, invalid, validating, readOnly, disabled, onRejectedPaste, notation, features, decimal, centered, allowEquals }: Props) {
+export function MathEditor({ draft, setDraft, placeholder, ariaLabel, labelId, describedBy, invalid, validating, readOnly, disabled, onRejectedPaste, notation, features, decimal, centered, allowEquals }: Props) {
 	const editorRef = useRef<HTMLDivElement>(null)
 	const contentRef = useRef<HTMLSpanElement>(null)
 	const expectedDraft = useRef(draft)

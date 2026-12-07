@@ -3,8 +3,8 @@ import { useState } from 'react'
 import { useTextTranslation } from '@step-wise/i18n'
 import { KeyboardShiftIcon, KeyboardTextKeyIcon, NumericKeyboardKeyIcon, TextKeyboard, VirtualKeyboardGrid, VirtualKeyboardKey } from '@step-wise/input-components'
 
-import { expressionMessages } from './messages.ts'
-import type { ResolvedMathNotation } from './notation.ts'
+import { expressionMessages } from '../translationScopes.ts'
+import type { ResolvedMathNotation } from '../settings/index.ts'
 
 const mathRows = [
 	['1', '2', '3', '+', '-', 'sin(', 'asin(', 'sqrt(', 'root(', 'MathPi'],
@@ -62,9 +62,10 @@ function MathKeyIcon({ keyValue, symbol }: { keyValue: string, symbol: string })
 		{keyValue === 'root(' && <text x="7" y="9" textAnchor="middle" fontSize="10" fontFamily="KaTeX_Math, serif" fontStyle="italic">n</text>}
 	</svg>
 	if (keyValue === 'MathPi') return <NumericKeyboardKeyIcon keyValue="π" />
-	if (keyValue === 'Log10') return <KeyboardTextKeyIcon text="log" />
-	if (keyValue === 'log(') return <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
-		<text x="0" y="17" fontSize="16" fontFamily="KaTeX_Main, serif">log<tspan dy="4" fontSize="10" fontFamily="KaTeX_Math, serif" fontStyle="italic">n</tspan></text>
+	if (keyValue === 'Log10' || keyValue === 'log(') return <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+		<text x="12" y="18.5" textAnchor="middle" fontSize="17.6" fontFamily="KaTeX_Main, serif">
+			log{keyValue === 'log(' && <tspan dy="4" fontSize="10" fontFamily="KaTeX_Math, serif" fontStyle="italic">n</tspan>}
+		</text>
 	</svg>
 	return symbol === keyValue || symbol.length === 1 ? <NumericKeyboardKeyIcon keyValue={symbol} /> : <KeyboardTextKeyIcon text={symbol} />
 }

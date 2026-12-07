@@ -1,7 +1,7 @@
 import { type InputValuePart, type ExpressionValue, type FractionInputValue, constructDefinitions, findClosingBracket, findEndOfExponent, findEndOfFactor, isEmptyExpressionValue, mergeAdjacentTextParts } from '@step-wise/math-input-value'
 
-import type { MathFeatures } from './features.ts'
-import { type MathConstructName, type ResolvedMathNotation, greekLetters } from './notation.ts'
+import { type MathFeatures, type MathConstructName, type ResolvedMathNotation, greekLetters } from '../settings/index.ts'
+
 import { type EditorState, type Position, type Slot, at, caretAt, endOf, getGroup, getStops, replaceRange, samePath, samePosition, selectedRange, slice } from './tree.ts'
 
 export type EditOptions = { notation: ResolvedMathNotation, features: MathFeatures, allowEquals?: boolean }

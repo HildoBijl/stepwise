@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
 
+import { resolveMathFeatures, resolveMathNotation } from '../settings/index.ts'
+
 import { copyExpression, pasteExpression } from './clipboard.ts'
 import { editExpression } from './editing.ts'
-import { resolveMathFeatures } from './features.ts'
-import { resolveMathNotation } from './notation.ts'
 import { renderMath } from './renderMath.ts'
 import { type EditorState, at, caretAt, endOf, getStops } from './tree.ts'
 

@@ -8,7 +8,7 @@ import { Form, useFieldDomainValue, useFieldInputValue } from '@step-wise/form'
 import { VirtualKeyboardDock, VirtualKeyboardProvider } from '@step-wise/input-components'
 import type { EquationInputValue } from '@step-wise/math-input-value'
 
-import { EquationInput, interpretEquationInputValue } from './index.ts'
+import { EquationInput, interpretEquationInputValue } from '../index.ts'
 
 afterEach(cleanup)
 

@@ -2,7 +2,7 @@ import { expect, it } from 'vitest'
 
 import { parseExpressionInputValue } from '@step-wise/math-input-value'
 
-import { type Geometry, verticalPosition } from './editorGeometry.ts'
+import { type Geometry, verticalPosition } from './geometry.ts'
 import { type Position, at } from './tree.ts'
 
 it('moves to the closest horizontal stop in the other fraction row', () => {

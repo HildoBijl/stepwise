@@ -90,8 +90,7 @@ export function renderMath(draft: ExpressionValue, isFunction: (name: string) =>
 			displayMode: true,
 			throwOnError: false,
 			strict: error => error === 'htmlExtension' ? 'ignore' : 'warn',
-			trust: context => context.command === '\\htmlData' && Object.keys(context.attributes).length === 1 && /^\d+$/.test(context.attributes['data-math-marker'] ?? '')
-				|| context.command === '\\htmlClass' && context.class === 'MathEditor-emptySlot',
+			trust: context => (context.command === '\\htmlData' && Object.keys(context.attributes).length === 1 && /^\d+$/.test(context.attributes['data-math-marker'] ?? '')) || (context.command === '\\htmlClass' && context.class === 'MathEditor-emptySlot'),
 		}),
 	}
 }

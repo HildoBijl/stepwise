@@ -1,7 +1,8 @@
 import { type ExpressionValue, findEndOfFactor, parseExpressionInputValue } from '@step-wise/math-input-value'
 
+import { normalizeDecimalPoints } from '../settings/index.ts'
+
 import { type EditOptions, constructAllowed, editableText, textAllowed } from './editing.ts'
-import { normalizeDecimalPoints } from './notation.ts'
 import { type EditorState, getGroup, getSlotValue, getSlots, mapExpressionText, prepareEditorTree, replaceRange, samePosition, selectedRange, slice } from './tree.ts'
 
 const emptySlot = '□'

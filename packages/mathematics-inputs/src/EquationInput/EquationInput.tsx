@@ -1,7 +1,7 @@
 import { useTextTranslation, withTranslation } from '@step-wise/i18n'
 
-import { type MathInputProps, MathInput } from './MathInput.tsx'
-import { equationMessages } from './messages.ts'
+import { type MathInputProps, MathInput } from '../field/index.ts'
+import { equationMessages } from '../translationScopes.ts'
 
 export type EquationInputProps = Omit<MathInputProps<'Equation'>, 'fullWidth'>
 
