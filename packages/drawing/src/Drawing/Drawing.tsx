@@ -1,10 +1,12 @@
 import { useId, useImperativeHandle, useMemo, useState } from 'react'
 
+import { type Transformation, ensureTransformation } from '@step-wise/geometry'
 import { useStableValue } from '@step-wise/react-utils'
 
 import { Figure } from '../Figure/index.ts'
 import { type DrawingCoordinateSystem, resolveDrawingView } from '../transforms/index.ts'
 import { DrawingTargetRegistryProvider } from '../DrawingTargets/DrawingTargetRegistryProvider.tsx'
+
 
 import { DrawingContext } from './context.ts'
 import type { DrawingFigureProps, DrawingHandle, DrawingProps } from './types.ts'
@@ -12,26 +14,34 @@ import type { DrawingFigureProps, DrawingHandle, DrawingProps } from './types.ts
 export function Drawing(props: DrawingProps) {
 	const { ref, view, ...drawingProps } = props
 	const coordinateSystem = useResolvedDrawingCoordinateSystem(view)
-	return <ResolvedDrawing {...drawingProps} coordinateSystem={coordinateSystem} ref={ref} />
+	const contentTransform = useContentTransform(view)
+	return <ResolvedDrawing {...drawingProps} contentTransform={contentTransform} coordinateSystem={coordinateSystem} ref={ref} />
 }
 
 export function DrawingFigure(props: DrawingFigureProps) {
 	const { children, clip, ref, useCanvas, useSvg, view, ...figureProps } = props
 	const coordinateSystem = useResolvedDrawingCoordinateSystem(view)
+	const contentTransform = useContentTransform(view)
 	const { width, height } = coordinateSystem
 	return <Figure {...figureProps} width={width} height={height}>
-		<ResolvedDrawing clip={clip} coordinateSystem={coordinateSystem} ref={ref} useCanvas={useCanvas} useSvg={useSvg}>
+		<ResolvedDrawing clip={clip} contentTransform={contentTransform} coordinateSystem={coordinateSystem} ref={ref} useCanvas={useCanvas} useSvg={useSvg}>
 			{children}
 		</ResolvedDrawing>
 	</Figure>
 }
 
+function useContentTransform(view: DrawingProps['view']): Transformation | undefined {
+	const transform = view.type === 'fit' || view.type === 'scale' ? view.contentTransform : undefined
+	return useStableValue(transform === undefined ? undefined : ensureTransformation(transform, { dimension: 2, invertible: true }), (current, previous) => current === previous || !!(current && previous && current.equals(previous)))
+}
+
 type ResolvedDrawingProps = Omit<DrawingProps, 'view'> & {
 	coordinateSystem: DrawingCoordinateSystem
+	contentTransform?: Transformation
 }
 
 function ResolvedDrawing(props: ResolvedDrawingProps) {
-	const { children, clip = false, coordinateSystem, ref, useCanvas = false, useSvg = true, ...divProps } = props
+	const { children, clip = false, contentTransform, coordinateSystem, ref, useCanvas = false, useSvg = true, ...divProps } = props
 	const id = useId()
 	const clipPathId = `${id}-drawing-clip`
 	const { width, height } = coordinateSystem
@@ -58,7 +68,7 @@ function ResolvedDrawing(props: ResolvedDrawingProps) {
 	}), [canvas, coordinateSystem, element, height, svg, width])
 
 	// Set up the drawing context for the children.
-	const context = useMemo(() => ({ id, clipPathId, coordinateSystem, element, svg, svgDefs, canvas, htmlBehind, html }), [id, clipPathId, coordinateSystem, element, svg, svgDefs, canvas, htmlBehind, html])
+	const context = useMemo(() => ({ id, clipPathId, contentTransform, coordinateSystem, element, svg, svgDefs, canvas, htmlBehind, html }), [id, clipPathId, contentTransform, coordinateSystem, element, svg, svgDefs, canvas, htmlBehind, html])
 
 	// Render the drawing.
 	return <DrawingContext value={context}>

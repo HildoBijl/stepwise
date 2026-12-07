@@ -114,7 +114,7 @@ function ExerciseFigure({ showAlpha = 0, showBeta = 0, showGamma = 0, showDelta 
 	if (reflection) pretransform = Transformation.fromHyperplaneReflection(Vector.getUnitVector(0, 2)).then(pretransform)
 
 	// Render the figure.
-	return <DrawingFigure view={{ type: 'fit', points, pretransform, maxWidth: size, maxHeight: size, margin: 20 }}>
+	return <DrawingFigure view={{ type: 'fit', contentTransform: pretransform, points, maxWidth: size, maxHeight: size, margin: 20 }}>
 		<Circle center={center} radius={radius} style={{ fill: '#aaccff', stroke: '#888888' }} />
 		<SvgLine positions={[top, bottom]} />
 		<SvgLine positions={[right, center]} />

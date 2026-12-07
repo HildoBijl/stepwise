@@ -247,6 +247,14 @@ The `view` prop determines the Drawing dimensions and drawing-to-pixel transform
 
 `scale` and `fit` accept an optional `pretransform`. Margins can be one number, one value per axis, or separate negative- and positive-side values for each axis. `resolveDrawingView` and the individual view resolvers are public when another component needs to resolve a view itself.
 
+Set `view.contentTransform` in a `fit` or `scale` view to rotate or reflect the points in a figure. Pass the original points to both the view and its primitives. The figure transforms the points before sizing the view, and the position hooks apply the same transformation to drawing-space inputs. Pixel positions, pixel offsets, and target references already describe positions in the resolved figure. Scalar sizes and raw SVG or Canvas commands keep their usual meaning.
+
+```tsx
+<DrawingFigure view={{ type: 'fit', points, contentTransform: Transformation.fromRotation(Math.PI / 6), maxWidth: 300, margin: 20 }}>
+	<Polygon positions={points} />
+</DrawingFigure>
+```
+
 A custom drawing-to-pixel transformation must map each drawing axis onto a pixel axis. Independent scaling, reflection, translation, and exchanging the x- and y-axes are supported; rotation to a non-axis-aligned direction and shear are rejected. This guarantees that target rectangles remain axis-aligned in drawing and pixel coordinates.
 
 ### Views based on measured targets

@@ -117,7 +117,7 @@ function ExerciseFigure() {
 	const labelSize = 26
 
 	// Render the figure.
-	return <DrawingFigure view={{ type: 'fit', points, pretransform, maxWidth: 300, maxHeight: 300, margin: 20 }}>
+	return <DrawingFigure view={{ type: 'fit', contentTransform: pretransform, points, maxWidth: 300, maxHeight: 300, margin: 20 }}>
 		<Polygon positions={points} style={{ fill: '#aaccff' }} />
 		<RightAngle positions={points} size={{ pixelDistance: 10 }} />
 

@@ -4,9 +4,9 @@ import { type ReactNode, createRef } from 'react'
 import { cleanup, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 
-import { Line as GeometryLine, LineSegment, Rectangle as GeometryRectangle } from '@step-wise/geometry'
+import { Line as GeometryLine, LineSegment, Rectangle as GeometryRectangle, Transformation } from '@step-wise/geometry'
 
-import { Drawing } from '../../Drawing/index.ts'
+import { Drawing, DrawingFigure } from '../../Drawing/index.ts'
 
 import { Arc } from './Arc.tsx'
 import { ArrowHead } from './ArrowHead.tsx'
@@ -21,6 +21,16 @@ import { RightAngle } from './RightAngle.tsx'
 import { Square } from './Square.tsx'
 import { SvgGroup } from './SvgGroup.tsx'
 import { SvgText } from './SvgText.tsx'
+
+test('fits a rotated figure and renders its vertices in the same view', () => {
+	const points = [[0, 0], [1, 0], [0, 1]] as const
+	render(<DrawingFigure view={{ type: 'fit', contentTransform: Transformation.fromRotation(Math.PI / 4), points, maxWidth: 100 }}>
+		<Polygon data-testid="rotated-polygon" positions={points} />
+	</DrawingFigure>)
+	const coordinates = screen.getByTestId('rotated-polygon').getAttribute('d')?.match(/-?\d+(?:\.\d+)?(?:e[+-]?\d+)?/gi)?.map(Number)
+	expect(coordinates).toHaveLength(6)
+	for (const [index, expected] of [50, 0, 100, 50, 0, 50].entries()) expect(coordinates?.[index]).toBeCloseTo(expected)
+})
 
 afterEach(() => {
 	cleanup()
