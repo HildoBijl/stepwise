@@ -1,3 +1,7 @@
+export { DrawingFormTest as FormTest } from './DrawingFormTest.tsx'
+
+// Keep the other input demos available for the combined form test.
+/*
 import { useState } from 'react'
 import { Button, Stack, Typography } from '@mui/material'
 
@@ -215,3 +219,4 @@ function MathResult({ fieldId }: { fieldId: 'expression' | 'equation' }) {
 		<Typography variant="body2"><code>toTex() = {value?.toTex() ?? 'Unavailable'}</code></Typography>
 	</div>
 }
+*/
