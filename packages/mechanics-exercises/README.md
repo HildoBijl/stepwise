@@ -48,7 +48,7 @@ Mechanics exercise definitions select their adapters through the private `#mecha
 
 Each builder set exposes the usual builder names and applies its registry before the exercise reducers capture their adapters. The module also exports `createExerciseBuilders` for future combinations.
 
-The private `#mechanicsValueTypes` module exposes atomic `freeBodyDiagramValueTypes` and `vectorValueTypes` registries, the physics and mathematics subject registries, and useful existing combinations. The respective modules also reexport their discriminator constants.
+The free-body diagram registry comes from `@step-wise/mechanics-value-types`. The private `#mechanicsValueTypes` module provides `Vector` serialization and combines the mechanics, physics, and mathematics registries for exercises that use several types.
 
 Use `combineValueTypes` to assemble an unusual combination; duplicate discriminators are rejected.
 

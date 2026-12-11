@@ -1,10 +1,9 @@
 import { describe, expect, it } from 'vitest'
 
 import { extractValueTypeAdapters } from '@step-wise/value-types'
+import { FreeBodyDiagramType, freeBodyDiagramValueTypes } from '@step-wise/mechanics-value-types'
 
-import { FreeBodyDiagramType } from './freeBodyDiagram.ts'
 import { VectorType } from './vector.ts'
-import { freeBodyDiagramValueTypes } from './freeBodyDiagramValueTypes.ts'
 import { vectorValueTypes } from './vectorValueTypes.ts'
 import { PrecisionNumberType, QuantityType, UnitType } from './physicsValueTypes.ts'
 import { ExpressionType, EquationType } from './mathematicsValueTypes.ts'

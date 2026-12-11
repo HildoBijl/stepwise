@@ -1,6 +1,6 @@
 import { combineValueTypes } from '@step-wise/value-types'
+import { freeBodyDiagramValueTypes } from '@step-wise/mechanics-value-types'
 
-import { freeBodyDiagramValueTypes } from './freeBodyDiagramValueTypes.ts'
 import { vectorValueTypes } from './vectorValueTypes.ts'
 import { physicsValueTypes } from './physicsValueTypes.ts'
 import { mathematicsValueTypes } from './mathematicsValueTypes.ts'

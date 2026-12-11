@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 
-import { isInputExercise } from '@step-wise/input-exercises'
+import { createForce } from '@step-wise/engineering-mechanics'
+import { type AnyInputExercise, isInputExercise } from '@step-wise/input-exercises'
+import { FreeBodyDiagramType, freeBodyDiagramInputValueAdapter } from '@step-wise/mechanics-value-types'
 
 import { exercises } from '../../index.ts'
 
@@ -17,20 +19,24 @@ describe('mechanics exercise value operations', () => {
 			expect(typeof exercise.valueOperations.areValuesEqual).toBe('function')
 		})
 	})
+
+	it('uses the shared free-body diagram adapter for solution insertion and submitted input', () => {
+		const { valueOperations } = exercises.supportReactions.drawFreeBodyDiagram.exercises.drawFreeBodyDiagram1
+		const loads = [createForce({ position: [1, 2], angle: 0 })]
+		const inputValue = valueOperations.toInputValue(loads, FreeBodyDiagramType)
+
+		expect(inputValue).toEqual(freeBodyDiagramInputValueAdapter.toInputValue(loads))
+		expect(valueOperations.interpretInput({ loads: inputValue })).toEqual({ loads })
+	})
 })
 
-function collectExercises(value: unknown, exercises: ReturnType<typeof getInputExercise>[] = [], seen = new WeakSet<object>()): ReturnType<typeof getInputExercise>[] {
-	const exercise = getInputExercise(value)
-	if (exercise !== undefined) {
-		exercises.push(exercise)
+function collectExercises(value: unknown, exercises: AnyInputExercise[] = [], seen = new WeakSet<object>()): AnyInputExercise[] {
+	if (isInputExercise(value)) {
+		exercises.push(value)
 		return exercises
 	}
 	if (typeof value !== 'object' || value === null || seen.has(value)) return exercises
 	seen.add(value)
 	for (const child of Object.values(value)) collectExercises(child, exercises, seen)
 	return exercises
-}
-
-function getInputExercise(value: unknown) {
-	return isInputExercise(value) ? value : undefined
 }
