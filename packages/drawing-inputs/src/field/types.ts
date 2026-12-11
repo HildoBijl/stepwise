@@ -14,6 +14,11 @@ export type DrawingEdit<TState> = {
 	readonly selection?: Iterable<DrawingObjectId>
 }
 
+export type DrawingClipboardOptions<TState> = {
+	readonly copy?: (state: TState, selection: ReadonlySet<DrawingObjectId>) => string | undefined
+	readonly paste?: (state: TState, text: string) => DrawingEdit<TState> | undefined
+}
+
 // Options for the DrawingInput component, including field options and drawing options.
 export type DrawingSelectionOptions<TState> = {
 	readonly mode?: DrawingSelectionMode
@@ -57,6 +62,7 @@ export type DrawingInputProps<
 	readonly snapDistance?: number
 	readonly snapOnDrag?: boolean
 	readonly selection?: DrawingSelectionOptions<TState>
+	readonly clipboard?: DrawingClipboardOptions<TState>
 	readonly onDraw?: (state: TState, gesture: Extract<DrawingGesture, { kind: 'draw' }>) => DrawingEdit<TState> | void
 	readonly onGestureStart?: (state: TState, gesture: DrawingGesture) => Iterable<DrawingObjectId> | void
 	readonly onKeyDown?: (event: KeyboardEvent<HTMLDivElement>, editor: DrawingInputEditor<TState, TValue>) => void

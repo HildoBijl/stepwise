@@ -45,6 +45,11 @@ Return an immutable update from `onDraw` or call `commit` for a tool-specific ed
 - A pointer release completes a draw or selection. Pointer cancellation, lost capture, Escape during a gesture, and switching to read-only discard the preview. In read-only mode the field still displays the drawing and feedback. Custom interactive drawing children can suppress the default gesture by stopping pointer-down propagation.
 
 
+## Clipboard
+
+Supply `clipboard.copy` to serialize selected objects as plain text and `clipboard.paste` to parse text and return a `DrawingEdit`. A tool can decline either operation by returning `undefined`. Cut uses the copy handler and `selection.deleteSelected`. Each cut or paste is one undo step. The field handles clipboard events on the focused drawing surface and lets interactive children handle their own events.
+
+
 ## Verification
 
 Run `npm run test:packages -- packages/drawing-inputs` and `npm run build --workspace=@step-wise/drawing-inputs` from the repository root.

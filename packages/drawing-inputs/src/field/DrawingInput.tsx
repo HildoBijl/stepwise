@@ -1,4 +1,4 @@
-import { type KeyboardEvent, useCallback, useEffect, useEffectEvent, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { type ClipboardEvent, type KeyboardEvent, useCallback, useEffect, useEffectEvent, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 
 import { type DrawingHandle, DrawingFigure, resolveDrawingView } from '@step-wise/drawing'
 import type { FormDomainValues, FormInputValue, FormInputValues } from '@step-wise/form'
@@ -22,7 +22,7 @@ export function DrawingInput<
 	TDomain = unknown,
 	TInputs extends FormInputValues = FormInputValues,
 	TDomains extends FormDomainValues = FormDomainValues,
->({ fieldId, definition, sectionId, feedbackDependencies, readOnly = false, disabled = false, ref, DrawingComponent = DrawingFigure, view, maxWidth, alignment = 'center', sx, 'aria-label': label, snappers, applySnapping = true, snapDistance = 20, snapOnDrag = true, selection: selectionOptions, onDraw, onGestureStart, onKeyDown, children, style, ...figureProps }: DrawingInputProps<TState, TValue, TDomain, TInputs, TDomains>) {
+>({ fieldId, definition, sectionId, feedbackDependencies, readOnly = false, disabled = false, ref, DrawingComponent = DrawingFigure, view, maxWidth, alignment = 'center', sx, 'aria-label': label, snappers, applySnapping = true, snapDistance = 20, snapOnDrag = true, selection: selectionOptions, clipboard, onDraw, onGestureStart, onKeyDown, children, style, ...figureProps }: DrawingInputProps<TState, TValue, TDomain, TInputs, TDomains>) {
 	const feedbackId = useId()
 
 	/*
@@ -152,7 +152,7 @@ export function DrawingInput<
 	const redo = () => editable && !gesture && history.redo()
 
 	/*
-	 * Keyboard handling.
+	 * Keyboard and clipboard handling.
 	 */
 
 	// Listen for relevant keyboard events.
@@ -184,6 +184,28 @@ export function DrawingInput<
 		}
 	}
 
+	// Set up clipboard event handlers for copy, cut, and paste, which interact with the selection and the clipboard options provided to the drawing input.
+	const handlesClipboardEvent = (event: ClipboardEvent<HTMLDivElement>) => !event.defaultPrevented && event.target === event.currentTarget
+	const handleCopy = (event: ClipboardEvent<HTMLDivElement>) => {
+		if (!handlesClipboardEvent(event) || selection.size === 0) return false
+		const text = clipboard?.copy?.(inputState, selection)
+		if (!text) return false
+		event.clipboardData.setData('text/plain', text)
+		event.preventDefault()
+		return true
+	}
+	const handleCut = (event: ClipboardEvent<HTMLDivElement>) => {
+		if (editable && selectionOptions?.deleteSelected && handleCopy(event)) deleteSelected()
+	}
+	const handlePaste = (event: ClipboardEvent<HTMLDivElement>) => {
+		if (!editable || !handlesClipboardEvent(event)) return
+		const edit = clipboard?.paste?.(inputState, event.clipboardData.getData('text/plain'))
+		if (!edit) return
+		event.preventDefault()
+		commit(edit)
+	}
+	const clipboardHandlers = clipboard && !disabled && !gesture ? { onCopy: handleCopy, onCut: handleCut, onPaste: handlePaste } : undefined
+
 	/*
 	 * Finalization/rendering.
 	 */
@@ -208,7 +230,10 @@ export function DrawingInput<
 		active={isFocused && editable}
 		focusProps={{
 			...focusProps,
-			role: 'group', 'aria-label': label, 'aria-disabled': disabled || undefined,
+			...clipboardHandlers,
+			role: 'group',
+			'aria-label': label,
+			'aria-disabled': disabled || undefined,
 			onKeyDown: handleKeyDown,
 			onBlur: event => {
 				focusProps.onBlur(event)

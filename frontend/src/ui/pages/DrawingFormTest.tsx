@@ -1,17 +1,17 @@
 import { useState } from 'react'
 import { Button, Stack, Typography, useTheme } from '@mui/material'
 
-import { type DrawingView, Circle } from '@step-wise/drawing'
+import { Circle } from '@step-wise/drawing'
 import { type FormFieldDefinition, Form, useFieldInputValue, useFormSnapshot } from '@step-wise/form'
 import { type FieldGradingFeedback, type GradingFeedbackSnapshot, FeedbackProvider } from '@step-wise/input-components'
 import { type DrawingInputEditor, type DrawingSelectionOptions, DrawingInput, DragMarker } from '@step-wise/drawing-inputs'
 
-type CircleValue = { center: [number, number], radius: number }
+import { type CircleValue, circleClipboard, circleView, minimumCircleRadius } from './drawingFormTestCircles.ts'
+
 type CircleInputValue = { type: 'Circles', value: CircleValue[] }
 type CircleInputValues = { circles: CircleInputValue }
 type CircleDomainValues = { circles: CircleValue[] }
 
-const view: DrawingView = { type: 'identity', width: 400, height: 300 }
 const targetCenters: [number, number][] = [[110, 150], [290, 150]]
 const targetRadius = 45
 
@@ -80,14 +80,15 @@ function DrawingFormTestFields() {
 			aria-label="Draw two circles"
 			fieldId="circles"
 			definition={definition}
-			view={view}
+			view={circleView}
 			readOnly={isSubmitting}
 			snappers={targetCenters}
 			snapOnDrag={false}
 			selection={{ ...selection, mode: 'noDoubleSnap' }}
+			clipboard={circleClipboard}
 			onDraw={(circles, { start, current }) => {
 				const radius = current.position.distanceTo(start.snappedPosition)
-				if (radius < 10) return
+				if (radius < minimumCircleRadius) return
 				const center: [number, number] = [Math.round(start.snappedPosition.x), Math.round(start.snappedPosition.y)]
 				return { inputState: [...circles, { center, radius: Math.round(radius) }], selection: [circles.length] }
 			}}

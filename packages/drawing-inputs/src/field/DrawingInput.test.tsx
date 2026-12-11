@@ -32,6 +32,10 @@ function renderDrawing(readOnly = false, selectionMode?: DrawingSelectionMode) {
 			aria-label="Drawing" fieldId="drawing" definition={definition} view={view} readOnly={readOnly} ref={drawing}
 			data-testid="drawing-figure"
 			snappers={[[25, 25]]} onDraw={onDraw}
+			clipboard={{
+				copy: (state, selected) => state.filter((_, index) => selected.has(index)).join(','),
+				paste: (state, text) => /^\d+$/.test(text) ? { inputState: [...state, Number(text)], selection: [state.length] } : undefined,
+			}}
 			selection={{
 				mode: selectionMode,
 				getIds: state => state.keys(),
@@ -145,8 +149,37 @@ it('does not edit, select, or delete in read-only mode', () => {
 	fireEvent.pointerUp(surface, { ...mouse, clientX: 65, clientY: 60 })
 	fireEvent.keyDown(frame, { key: 'a', metaKey: true })
 	fireEvent.keyDown(frame, { key: 'Delete' })
+	fireEvent.paste(frame, { clipboardData: { getData: () => '90' } })
 
 	expect(onDraw).not.toHaveBeenCalled()
 	expect(readGesturePreview()).toBe('idle:')
 	expect(store.getSnapshot().inputValues.drawing).toEqual([50])
+})
+
+it('copies selected objects and records cut and paste as separate undo steps', () => {
+	const { store, frame, surface, readGesturePreview } = renderDrawing()
+	act(() => store.setFieldInputValue('drawing', [90]))
+	fireEvent.pointerDown(surface, { ...mouse, clientX: 25, clientY: 25 })
+	fireEvent.pointerUp(surface, { ...mouse, clientX: 65, clientY: 60 })
+	const setData = vi.fn()
+
+	fireEvent.copy(frame, { clipboardData: { setData } })
+	expect(setData).toHaveBeenLastCalledWith('text/plain', '50')
+	expect(store.getSnapshot().inputValues.drawing).toEqual([90, 50])
+
+	fireEvent.cut(frame, { clipboardData: { setData } })
+	expect(setData).toHaveBeenCalledTimes(2)
+	expect(store.getSnapshot().inputValues.drawing).toEqual([90])
+
+	fireEvent.paste(frame, { clipboardData: { getData: () => 'unrecognized text' } })
+	expect(store.getSnapshot().inputValues.drawing).toEqual([90])
+	fireEvent.paste(frame, { clipboardData: { getData: () => '50' } })
+	expect(store.getSnapshot().inputValues.drawing).toEqual([90, 50])
+	expect(readGesturePreview()).toBe('idle:1')
+
+	fireEvent.keyDown(frame, { key: 'z', ctrlKey: true })
+	expect(store.getSnapshot().inputValues.drawing).toEqual([90])
+	fireEvent.keyDown(frame, { key: 'z', ctrlKey: true })
+	expect(store.getSnapshot().inputValues.drawing).toEqual([90, 50])
+	expect(readGesturePreview()).toBe('idle:1')
 })
