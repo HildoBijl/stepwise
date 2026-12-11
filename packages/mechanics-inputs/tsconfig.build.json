@@ -1,0 +1,24 @@
+{
+	"extends": "../../tsconfig.base.json",
+	"compilerOptions": {
+		"composite": true,
+		"outDir": "dist",
+		"declaration": true,
+		"declarationMap": true,
+		"rootDir": "src",
+		"tsBuildInfoFile": "tsconfig.tsbuildinfo",
+		"jsx": "react-jsx"
+	},
+	"references": [
+		{ "path": "../drawing/tsconfig.build.json" },
+		{ "path": "../drawing-inputs/tsconfig.build.json" },
+		{ "path": "../engineering-diagrams/tsconfig.build.json" },
+		{ "path": "../engineering-mechanics/tsconfig.build.json" },
+		{ "path": "../form/tsconfig.build.json" },
+		{ "path": "../geometry/tsconfig.build.json" },
+		{ "path": "../i18n/tsconfig.build.json" },
+		{ "path": "../math-display/tsconfig.build.json" },
+		{ "path": "../mechanics-value-types/tsconfig.build.json" }
+	],
+	"include": ["src/**/*.ts", "src/**/*.tsx"]
+}

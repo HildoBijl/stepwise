@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" xmlns:swi18n="https://step-wise.com/ns/i18n" version="2.1" srcLang="en" trgLang="de">
+	<file id="catalog">
+		<group id="freeBodyDiagram">
+			<unit id="label">
+				<segment>
+					<source>Free-body diagram</source>
+					<target swi18n:sourceContentFingerprint="4f01406ed9d14944" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Freikörperdiagramm</target>
+				</segment>
+			</unit>
+			<unit id="deleteSelection">
+				<segment>
+					<source>Delete selected loads</source>
+					<target swi18n:sourceContentFingerprint="032f7f23d8d92f4f" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Ausgewählte Lasten löschen</target>
+				</segment>
+			</unit>
+			<unit id="required">
+				<segment>
+					<source>Draw at least one load.</source>
+					<target swi18n:sourceContentFingerprint="0731327911bb46b0" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Zeichne mindestens eine Last.</target>
+				</segment>
+			</unit>
+			<unit id="momentsNotAllowed">
+				<segment>
+					<source>Remove the moments. Only forces are allowed here.</source>
+					<target swi18n:sourceContentFingerprint="d2da7ca14f750e8c" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Entferne die Momente. Hier sind nur Kräfte erlaubt.</target>
+				</segment>
+			</unit>
+			<unit id="duplicateLoads">
+				<segment>
+					<source>Remove the duplicate loads.</source>
+					<target swi18n:sourceContentFingerprint="f445b4d25a6291c5" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Entferne die doppelt eingezeichneten Lasten.</target>
+				</segment>
+			</unit>
+			<unit id="unconnectedLoads">
+				<segment>
+					<source>Attach every load to a marked point.</source>
+					<target swi18n:sourceContentFingerprint="d22fe5d8447096a8" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Setze jede Last an einem markierten Punkt an.</target>
+				</segment>
+			</unit>
+			<unit id="invalid">
+				<segment>
+					<source>Enter a valid free-body diagram.</source>
+					<target swi18n:sourceContentFingerprint="ab1ebab3d53f8939" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Gib ein gültiges Freikörperdiagramm ein.</target>
+				</segment>
+			</unit>
+		</group>
+	</file>
+</xliff>

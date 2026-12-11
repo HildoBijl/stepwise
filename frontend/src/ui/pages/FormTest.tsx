@@ -1,4 +1,4 @@
-export { DrawingFormTest as FormTest } from './DrawingFormTest.tsx'
+export { MechanicsFormTest as FormTest } from './MechanicsFormTest.tsx'
 
 // Keep the other input demos available for the combined form test.
 /*

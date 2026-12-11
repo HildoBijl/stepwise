@@ -157,7 +157,7 @@ Validation consists of two stages:
 1. The store applies `interpretInputValue` to each field's InputValue to obtain DomainValues. Interpretation failures are converted with the field's optional `getInterpretationErrorFeedback`.
 2. A successfully interpreted value is passed to the field's optional `validateDomainValue` callback.
 
-Domain validators may be asynchronous. They receive an `AbortSignal` so obsolete work can stop when the InputValue changes or validation is otherwise invalidated.
+Domain validators may be asynchronous. They receive an `AbortSignal` so obsolete work can stop when the InputValue changes or validation is otherwise invalidated. An invalid result can include `details` alongside its feedback message. The Form retains these details with the result so the field can highlight the specific parts that failed validation.
 
 Field validators receive the same form context for manual, live, section, and submit checks. `inputValues` contains the normalized values of active fields, and `domainValues` contains the values that could be interpreted. A successfully interpreted value may still fail its own validator. Both maps are typed as partial because fields may be absent or uninterpretable. A validation result includes only the requested active fields. Fields retained after unmount keep their values for remounting and cannot be validated while inactive. Cached validation still follows the field's own normalized value, so changing another field does not invalidate that result.
 

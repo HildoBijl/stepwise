@@ -37,7 +37,7 @@ export type FieldDomainValidationData<
 	signal: AbortSignal
 }
 
-export type FieldValidationResult = { valid: true, report?: unknown } | { valid: false, feedback?: ReactNode }
+export type FieldValidationResult = { valid: true, report?: unknown } | { valid: false, feedback?: ReactNode, details?: unknown }
 
 export type FormFieldDomainValidator<
 	TInputState = unknown,

@@ -120,7 +120,7 @@ export function createValidationManager({ registry, inputManager, interpretation
 		// Update the validation state based on the result of the domain value validation, storing the new state in the validations map.
 		const state: CompletedFieldValidationState = result.valid
 			? { status: 'valid', inputValue: record.inputValue, report: result.report }
-			: { status: 'invalid', inputValue: record.inputValue, feedback: result.feedback }
+			: { status: 'invalid', inputValue: record.inputValue, feedback: result.feedback, ...(result.details === undefined ? {} : { details: result.details }) }
 		validations.delete(fieldId)
 		completed.set(fieldId, state)
 		return state

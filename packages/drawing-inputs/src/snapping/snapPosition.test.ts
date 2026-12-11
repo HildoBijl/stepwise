@@ -35,3 +35,15 @@ it('falls back to the nearest line if the intersection is outside the tolerance'
 	expect(far.snappedPosition).toBe(far.position)
 	expect(far.isSnapped).toBe(false)
 })
+
+it('preserves exact snap targets at fractional client scales without rounding their coordinates', () => {
+	const fractionalBounds = { left: 393.5, top: 300.203125, width: 378.4, height: 283.8 }
+	const target = new Vector(115, 150.125)
+	const clientTarget = coordinates.drawingToClient(target, fractionalBounds)
+	const lines = getSnapLines([target])
+
+	const intersection = snapPosition(clientTarget.add([2, 2]), lines, coordinates, fractionalBounds, 20)
+	expect(intersection.snappedPosition.coordinates).toEqual([115, 150.125])
+	const singleGuide = snapPosition(clientTarget.add([40, 2]), lines, coordinates, fractionalBounds, 20)
+	expect(singleGuide.snappedPosition.y).toBe(150.125)
+})

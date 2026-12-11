@@ -73,7 +73,7 @@ Place an optional `FeedbackProvider` inside the form around its inputs. Pass a `
 </FeedbackProvider>
 ```
 
-The submit handler or exercise integration generates the feedback and publishes the snapshot when grading finishes. `useInputField` returns the current `feedback`, and descendants of `InputField` can read it from `useInputFieldContext`. Validation feedback takes precedence and is available without a provider.
+The submit handler or exercise integration generates the feedback and publishes the snapshot when grading finishes. `useInputField` returns the current `feedback`, and descendants of `InputField` can read it from `useInputFieldContext`. Validation feedback takes precedence and is available without a provider. Feedback includes the input value it was based on, so fields with indexed highlights can resolve them even when the editor displays an equivalent value in a different order.
 
 An input can declare `feedbackDependencies` with the IDs of other fields its grading uses. The feedback appears while its own input and all dependencies match the submitted values, using Form's equality rules. For dependencies that are currently unmounted, an integration can supply their current values through `dependencyInputValues`. A mounted field's value takes precedence over a supplied value.
 

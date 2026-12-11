@@ -5,7 +5,7 @@ Build form fields that learners can edit by drawing. The package provides a resp
 
 ## Workspace usage
 
-Run `npm ci` at the repository root. The package is workspace-private and uses the application's React 19 and Material UI theme. The `/test` page contains a circle-drawing example with Form validation and grading feedback.
+Run `npm ci` at the repository root. The package is workspace-private and uses the application's React 19 and Material UI theme. The `/test` page includes a free-body diagram editor built with this package.
 
 
 ## Drawing fields

@@ -27,9 +27,9 @@ export function useFieldFeedback(fieldId: FormFieldId, validationState: FieldVal
 	const gradingFeedback = useSyncExternalStore(store.subscribe, getGradingFeedback, getGradingFeedback)
 
 	// When the validation hasn't passed, show validation feedback.
-	if (validationState.status === 'invalid') return { type: 'validation', message: validationState.feedback, stale: false }
-	if (validationState.status === 'validating' && validationState.previousInvalid) return { type: 'validation', message: validationState.previousInvalid.feedback, stale: true }
+	if (validationState.status === 'invalid') return { type: 'validation', inputValue: validationState.inputValue, message: validationState.feedback, stale: false, ...(validationState.details === undefined ? {} : { details: validationState.details }) }
+	if (validationState.status === 'validating' && validationState.previousInvalid) return { type: 'validation', inputValue: validationState.previousInvalid.inputValue, message: validationState.previousInvalid.feedback, stale: true }
 
 	// On a valid input, show any potential grading feedback.
-	return gradingFeedback ? { type: 'grading', result: gradingFeedback } : undefined
+	return gradingFeedback ? { type: 'grading', inputValue: snapshot?.inputValues[fieldId], result: gradingFeedback } : undefined
 }

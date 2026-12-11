@@ -9,7 +9,7 @@ import type { FormDomainValues, FormInterpretationManager } from '../interpretat
  */
 
 export type InvalidFieldValidationState<TInputValue extends FormInputValue = FormInputValue> =
-	{ status: 'invalid', inputValue: TInputValue, feedback?: ReactNode }
+	{ status: 'invalid', inputValue: TInputValue, feedback?: ReactNode, details?: unknown }
 
 export type CompletedFieldValidationState<TInputValue extends FormInputValue = FormInputValue> =
 	| { status: 'valid', inputValue: TInputValue, report?: unknown }

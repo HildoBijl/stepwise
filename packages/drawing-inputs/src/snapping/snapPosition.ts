@@ -45,7 +45,7 @@ export function snapPosition(
 	}).filter(candidate => candidate.distance <= limit).sort((a, b) => a.distance - b.distance)
 
 	// Check all intersections between potential snapping lines, to see if a double-line snap is possible.
-	let intersection: Vector | undefined
+	let intersection: { clientPosition: Vector, firstLine: Line, secondLine: Line } | undefined
 	let bestDistance = limit
 	for (const [index, first] of candidates.entries()) {
 		for (const second of candidates.slice(index + 1)) {
@@ -53,27 +53,27 @@ export function snapPosition(
 			if (!point) continue
 			const distance = point.squaredDistanceTo(clientPosition)
 			if (distance > bestDistance || (intersection && distance === bestDistance)) continue
-			intersection = point
+			intersection = { clientPosition: point, firstLine: first.line, secondLine: second.line }
 			bestDistance = distance
 		}
 	}
 
 	// Find the snapping point: either from an intersection, or otherwise from the nearest single snapping line.
+	const toDrawing = toClient.inverse
+	const position = toDrawing.transform(clientPosition)
+	let snappedPosition = position
 	let snappedClientPosition = clientPosition
 	let snapLines: Line[] = []
 	const nearest = candidates[0]
 	if (intersection) {
-		snappedClientPosition = intersection
-		snapLines = candidates.filter(({ clientLine }) => clientLine.containsPoint(intersection)).map(({ line }) => line)
+		snappedClientPosition = intersection.clientPosition
+		snappedPosition = intersection.firstLine.getIntersection(intersection.secondLine) ?? toDrawing.transform(snappedClientPosition)
+		snapLines = candidates.filter(({ clientLine }) => clientLine.containsPoint(snappedClientPosition)).map(({ line }) => line)
 	} else if (nearest) {
 		snappedClientPosition = nearest.clientLine.getClosestPoint(clientPosition)
+		snappedPosition = nearest.line.getClosestPoint(toDrawing.transform(snappedClientPosition))
 		snapLines = [nearest.line]
 	}
-
-	// Calculate relevant positions in drawing coordinates.
-	const toDrawing = toClient.inverse
-	const position = toDrawing.transform(clientPosition)
-	const snappedPosition = snapLines.length ? toDrawing.transform(snappedClientPosition) : position
 
 	// Return all relevant data.
 	return {

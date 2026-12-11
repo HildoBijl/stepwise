@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-import type { FormFieldId, FormInputValues } from '@step-wise/form'
+import type { FormFieldId, FormInputValue, FormInputValues } from '@step-wise/form'
 
 // A single entry for grading feedback.
 export type GradingFeedback = {
@@ -21,5 +21,5 @@ export type GradingFeedbackSnapshot = {
 
 // For every field, when we read the feedback, we combine it with validation feedback.
 export type FieldFeedback =
-	| { readonly type: 'validation', readonly message?: ReactNode, readonly stale: boolean }
-	| { readonly type: 'grading', readonly result: FieldGradingFeedback }
+	| { readonly type: 'validation', readonly message?: ReactNode, readonly stale: boolean, readonly details?: unknown, readonly inputValue?: FormInputValue }
+	| { readonly type: 'grading', readonly result: FieldGradingFeedback, readonly inputValue?: FormInputValue }
