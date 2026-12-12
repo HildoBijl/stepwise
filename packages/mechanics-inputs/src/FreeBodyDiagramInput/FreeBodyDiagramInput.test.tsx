@@ -27,7 +27,7 @@ function renderField(positions: [number, number][]) {
 	</FormProvider>)
 	const loads = positions.map(position => createForce({ position, angle: Math.PI / 2 }))
 	act(() => store.setFieldInputValue('loads', freeBodyDiagramInputValueAdapter.toInputValue(loads)))
-	return { store, loads, frame: screen.getByRole('group', { name: 'Free-body diagram' }), svg: ref.current!.svg! }
+	return { store, loads, frame: screen.getByRole('group', { name: 'Free-body diagram' }), svg: ref.current!.svg!, surface: ref.current!.element! }
 }
 
 it('highlights only duplicate load instances and passes the validation details through Form', async () => {
@@ -50,6 +50,35 @@ it('selects and reverses a load and restores the original with undo', () => {
 	expect(store.getSnapshot().inputValues.loads).not.toEqual(original)
 	fireEvent.keyDown(frame, { key: 'z', ctrlKey: true })
 	expect(store.getSnapshot().inputValues.loads).toEqual(original)
+})
+
+it('shows selection cues over a load and keeps the snap guides at its application point', () => {
+	const { store, loads, surface, svg } = renderField([[100, 100]])
+	vi.spyOn(surface, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 400, 300))
+	const shaft = svg.querySelector('[data-load-index] path')!
+	const target = shaft.parentElement!
+	const hasSnapMarker = () => svg.querySelector('rect[fill="none"]') !== null
+	const mouse = { button: 0, pointerId: 1, pointerType: 'mouse', isPrimary: true }
+	const alongShaft = { ...mouse, clientX: 100, clientY: 70 }
+	const atAnchor = { ...mouse, clientX: 100, clientY: 100 }
+
+	fireEvent.pointerMove(surface, { ...mouse, clientX: 100, clientY: 140 })
+	expect(hasSnapMarker()).toBe(true)
+	fireEvent.pointerMove(shaft, alongShaft)
+	expect(hasSnapMarker()).toBe(false)
+	expect(target.hasAttribute('data-hovered')).toBe(true)
+	fireEvent.pointerDown(shaft, alongShaft)
+	fireEvent.pointerMove(surface, { ...mouse, clientX: 180, clientY: 130 })
+	fireEvent.pointerUp(surface, { ...mouse, clientX: 180, clientY: 130 })
+	expect(store.getSnapshot().inputValues.loads).toEqual(freeBodyDiagramInputValueAdapter.toInputValue(loads))
+	expect(target.hasAttribute('data-selected')).toBe(true)
+
+	fireEvent.pointerMove(shaft, atAnchor)
+	expect(hasSnapMarker()).toBe(true)
+	expect(target.hasAttribute('data-hovered')).toBe(false)
+	fireEvent.pointerDown(shaft, atAnchor)
+	fireEvent.pointerUp(surface, { ...mouse, clientX: 190, clientY: 100 })
+	expect(store.getSnapshot().inputValues.loads).toEqual({ type: 'FreeBodyDiagram', value: [expect.anything(), expect.anything()] })
 })
 
 it('restores validation on the same load after cutting and pasting a previously unsorted diagram', async () => {

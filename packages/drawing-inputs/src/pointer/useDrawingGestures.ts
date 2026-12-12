@@ -104,6 +104,10 @@ export function useDrawingGestures({ drawingRef, editable, snapLines, snapDistan
 	const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
 		const session = active.current
 		if (!editable || (session && event.pointerId !== session.id) || event.isPrimary === false) return
+		if (!session && event.defaultPrevented) { // The drawing child has handled the hover, so we don't update the pointer state.
+			setPointer(undefined)
+			return
+		}
 		const next = readPointer(event)
 		setPointer(next)
 		if (next && session) setGesture(updateGesture(session.gesture.kind, session.gesture.start, next))

@@ -11,14 +11,15 @@ import { createFreeBodyDiagramFieldDefinition } from './fieldDefinition.tsx'
 import { freeBodyDiagramMessages } from './messages.ts'
 import type { FreeBodyDiagramInputProps } from './types.ts'
 
-export function FreeBodyDiagramInput({
-	'aria-label': ariaLabel, children, view, snappers, required = true, allowedPoints, allowMoments = true,
-	minimumDragDistance = 12, maximumMomentDistance = 60, liveValidation = false, validateDomainValue, getLoadNames, ...drawingProps
-}: FreeBodyDiagramInputProps) {
+export function FreeBodyDiagramInput({ 'aria-label': ariaLabel, children, view, snappers, required = true, allowedPoints, allowMoments = true, minimumDragDistance = 12, maximumMomentDistance = 60, liveValidation = false, validateDomainValue, getLoadNames, ...drawingProps }: FreeBodyDiagramInputProps) {
+	// Set up labels for accessibility.
 	const defaultAriaLabel = useTextTranslation({ ...freeBodyDiagramMessages, id: 'label', source: 'Free-body diagram' })
 	const deleteLabel = useTextTranslation({ ...freeBodyDiagramMessages, id: 'deleteSelection', source: 'Delete selected loads' })
-	const definition = useMemo(() => createFreeBodyDiagramFieldDefinition({ required, allowedPoints, allowMoments, liveValidation, validateDomainValue }),
-		[required, allowedPoints, allowMoments, liveValidation, validateDomainValue])
+
+	// Set up the Form definition.
+	const definition = useMemo(() => createFreeBodyDiagramFieldDefinition({ required, allowedPoints, allowMoments, liveValidation, validateDomainValue }), [required, allowedPoints, allowMoments, liveValidation, validateDomainValue])
+
+	// Set up the drawing input props.
 	const coordinates = useMemo(() => resolveDrawingView(view), [view])
 	const clipboard = useMemo(() => createLoadClipboard(allowMoments), [allowMoments])
 	const selection: DrawingSelectionOptions<Load[]> = {
@@ -29,6 +30,7 @@ export function FreeBodyDiagramInput({
 	}
 	const gestureOptions = { allowMoments, minimumDragDistance, maximumMomentDistance }
 
+	// Render the drawing input with the specified props and children.
 	return <DrawingInput
 		{...drawingProps}
 		aria-label={ariaLabel ?? defaultAriaLabel}
@@ -46,8 +48,7 @@ export function FreeBodyDiagramInput({
 			if (event.key.toLowerCase() !== 'r' && event.key.toLowerCase() !== 'f') return
 			event.preventDefault()
 			editor.commit({ inputState: reverseSelectedLoads(editor.inputState, editor.selection) })
-		}}
-	>
+		}}>
 		{editor => {
 			const preview = editor.gesture?.kind === 'draw' ? getLoadFromGesture(editor.gesture, coordinates, gestureOptions) : undefined
 			const names = getLoadNames?.(preview ? [...editor.inputState, preview] : editor.inputState)

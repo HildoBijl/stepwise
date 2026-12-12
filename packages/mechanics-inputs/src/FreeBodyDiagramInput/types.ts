@@ -8,9 +8,7 @@ import type { FreeBodyDiagramInputValue } from '@step-wise/mechanics-value-types
 
 export type FreeBodyDiagramDomainValidator = FormFieldDomainValidator<Load[], FreeBodyDiagramInputValue, Load[]>
 
-export type FreeBodyDiagramInputProps = Omit<DrawingInputProps<Load[], FreeBodyDiagramInputValue, Load[]>,
-	'definition' | 'aria-label' | 'children' | 'clipboard' | 'onDraw' | 'onGestureStart' | 'onKeyDown' | 'selection'
-> & {
+export type FreeBodyDiagramInputProps = Omit<DrawingInputProps<Load[], FreeBodyDiagramInputValue, Load[]>, 'definition' | 'aria-label' | 'children' | 'clipboard' | 'onDraw' | 'onGestureStart' | 'onKeyDown' | 'selection'> & {
 	readonly 'aria-label'?: string
 	readonly children?: ReactNode
 	readonly required?: boolean

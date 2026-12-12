@@ -2,6 +2,7 @@ import type { DrawingClipboardOptions } from '@step-wise/drawing-inputs'
 import { type Load, isMoment } from '@step-wise/engineering-mechanics'
 import { FreeBodyDiagramType, freeBodyDiagramInputValueAdapter } from '@step-wise/mechanics-value-types'
 
+// Create a DrawingInput clipboard handler object for the free body diagram input.
 export function createLoadClipboard(allowMoments: boolean): DrawingClipboardOptions<Load[]> {
 	return {
 		copy(loads, selection) {
@@ -20,7 +21,6 @@ export function createLoadClipboard(allowMoments: boolean): DrawingClipboardOpti
 				return undefined
 			}
 			if (!pasted.length || (!allowMoments && pasted.some(isMoment))) return undefined
-
 			return { inputState: [...loads, ...pasted], selection: pasted.map((_, index) => loads.length + index) }
 		},
 	}

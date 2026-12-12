@@ -17,6 +17,7 @@ type DefinitionOptions = {
 	validateDomainValue?: FreeBodyDiagramDomainValidator
 }
 
+// Set up the validation messages for the free body diagram input. These messages are used to provide feedback to the user when their input is invalid.
 const validationMessages = {
 	required: <Translation {...freeBodyDiagramMessages} id="required">Draw at least one load.</Translation>,
 	momentsNotAllowed: <Translation {...freeBodyDiagramMessages} id="momentsNotAllowed">Remove the moments. Only forces are allowed here.</Translation>,
@@ -24,6 +25,7 @@ const validationMessages = {
 	unconnectedLoads: <Translation {...freeBodyDiagramMessages} id="unconnectedLoads">Attach every load to a marked point.</Translation>,
 }
 
+// Create a field definition for a free body diagram input. This defines how the input is normalized, validated, and compared.
 export function createFreeBodyDiagramFieldDefinition(options: DefinitionOptions): FormFieldDefinition<Load[], FreeBodyDiagramInputValue, Load[]> {
 	return {
 		defaultInputValue: { type: FreeBodyDiagramType, value: [] },
