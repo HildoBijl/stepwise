@@ -13,6 +13,7 @@ import { apiAddress } from 'settings'
 import { Par, Head } from 'ui/components'
 import { PageVirtualKeyboard } from 'ui/layout/VirtualKeyboard/PageVirtualKeyboard.tsx'
 
+import { ExerciseManagerTest } from './ExerciseManagerTest.tsx'
 import { FormTest } from './FormTest.tsx'
 
 window.c = c
@@ -52,6 +53,9 @@ function TestContents() {
 
 			<Head>Form Test</Head>
 			<FormTest />
+
+			<Head>Exercise Manager Test</Head>
+			<ExerciseManagerTest />
 
 			<Head>Target bounds drawing</Head>
 			<TargetBoundsDrawingFigure margin={20} targets={['first-box', 'second-box']}>
