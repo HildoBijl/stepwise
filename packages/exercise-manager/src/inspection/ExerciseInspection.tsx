@@ -3,15 +3,17 @@ import { type ExerciseAttempt, type ExerciseCollection, type ExercisePresentatio
 export type ExerciseInspectionProps<TContext = undefined> = ExercisePresentationOptions & {
 	exercises: ExerciseCollection<TContext>
 	context: TContext
+	participantId?: string
 	attempt: ExerciseAttempt
 	historyIndex?: number
 }
 
 // The component that renders an exercise attempt in inspection mode, based on the given exercise collection and the current exercise attempt.
-export function ExerciseInspection<TContext>({ exercises, context, attempt, historyIndex, renderUnavailable }: ExerciseInspectionProps<TContext>) {
+export function ExerciseInspection<TContext>({ exercises, context, participantId, attempt, historyIndex, renderUnavailable }: ExerciseInspectionProps<TContext>) {
 	return <ExerciseRenderer
 		exercises={exercises}
 		context={context}
+		participantId={attempt.mode === 'group' ? participantId : undefined}
 		mode="inspection"
 		attempt={getInspectedAttempt(attempt, historyIndex)}
 		controls={{}}

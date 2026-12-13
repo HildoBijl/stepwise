@@ -3,7 +3,7 @@ import { useEffect, useEffectEvent } from 'react'
 import type { ExerciseAction } from '@step-wise/exercise-definition'
 
 import type { ExerciseAttempt, ExerciseControls } from '../exerciseView/index.ts'
-import { useExerciseOperation } from '../session/useExerciseOperation.ts'
+import { useExerciseOperation } from '../session/index.ts'
 
 type RemoteAction<TAttempt extends ExerciseAttempt> = TAttempt extends ExerciseAttempt<infer TAction extends ExerciseAction> ? TAction : never
 type AttemptRequest<TAttempt> = { attempt: TAttempt, signal: AbortSignal }

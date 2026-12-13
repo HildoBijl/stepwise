@@ -49,6 +49,7 @@ export type ExerciseView<TAction extends ExerciseAction = ExerciseAction, TState
 	mode: ExerciseViewMode
 	definition: Exercise<ExerciseMetadata, TAction, TState, TParameters, TReport, TReport, TContext>
 	context: TContext
+	participantId?: string
 	attempt: ExerciseAttempt<TAction, TState, TParameters, TReport>
 	state: TState
 	pendingOperation: ExerciseOperation | undefined

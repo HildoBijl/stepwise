@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" xmlns:swi18n="https://step-wise.com/ns/i18n" version="2.1" srcLang="en" trgLang="nl">
+	<file id="catalog">
+		<group id="shared">
+			<unit id="check">
+				<segment>
+					<source>Check answer</source>
+					<target swi18n:sourceContentFingerprint="1511f0323301ef96" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Controleer antwoord</target>
+				</segment>
+			</unit>
+			<unit id="submitting">
+				<segment>
+					<source>Submitting…</source>
+					<target swi18n:sourceContentFingerprint="e5639396c82ff192" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Bezig met indienen…</target>
+				</segment>
+			</unit>
+			<unit id="next">
+				<segment>
+					<source>Next exercise</source>
+					<target swi18n:sourceContentFingerprint="26c68e79d1885c87" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Volgende oefening</target>
+				</segment>
+			</unit>
+			<unit id="starting">
+				<segment>
+					<source>Starting…</source>
+					<target swi18n:sourceContentFingerprint="6921d1a5e47547fa" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Bezig met starten…</target>
+				</segment>
+			</unit>
+			<unit id="showSolution">
+				<segment>
+					<source>Show solution</source>
+					<target swi18n:sourceContentFingerprint="8696378a2bd6d9e8" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Toon uitwerking</target>
+				</segment>
+			</unit>
+			<unit id="hideSolution">
+				<segment>
+					<source>Hide solution</source>
+					<target swi18n:sourceContentFingerprint="d1241c6b2b18e4a1" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Verberg uitwerking</target>
+				</segment>
+			</unit>
+			<unit id="insertSolution">
+				<segment>
+					<source>Insert solution</source>
+					<target swi18n:sourceContentFingerprint="971a0acf92473ae4" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Vul oplossing in</target>
+				</segment>
+			</unit>
+			<unit id="loadingSolution">
+				<segment>
+					<source>Loading solution…</source>
+					<target swi18n:sourceContentFingerprint="93f298eb0112aab1" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Uitwerking wordt geladen…</target>
+				</segment>
+			</unit>
+			<unit id="solutionError">
+				<segment>
+					<source>The solution could not be loaded.</source>
+					<target swi18n:sourceContentFingerprint="41081fe31f0ea28a" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">De uitwerking kon niet worden geladen.</target>
+				</segment>
+			</unit>
+			<unit id="insertError">
+				<segment>
+					<source>The solution could not be inserted.</source>
+					<target swi18n:sourceContentFingerprint="9b56ee800d432d33" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">De oplossing kon niet worden ingevuld.</target>
+				</segment>
+			</unit>
+			<unit id="operationError">
+				<segment>
+					<source>The exercise action failed. Try again.</source>
+					<target swi18n:sourceContentFingerprint="828adcf0197d7581" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">De actie is mislukt. Probeer het opnieuw.</target>
+				</segment>
+			</unit>
+			<unit id="solved">
+				<segment>
+					<source>Correct!</source>
+					<target swi18n:sourceContentFingerprint="f572b940015ae75f" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Goed!</target>
+				</segment>
+			</unit>
+			<unit id="incorrect">
+				<segment>
+					<source>Incorrect answer.</source>
+					<target swi18n:sourceContentFingerprint="5567bcbb1e72fcc9" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Onjuist antwoord.</target>
+				</segment>
+			</unit>
+		</group>
+		<group id="attemptMode">
+			<group id="group">
+				<unit id="cancelAction">
+					<segment>
+						<source>Cancel action</source>
+						<target swi18n:sourceContentFingerprint="8e630c82d79f02d8" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Actie annuleren</target>
+					</segment>
+				</unit>
+				<unit id="resolveEvent">
+					<segment>
+						<source>Check group submissions</source>
+						<target swi18n:sourceContentFingerprint="c6ddaa4b49bf7836" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Controleer groepsantwoorden</target>
+					</segment>
+				</unit>
+			</group>
+		</group>
+		<group id="exerciseType">
+			<group id="mono">
+				<unit id="giveUp">
+					<segment>
+						<source>Give up</source>
+						<target swi18n:sourceContentFingerprint="427f010d70163b9a" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Geef op</target>
+					</segment>
+				</unit>
+			</group>
+		</group>
+	</file>
+</xliff>

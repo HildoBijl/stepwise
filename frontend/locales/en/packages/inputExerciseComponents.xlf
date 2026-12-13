@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" xmlns:swi18n="https://step-wise.com/ns/i18n" version="2.1" srcLang="en">
+	<file id="catalog">
+		<group id="shared">
+			<unit id="check">
+				<segment>
+					<source>Check answer</source>
+				</segment>
+			</unit>
+			<unit id="submitting">
+				<segment>
+					<source>Submitting…</source>
+				</segment>
+			</unit>
+			<unit id="next">
+				<segment>
+					<source>Next exercise</source>
+				</segment>
+			</unit>
+			<unit id="starting">
+				<segment>
+					<source>Starting…</source>
+				</segment>
+			</unit>
+			<unit id="showSolution">
+				<segment>
+					<source>Show solution</source>
+				</segment>
+			</unit>
+			<unit id="hideSolution">
+				<segment>
+					<source>Hide solution</source>
+				</segment>
+			</unit>
+			<unit id="insertSolution">
+				<segment>
+					<source>Insert solution</source>
+				</segment>
+			</unit>
+			<unit id="loadingSolution">
+				<segment>
+					<source>Loading solution…</source>
+				</segment>
+			</unit>
+			<unit id="solutionError">
+				<segment>
+					<source>The solution could not be loaded.</source>
+				</segment>
+			</unit>
+			<unit id="insertError">
+				<segment>
+					<source>The solution could not be inserted.</source>
+				</segment>
+			</unit>
+			<unit id="operationError">
+				<segment>
+					<source>The exercise action failed. Try again.</source>
+				</segment>
+			</unit>
+			<unit id="solved">
+				<segment>
+					<source>Correct!</source>
+				</segment>
+			</unit>
+			<unit id="incorrect">
+				<segment>
+					<source>Incorrect answer.</source>
+				</segment>
+			</unit>
+		</group>
+		<group id="attemptMode">
+			<group id="group">
+				<unit id="cancelAction">
+					<segment>
+						<source>Cancel action</source>
+					</segment>
+				</unit>
+				<unit id="resolveEvent">
+					<segment>
+						<source>Check group submissions</source>
+					</segment>
+				</unit>
+			</group>
+		</group>
+		<group id="exerciseType">
+			<group id="mono">
+				<unit id="giveUp">
+					<segment>
+						<source>Give up</source>
+					</segment>
+				</unit>
+			</group>
+		</group>
+	</file>
+</xliff>

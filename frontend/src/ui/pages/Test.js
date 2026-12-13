@@ -15,6 +15,7 @@ import { PageVirtualKeyboard } from 'ui/layout/VirtualKeyboard/PageVirtualKeyboa
 
 import { ExerciseManagerTest } from './ExerciseManagerTest.tsx'
 import { FormTest } from './FormTest.tsx'
+import { MonoExerciseTest } from './MonoExerciseTest.tsx'
 
 window.c = c
 window.m = m
@@ -56,6 +57,9 @@ function TestContents() {
 
 			<Head>Exercise Manager Test</Head>
 			<ExerciseManagerTest />
+
+			<Head>Mono Exercise Test</Head>
+			<MonoExerciseTest />
 
 			<Head>Target bounds drawing</Head>
 			<TargetBoundsDrawingFigure margin={20} targets={['first-box', 'second-box']}>

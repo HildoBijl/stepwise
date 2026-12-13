@@ -4,7 +4,7 @@ import { type ExerciseAction, type ExerciseParameters, type ExerciseReducerResul
 import { generateRandomExerciseInstance } from '@step-wise/exercise-selection'
 
 import type { ExerciseAttempt, ExerciseCollection, ExerciseControls, ExerciseUnavailable, ExerciseViewMode } from '../exerciseView/index.ts'
-import { useExerciseOperation } from '../session/useExerciseOperation.ts'
+import { useExerciseOperation } from '../session/index.ts'
 
 type LocalAttempt = ExerciseAttempt & SoloExerciseInstance
 

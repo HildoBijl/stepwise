@@ -21,6 +21,7 @@
 		{ "path": "./packages/form/tsconfig.build.json" },
 		{ "path": "./packages/geometry/tsconfig.build.json" },
 		{ "path": "./packages/input-components/tsconfig.build.json" },
+		{ "path": "./packages/input-exercise-components/tsconfig.build.json" },
 		{ "path": "./packages/input-exercises/tsconfig.build.json" },
 		{ "path": "./packages/input-interpretation/tsconfig.build.json" },
 		{ "path": "./packages/i18n/tsconfig.build.json" },

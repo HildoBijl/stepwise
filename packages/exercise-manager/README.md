@@ -52,7 +52,7 @@ Set `mode` to `practice` for guest practice, `demo` for a sandbox, or `example` 
 
 The application loads the attempt and applies server responses. Pass `undefined` while loading and `null` after confirming there is no attempt. With registrations and an `onStartNewExercise` callback, an empty session requests an initial attempt. A supplied attempt renders immediately. Keep its ID stable across snapshot updates and change it for a new attempt.
 
-Each provided callback exposes the corresponding control to the exercise. Group attempts can also supply `onCancelAction` and `onResolveEvent`. Callbacks receive the current snapshot, including any application-specific fields such as an event index. They should await their work and check the abort signal before applying a response. Replacing the attempt or unmounting the session aborts outstanding work.
+Each provided callback exposes the corresponding control to the exercise. For group practice, pass the learner's ID as `participantId` so the exercise can select that learner's work. Group attempts can also supply `onCancelAction` and `onResolveEvent`. Callbacks receive the current snapshot, including any application-specific fields such as an event index. They should await their work and check the abort signal before applying a response. Replacing the attempt or unmounting the session aborts outstanding work.
 
 
 ## Inspection
@@ -67,6 +67,8 @@ Each provided callback exposes the corresponding control to the exercise. Group 
 ```
 
 The exercise gets `mode: 'inspection'` and no mutation controls. Pass a zero-based history index to show history through that event, `-1` for the initial state, or omit it for the latest state. The exercise can use `attempt.history.length - 1` to determine the last visible event index. The page owns attempt and submission selection, including labels, button layout, and which events to show in its navigation.
+
+For group inspection, pass the selected student's ID as `participantId` to display that student's work.
 
 
 ## Status and presentation

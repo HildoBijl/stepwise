@@ -1,0 +1,58 @@
+{
+	"name": "@step-wise/input-exercise-components",
+	"version": "0.1.0",
+	"private": true,
+	"description": "React components for reducer-based input exercises.",
+	"type": "module",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/HildoBijl/stepwise.git",
+		"directory": "packages/input-exercise-components"
+	},
+	"engines": {
+		"node": ">=24.15.0"
+	},
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"development": "./src/index.ts",
+			"import": "./dist/index.js"
+		}
+	},
+	"files": ["dist", "README.md"],
+	"scripts": {
+		"build": "tsc -b tsconfig.build.json",
+		"watch": "tsc -b tsconfig.build.json --watch",
+		"test": "vitest run",
+		"test:watch": "vitest"
+	},
+	"dependencies": {
+		"@step-wise/exercise-definition": "^0.3.0",
+		"@step-wise/exercise-manager": "^0.1.0",
+		"@step-wise/form": "^0.1.0",
+		"@step-wise/i18n": "^0.1.0",
+		"@step-wise/input-components": "^0.1.0",
+		"@step-wise/input-exercises": "^0.3.1",
+		"@step-wise/input-interpretation": "^0.1.1",
+		"@step-wise/react-utils": "^0.1.2"
+	},
+	"peerDependencies": {
+		"@mui/material": "^9.4.0",
+		"react": "^19.2.0"
+	},
+	"devDependencies": {
+		"@mui/material": "^9.4.0",
+		"@step-wise/basic-inputs": "^0.1.0",
+		"@step-wise/demo-exercises": "^0.1.0",
+		"@testing-library/react": "^16.3.3",
+		"@types/react": "19.2.18",
+		"@types/react-dom": "19.2.7",
+		"jsdom": "^30.0.0",
+		"react": "19.2.8",
+		"react-dom": "19.2.8",
+		"vitest": "^5.0.0"
+	}
+}
