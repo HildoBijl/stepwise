@@ -44,12 +44,18 @@ export type ExerciseOperationError = { operation: ExerciseOperation, error: Erro
 // The modes in which exercises can be displayed.
 export type ExerciseViewMode = 'practice' | 'demo' | 'example' | 'inspection'
 
+export type ExerciseGroup = {
+	members: readonly { userId: string, name: string, active: boolean }[]
+	canResolveEvent: boolean
+}
+
 // All data needed to render an exercise through its component.
 export type ExerciseView<TAction extends ExerciseAction = ExerciseAction, TState extends ExerciseState = ExerciseState, TParameters extends ExerciseParameters = ExerciseParameters, TReport extends ExerciseReport = ExerciseReport, TContext = unknown> = {
 	mode: ExerciseViewMode
 	definition: Exercise<ExerciseMetadata, TAction, TState, TParameters, TReport, TReport, TContext>
 	context: TContext
 	participantId?: string
+	group?: ExerciseGroup
 	attempt: ExerciseAttempt<TAction, TState, TParameters, TReport>
 	state: TState
 	pendingOperation: ExerciseOperation | undefined

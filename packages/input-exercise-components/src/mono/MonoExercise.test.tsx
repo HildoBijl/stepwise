@@ -9,6 +9,8 @@ import { type ExerciseAttempt, ConnectedExerciseSession, ExerciseInspection, Loc
 import { VirtualKeyboardProvider } from '@step-wise/input-components'
 import type { InputExerciseAction, InputExerciseReport, MonoExerciseState } from '@step-wise/input-exercises'
 
+import { getIntegerFeedback } from '../feedback/index.ts'
+
 import { createMonoExerciseComponent } from './createMonoExerciseComponent.tsx'
 
 const original = demoExercises.inputs.enterInteger.exercises.enterInteger
@@ -22,8 +24,8 @@ function register(allowInsertSolution = false, exercise = definition) {
 			<IntegerInput fieldId="ans" label="Answer" readOnly={readOnly} />
 		</>,
 		Solution: ({ solution }) => <p>Type {String(solution?.ans)} in the field.</p>,
-		getFeedback: ({ input, solution, correct }) => !correct && typeof solution?.ans === 'number' && input.ans === -solution.ans
-			? { ans: { correct: false, message: minusHint } } : {},
+		getFeedback: ({ input, solution, report, correct }) => !correct && typeof solution?.ans === 'number' && input.ans === -solution.ans
+			? { ans: { correct: false, message: minusHint } } : { ans: getIntegerFeedback(input.ans, report?.ans) },
 		allowInsertSolution,
 	})
 	return [{ exerciseId: 'enterInteger', definition: exercise, component }]
@@ -34,7 +36,7 @@ afterEach(cleanup)
 it('validates, gives the minus-sign hint for the graded value, and accepts a correct answer', async () => {
 	render(<LocalExerciseSession context={undefined} exercises={register()} mode="demo" />, { wrapper: VirtualKeyboardProvider })
 	const input = await screen.findByRole<HTMLInputElement>('textbox', { name: 'Answer' })
-	const check = screen.getByRole('button', { name: 'Check answer' })
+	const check = screen.getByRole('button', { name: 'Submit and check' })
 	fireEvent.click(check)
 	await screen.findByText('Enter a valid integer.')
 
@@ -48,12 +50,31 @@ it('validates, gives the minus-sign hint for the graded value, and accepts a cor
 
 	fireEvent.change(input, { target: { value: '-7' } })
 	fireEvent.click(check)
-	await screen.findByText('Correct!')
+	await screen.findByRole('button', { name: 'Next exercise' })
 	expect(input.readOnly).toBe(true)
-	fireEvent.click(screen.getByRole('button', { name: 'Show solution' }))
+	const fieldFeedback = document.getElementById(input.getAttribute('aria-describedby') ?? '')
+	expect(fieldFeedback?.textContent).toBeTruthy()
+	const solution = screen.getByRole('button', { name: 'Solution' })
+	expect(solution.getAttribute('aria-expanded')).toBe('false')
+	fireEvent.click(solution)
 	await screen.findByText('Type -7 in the field.')
 	fireEvent.click(screen.getByRole('button', { name: 'Next exercise' }))
 	await waitFor(() => expect(screen.getByRole<HTMLInputElement>('textbox', { name: 'Answer' }).value).toBe(''))
+})
+
+it('shows a lower-than-expected integer hint under the field and blocks an unchanged second submission', async () => {
+	const exercise = { ...definition, generateParameters: () => ({ x: 30 }) }
+	render(<LocalExerciseSession context={undefined} exercises={register(false, exercise)} mode="demo" />, { wrapper: VirtualKeyboardProvider })
+	const input = await screen.findByRole<HTMLInputElement>('textbox', { name: 'Answer' })
+	const check = screen.getByRole<HTMLButtonElement>('button', { name: 'Submit and check' })
+	fireEvent.change(input, { target: { value: '12' } })
+	fireEvent.click(check)
+	const message = await screen.findByText('Your answer is too small.')
+	expect(input.getAttribute('aria-describedby')).toBe(message.id)
+	expect(check.disabled).toBe(true)
+	fireEvent.change(input, { target: { value: '13' } })
+	expect(screen.queryByText('Your answer is too small.')).toBeNull()
+	expect(check.disabled).toBe(false)
 })
 
 it('inserts the solution without submitting and reuses the loaded solution', async () => {
@@ -62,8 +83,10 @@ it('inserts the solution without submitting and reuses the loaded solution', asy
 	const input = await screen.findByRole<HTMLInputElement>('textbox', { name: 'Answer' })
 	fireEvent.click(await screen.findByRole('button', { name: 'Insert solution' }))
 	expect(input.value).toBe('−7')
-	expect(screen.queryByText('Correct!')).toBeNull()
-	fireEvent.click(screen.getByRole('button', { name: 'Show solution' }))
+	expect(screen.queryByRole('button', { name: 'Next exercise' })).toBeNull()
+	expect(screen.queryByRole('button', { name: 'I give up' })).toBeNull()
+	expect(screen.getByRole('button', { name: 'Refresh example' })).toBeTruthy()
+	fireEvent.click(screen.getByRole('button', { name: 'Solution' }))
 	await screen.findByText('Type -7 in the field.')
 	expect(getSolution).toHaveBeenCalledTimes(1)
 })
@@ -73,7 +96,7 @@ it('reveals the worked solution when the learner gives up', async () => {
 	render(<LocalExerciseSession context={undefined} exercises={register(false, { ...definition, getSolution })} mode="practice" />, { wrapper: VirtualKeyboardProvider })
 	const input = await screen.findByRole<HTMLInputElement>('textbox', { name: 'Answer' })
 	expect(getSolution).not.toHaveBeenCalled()
-	fireEvent.click(screen.getByRole('button', { name: 'Give up' }))
+	fireEvent.click(screen.getByRole('button', { name: 'I give up' }))
 	await screen.findByText('Type -7 in the field.')
 	expect(input.readOnly).toBe(true)
 	expect(screen.getByRole('button', { name: 'Next exercise' })).toBeTruthy()
@@ -93,7 +116,7 @@ it('locks the input during a connected submission and shows feedback from the re
 	const { rerender } = render(<ConnectedExerciseSession context={undefined} exercises={exercises} attempt={emptyAttempt} onSubmitAction={onSubmitAction} />, { wrapper: VirtualKeyboardProvider })
 	const input = screen.getByRole<HTMLInputElement>('textbox', { name: 'Answer' })
 	fireEvent.change(input, { target: { value: '7' } })
-	fireEvent.click(screen.getByRole('button', { name: 'Check answer' }))
+	fireEvent.click(screen.getByRole('button', { name: 'Submit and check' }))
 	await waitFor(() => expect(input.readOnly).toBe(true))
 	expect(onSubmitAction).toHaveBeenCalledWith(expect.objectContaining({ action: wrongAction }))
 	expect(screen.queryByText(minusHint)).toBeNull()
@@ -111,7 +134,8 @@ it('restores selected history in read-only inspection', async () => {
 	const input = screen.getByRole<HTMLInputElement>('textbox', { name: 'Answer' })
 	expect(input.value).toBe('7')
 	expect(input.readOnly).toBe(true)
-	expect(screen.queryByRole('button', { name: 'Check answer' })).toBeNull()
+	expect(screen.queryByRole('button', { name: 'Submit and check' })).toBeNull()
+	expect(screen.getByRole('button', { name: 'Solution' }).getAttribute('aria-expanded')).toBe('true')
 	await screen.findByText(minusHint)
 	rerender(<ExerciseInspection context={undefined} exercises={exercises} attempt={gradedAttempt} historyIndex={-1} />)
 	expect(input.value).toBe('')
@@ -137,7 +161,7 @@ it('uses the group participant ID to select the answer in practice and inspectio
 	/>, { wrapper: VirtualKeyboardProvider })
 	expect(screen.getByRole<HTMLInputElement>('textbox', { name: 'Answer' }).value).toBe('7')
 	await screen.findByText(minusHint)
-	expect(screen.getByRole('button', { name: 'Check answer' })).toBeTruthy()
+	expect(screen.getByRole('button', { name: 'Send submission' })).toBeTruthy()
 
 	rerender(<ExerciseInspection context={undefined} participantId="alice" exercises={exercises} attempt={attempt} />)
 	await screen.findByText(minusHint)
@@ -146,4 +170,33 @@ it('uses the group participant ID to select the answer in practice and inspectio
 	expect(input.value).toBe('4')
 	expect(input.readOnly).toBe(true)
 	expect(screen.queryByText(minusHint)).toBeNull()
+})
+
+it('uses group readiness and supports withdrawing, viewing, and copying pending work', async () => {
+	const exercises = register()
+	const members = [{ userId: 'alice', name: 'Alice', active: true }, { userId: 'bob', name: 'Bob', active: true }]
+	const alice = { userId: 'alice', action: wrongAction }
+	const bob = { userId: 'bob', action: { ...wrongAction, input: { ans: { type: 'Integer', value: '4' } } } }
+	const onResolveEvent = vi.fn()
+	const onCancelAction = vi.fn()
+	const onSubmitAction = vi.fn()
+	const session = (actions: (typeof alice | typeof bob)[], canResolveEvent: boolean) => <ConnectedExerciseSession
+		context={undefined} participantId="alice" exercises={exercises} attempt={{ ...emptyAttempt, mode: 'group', history: [{ actions }] }}
+		group={{ members, canResolveEvent }} onSubmitAction={onSubmitAction} onResolveEvent={onResolveEvent} onCancelAction={onCancelAction}
+	/>
+	const { rerender } = render(session([alice], false), { wrapper: VirtualKeyboardProvider })
+	expect(screen.getByText('Missing: Bob')).toBeTruthy()
+	expect(screen.queryByRole('button', { name: 'Check submissions' })).toBeNull()
+	await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Cancel submission' })))
+	expect(onCancelAction).toHaveBeenCalledOnce()
+
+	rerender(session([alice, bob], false))
+	expect(screen.queryByRole('button', { name: 'Check submissions' })).toBeNull()
+	rerender(session([alice, bob], true))
+	fireEvent.click(screen.getAllByRole('button', { name: 'View submission' })[1])
+	expect(screen.getByRole<HTMLInputElement>('textbox', { name: 'Answer' }).value).toBe('4')
+	await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Submit the same' })))
+	expect(onSubmitAction).toHaveBeenCalledWith(expect.objectContaining({ action: { ...bob.action, adoptUserHistory: 'bob' } }))
+	await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Check submissions' })))
+	expect(onResolveEvent).toHaveBeenCalledOnce()
 })

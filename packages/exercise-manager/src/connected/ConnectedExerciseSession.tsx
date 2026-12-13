@@ -1,10 +1,11 @@
-import { type ExerciseAttempt, type ExerciseCollection, type SessionPresentationOptions, ExerciseRenderer } from '../exerciseView/index.ts'
+import { type ExerciseAttempt, type ExerciseCollection, type ExerciseGroup, type SessionPresentationOptions, ExerciseRenderer } from '../exerciseView/index.ts'
 import { type ConnectedExerciseOperations, useConnectedExerciseSession } from './useConnectedExerciseSession.ts'
 
 export type ConnectedExerciseSessionProps<TAttempt extends ExerciseAttempt = ExerciseAttempt, TContext = undefined> = ConnectedExerciseOperations<TAttempt> & SessionPresentationOptions & {
 	exercises: ExerciseCollection<TContext>
 	context: TContext
 	participantId?: string
+	group?: ExerciseGroup
 }
 
 // The component that renders a connected exercise session, based on the given operations and the current exercise attempt.
@@ -14,7 +15,7 @@ export function ConnectedExerciseSession<TAttempt extends ExerciseAttempt, TCont
 	return <ConnectedSession key={key} {...props} />
 }
 
-function ConnectedSession<TAttempt extends ExerciseAttempt, TContext>({ exercises, context, participantId, fallback = null, renderStartError, renderUnavailable, ...options }: ConnectedExerciseSessionProps<TAttempt, TContext>) {
+function ConnectedSession<TAttempt extends ExerciseAttempt, TContext>({ exercises, context, participantId, group, fallback = null, renderStartError, renderUnavailable, ...options }: ConnectedExerciseSessionProps<TAttempt, TContext>) {
 	// Retrieve all data and controls for the connected exercise session.
 	const { attempt } = options
 	const { controls, pendingOperation, operationError } = useConnectedExerciseSession(options, exercises.length > 0)
@@ -34,6 +35,7 @@ function ConnectedSession<TAttempt extends ExerciseAttempt, TContext>({ exercise
 		exercises={exercises}
 		context={context}
 		participantId={attempt.mode === 'group' ? participantId : undefined}
+		group={attempt.mode === 'group' ? group : undefined}
 		mode="practice"
 		attempt={attempt}
 		controls={controls}

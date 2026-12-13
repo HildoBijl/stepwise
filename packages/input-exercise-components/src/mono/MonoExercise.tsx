@@ -1,18 +1,16 @@
 import { type ComponentType, useMemo, useState } from 'react'
-import { Button } from '@mui/material'
 
-import type { ExerciseParameters } from '@step-wise/exercise-definition'
+import { type ExerciseParameters, getLastAction } from '@step-wise/exercise-definition'
 import { useExercise } from '@step-wise/exercise-manager'
 import type { FieldGradingFeedback, GradingFeedbackSnapshot } from '@step-wise/input-components'
 import { type InputExerciseAction, type InputExerciseHistoryData, type InputExerciseInput, type InputExerciseParameters, type InputExerciseReport, type InputExerciseSolution, type InputExerciseValueOperations, type MonoExercise as MonoExerciseDefinition, type MonoExerciseState, getLastInputEvent } from '@step-wise/input-exercises'
 import type { InputValueMap } from '@step-wise/input-interpretation'
 import { useReferencePreservingValue } from '@step-wise/react-utils'
 
-import { ExerciseForm } from '../exerciseForm/index.ts'
+import { ExerciseForm, GroupExerciseActions, SoloExerciseActions } from '../exerciseForm/index.ts'
+import { getCorrectnessFeedback } from '../feedback/index.ts'
+import { ExercisePanel, NextExerciseButton, messages } from '../presentation/index.ts'
 import { SolutionProvider, useExerciseSolution } from '../solution/index.ts'
-
-import { ExerciseActions } from './ExerciseActions.tsx'
-import { messages } from './messages.tsx'
 
 // The props given to the various parts of the Mono exercise.
 export type MonoProblemProps<TParameters> = { parameters: TParameters, readOnly: boolean }
@@ -49,13 +47,19 @@ export function MonoExercise<TParameters extends InputExerciseParameters, TSolut
 	const { valueOperations } = definition
 	const parameters = useMemo(() => valueOperations.deserialize(rawParameters) as TParameters, [valueOperations, rawParameters])
 
+	// Check if the user adopted the history from someone else in the group.
+	const [adoptedHistory, setAdoptedHistory] = useState<{ userId: string, eventCount: number }>()
+	const adoptedUserId = adoptedHistory?.eventCount === attempt.history.length ? adoptedHistory.userId : undefined
+
 	// Determine the current user's input dependency in domain value.
-	const storedDependency = useReferencePreservingValue(attempt.mode === 'solo' ? state.inputDependency : participantId === undefined ? undefined : state.inputDependencies?.[participantId])
+	const dependencyUserId = adoptedUserId ?? participantId
+	const storedDependency = useReferencePreservingValue(attempt.mode === 'solo' ? state.inputDependency : dependencyUserId === undefined ? undefined : state.inputDependencies?.[dependencyUserId])
 	const inputDependency = useMemo(() => storedDependency === undefined ? undefined : valueOperations.deserialize(storedDependency) as TDependency, [valueOperations, storedDependency])
 
 	// Wrap the exercise with a solution provider.
 	return <SolutionProvider definition={definition} parameters={parameters} inputDependency={inputDependency} context={context}>
-		<MonoExerciseBody {...content} parameters={parameters} valueOperations={valueOperations} />
+		<MonoExerciseBody {...content} parameters={parameters} valueOperations={valueOperations} adoptedUserId={adoptedUserId}
+			onAdopt={userId => setAdoptedHistory(userId === undefined ? undefined : { userId, eventCount: attempt.history.length })} />
 	</SolutionProvider>
 }
 
@@ -63,96 +67,101 @@ export function MonoExercise<TParameters extends InputExerciseParameters, TSolut
 type MonoBodyProps<TParameters, TSolution> = MonoExerciseContent<TParameters, TSolution> & {
 	parameters: TParameters
 	valueOperations: InputExerciseValueOperations
+	adoptedUserId?: string
+	onAdopt: (userId: string | undefined) => void
 }
 
 // The inner part of the MonoExercise, where the actual components are rendered.
-function MonoExerciseBody<TParameters, TSolution extends InputExerciseSolution>({ Problem, Solution, getFeedback, allowInsertSolution = false, parameters, valueOperations }: MonoBodyProps<TParameters, TSolution>) {
+function MonoExerciseBody<TParameters, TSolution extends InputExerciseSolution>({ Problem, Solution, getFeedback, allowInsertSolution = false, parameters, valueOperations, adoptedUserId, onAdopt }: MonoBodyProps<TParameters, TSolution>) {
 	// Load in the exercise data.
-	const { attempt, state, mode, participantId, controls, pendingOperation, operationError } = useExercise<InputExerciseAction, MonoExerciseState>()
+	const { attempt, state, mode, participantId, group, controls, pendingOperation, operationError } = useExercise<InputExerciseAction, MonoExerciseState>()
 	const { submitAction } = controls
 
 	// Determine various status properties about how to show the solution.
 	const inspection = mode === 'inspection'
+	const example = mode === 'example'
+	const pending = pendingOperation !== undefined
 	const canSubmit = Boolean(submitAction && (attempt.mode === 'solo' || participantId !== undefined) && !state.done && !inspection)
-	const readOnly = !canSubmit || pendingOperation !== undefined
-	const canInsertSolution = allowInsertSolution && canSubmit
+	const readOnly = !canSubmit || pending
+	const canInsertSolution = allowInsertSolution && canSubmit && attempt.mode === 'solo'
 
 	// Determine whether or not to show the solution.
-	const canViewSolution = Boolean(Solution && (inspection || mode === 'example' || state.done))
+	const canViewSolution = Boolean(Solution && (inspection || example || state.done))
 	const [solutionOpen, setSolutionOpen] = useState<boolean>()
-	const showSolution = canViewSolution && (solutionOpen ?? Boolean(inspection || state.givenUp))
+	const showSolution = canViewSolution && (solutionOpen ?? (inspection || (!example && !state.solved)))
 
 	// Load in the most recent graded input, and determine the corresponding report and whether or not the submission was correct.
 	const canReadHistory = attempt.mode === 'solo' || participantId !== undefined
 	const inputExerciseAttempt = attempt as InputExerciseHistoryData<MonoExerciseState>
 	const lastInput = canReadHistory ? getLastInputEvent(inputExerciseAttempt, participantId) : undefined
-	const gradedInput = canReadHistory ? getLastInputEvent(inputExerciseAttempt, participantId, { resolvedOnly: true }) : undefined
+	const gradedInput = canReadHistory ? getLastInputEvent(inputExerciseAttempt, adoptedUserId ?? participantId, { resolvedOnly: true }) : undefined
 	const report = gradedInput?.mode === 'solo' ? gradedInput.event.report : gradedInput && 'state' in gradedInput.event ? gradedInput.event.report?.[gradedInput.userId] : undefined
 	const correct = gradedInput?.mode === 'solo' ? Boolean(gradedInput.event.state.solved) : undefined
 
 	// Extract the solution object when it's needed.
-	const solution = useExerciseSolution<TSolution>(showSolution || canInsertSolution || Boolean(getFeedback && gradedInput))
+	const solutionRequested = showSolution || solutionOpen !== undefined
+	const solution = useExerciseSolution<TSolution>(solutionRequested || canInsertSolution || Boolean(getFeedback && gradedInput))
 	const solutionValue = solution.status === 'ready' ? solution.solution : undefined
 
 	// Determine the most recent group event if we're in group mode.
 	const groupEvent = attempt.mode === 'group' ? attempt.history.at(-1) : undefined
 	const pendingGroupEvent = groupEvent && !('state' in groupEvent) ? groupEvent : undefined
+	const lastAction = canReadHistory ? getLastAction(attempt, participantId) : undefined
 
 	// Determine the feedback based on the last graded input.
 	const gradedValues = gradedInput?.action.input
 	const feedback = useMemo((): GradingFeedbackSnapshot | undefined => {
 		if (!gradedValues) return undefined
-		const fieldFeedback = getReportedFields(report, gradedValues)
+		const fieldFeedback = getReportedFields(report, gradedValues, correct)
 		const customFieldFeedback = getFeedback && solution.status !== 'loading' ? getFeedback({ parameters, inputValues: gradedValues, input: valueOperations.interpretInput(gradedValues), solution: solutionValue, report, correct }) : undefined
 		if (customFieldFeedback) {
 			for (const [fieldId, feedback] of Object.entries(customFieldFeedback)) {
 				if (feedback) fieldFeedback[fieldId] = { ...fieldFeedback[fieldId], ...feedback }
 			}
 		}
+		for (const [fieldId, feedback] of Object.entries(fieldFeedback)) {
+			if (!Object.hasOwn(gradedValues, fieldId) || typeof feedback.correct !== 'boolean' || Object.hasOwn(feedback, 'message')) continue
+			fieldFeedback[fieldId] = { ...feedback, message: getCorrectnessFeedback(feedback.correct) }
+		}
 		return { inputValues: gradedValues, feedback: fieldFeedback }
 	}, [gradedValues, getFeedback, parameters, valueOperations, solution.status, solutionValue, report, correct])
 
 	// Render the MonoExercise.
 	return <>
-		<ExerciseForm valueOperations={valueOperations} initialInputValues={lastInput?.action.input} feedback={feedback}
-			readOnly={readOnly} restoreInput={inspection} onSubmit={submitAction && (input => submitAction({ type: 'input', input }))}>
-			<Problem parameters={parameters} readOnly={readOnly} />
-			{canSubmit && <ExerciseActions
-				pending={pendingOperation !== undefined}
-				submitting={pendingOperation === 'submitAction'}
-				giveUp={() => void submitAction?.({ type: 'giveUp' })}
-				cancelAction={pendingGroupEvent?.actions.some(action => action.userId === participantId) ? controls.cancelAction : undefined}
-				resolveEvent={pendingGroupEvent ? controls.resolveEvent : undefined}
-				solution={canInsertSolution ? solutionValue : undefined}
-				valueOperations={valueOperations}
-				gradedValues={gradedValues}
-				showIncorrect={correct === false && !state.done && Object.keys(feedback?.feedback ?? {}).length === 0}
-			/>}
-		</ExerciseForm>
-		{state.solved && <p role="status">{messages.solved}</p>}
-		{operationError && <p role="alert">{messages.operationError}</p>}
-		{canInsertSolution && !showSolution && solution.status === 'error' && <p role="alert">{messages.solutionError}</p>}
-		{canViewSolution && <>
-			<Button type="button" aria-expanded={showSolution} onClick={() => setSolutionOpen(!showSolution)}>
-				{showSolution ? messages.hideSolution : messages.showSolution}
-			</Button>
-			{showSolution && <div>
-				{solution.status === 'loading' ? <p role="status">{messages.loadingSolution}</p> :
-					solution.status === 'error' ? <p role="alert">{messages.solutionError}</p> :
-						Solution && <Solution parameters={parameters} solution={solutionValue} />}
-			</div>}
-		</>}
-		{!inspection && controls.startNewExercise && (state.done || mode === 'example') &&
-			<Button type="button" variant="contained" disabled={pendingOperation !== undefined} onClick={() => void controls.startNewExercise?.()}>
-				{pendingOperation === 'startNewExercise' ? messages.starting : messages.next}
-			</Button>}
+		<ExercisePanel title={example ? messages.example : messages.practice} refresh={example ? controls.startNewExercise : undefined} refreshing={pending}>
+			<ExerciseForm valueOperations={valueOperations} initialInputValues={lastInput?.action.input} feedback={feedback}
+				readOnly={readOnly} restoreInput={inspection} onSubmit={submitAction && (input => submitAction({
+					type: 'input', input, ...(adoptedUserId !== undefined && { adoptUserHistory: adoptedUserId }),
+				}))}>
+				<Problem parameters={parameters} readOnly={readOnly} />
+				{canSubmit && (attempt.mode === 'solo' ? <SoloExerciseActions
+					pending={pending} submitting={pendingOperation === 'submitAction'} example={example}
+					giveUp={() => void submitAction?.({ type: 'giveUp' })} solution={canInsertSolution ? solutionValue : undefined}
+					valueOperations={valueOperations} gradedValues={lastAction?.type === 'input' ? lastAction.input : undefined}
+				/> : participantId && <GroupExerciseActions
+					participantId={participantId} group={group} actions={pendingGroupEvent?.actions ?? []} lastAction={lastAction}
+					adoptedUserId={adoptedUserId} onAdopt={onAdopt} controls={controls} pending={pending} submitting={pendingOperation === 'submitAction'}
+				/>)}
+			</ExerciseForm>
+			{operationError && <p role="alert">{messages.operationError}</p>}
+			{canInsertSolution && !showSolution && solution.status === 'error' && <p role="alert">{messages.solutionError}</p>}
+		</ExercisePanel>
+		{canViewSolution && <ExercisePanel title={messages.solution} expanded={showSolution} onToggle={() => setSolutionOpen(!showSolution)}>
+			{solution.status === 'loading' ? <p role="status">{messages.loadingSolution}</p> :
+				solution.status === 'error' ? <p role="alert">{messages.solutionError}</p> :
+					Solution && <Solution parameters={parameters} solution={solutionValue} />}
+		</ExercisePanel>}
+		{!inspection && controls.startNewExercise && state.done &&
+			<NextExerciseButton start={controls.startNewExercise} pending={pending} starting={pendingOperation === 'startNewExercise'} />}
 	</>
 }
 
 // Get the reported fields from the given report and input values, returning a mapping of field IDs to their grading feedback.
-function getReportedFields(report: InputExerciseReport | undefined, inputValues: InputValueMap): Record<string, FieldGradingFeedback> {
-	return Object.fromEntries(Object.keys(inputValues).flatMap(fieldId => {
+function getReportedFields(report: InputExerciseReport | undefined, inputValues: InputValueMap, correct: boolean | undefined): Record<string, FieldGradingFeedback> {
+	const fieldIds = Object.keys(inputValues)
+	return Object.fromEntries(fieldIds.flatMap(fieldId => {
 		const field = report?.[fieldId]
-		return field && typeof field === 'object' && 'correct' in field && typeof field.correct === 'boolean' ? [[fieldId, { correct: field.correct }]] : []
+		if (field && typeof field === 'object' && 'correct' in field && typeof field.correct === 'boolean') return [[fieldId, { correct: field.correct }]]
+		return fieldIds.length === 1 && correct !== undefined ? [[fieldId, { correct }]] : []
 	}))
 }

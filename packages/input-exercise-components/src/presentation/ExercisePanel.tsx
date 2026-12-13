@@ -1,0 +1,103 @@
+import { type PropsWithChildren, type ReactNode, useId, useRef } from 'react'
+import { Box, Button, ButtonBase, Collapse, SvgIcon } from '@mui/material'
+import { ArrowForward, Refresh } from '@mui/icons-material'
+
+import { messages, useRefreshLabel } from './messages.tsx'
+
+const rowStyle = {
+	display: 'flex',
+	alignItems: 'center',
+	justifyContent: 'flex-start',
+	width: '100%',
+	font: 'inherit',
+	textAlign: 'left',
+	userSelect: 'none',
+} as const
+
+const railStyle = {
+	flex: '0 0 auto',
+	borderInlineStart: '1px solid currentColor',
+	marginInlineStart: 'calc(0.75rem - 1px)',
+	width: 'calc(0.75rem + 0.5em)',
+} as const
+
+// A display container in which to show a part of an input exercise. 
+export function ExercisePanel({ title, children, expanded = true, onToggle, refresh, refreshing }: PropsWithChildren<{
+	title: ReactNode
+	expanded?: boolean
+	onToggle?: () => void
+	refresh?: () => Promise<boolean>
+	refreshing?: boolean
+}>) {
+	// Define IDs and labels for accessibility.
+	const headingId = useId()
+	const contentId = useId()
+	const refreshLabel = useRefreshLabel()
+
+	// Set up references for the panel and whether or not to scroll.
+	const panel = useRef<HTMLDivElement>(null)
+	const scrollWhenOpened = useRef(false)
+
+	// Set up a toggle function for opening/closing.
+	const toggle = () => {
+		scrollWhenOpened.current = !expanded
+		onToggle?.()
+	}
+
+	// Set up the header for the panel.
+	const heading = <>
+		<SvgIcon sx={theme => ({
+			flex: '0 0 auto',
+			transform: onToggle && expanded ? 'rotate(90deg)' : 'none',
+			transition: theme.transitions.create('transform'),
+		})}>
+			{onToggle ? <path d="M9 18l6-6-6-6v12z" /> : <circle cx="12" cy="12" r="4" />}
+		</SvgIcon>
+		<Box component="span" id={headingId} sx={{ fontWeight: 'bold', marginInline: '0.2em 0.8em' }}>{title}</Box>
+		<Box component="span" sx={{ borderTop: '1px solid currentColor', flex: 1 }} />
+	</>
+
+	// Render the panel with the header and the contents.
+	return <Box ref={panel} sx={{ mb: '0.5em', scrollMarginTop: '5rem' }}>
+		<Box sx={{ ...rowStyle, color: onToggle ? 'success.main' : 'text.primary' }}>
+			{onToggle ? <ButtonBase type="button" onClick={toggle} aria-expanded={expanded} aria-controls={contentId} sx={rowStyle}>{heading}</ButtonBase> : <Box sx={rowStyle}>{heading}</Box>}
+			{refresh && <Button type="button" variant="contained" size="small" color="info" aria-label={refreshLabel} disabled={refreshing} onClick={() => void refresh()} sx={{ minWidth: 'auto', ml: '1rem', padding: '2px 4px' }}><Refresh /></Button>}
+		</Box>
+		<Collapse in={expanded} mountOnEnter unmountOnExit onEntered={() => {
+			if (scrollWhenOpened.current) panel.current?.scrollIntoView?.({ behavior: 'smooth', block: 'nearest' })
+			scrollWhenOpened.current = false
+		}}>
+			<Box id={contentId} role={onToggle ? 'region' : undefined} aria-labelledby={onToggle ? headingId : undefined} sx={{ display: 'flex' }}>
+				<Box aria-hidden="true" onClick={onToggle ? toggle : undefined} sx={{ ...railStyle, color: onToggle ? 'success.main' : 'text.primary', cursor: onToggle ? 'pointer' : undefined }} />
+				<Box sx={{ flex: '1 1 auto', minWidth: 0 }}>{children}</Box>
+			</Box>
+		</Collapse>
+	</Box>
+}
+
+// A container for a row of exercise buttons.
+export function ExerciseButtonRow({ children }: PropsWithChildren) {
+	return <Box sx={{
+		display: 'flex',
+		flexWrap: 'wrap',
+		justifyContent: 'flex-end',
+		gap: '0.8rem',
+		my: '0.6rem',
+		'& > .MuiButton-root': { width: { xs: '100%', sm: 'auto' }, flexShrink: 0 },
+	}}>
+		{children}
+	</Box>
+}
+
+// The next-exercise-button, shown on its own row.
+export function NextExerciseButton({ start, pending, starting }: {
+	start: () => Promise<boolean>
+	pending: boolean
+	starting: boolean
+}) {
+	return <ExerciseButtonRow>
+		<Button type="button" variant="contained" endIcon={<ArrowForward />} disabled={pending} onClick={() => void start()}>
+			{starting ? messages.starting : messages.next}
+		</Button>
+	</ExerciseButtonRow>
+}

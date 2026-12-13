@@ -9,7 +9,7 @@ Pair the existing definition with the problem, optional worked solution, and opt
 
 ```tsx
 import { IntegerInput } from '@step-wise/basic-inputs'
-import { createMonoExerciseComponent } from '@step-wise/input-exercise-components'
+import { createMonoExerciseComponent, getIntegerFeedback } from '@step-wise/input-exercise-components'
 
 import enterInteger from './enterIntegerDefinition.ts'
 
@@ -19,10 +19,10 @@ const component = createMonoExerciseComponent(enterInteger, {
 		<IntegerInput fieldId="ans" label="Answer" readOnly={readOnly} />
 	</>,
 	Solution: ({ parameters: { x } }) => <p>Type {x} in the field.</p>,
-	getFeedback: ({ input, solution, correct }) => {
+	getFeedback: ({ input, solution, report, correct }) => {
 		if (!correct && typeof solution?.ans === 'number' && input.ans === -solution.ans)
 			return { ans: { message: 'Check the sign.' } }
-		return {}
+		return { ans: getIntegerFeedback(input.ans, report?.ans) }
 	},
 })
 
@@ -31,15 +31,19 @@ const exercises = [{ exerciseId: 'enterInteger', definition: enterInteger, compo
 
 Pass the collection to a local, connected, or inspection session. Supply the virtual keyboard provider at the page level when using fields that register a keyboard. For group attempts, pass `participantId` to the connected session or inspection to select whose answer and feedback are displayed. The connected session supplies the available group controls.
 
+Solo practice checks answers immediately. Group practice sends individual actions and shows the pending submissions and give-up votes. Supply the connected session's `group` prop with the roster and resolution readiness to display who's missing and when the round can be checked.
+
 The `Problem` component forwards `readOnly` to its fields. This applies during inspection, after completion, and while grading is pending. The form validates the input before sending it to the session. Inspection restores the selected historical input. The original submit controls are available again after a failed connected submission.
 
 
 ## Feedback and solutions
 
-The component reads the current participant's latest graded submission and its report from the attempt. A field report of the form `{ correct: boolean }` supplies the default field feedback. `getFeedback` can add a message or override the field presentation based on the submitted input, interpreted values, solution, and report. The shared feedback provider shows grading feedback while the relevant input values match that submission.
+The component reads the current participant's latest graded submission and its report from the attempt. A field report of the form `{ correct: boolean }` supplies default feedback beneath the field. `getCorrectnessFeedback(correct)` picks a translated phrase for that result.
+
+Use the exercise's `getFeedback` callback for type-specific feedback and hints. For an integer field, `getIntegerFeedback(answer, report)` can use a field report with `correct: false` and a `compare` value of `-1` or `1` to provide a directional hint. When the callback leaves a field's message unspecified, the field uses the general phrase. Feedback stays tied to the submitted values.
 
 Solution resolution is shared within the attempt. It caches the static part separately from the result for the current input dependency. The worked solution, feedback, and solution insertion can use the same result. A problem can render while that data is loading. Descendants that need solution data directly can use `useExerciseSolution()`.
 
-The worked solution is available in examples, inspection, and finished attempts. Set `allowInsertSolution` only when the exercise should offer the answer in an editable form, such as a demo or authoring tool. Insertion fills the matching fields without submitting them.
+The worked solution is available in examples, inspection, and finished attempts. The panel opens by default after giving up and in inspection. Set `allowInsertSolution` when a solo exercise should offer the answer in an editable form, such as a demo or authoring tool. Insertion fills the matching fields without submitting them.
 
 The package's shared labels use the `packages/inputExerciseComponents` catalog. The authored problem, explanation, and hints can use the surrounding application's translation scope.

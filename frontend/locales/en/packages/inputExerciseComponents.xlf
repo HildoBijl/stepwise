@@ -2,9 +2,29 @@
 <xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" xmlns:swi18n="https://step-wise.com/ns/i18n" version="2.1" srcLang="en">
 	<file id="catalog">
 		<group id="shared">
+			<unit id="practice">
+				<segment>
+					<source>Practice exercise</source>
+				</segment>
+			</unit>
+			<unit id="example">
+				<segment>
+					<source>Example exercise</source>
+				</segment>
+			</unit>
+			<unit id="solution">
+				<segment>
+					<source>Solution</source>
+				</segment>
+			</unit>
+			<unit id="refreshExample">
+				<segment>
+					<source>Refresh example</source>
+				</segment>
+			</unit>
 			<unit id="check">
 				<segment>
-					<source>Check answer</source>
+					<source>Submit and check</source>
 				</segment>
 			</unit>
 			<unit id="submitting">
@@ -20,16 +40,6 @@
 			<unit id="starting">
 				<segment>
 					<source>Starting…</source>
-				</segment>
-			</unit>
-			<unit id="showSolution">
-				<segment>
-					<source>Show solution</source>
-				</segment>
-			</unit>
-			<unit id="hideSolution">
-				<segment>
-					<source>Hide solution</source>
 				</segment>
 			</unit>
 			<unit id="insertSolution">
@@ -57,27 +67,240 @@
 					<source>The exercise action failed. Try again.</source>
 				</segment>
 			</unit>
-			<unit id="solved">
-				<segment>
-					<source>Correct!</source>
-				</segment>
-			</unit>
-			<unit id="incorrect">
-				<segment>
-					<source>Incorrect answer.</source>
-				</segment>
-			</unit>
+			<group id="feedback">
+				<group id="correct">
+					<unit id="0">
+						<segment>
+							<source>That is correct!</source>
+						</segment>
+					</unit>
+					<unit id="1">
+						<segment>
+							<source>Nicely done.</source>
+						</segment>
+					</unit>
+					<unit id="2">
+						<segment>
+							<source>Amazing, you did it!</source>
+						</segment>
+					</unit>
+					<unit id="3">
+						<segment>
+							<source>That is the correct solution.</source>
+						</segment>
+					</unit>
+					<unit id="4">
+						<segment>
+							<source>All in order.</source>
+						</segment>
+					</unit>
+					<unit id="5">
+						<segment>
+							<source>Wonderful! Keep it up.</source>
+						</segment>
+					</unit>
+					<unit id="6">
+						<segment>
+							<source>Well on your way.</source>
+						</segment>
+					</unit>
+					<unit id="7">
+						<segment>
+							<source>Correct! Very well done.</source>
+						</segment>
+					</unit>
+					<unit id="8">
+						<segment>
+							<source>You solved it!</source>
+						</segment>
+					</unit>
+					<unit id="9">
+						<segment>
+							<source>Splendid!</source>
+						</segment>
+					</unit>
+					<unit id="10">
+						<segment>
+							<source>All perfect.</source>
+						</segment>
+					</unit>
+					<unit id="11">
+						<segment>
+							<source>Looking good.</source>
+						</segment>
+					</unit>
+					<unit id="12">
+						<segment>
+							<source>Awesome! All correct.</source>
+						</segment>
+					</unit>
+					<unit id="13">
+						<segment>
+							<source>Yes, that's it.</source>
+						</segment>
+					</unit>
+					<unit id="14">
+						<segment>
+							<source>That is the right answer.</source>
+						</segment>
+					</unit>
+					<unit id="15">
+						<segment>
+							<source>That is completely correct.</source>
+						</segment>
+					</unit>
+				</group>
+				<group id="incorrect">
+					<unit id="0">
+						<segment>
+							<source>That is not the right solution.</source>
+						</segment>
+					</unit>
+					<unit id="1">
+						<segment>
+							<source>Sadly, that doesn't add up.</source>
+						</segment>
+					</unit>
+					<unit id="2">
+						<segment>
+							<source>That is not correct.</source>
+						</segment>
+					</unit>
+					<unit id="3">
+						<segment>
+							<source>Try again?</source>
+						</segment>
+					</unit>
+					<unit id="4">
+						<segment>
+							<source>This one's off.</source>
+						</segment>
+					</unit>
+					<unit id="5">
+						<segment>
+							<source>Unfortunately it's wrong.</source>
+						</segment>
+					</unit>
+					<unit id="6">
+						<segment>
+							<source>No, not the right solution.</source>
+						</segment>
+					</unit>
+					<unit id="7">
+						<segment>
+							<source>Well ... not exactly.</source>
+						</segment>
+					</unit>
+					<unit id="8">
+						<segment>
+							<source>Sorry, that's wrong.</source>
+						</segment>
+					</unit>
+					<unit id="9">
+						<segment>
+							<source>No, that's not it.</source>
+						</segment>
+					</unit>
+					<unit id="10">
+						<segment>
+							<source>Oops, that's a wrong answer.</source>
+						</segment>
+					</unit>
+				</group>
+				<group id="numeric">
+					<unit id="positiveTooLarge">
+						<segment>
+							<source>Your answer is too large.</source>
+						</segment>
+					</unit>
+					<unit id="positiveTooSmall">
+						<segment>
+							<source>Your answer is too small.</source>
+						</segment>
+					</unit>
+					<unit id="negativeTooLarge">
+						<segment>
+							<source>Your answer is (magnitude-based) too small. We expected something even more negative.</source>
+						</segment>
+					</unit>
+					<unit id="negativeTooSmall">
+						<segment>
+							<source>Your answer is (magnitude-based) too large. We expected something closer to zero.</source>
+						</segment>
+					</unit>
+				</group>
+			</group>
 		</group>
 		<group id="attemptMode">
 			<group id="group">
-				<unit id="cancelAction">
+				<unit id="sendSubmission">
 					<segment>
-						<source>Cancel action</source>
+						<source>Send submission</source>
+					</segment>
+				</unit>
+				<unit id="cancelSubmission">
+					<segment>
+						<source>Cancel submission</source>
+					</segment>
+				</unit>
+				<unit id="cancelGivingUp">
+					<segment>
+						<source>Cancel giving up</source>
+					</segment>
+				</unit>
+				<unit id="confirmGivingUp">
+					<segment>
+						<source>Confirm giving up</source>
+					</segment>
+				</unit>
+				<unit id="viewSubmission">
+					<segment>
+						<source>View submission</source>
+					</segment>
+				</unit>
+				<unit id="submitTheSame">
+					<segment>
+						<source>Submit the same</source>
 					</segment>
 				</unit>
 				<unit id="resolveEvent">
 					<segment>
-						<source>Check group submissions</source>
+						<source>Check submissions</source>
+					</segment>
+				</unit>
+				<unit id="submitted">
+					<segment>
+						<source>Submitted:</source>
+					</segment>
+				</unit>
+				<unit id="givenUp">
+					<segment>
+						<source>Given up:</source>
+					</segment>
+				</unit>
+				<unit id="submissionsReceived">
+					<segment>
+						<source>All submissions have been received.</source>
+					</segment>
+				</unit>
+				<unit id="allGaveUp">
+					<segment>
+						<source>Everyone gave up.</source>
+					</segment>
+				</unit>
+				<unit id="missing">
+					<segment>
+						<source>Missing:</source>
+					</segment>
+				</unit>
+				<unit id="unequalSolution">
+					<segment>
+						<source>The above input is not equal to your submitted solution.</source>
+					</segment>
+				</unit>
+				<unit id="notEnoughSubmissions">
+					<segment>
+						<source>When practicing together, at least two submissions are needed to complete an exercise. Invite a fellow student.</source>
 					</segment>
 				</unit>
 			</group>
@@ -86,7 +309,7 @@
 			<group id="mono">
 				<unit id="giveUp">
 					<segment>
-						<source>Give up</source>
+						<source>I give up</source>
 					</segment>
 				</unit>
 			</group>

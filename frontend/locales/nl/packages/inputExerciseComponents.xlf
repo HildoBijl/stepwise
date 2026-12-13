@@ -2,10 +2,34 @@
 <xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" xmlns:swi18n="https://step-wise.com/ns/i18n" version="2.1" srcLang="en" trgLang="nl">
 	<file id="catalog">
 		<group id="shared">
+			<unit id="practice">
+				<segment>
+					<source>Practice exercise</source>
+					<target swi18n:sourceContentFingerprint="f8d957306534c6ff" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Oefenopgave</target>
+				</segment>
+			</unit>
+			<unit id="example">
+				<segment>
+					<source>Example exercise</source>
+					<target swi18n:sourceContentFingerprint="a9cff989d4c6832c" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Voorbeeldopgave</target>
+				</segment>
+			</unit>
+			<unit id="solution">
+				<segment>
+					<source>Solution</source>
+					<target swi18n:sourceContentFingerprint="581e97f84c2e1a91" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Oplossing</target>
+				</segment>
+			</unit>
+			<unit id="refreshExample">
+				<segment>
+					<source>Refresh example</source>
+					<target swi18n:sourceContentFingerprint="68e61e0e537619d7" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Vernieuw voorbeeld</target>
+				</segment>
+			</unit>
 			<unit id="check">
 				<segment>
-					<source>Check answer</source>
-					<target swi18n:sourceContentFingerprint="1511f0323301ef96" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Controleer antwoord</target>
+					<source>Submit and check</source>
+					<target swi18n:sourceContentFingerprint="7d168d9513e3eac7" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Controleer</target>
 				</segment>
 			</unit>
 			<unit id="submitting">
@@ -24,18 +48,6 @@
 				<segment>
 					<source>Starting…</source>
 					<target swi18n:sourceContentFingerprint="6921d1a5e47547fa" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Bezig met starten…</target>
-				</segment>
-			</unit>
-			<unit id="showSolution">
-				<segment>
-					<source>Show solution</source>
-					<target swi18n:sourceContentFingerprint="8696378a2bd6d9e8" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Toon uitwerking</target>
-				</segment>
-			</unit>
-			<unit id="hideSolution">
-				<segment>
-					<source>Hide solution</source>
-					<target swi18n:sourceContentFingerprint="d1241c6b2b18e4a1" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Verberg uitwerking</target>
 				</segment>
 			</unit>
 			<unit id="insertSolution">
@@ -68,31 +80,285 @@
 					<target swi18n:sourceContentFingerprint="828adcf0197d7581" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">De actie is mislukt. Probeer het opnieuw.</target>
 				</segment>
 			</unit>
-			<unit id="solved">
-				<segment>
-					<source>Correct!</source>
-					<target swi18n:sourceContentFingerprint="f572b940015ae75f" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Goed!</target>
-				</segment>
-			</unit>
-			<unit id="incorrect">
-				<segment>
-					<source>Incorrect answer.</source>
-					<target swi18n:sourceContentFingerprint="5567bcbb1e72fcc9" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Onjuist antwoord.</target>
-				</segment>
-			</unit>
+			<group id="feedback">
+				<group id="correct">
+					<unit id="0">
+						<segment>
+							<source>That is correct!</source>
+							<target swi18n:sourceContentFingerprint="0a3744fe44be2c24" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Dat is goed!</target>
+						</segment>
+					</unit>
+					<unit id="1">
+						<segment>
+							<source>Nicely done.</source>
+							<target swi18n:sourceContentFingerprint="0b153ceacebeaff4" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Indrukwekkend gedaan.</target>
+						</segment>
+					</unit>
+					<unit id="2">
+						<segment>
+							<source>Amazing, you did it!</source>
+							<target swi18n:sourceContentFingerprint="5d43508ed2c8cc09" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Geweldig, het is je gelukt!</target>
+						</segment>
+					</unit>
+					<unit id="3">
+						<segment>
+							<source>That is the correct solution.</source>
+							<target swi18n:sourceContentFingerprint="b5fe9ebf5b793e9b" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Dat is de juiste oplossing.</target>
+						</segment>
+					</unit>
+					<unit id="4">
+						<segment>
+							<source>All in order.</source>
+							<target swi18n:sourceContentFingerprint="1b318b0ec0b3efb4" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Klopt helemaal.</target>
+						</segment>
+					</unit>
+					<unit id="5">
+						<segment>
+							<source>Wonderful! Keep it up.</source>
+							<target swi18n:sourceContentFingerprint="cedd67b027eba0d6" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Prachtig! Ga zo door.</target>
+						</segment>
+					</unit>
+					<unit id="6">
+						<segment>
+							<source>Well on your way.</source>
+							<target swi18n:sourceContentFingerprint="e76595b82b98c62d" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Gaat lekker zo.</target>
+						</segment>
+					</unit>
+					<unit id="7">
+						<segment>
+							<source>Correct! Very well done.</source>
+							<target swi18n:sourceContentFingerprint="bd954c371c49a191" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Correct! Goed gedaan.</target>
+						</segment>
+					</unit>
+					<unit id="8">
+						<segment>
+							<source>You solved it!</source>
+							<target swi18n:sourceContentFingerprint="a9c2edb8f96f3308" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Je hebt hem opgelost!</target>
+						</segment>
+					</unit>
+					<unit id="9">
+						<segment>
+							<source>Splendid!</source>
+							<target swi18n:sourceContentFingerprint="30c440e654e711c6" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Mooi zo!</target>
+						</segment>
+					</unit>
+					<unit id="10">
+						<segment>
+							<source>All perfect.</source>
+							<target swi18n:sourceContentFingerprint="da02d548a3804110" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Helemaal perfect.</target>
+						</segment>
+					</unit>
+					<unit id="11">
+						<segment>
+							<source>Looking good.</source>
+							<target swi18n:sourceContentFingerprint="93cc6701c00408dc" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Ziet er goed uit.</target>
+						</segment>
+					</unit>
+					<unit id="12">
+						<segment>
+							<source>Awesome! All correct.</source>
+							<target swi18n:sourceContentFingerprint="49f362b0d0c65d81" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Top! Het klopt.</target>
+						</segment>
+					</unit>
+					<unit id="13">
+						<segment>
+							<source>Yes, that's it.</source>
+							<target swi18n:sourceContentFingerprint="f481b549706e8c7b" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Ja, dat is hem.</target>
+						</segment>
+					</unit>
+					<unit id="14">
+						<segment>
+							<source>That is the right answer.</source>
+							<target swi18n:sourceContentFingerprint="a17f09e6df4ece5a" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Dat is het goede antwoord.</target>
+						</segment>
+					</unit>
+					<unit id="15">
+						<segment>
+							<source>That is completely correct.</source>
+							<target swi18n:sourceContentFingerprint="634a9feaf615ec6d" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Dat is helemaal correct.</target>
+						</segment>
+					</unit>
+				</group>
+				<group id="incorrect">
+					<unit id="0">
+						<segment>
+							<source>That is not the right solution.</source>
+							<target swi18n:sourceContentFingerprint="f8771fcc0abbc128" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Dat is niet de juiste oplossing.</target>
+						</segment>
+					</unit>
+					<unit id="1">
+						<segment>
+							<source>Sadly, that doesn't add up.</source>
+							<target swi18n:sourceContentFingerprint="41f19575e522860a" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Helaas, dat klopt niet.</target>
+						</segment>
+					</unit>
+					<unit id="2">
+						<segment>
+							<source>That is not correct.</source>
+							<target swi18n:sourceContentFingerprint="da5922091b6eb53a" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Dat is niet correct.</target>
+						</segment>
+					</unit>
+					<unit id="3">
+						<segment>
+							<source>Try again?</source>
+							<target swi18n:sourceContentFingerprint="347339acdd0d153e" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Nog eens proberen?</target>
+						</segment>
+					</unit>
+					<unit id="4">
+						<segment>
+							<source>This one's off.</source>
+							<target swi18n:sourceContentFingerprint="3a97ee2511cbabf9" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Die is mis.</target>
+						</segment>
+					</unit>
+					<unit id="5">
+						<segment>
+							<source>Unfortunately it's wrong.</source>
+							<target swi18n:sourceContentFingerprint="a785db397f0ae1ec" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Je zit er helaas naast.</target>
+						</segment>
+					</unit>
+					<unit id="6">
+						<segment>
+							<source>No, not the right solution.</source>
+							<target swi18n:sourceContentFingerprint="e941a0101e3e2716" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Nee, niet het juiste antwoord.</target>
+						</segment>
+					</unit>
+					<unit id="7">
+						<segment>
+							<source>Well ... not exactly.</source>
+							<target swi18n:sourceContentFingerprint="85f169febb0347f9" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Tja ... net niet.</target>
+						</segment>
+					</unit>
+					<unit id="8">
+						<segment>
+							<source>Sorry, that's wrong.</source>
+							<target swi18n:sourceContentFingerprint="134945c83b975331" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Sorry, dat is fout.</target>
+						</segment>
+					</unit>
+					<unit id="9">
+						<segment>
+							<source>No, that's not it.</source>
+							<target swi18n:sourceContentFingerprint="9766b377c8b71368" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Nee, dat is hem niet.</target>
+						</segment>
+					</unit>
+					<unit id="10">
+						<segment>
+							<source>Oops, that's a wrong answer.</source>
+							<target swi18n:sourceContentFingerprint="56f358e2fedba17e" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Oops, dat is een verkeerd antwoord.</target>
+						</segment>
+					</unit>
+				</group>
+				<group id="numeric">
+					<unit id="positiveTooLarge">
+						<segment>
+							<source>Your answer is too large.</source>
+							<target swi18n:sourceContentFingerprint="a56a6253573f944e" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Je antwoord is te groot.</target>
+						</segment>
+					</unit>
+					<unit id="positiveTooSmall">
+						<segment>
+							<source>Your answer is too small.</source>
+							<target swi18n:sourceContentFingerprint="904af50dc79a7c06" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Je antwoord is te klein.</target>
+						</segment>
+					</unit>
+					<unit id="negativeTooLarge">
+						<segment>
+							<source>Your answer is (magnitude-based) too small. We expected something even more negative.</source>
+							<target swi18n:sourceContentFingerprint="f6602905108bbd3b" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Je antwoord is (qua absolute waarde) te klein. We verwachten iets nog negatievers.</target>
+						</segment>
+					</unit>
+					<unit id="negativeTooSmall">
+						<segment>
+							<source>Your answer is (magnitude-based) too large. We expected something closer to zero.</source>
+							<target swi18n:sourceContentFingerprint="d0d740a2ab6de808" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Je antwoord is (qua absolute waarde) te groot. We verwachten iets dichter bij de nul.</target>
+						</segment>
+					</unit>
+				</group>
+			</group>
 		</group>
 		<group id="attemptMode">
 			<group id="group">
-				<unit id="cancelAction">
+				<unit id="sendSubmission">
 					<segment>
-						<source>Cancel action</source>
-						<target swi18n:sourceContentFingerprint="8e630c82d79f02d8" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Actie annuleren</target>
+						<source>Send submission</source>
+						<target swi18n:sourceContentFingerprint="759ab531109fd822" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Insturen</target>
+					</segment>
+				</unit>
+				<unit id="cancelSubmission">
+					<segment>
+						<source>Cancel submission</source>
+						<target swi18n:sourceContentFingerprint="b3921de508e2186e" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Inzending annuleren</target>
+					</segment>
+				</unit>
+				<unit id="cancelGivingUp">
+					<segment>
+						<source>Cancel giving up</source>
+						<target swi18n:sourceContentFingerprint="0de1f6e20dac3d67" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Opgeven annuleren</target>
+					</segment>
+				</unit>
+				<unit id="confirmGivingUp">
+					<segment>
+						<source>Confirm giving up</source>
+						<target swi18n:sourceContentFingerprint="bb0ace1daba6aadd" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Opgeven bevestigen</target>
+					</segment>
+				</unit>
+				<unit id="viewSubmission">
+					<segment>
+						<source>View submission</source>
+						<target swi18n:sourceContentFingerprint="34f0e532aa764429" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Bekijken</target>
+					</segment>
+				</unit>
+				<unit id="submitTheSame">
+					<segment>
+						<source>Submit the same</source>
+						<target swi18n:sourceContentFingerprint="6543f6b0c8cd2911" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Ook insturen</target>
 					</segment>
 				</unit>
 				<unit id="resolveEvent">
 					<segment>
-						<source>Check group submissions</source>
-						<target swi18n:sourceContentFingerprint="c6ddaa4b49bf7836" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Controleer groepsantwoorden</target>
+						<source>Check submissions</source>
+						<target swi18n:sourceContentFingerprint="1395f33f7eb98ecf" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Controleer inzendingen</target>
+					</segment>
+				</unit>
+				<unit id="submitted">
+					<segment>
+						<source>Submitted:</source>
+						<target swi18n:sourceContentFingerprint="93fb14a18a275bff" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Ingezonden:</target>
+					</segment>
+				</unit>
+				<unit id="givenUp">
+					<segment>
+						<source>Given up:</source>
+						<target swi18n:sourceContentFingerprint="37928f7417e4fcbc" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Opgegeven:</target>
+					</segment>
+				</unit>
+				<unit id="submissionsReceived">
+					<segment>
+						<source>All submissions have been received.</source>
+						<target swi18n:sourceContentFingerprint="9960f3689e9eeed7" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Alle inzendingen zijn binnen.</target>
+					</segment>
+				</unit>
+				<unit id="allGaveUp">
+					<segment>
+						<source>Everyone gave up.</source>
+						<target swi18n:sourceContentFingerprint="adb1336df9d2a7d1" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Iedereen heeft het opgegeven.</target>
+					</segment>
+				</unit>
+				<unit id="missing">
+					<segment>
+						<source>Missing:</source>
+						<target swi18n:sourceContentFingerprint="6bf11826166bafba" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Ontbrekend:</target>
+					</segment>
+				</unit>
+				<unit id="unequalSolution">
+					<segment>
+						<source>The above input is not equal to your submitted solution.</source>
+						<target swi18n:sourceContentFingerprint="ddac510bf905d5a3" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">De invoer hierboven is niet gelijk aan je ingezonden antwoord.</target>
+					</segment>
+				</unit>
+				<unit id="notEnoughSubmissions">
+					<segment>
+						<source>When practicing together, at least two submissions are needed to complete an exercise. Invite a fellow student.</source>
+						<target swi18n:sourceContentFingerprint="186b8c3e1af1ae15" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">In de samenwerkingsmodus zijn minimaal twee inzendingen nodig om een opgave na te laten kijken. Nodig een studiegenoot uit.</target>
 					</segment>
 				</unit>
 			</group>
@@ -101,8 +367,8 @@
 			<group id="mono">
 				<unit id="giveUp">
 					<segment>
-						<source>Give up</source>
-						<target swi18n:sourceContentFingerprint="427f010d70163b9a" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Geef op</target>
+						<source>I give up</source>
+						<target swi18n:sourceContentFingerprint="611a312ac782e00f" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Ik geef het op</target>
 					</segment>
 				</unit>
 			</group>

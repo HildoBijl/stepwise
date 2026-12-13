@@ -54,6 +54,8 @@ The application loads the attempt and applies server responses. Pass `undefined`
 
 Each provided callback exposes the corresponding control to the exercise. For group practice, pass the learner's ID as `participantId` so the exercise can select that learner's work. Group attempts can also supply `onCancelAction` and `onResolveEvent`. Callbacks receive the current snapshot, including any application-specific fields such as an event index. They should await their work and check the abort signal before applying a response. Replacing the attempt or unmounting the session aborts outstanding work.
 
+The optional `group` prop carries the participant roster and the application's `canResolveEvent` flag. Exercise renderers can use this data to show group status and offer resolution when the application is ready. The connected app remains responsible for authorization and enforcing group rules.
+
 
 ## Inspection
 
