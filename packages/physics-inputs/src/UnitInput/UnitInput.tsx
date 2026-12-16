@@ -2,15 +2,12 @@ import { type ReactNode, useMemo } from 'react'
 
 import type { FormFieldId, FormSectionId, LiveValidation } from '@step-wise/form'
 import { useTextTranslation, withTranslation } from '@step-wise/i18n'
-import { type InputFieldFeedbackOptions, type InputFrameProps, InputDisplay, InputFrame, useInputField } from '@step-wise/input-components'
-
-import { physicsDisplayStyles } from '../editorStyles.ts'
+import { type InputFieldFeedbackOptions, type InputFrameProps, InputFrame, useInputField } from '@step-wise/input-components'
 
 import { fractionFrameStyles, usePhysicsInputFrame } from '../usePhysicsInputFrame.ts'
 
 import { type UnitDomainValidator, createUnitFieldDefinition, unitMessages } from './fieldDefinition.tsx'
 import { UnitEditor } from './UnitEditor.tsx'
-import { UnitExpression } from './UnitExpression.tsx'
 
 export interface UnitInputProps extends InputFieldFeedbackOptions {
 	readonly fieldId: FormFieldId
@@ -46,19 +43,17 @@ function UnitInputBase({ fieldId, sectionId, label, prefix, placeholder, 'aria-l
 		prefix={prefix}
 		fullWidth={fullWidth}
 		disabled={disabled}
+		showFocus={!displayOnly}
 		filled={filled}
 		sx={fractionFrameStyles}
 		staleFeedback={staleFeedback}>
-		{displayOnly
-			? <InputDisplay aria-label={editorProps.ariaLabel} aria-labelledby={editorProps.labelId} aria-describedby={editorProps.describedBy} sx={physicsDisplayStyles}>
-				<UnitExpression draft={inputState} />
-			</InputDisplay>
-			: <UnitEditor
-				{...editorProps}
-				draft={inputState}
-				setDraft={setInputState}
-				readOnly={readOnly}
-				disabled={disabled} />}
+		<UnitEditor
+			{...editorProps}
+			draft={inputState}
+			setDraft={setInputState}
+			readOnly={readOnly}
+			displayOnly={displayOnly}
+			disabled={disabled} />
 	</InputFrame>
 }
 

@@ -1,7 +1,7 @@
 import { type ClipboardEvent, useLayoutEffect, useRef, useState } from 'react'
 import { Box } from '@mui/material'
 
-import { type InputHistoryEditKind, useVirtualKeyboardTarget } from '@step-wise/input-components'
+import { type InputHistoryEditKind, useDisplayOnlyCopy, useVirtualKeyboardTarget } from '@step-wise/input-components'
 
 import { createEditorKeyDownHandler } from '../editorKeyDown.ts'
 import { physicsEditorStyles } from '../editorStyles.ts'
@@ -24,20 +24,22 @@ type EditorProps = EditingOptions & {
 	validating: boolean
 	describedBy: string | undefined
 	readOnly: boolean
+	displayOnly: boolean
 	disabled: boolean
 	onRejectedPaste: () => void
 }
 
-export function PrecisionNumberEditor({ draft, setDraft, positive, allowPower, placeholder, ariaLabel, labelId, invalid, validating, describedBy, readOnly, disabled, onRejectedPaste }: EditorProps) {
+export function PrecisionNumberEditor({ draft, setDraft, positive, allowPower, placeholder, ariaLabel, labelId, invalid, validating, describedBy, readOnly, displayOnly, disabled, onRejectedPaste }: EditorProps) {
 	const editorRef = useRef<HTMLDivElement>(null)
 	const pendingSelection = useRef<EditorSelection>(undefined)
 
 	// Internally track the selection and focus.
 	const [selection, setSelection] = useState(() => caretAt('number', 0))
-	const [focused, setFocused] = useState(false)
+	const [isFocused, setFocused] = useState(false)
+	const focused = !displayOnly && isFocused
 
 	// Process the given options and properties.
-	const editable = !readOnly && !disabled
+	const editable = !readOnly && !displayOnly && !disabled
 	const options = { positive, allowPower }
 	const showPower = !!draft.power || (allowPower && editable && focused && hasExponent(draft.power, selection))
 	const separatorSelected = focused && selection.anchor.part !== selection.focus.part
@@ -154,11 +156,17 @@ export function PrecisionNumberEditor({ draft, setDraft, positive, allowPower, p
 		},
 	})
 
+	// Listen to copying even when on display-only.
+	useDisplayOnlyCopy(editorRef, displayOnly, editor => {
+		const selection = readEditorSelection(editor, draft)
+		if (selection) return copyPrecisionNumber({ draft, selection })
+	})
+
 	// Render the editor.
 	return <Box
 		ref={editorRef}
 		role="textbox"
-		tabIndex={disabled ? -1 : 0}
+		tabIndex={displayOnly || disabled ? -1 : 0}
 		contentEditable={editable}
 		suppressContentEditableWarning
 		inputMode="none"
@@ -166,13 +174,13 @@ export function PrecisionNumberEditor({ draft, setDraft, positive, allowPower, p
 		dir="ltr"
 		aria-label={ariaLabel}
 		aria-labelledby={labelId}
-		aria-placeholder={placeholder}
+		aria-placeholder={displayOnly ? undefined : placeholder}
 		aria-invalid={invalid || undefined}
 		aria-busy={validating || undefined}
 		aria-describedby={describedBy}
 		aria-readonly={readOnly || undefined}
 		aria-disabled={disabled || undefined}
-		data-placeholder={!draft.number && !showPower ? placeholder : undefined}
+		data-placeholder={!displayOnly && !draft.number && !showPower ? placeholder : undefined}
 		onFocus={event => {
 			setFocused(true)
 			keyboard.onFocus(event)
@@ -184,7 +192,9 @@ export function PrecisionNumberEditor({ draft, setDraft, positive, allowPower, p
 			if (!editable) return
 			if (!paste(event.clipboardData.getData('text/plain'))) onRejectedPaste()
 		}}
-		onCopy={copySelection}
+		onCopy={event => {
+			if (!event.defaultPrevented && !displayOnly) copySelection(event)
+		}}
 		onCut={event => {
 			if (!editable) return
 			const state = copySelection(event)
@@ -195,7 +205,8 @@ export function PrecisionNumberEditor({ draft, setDraft, positive, allowPower, p
 		}}
 		sx={{
 			...physicsEditorStyles(disabled, focused, !!labelId),
-			...precisionNumberSelectionStyles,
+			...(displayOnly && { caretColor: 'transparent', userSelect: 'text' }),
+			...precisionNumberSelectionStyles(displayOnly),
 			'&[data-placeholder]::selection': { backgroundColor: 'transparent', color: 'inherit' },
 		}}>
 		<PrecisionNumberExpression draft={draft} showPower={showPower} separatorSelected={separatorSelected}

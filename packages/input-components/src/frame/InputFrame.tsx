@@ -22,6 +22,7 @@ export interface InputFrameProps {
 	readonly labelId?: string
 	readonly filled?: boolean
 	readonly disabled?: boolean
+	readonly showFocus?: boolean
 
 	readonly feedback?: ReactNode
 	readonly feedbackId?: string
@@ -31,7 +32,7 @@ export interface InputFrameProps {
 	readonly warningFlashKey?: number
 }
 
-export function InputFrame({ children, sx, prefix, fullWidth = false, label, htmlFor, labelId, filled = false, disabled = false, feedback, feedbackId, feedbackTone, feedbackStale = false, staleFeedback = 'keep', warningFlashKey }: InputFrameProps) {
+export function InputFrame({ children, sx, prefix, fullWidth = false, label, htmlFor, labelId, filled = false, disabled = false, showFocus = true, feedback, feedbackId, feedbackTone, feedbackStale = false, staleFeedback = 'keep', warningFlashKey }: InputFrameProps) {
 	// Existence of properties.
 	const hasPrefix = prefix != null && typeof prefix !== 'boolean' && prefix !== ''
 	const hasLabel = label != null && label !== ''
@@ -65,7 +66,7 @@ export function InputFrame({ children, sx, prefix, fullWidth = false, label, htm
 			const labelSpace = labelWraps ? `(${wrappedLabelHeight}px + ${theme.spacing(wrappedLabelGap)})` : theme.spacing(inlineLabel ? labelOverhang : 0)
 			return { gridColumn: 1, gridRow: 1, alignSelf: 'center', position: 'relative', top: `calc(1px + ${labelSpace} / 2)`, userSelect: 'none' }
 		}}>{prefix}</Box>}
-		<Box sx={createInputFrameFieldStyles({ hasPrefix, inlineLabel, labelWraps, hasLabelTarget: htmlFor !== undefined, filled, disabled, feedbackColor, warningFlashKey: activeWarningFlashKey })}
+		<Box sx={createInputFrameFieldStyles({ hasPrefix, inlineLabel, labelWraps, hasLabelTarget: htmlFor !== undefined, filled, disabled, showFocus, feedbackColor, warningFlashKey: activeWarningFlashKey })}
 			onAnimationEnd={event => {
 				if (event.target === event.currentTarget && activeWarningFlashKey !== undefined) setCompletedWarningFlashKey(activeWarningFlashKey)
 			}}>

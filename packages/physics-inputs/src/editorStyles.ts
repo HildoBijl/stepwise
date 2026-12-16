@@ -1,14 +1,10 @@
 import type { Theme } from '@mui/material'
 
-export const physicsDisplayStyles = {
-	fontFamily: 'KaTeX_Main, "Times New Roman", serif', fontSize: '1.1em', lineHeight: 1.6,
-} as const
-
 export function physicsEditorStyles(disabled: boolean, focused: boolean, hasLabel: boolean) {
 	return {
 		position: 'relative', width: '100%', minWidth: 0, outline: 0, whiteSpace: 'pre',
 		overflowX: 'auto', overflowY: 'hidden', scrollbarWidth: 'none',
-		...physicsDisplayStyles,
+		fontFamily: 'KaTeX_Main, "Times New Roman", serif', fontSize: '1.1em', lineHeight: 1.6,
 		cursor: disabled ? 'default' : 'text',
 		'&[contenteditable="true"]:focus:has([data-unit-active-slot])': {
 			caretColor: 'transparent',

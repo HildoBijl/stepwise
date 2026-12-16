@@ -2,7 +2,7 @@ import { type ClipboardEvent, type MouseEvent, useLayoutEffect, useRef, useState
 import { Box } from '@mui/material'
 
 import { useTextTranslation } from '@step-wise/i18n'
-import { type InputHistoryEditKind, useVirtualKeyboardTarget } from '@step-wise/input-components'
+import { type InputHistoryEditKind, useDisplayOnlyCopy, useVirtualKeyboardTarget } from '@step-wise/input-components'
 
 import { createEditorKeyDownHandler } from '../editorKeyDown.ts'
 import { physicsEditorStyles } from '../editorStyles.ts'
@@ -27,6 +27,7 @@ type UnitEditorProps = {
 	validating: boolean
 	describedBy: string | undefined
 	readOnly: boolean
+	displayOnly: boolean
 	disabled: boolean
 	onRejectedPaste: () => void
 }
@@ -34,16 +35,17 @@ type UnitEditorProps = {
 const sameSelection = (first: Selection, second: Selection) => first.anchor === second.anchor && first.focus === second.focus
 
 // Render the editor through which the unit can be adjusted.
-export function UnitEditor({ draft, setDraft, placeholder, ariaLabel, labelId, invalid, validating, describedBy, readOnly, disabled, onRejectedPaste }: UnitEditorProps) {
+export function UnitEditor({ draft, setDraft, placeholder, ariaLabel, labelId, invalid, validating, describedBy, readOnly, displayOnly, disabled, onRejectedPaste }: UnitEditorProps) {
 	const editorRef = useRef<HTMLDivElement>(null)
 	const pendingSelection = useRef<Selection>(undefined)
 
 	// Internally track the selection and focus.
 	const [selection, setSelection] = useState(() => caretAt(0))
-	const [focused, setFocused] = useState(false)
+	const [isFocused, setFocused] = useState(false)
+	const focused = !displayOnly && isFocused
 
 	// Process the given options and properties.
-	const editable = !readOnly && !disabled
+	const editable = !readOnly && !displayOnly && !disabled
 	const hasUnitContent = draft !== '' && draft !== '^'
 	const slash = draft.indexOf('/')
 	const bound = ({ anchor, focus }: Selection) => {
@@ -159,24 +161,32 @@ export function UnitEditor({ draft, setDraft, placeholder, ariaLabel, labelId, i
 		selectAll: () => moveSelection({ anchor: getUnitSelectionStart(draft), focus: draft.length }),
 	})
 
+	// Listen to copying even when on display-only.
+	useDisplayOnlyCopy(editorRef, displayOnly, (editor) => {
+		const selection = readEditorSelection(editor)
+		if (selection) return copyUnitSelection({ draft, selection })
+	})
+
 	// Render the editor.
 	return <Box
 		ref={editorRef}
 		role="textbox"
-		tabIndex={disabled ? -1 : 0}
+		tabIndex={displayOnly || disabled ? -1 : 0}
 		contentEditable={editable}
 		suppressContentEditableWarning inputMode="none" spellCheck={false} dir="ltr"
-		aria-label={ariaLabel} aria-labelledby={labelId} aria-placeholder={placeholder} aria-invalid={invalid || undefined}
+		aria-label={ariaLabel} aria-labelledby={labelId} aria-placeholder={displayOnly ? undefined : placeholder} aria-invalid={invalid || undefined}
 		aria-busy={validating || undefined}
 		aria-describedby={describedBy} aria-readonly={readOnly || undefined} aria-disabled={disabled || undefined}
-		data-placeholder={!hasUnitContent && (!focused || !draft) ? placeholder : undefined}
+		data-placeholder={!displayOnly && !hasUnitContent && (!focused || !draft) ? placeholder : undefined}
 		onFocus={event => {
 			setFocused(true)
 			keyboard.onFocus(event)
 		}}
 		onBlur={keyboard.onBlur}
 		onKeyDown={onKeyDown}
-		onCopy={copySelection}
+		onCopy={event => {
+			if (!event.defaultPrevented && !displayOnly) copySelection(event)
+		}}
 		onCut={event => {
 			event.preventDefault()
 			if (!editable) return
@@ -196,7 +206,9 @@ export function UnitEditor({ draft, setDraft, placeholder, ariaLabel, labelId, i
 		}}
 		sx={{
 			...physicsEditorStyles(disabled, focused, !!labelId),
-			'& :is([data-unit-decoration], [data-unit-empty])::selection': { backgroundColor: 'transparent', color: 'inherit' },
+			...(displayOnly && { caretColor: 'transparent', userSelect: 'text' }),
+			'& [data-unit-empty]::selection': { backgroundColor: 'transparent', color: 'inherit' },
+			...(!displayOnly && { '& [data-unit-decoration]::selection': { backgroundColor: 'transparent', color: 'inherit' } }),
 		}}>
 		<UnitExpression draft={draft} selection={focused ? bound(selection) : undefined} onDecorationClick={onDecorationClick} />
 	</Box>

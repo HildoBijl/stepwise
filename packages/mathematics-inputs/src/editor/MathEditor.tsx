@@ -1,14 +1,15 @@
-import { type KeyboardEvent, type PointerEvent, useEffectEvent, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { type KeyboardEvent, type PointerEvent, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Box } from '@mui/material'
 
 import { deepEqual } from '@step-wise/js-utils'
 import type { ExpressionValue } from '@step-wise/math-input-value'
-import { type InputHistoryEditKind, InputDisplay, useInputHistory, useVirtualKeyboardTarget } from '@step-wise/input-components'
+import { type InputHistoryEditKind, useDisplayOnlyCopy, useInputHistory, useVirtualKeyboardTarget } from '@step-wise/input-components'
 
 import { copyExpression, pasteExpression } from './clipboard.ts'
 import { type EditOptions, editExpression } from './editing.ts'
 import { type Geometry, hitTest, measureEditor, verticalPosition } from './geometry.ts'
 import { useMathKeyboardTabs } from './MathKeyboard.tsx'
+import { readDisplaySelection } from './readDisplaySelection.ts'
 import { renderMath } from './renderMath.ts'
 import { type EditorState, type Position, at, boundSelection, caretAt, cleanEmptyScripts, endOf, getGroup, getStops, positionKey, samePosition, sameSelection, selectedRange } from './tree.ts'
 
@@ -23,6 +24,7 @@ type Props = EditOptions & {
 	invalid: boolean
 	validating: boolean
 	readOnly: boolean
+	displayOnly: boolean
 	disabled: boolean
 	onRejectedPaste: () => void
 	decimal: string
@@ -30,27 +32,17 @@ type Props = EditOptions & {
 
 const emptyGeometry: Geometry = { carets: [], highlights: [] }
 
-function useRenderedMath(draft: Props['draft'], notation: Props['notation'], decimal: string) {
-	return useMemo(() => renderMath(draft, word => notation.command(word)?.kind === 'function', decimal), [draft, notation, decimal])
-}
-
-export function MathDisplay({ draft, notation, decimal, centered, ariaLabel, labelId, describedBy }: Pick<Props, 'draft' | 'notation' | 'decimal' | 'centered' | 'ariaLabel' | 'labelId' | 'describedBy'>) {
-	const { html } = useRenderedMath(draft, notation, decimal)
-	return <InputDisplay aria-label={ariaLabel} aria-labelledby={labelId} aria-describedby={describedBy} sx={{ py: '0.2em', textAlign: centered ? 'center' : undefined }}>
-		<span dangerouslySetInnerHTML={{ __html: html }} />
-	</InputDisplay>
-}
-
-export function MathEditor({ draft, setDraft, placeholder, ariaLabel, labelId, describedBy, invalid, validating, readOnly, disabled, onRejectedPaste, notation, features, decimal, centered, allowEquals }: Props) {
+export function MathEditor({ draft, setDraft, placeholder, ariaLabel, labelId, describedBy, invalid, validating, readOnly, displayOnly, disabled, onRejectedPaste, notation, features, decimal, centered, allowEquals }: Props) {
 	const editorRef = useRef<HTMLDivElement>(null)
 	const contentRef = useRef<HTMLSpanElement>(null)
 	const expectedDraft = useRef(draft)
 	const dragging = useRef(false)
-	const [focused, setFocused] = useState(false)
+	const [isFocused, setFocused] = useState(false)
+	const focused = !displayOnly && isFocused
 	const [selection, setSelection] = useState(() => caretAt(endOf(draft)))
 	const [geometry, setGeometry] = useState(emptyGeometry)
 	const options = { notation, features, allowEquals }
-	const editable = !readOnly && !disabled
+	const editable = !readOnly && !displayOnly && !disabled
 	const currentSelection = useMemo(() => boundSelection(draft, selection), [draft, selection])
 	const state = { draft, selection: currentSelection }
 
@@ -73,12 +65,12 @@ export function MathEditor({ draft, setDraft, placeholder, ariaLabel, labelId, d
 		}
 	}, [draft])
 
-	const rendered = useRenderedMath(draft, notation, decimal)
+	const rendered = useMemo(() => renderMath(draft, word => notation.command(word)?.kind === 'function', decimal), [draft, notation, decimal])
 	const markup = useMemo(() => ({ __html: rendered.html }), [rendered])
 	const stopIndexes = useMemo(() => new Map(getStops(draft).map((position, index) => [positionKey(position), index])), [draft])
 	useLayoutEffect(() => {
 		const content = contentRef.current
-		if (!content) return
+		if (!content || displayOnly) return
 		const measure = () => setGeometry(measureEditor(content, rendered.markers, stopIndexes))
 		measure()
 		const view = content.ownerDocument.defaultView
@@ -90,7 +82,17 @@ export function MathEditor({ draft, setDraft, placeholder, ariaLabel, labelId, d
 			observer?.disconnect()
 			fonts?.removeEventListener('loadingdone', measure)
 		}
-	}, [rendered, stopIndexes])
+	}, [displayOnly, rendered, stopIndexes])
+
+	useEffect(() => {
+		if (displayOnly) editorRef.current?.blur()
+	}, [displayOnly])
+
+	useDisplayOnlyCopy(editorRef, displayOnly, (_editor, range) => {
+		const content = contentRef.current
+		const selection = content && readDisplaySelection(content, range, rendered.markers, stopIndexes)
+		if (selection) return copyExpression({ draft, selection }, options)
+	})
 
 	const collapsed = samePosition(currentSelection.anchor, currentSelection.focus)
 	const activePlaceholder = focused && editable && collapsed
@@ -227,28 +229,33 @@ export function MathEditor({ draft, setDraft, placeholder, ariaLabel, labelId, d
 		return outer.x <= rect.x && outer.y <= rect.y && outer.x + outer.width >= rect.x + rect.width && outer.y + outer.height >= rect.y + rect.height
 	}))
 	const empty = draft.length === 1 && draft[0] === ''
-	return <Box ref={editorRef} role="textbox" tabIndex={disabled ? -1 : 0} dir="ltr"
+	return <Box ref={editorRef} role={displayOnly ? 'group' : 'textbox'} tabIndex={displayOnly || disabled ? -1 : 0} dir="ltr"
 		aria-label={ariaLabel} aria-labelledby={labelId}
-		aria-placeholder={placeholder} aria-invalid={invalid || undefined} aria-busy={validating || undefined}
-		aria-describedby={describedBy} aria-readonly={readOnly || undefined} aria-disabled={disabled || undefined}
-		contentEditable={editable} suppressContentEditableWarning inputMode="none" spellCheck={false}
-		data-placeholder={empty ? placeholder : undefined}
+		aria-placeholder={displayOnly ? undefined : placeholder} aria-invalid={invalid || undefined} aria-busy={validating || undefined}
+		aria-describedby={describedBy} aria-readonly={!displayOnly && readOnly || undefined} aria-disabled={disabled || undefined}
+		contentEditable={displayOnly ? undefined : editable} suppressContentEditableWarning inputMode="none" spellCheck={false}
+		data-placeholder={!displayOnly && empty ? placeholder : undefined}
 		onFocus={event => {
+			if (displayOnly) {
+				event.currentTarget.blur()
+				return
+			}
 			setFocused(true)
 			keyboard.onFocus(event)
 		}}
 		onBlur={keyboard.onBlur}
-		onKeyDown={onKeyDown}
-		onPointerDown={onPointerDown}
+		onKeyDown={displayOnly ? undefined : onKeyDown}
+		onPointerDown={displayOnly ? undefined : onPointerDown}
 		onPointerMove={event => {
-			if (!dragging.current) return
+			if (displayOnly || !dragging.current) return
 			const target = pointerPosition(event)
 			if (target) applyEdit({ draft, selection: { anchor: currentSelection.anchor, focus: target } })
 		}}
 		onPointerUp={() => { dragging.current = false }}
 		onPointerCancel={() => { dragging.current = false }}
 		onLostPointerCapture={() => { dragging.current = false }}
-		onCopy={event => {
+		onCopy={displayOnly ? undefined : event => {
+			if (event.defaultPrevented) return
 			const text = copyExpression(state, options)
 			if (!text) return
 			event.preventDefault()
@@ -269,7 +276,9 @@ export function MathEditor({ draft, setDraft, placeholder, ariaLabel, labelId, d
 			position: 'relative', width: '100%', minWidth: 0, minHeight: '1.6em', py: '0.2em',
 			...(centered && { display: 'flex', alignItems: 'center' }),
 			overflowX: 'auto', scrollbarWidth: 'none', whiteSpace: 'nowrap', outline: 0,
-			caretColor: 'transparent', userSelect: 'none', cursor: disabled ? 'default' : 'text', touchAction: 'pan-y',
+			caretColor: 'transparent', userSelect: displayOnly ? 'text' : 'none', cursor: disabled ? 'default' : 'text',
+			touchAction: displayOnly ? 'auto' : 'pan-y',
+			'& .katex-mathml': { userSelect: 'none' },
 			'&[data-placeholder]::before': {
 				content: 'attr(data-placeholder)', position: 'absolute', pointerEvents: 'none',
 				...(centered && { insetInline: 0, textAlign: 'center' }),
@@ -285,7 +294,7 @@ export function MathEditor({ draft, setDraft, placeholder, ariaLabel, labelId, d
 			position: 'relative', display: 'inline-block', verticalAlign: 'middle',
 			...(centered && { flexShrink: 0, marginInline: 'auto' }),
 		}}>
-			<Box component="span" contentEditable={false} dangerouslySetInnerHTML={markup} />
+			<Box component="span" contentEditable={displayOnly ? undefined : false} dangerouslySetInnerHTML={markup} />
 			{highlights.map(({ rect }, index) => <Box key={index} aria-hidden="true" sx={{
 				position: 'absolute', pointerEvents: 'none', bgcolor: 'Highlight', opacity: 0.23,
 				left: rect.x, top: rect.y, width: rect.width, height: rect.height,

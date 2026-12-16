@@ -47,7 +47,7 @@ export function AnswerField({ readOnly = false }: { readOnly?: boolean }) {
 
 Apply the controller's `readOnly` and `disabled` flags to the editor's interaction handlers or DOM properties. `readOnly` combines the field option with the settings inherited from `Form` and `FormSection`. The field stays registered with Form and can still be updated programmatically, validated, and submitted.
 
-`displayOnly` inherits from the same scopes and implies `readOnly`. Render the value without interactive editor controls. `InputDisplay` can display a value next to its existing label and feedback.
+`displayOnly` inherits from the same scopes and implies `readOnly`. Keep the displayed value selectable and out of the tab order. `InputDisplay` works for plain text. Structured editors can retain their markup and call `useDisplayOnlyCopy` to format clipboard text when the browser selection is wholly inside the field. Set `showFocus={false}` on `InputFrame` to suppress its focus styling when focus only serves selection.
 
 
 ## Input history
@@ -137,7 +137,7 @@ The hook provides `isFocused`, which includes focus on descendants, and imperati
 
 ## Virtual keyboard
 
-Place a `VirtualKeyboardProvider` around the editors and one keyboard panel. Use `VirtualKeyboardDock` for a themed panel fixed to the bottom of the viewport. Place it after the page content in the scroll container so its in-flow spacer leaves room to scroll past the open keyboard. Each eligible editor calls `useVirtualKeyboardTarget` with its layout and a callback that interprets key strings. Spread the returned handlers onto the editor's focus target. Pass `disabled: true` to opt out for a disabled or read-only editor. When combining this hook with `useFocusableInput`, call both hooks' focus and blur handlers on the same element.
+Place a `VirtualKeyboardProvider` around editors that use the keyboard, including their read-only and display-only modes. Both `useVirtualKeyboard` and `useVirtualKeyboardTarget` require this provider. Use `VirtualKeyboardDock` for a themed panel fixed to the bottom of the viewport. Place it after the page content in the scroll container so its in-flow spacer leaves room to scroll past the open keyboard. Each editor calls `useVirtualKeyboardTarget` with its layout and a callback that interprets key strings. Spread the returned handlers onto the editor's focus target. Pass `disabled: true` to keep that target inactive. When combining this hook with `useFocusableInput`, call both hooks' focus and blur handlers on the same element.
 
 The dock centers the keypad and scales it uniformly when it exceeds the available width or half the visible viewport height, including the tabs and bottom safe area. Keys, gaps, and icons scale together. When the dock opens, the active editor or layout changes, or the viewport resizes, the dock scrolls a covered editor into view.
 

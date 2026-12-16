@@ -2,7 +2,7 @@
 
 Physics input fields for `@step-wise/form`. The package uses the shared input frame, feedback, and virtual keyboard. Its default messages use the `packages/inputs/physics` catalog with English fallbacks.
 
-All fields accept `displayOnly` and inherit it from their form or section. Display-only fields show the formatted value and feedback outside the tab order.
+All fields accept `displayOnly` and inherit it from their form or section. Display-only fields stay outside the tab order but accept pointer focus for selection and copying. Focus in this mode shows no caret, frame glow, or virtual keyboard. Copy uses the same clipboard format as in the editable field.
 
 All three fields validate on submit by default. Pass `liveValidation` to validate nonempty edits with the default 250 ms debounce, or pass a delay in milliseconds such as `liveValidation={500}`. Use `liveValidation={0}` to schedule a check without a debounce delay. Live validation runs the same built-in checks and custom `validateDomainValue` callback as submit validation. The default `staleFeedback="keep"` fades the previous warning while a new check is pending. Use `staleFeedback="hide"` to hide it instead.
 

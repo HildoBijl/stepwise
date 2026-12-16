@@ -108,7 +108,9 @@ it('grades scientific notation in the migrated enterFloat exercise', async () =>
 		fireEvent.paste(editor, { clipboardData: { getData: () => '1.20 * 10^3' } })
 		fireEvent.click(check)
 		await screen.findByRole('button', { name: 'Next exercise' })
-		expect(screen.queryByRole('textbox')).toBeNull()
+		expect(screen.getByRole('textbox')).toBe(editor)
+		expect(editor.getAttribute('aria-readonly')).toBe('true')
+		expect(editor.tabIndex).toBe(-1)
 		expect(screen.getByText('3', { selector: 'sup[data-part="power"]' })).toBeTruthy()
 	} finally {
 		generateParameters.mockRestore()

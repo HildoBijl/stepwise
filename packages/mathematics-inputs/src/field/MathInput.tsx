@@ -5,7 +5,7 @@ import { type InputFieldFeedbackOptions, type InputFrameProps, InputFrame, getFe
 import { isEmptyExpressionValue } from '@step-wise/math-input-value'
 
 import { type MathFeatures, type MathPreset, resolveMathFeatures, useMathNotation } from '../settings/index.ts'
-import { MathDisplay, MathEditor } from '../editor/index.ts'
+import { MathEditor } from '../editor/index.ts'
 
 import { type MathDomainValidator, type MathInputKind, type MathInputSettings, createMathFieldDefinition } from './fieldDefinition.tsx'
 
@@ -75,18 +75,17 @@ export function MathInput<TKind extends MathInputKind>({ kind, defaultPlaceholde
 		feedbackStale={stale}
 		staleFeedback={staleFeedback}
 		warningFlashKey={warningFlashKey}>
-		{displayOnly
-			? <MathDisplay {...presentation} />
-			: <MathEditor
-				{...presentation}
-				allowEquals={equation}
-				setDraft={value => setInputState(current => ({ ...current, value, edited: true }))}
-				features={resolveMathFeatures(preset, features)}
-				readOnly={readOnly}
-				disabled={disabled}
-				placeholder={placeholder ?? defaultPlaceholder}
-				invalid={invalid}
-				validating={validationState.status === 'validating'}
-				onRejectedPaste={() => setWarningFlashKey(key => (key ?? 0) + 1)} />}
+		<MathEditor
+			{...presentation}
+			allowEquals={equation}
+			setDraft={value => setInputState(current => ({ ...current, value, edited: true }))}
+			features={resolveMathFeatures(preset, features)}
+			readOnly={readOnly}
+			displayOnly={displayOnly}
+			disabled={disabled}
+			placeholder={placeholder ?? defaultPlaceholder}
+			invalid={invalid}
+			validating={validationState.status === 'validating'}
+			onRejectedPaste={() => setWarningFlashKey(key => (key ?? 0) + 1)} />
 	</InputFrame>
 }

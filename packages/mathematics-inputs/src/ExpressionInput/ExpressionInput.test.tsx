@@ -5,7 +5,7 @@ import { afterEach, expect, it, vi } from 'vitest'
 
 import { Form, useFieldInputValue } from '@step-wise/form'
 import { VirtualKeyboardDock, VirtualKeyboardProvider } from '@step-wise/input-components'
-import type { ExpressionInputValue } from '@step-wise/math-input-value'
+import { type ExpressionInputValue, parseExpressionInputValue } from '@step-wise/math-input-value'
 
 import { type ExpressionInputProps, ExpressionInput, MathNotationProvider, interpretExpressionInputValue } from '../index.ts'
 
@@ -33,6 +33,35 @@ function Scenario({ locale, loaded = false, keyboard = false, preset, features }
 
 const canonical = () => screen.getByTestId('canonical-input').textContent
 const displayed = () => screen.getByRole('textbox').querySelector('.katex-html')?.textContent?.replaceAll('\u200b', '')
+
+it('copies canonical text for a browser selection in a display-only expression', () => {
+	render(<MathNotationProvider locale="pl" notation={polish}>
+		<VirtualKeyboardProvider>
+			<Form displayOnly initialInputValues={{ expression: parseExpressionInputValue('(2/3)+tan(x)') }}
+				interpretInputValue={interpretExpressionInputValue} onSubmit={() => {}}>
+				<ExpressionInput fieldId="expression" label="Expression" />
+			</Form>
+		</VirtualKeyboardProvider>
+	</MathNotationProvider>)
+	const editor = screen.getByRole('group', { name: 'Expression' })
+	expect(editor.tabIndex).toBe(-1)
+	editor.focus()
+	expect(document.activeElement).not.toBe(editor)
+	const math = editor.querySelector('.katex-html')!
+	expect(math.textContent).toContain('tg')
+
+	const selection = document.getSelection()!
+	const setData = vi.fn()
+	selection.selectAllChildren(math)
+	fireEvent.copy(document.body, { clipboardData: { setData } })
+	expect(setData).toHaveBeenCalledExactlyOnceWith('text/plain', '(2/3)+tan(x)')
+
+	const x = [...math.querySelectorAll('[data-math-marker]')].find(element => element.textContent === 'x')!.firstChild!.firstChild!
+	selection.setBaseAndExtent(x, 0, x, 1)
+	setData.mockClear()
+	fireEvent.copy(document.body, { clipboardData: { setData } })
+	expect(setData).toHaveBeenCalledExactlyOnceWith('text/plain', 'x')
+})
 
 it('shows the math layout and leaves plain e available on the Letters keyboard', () => {
 	render(<Scenario locale="en" keyboard />)

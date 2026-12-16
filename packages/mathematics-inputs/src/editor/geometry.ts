@@ -17,6 +17,23 @@ function measureCaret(position: Position, { y, height }: Rectangle, x: number): 
 
 type Marker = ReturnType<typeof renderMath>['markers'][number]
 
+export function* getRenderedMarkers(element: HTMLElement, markers: Marker[]) {
+	for (const marker of element.querySelectorAll<HTMLElement>('[data-math-marker]')) {
+		const mapping = markers[Number(marker.dataset.mathMarker)]
+		if (!mapping) continue
+		if (mapping.closingMarker === undefined) {
+			yield { element: marker, mapping }
+			continue
+		}
+		// The wrapper holds the KaTeX delimiter group. Its two edges are separate markers.
+		const group = marker.firstElementChild
+		const left = group?.firstElementChild
+		const right = group?.lastElementChild
+		if (left?.classList.contains('mopen')) yield { element: left, mapping }
+		if (right?.classList.contains('mclose')) yield { element: right, mapping: markers[mapping.closingMarker] }
+	}
+}
+
 export function measureEditor(element: HTMLElement, markers: Marker[], stopIndexes: ReadonlyMap<string, number>): Geometry {
 	const bounds = element.getBoundingClientRect()
 	const carets: Caret[] = []
@@ -46,20 +63,7 @@ export function measureEditor(element: HTMLElement, markers: Marker[], stopIndex
 		if (mapping.showEnd) addCaret(mapping.end, local, local.x + local.width)
 		if (mapping.highlight) highlights.push({ start: mapping.start, end: mapping.end, rect: local })
 	}
-	for (const marker of element.querySelectorAll<HTMLElement>('[data-math-marker]')) {
-		const mapping = markers[Number(marker.dataset.mathMarker)]
-		if (!mapping) continue
-		if (mapping.closingMarker === undefined) {
-			measure(marker, mapping)
-			continue
-		}
-		// The wrapper holds the KaTeX delimiter group. Measure its two edges separately.
-		const group = marker.firstElementChild
-		const left = group?.firstElementChild
-		const right = group?.lastElementChild
-		if (left?.classList.contains('mopen')) measure(left, mapping)
-		if (right?.classList.contains('mclose')) measure(right, markers[mapping.closingMarker])
-	}
+	for (const marker of getRenderedMarkers(element, markers)) measure(marker.element, marker.mapping)
 	return { carets, highlights }
 }
 

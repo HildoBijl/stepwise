@@ -19,11 +19,12 @@ type InputFrameFieldStyleOptions = {
 	hasLabelTarget: boolean
 	filled: boolean
 	disabled: boolean
+	showFocus: boolean
 	feedbackColor: string
 	warningFlashKey?: number
 }
 
-export function createInputFrameFieldStyles({ hasPrefix, inlineLabel, labelWraps, hasLabelTarget, filled, disabled, feedbackColor, warningFlashKey }: InputFrameFieldStyleOptions): SxProps<Theme> {
+export function createInputFrameFieldStyles({ hasPrefix, inlineLabel, labelWraps, hasLabelTarget, filled, disabled, showFocus, feedbackColor, warningFlashKey }: InputFrameFieldStyleOptions): SxProps<Theme> {
 	const flashName = !disabled && warningFlashKey !== undefined ? `InputFrame-warningColor-${warningFlashKey % 2}` : undefined
 	const floatingLabel = {
 		top: 0,
@@ -110,13 +111,13 @@ export function createInputFrameFieldStyles({ hasPrefix, inlineLabel, labelWraps
 				boxShadow: '0 0 0 currentColor',
 				transition: theme.transitions.create(flashName ? 'box-shadow' : ['border-color', 'color', 'box-shadow'], motion),
 			},
-			'&:focus-within': {
+			...(showFocus && { '&:focus-within': {
 				...(!disabled && { [`& .${outlineClass}`]: { boxShadow: '0 0 0.25em currentColor' } }),
 				...(inlineLabel && {
 					[`& .${labelClass}`]: floatingLabel,
 					[`& .${labelTrackClass}::before`]: { transform: 'scaleX(0.75)' },
 				}),
-			},
+			} }),
 			'& :is(input, textarea)::placeholder': {
 				color: disabled ? 'text.disabled' : 'text.primary',
 				opacity: 0.3,

@@ -2,7 +2,7 @@ import { type ClipboardEvent, type MouseEvent, useEffect, useEffectEvent, useLay
 import { Box } from '@mui/material'
 
 import { useTextTranslation } from '@step-wise/i18n'
-import { type InputHistoryEditKind, useVirtualKeyboard, useVirtualKeyboardTarget } from '@step-wise/input-components'
+import { type InputHistoryEditKind, useDisplayOnlyCopy, useVirtualKeyboard, useVirtualKeyboardTarget } from '@step-wise/input-components'
 
 import { type EditingOptions, hasExponent } from '../PrecisionNumberInput/editing.ts'
 import { PrecisionNumberExpression, precisionNumberSelectionStyles } from '../PrecisionNumberInput/PrecisionNumberExpression.tsx'
@@ -33,13 +33,14 @@ type EditorProps = EditingOptions & {
 	validating: boolean
 	describedBy?: string
 	readOnly: boolean
+	displayOnly: boolean
 	disabled: boolean
 	onRejectedPaste: () => void
 }
 
 const start: Position = { part: 'number', offset: 0 }
 
-export function QuantityEditor({ draft, setDraft, placeholder, ariaLabel, labelId, invalid, validating, describedBy, readOnly, disabled, onRejectedPaste, positive, allowPower }: EditorProps) {
+export function QuantityEditor({ draft, setDraft, placeholder, ariaLabel, labelId, invalid, validating, describedBy, readOnly, displayOnly, disabled, onRejectedPaste, positive, allowPower }: EditorProps) {
 	const editorRef = useRef<HTMLDivElement>(null)
 	const numberRef = useRef<HTMLSpanElement>(null)
 	const unitRef = useRef<HTMLSpanElement>(null)
@@ -47,7 +48,8 @@ export function QuantityEditor({ draft, setDraft, placeholder, ariaLabel, labelI
 
 	// Internally track the selection and focus.
 	const [selection, setSelection] = useState(() => caretAt(start))
-	const [focused, setFocused] = useState(false)
+	const [isFocused, setFocused] = useState(false)
+	const focused = !displayOnly && isFocused
 	const currentSelection = useMemo(() => boundSelection(draft, selection), [draft, selection])
 	const { anchor, focus } = currentSelection
 	const unitSelection = focused && (anchor.part === 'unit' || focus.part === 'unit') ? {
@@ -56,7 +58,7 @@ export function QuantityEditor({ draft, setDraft, placeholder, ariaLabel, labelI
 	} : undefined
 
 	// Process the given options and properties.
-	const editable = !readOnly && !disabled
+	const editable = !readOnly && !displayOnly && !disabled
 	const options = { positive, allowPower }
 	const empty = !draft.value.number && !draft.value.power && !draft.unit
 	const showPower = !!draft.value.power || (allowPower && focused && hasExponent(draft.value.power, currentSelection))
@@ -221,14 +223,23 @@ export function QuantityEditor({ draft, setDraft, placeholder, ariaLabel, labelI
 		},
 	})
 
+	// Listen to copying even when on display-only.
+	useDisplayOnlyCopy(editorRef, displayOnly, () => {
+		const selection = readSelection()
+		if (selection) return copyQuantitySelection({ draft, selection })
+	})
+
 	// Render the editor.
-	return <Box ref={editorRef} role="textbox" tabIndex={disabled ? -1 : 0} contentEditable={editable}
+	return <Box ref={editorRef} role="textbox" tabIndex={displayOnly || disabled ? -1 : 0} contentEditable={editable}
 		suppressContentEditableWarning inputMode="none" spellCheck={false} dir="ltr"
-		aria-label={ariaLabel} aria-labelledby={labelId} aria-placeholder={placeholder} aria-invalid={invalid || undefined}
+		aria-label={ariaLabel} aria-labelledby={labelId} aria-placeholder={displayOnly ? undefined : placeholder} aria-invalid={invalid || undefined}
 		aria-busy={validating || undefined}
 		aria-describedby={describedBy} aria-readonly={readOnly || undefined} aria-disabled={disabled || undefined}
-		data-placeholder={empty && !showPower && !showUnit ? placeholder : undefined}
-		onFocus={event => { setFocused(true); keyboard.onFocus(event) }}
+		data-placeholder={!displayOnly && empty && !showPower && !showUnit ? placeholder : undefined}
+		onFocus={event => {
+			setFocused(true)
+			keyboard.onFocus(event)
+		}}
 		onBlur={keyboard.onBlur}
 		onClick={event => {
 			const unit = unitRef.current
@@ -238,7 +249,9 @@ export function QuantityEditor({ draft, setDraft, placeholder, ariaLabel, labelI
 			}
 		}}
 		onKeyDown={onKeyDown}
-		onCopy={copySelection}
+		onCopy={event => {
+			if (!event.defaultPrevented && !displayOnly) copySelection(event)
+		}}
 		onCut={event => {
 			const state = editable ? copySelection(event) : undefined
 			event.preventDefault()
@@ -252,8 +265,10 @@ export function QuantityEditor({ draft, setDraft, placeholder, ariaLabel, labelI
 		}}
 		sx={{
 			...physicsEditorStyles(disabled, focused, !!labelId),
-			...precisionNumberSelectionStyles,
-			'& :is([data-unit-decoration], [data-unit-empty])::selection': { backgroundColor: 'transparent', color: 'inherit' },
+			...(displayOnly && { caretColor: 'transparent', userSelect: 'text' }),
+			...precisionNumberSelectionStyles(displayOnly),
+			'& [data-unit-empty]::selection': { backgroundColor: 'transparent', color: 'inherit' },
+			...(!displayOnly && { '& [data-unit-decoration]::selection': { backgroundColor: 'transparent', color: 'inherit' } }),
 		}}>
 		<span ref={numberRef}><PrecisionNumberExpression draft={draft.value} showPower={showPower} separatorSelected={focused && showPower && (anchor.part === 'number') !== (focus.part === 'number')} onSeparatorClick={position => { if (editable && allowPower) moveSelection(caretAt(position)) }} /></span>
 		{showUnit && <Box component="span" ref={unitRef} sx={{

@@ -2,14 +2,12 @@ import { type ReactNode, useMemo } from 'react'
 
 import type { FormFieldId, FormSectionId, LiveValidation } from '@step-wise/form'
 import { useTextTranslation, withTranslation } from '@step-wise/i18n'
-import { type InputFieldFeedbackOptions, type InputFrameProps, InputDisplay, InputFrame, useInputField } from '@step-wise/input-components'
+import { type InputFieldFeedbackOptions, type InputFrameProps, InputFrame, useInputField } from '@step-wise/input-components'
 
-import { physicsDisplayStyles } from '../editorStyles.ts'
 import { usePhysicsInputFrame } from '../usePhysicsInputFrame.ts'
 
 import { type PrecisionNumberDomainValidator, createPrecisionNumberFieldDefinition, precisionNumberMessages } from './fieldDefinition.tsx'
 import { PrecisionNumberEditor } from './PrecisionNumberEditor.tsx'
-import { PrecisionNumberExpression, precisionNumberSelectionStyles } from './PrecisionNumberExpression.tsx'
 
 export interface PrecisionNumberInputProps extends InputFieldFeedbackOptions {
 	readonly fieldId: FormFieldId
@@ -45,20 +43,18 @@ function PrecisionNumberInputBase({ fieldId, sectionId, label, prefix, placehold
 		prefix={prefix}
 		fullWidth={fullWidth}
 		disabled={disabled}
+		showFocus={!displayOnly}
 		filled={!!(inputState.number || inputState.power)}
 		staleFeedback={staleFeedback}>
-		{displayOnly
-			? <InputDisplay aria-label={editorProps.ariaLabel} aria-labelledby={editorProps.labelId} aria-describedby={editorProps.describedBy} sx={{ ...physicsDisplayStyles, ...precisionNumberSelectionStyles }}>
-				<PrecisionNumberExpression draft={inputState} showPower={!!inputState.power} />
-			</InputDisplay>
-			: <PrecisionNumberEditor
-				{...editorProps}
-				draft={inputState}
-				setDraft={setInputState}
-				positive={positive}
-				allowPower={allowPower}
-				readOnly={readOnly}
-				disabled={disabled} />}
+		<PrecisionNumberEditor
+			{...editorProps}
+			draft={inputState}
+			setDraft={setInputState}
+			positive={positive}
+			allowPower={allowPower}
+			readOnly={readOnly}
+			displayOnly={displayOnly}
+			disabled={disabled} />
 	</InputFrame>
 }
 

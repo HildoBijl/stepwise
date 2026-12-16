@@ -9,10 +9,11 @@ import { emptyPart } from './selection.ts'
 
 const displayText = (value: string) => value.replace('-', '−').replace('.', defaultTexDisplayOptions.decimalSeparator) || emptyPart
 
-export const precisionNumberSelectionStyles = {
+export const precisionNumberSelectionStyles = (displayOnly: boolean) => ({
 	'& sup[data-part="power"]': { fontSize: '0.72em', lineHeight: 0 },
-	'& :is([data-empty-part], [data-separator], [data-separator] *)::selection': { backgroundColor: 'transparent', color: 'inherit' },
-}
+	'& [data-empty-part]::selection': { backgroundColor: 'transparent', color: 'inherit' },
+	...(!displayOnly && { '& :is([data-separator], [data-separator] *)::selection': { backgroundColor: 'transparent', color: 'inherit' } }),
+})
 
 type ExpressionProps = {
 	draft: EditorDraft

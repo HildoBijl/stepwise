@@ -1,13 +1,9 @@
 import { type ReactNode, useMemo } from 'react'
-import { Box } from '@mui/material'
 
 import type { FormFieldId, FormSectionId, LiveValidation } from '@step-wise/form'
 import { useTextTranslation, withTranslation } from '@step-wise/i18n'
-import { type InputFieldFeedbackOptions, type InputFrameProps, InputDisplay, InputFrame, useInputField } from '@step-wise/input-components'
+import { type InputFieldFeedbackOptions, type InputFrameProps, InputFrame, useInputField } from '@step-wise/input-components'
 
-import { PrecisionNumberExpression, precisionNumberSelectionStyles } from '../PrecisionNumberInput/PrecisionNumberExpression.tsx'
-import { UnitExpression } from '../UnitInput/UnitExpression.tsx'
-import { physicsDisplayStyles } from '../editorStyles.ts'
 import { fractionFrameStyles, usePhysicsInputFrame } from '../usePhysicsInputFrame.ts'
 
 import { type QuantityDomainValidator, createQuantityFieldDefinition, quantityMessages } from './fieldDefinition.tsx'
@@ -47,22 +43,19 @@ function QuantityInputBase({ fieldId, sectionId, label, prefix, placeholder, 'ar
 		prefix={prefix}
 		fullWidth={fullWidth}
 		disabled={disabled}
+		showFocus={!displayOnly}
 		filled={!definition.isInputValueEmpty?.(inputValue)}
 		sx={fractionFrameStyles}
 		staleFeedback={staleFeedback}>
-		{displayOnly
-			? <InputDisplay aria-label={editorProps.ariaLabel} aria-labelledby={editorProps.labelId} aria-describedby={editorProps.describedBy} sx={{ ...physicsDisplayStyles, ...precisionNumberSelectionStyles }}>
-				<PrecisionNumberExpression draft={inputState.value} showPower={!!inputState.value.power} />
-				{inputState.unit && <Box component="span" sx={{ ml: '0.3em', verticalAlign: 'middle' }}><UnitExpression draft={inputState.unit} /></Box>}
-			</InputDisplay>
-			: <QuantityEditor
-				{...editorProps}
-				draft={inputState}
-				setDraft={setInputState}
-				positive={positive}
-				allowPower={allowPower}
-				readOnly={readOnly}
-				disabled={disabled} />}
+		<QuantityEditor
+			{...editorProps}
+			draft={inputState}
+			setDraft={setInputState}
+			positive={positive}
+			allowPower={allowPower}
+			readOnly={readOnly}
+			displayOnly={displayOnly}
+			disabled={disabled} />
 	</InputFrame>
 }
 
