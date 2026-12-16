@@ -42,7 +42,7 @@ export function SubmissionButtons({ exerciseIndex, submissionIndex, setSubmissio
 	const exercise = exercises[exerciseIndex]
 	const events = exercise.history
 
-	const lastInputEventIndex = events.length - 1 - [...events].reverse().findIndex(event => event.action.type === 'input')
+	const lastInputEventIndex = events.findLastIndex(event => event.action.type === 'input')
 	submissionIndex = submissionIndex ?? lastInputEventIndex
 
 	// Show the submission buttons.

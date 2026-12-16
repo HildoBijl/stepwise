@@ -9,8 +9,8 @@ import { useReferencePreservingValue } from '@step-wise/react-utils'
 
 import { ExerciseForm, GroupExerciseActions, SoloExerciseActions } from '../exerciseForm/index.ts'
 import { getCorrectnessFeedback } from '../feedback/index.ts'
+import { type InputExerciseOptions, InputExerciseProvider, useExerciseSolution, useInputExerciseData } from '../inputExercise/index.ts'
 import { ExercisePanel, NextExerciseButton, messages } from '../presentation/index.ts'
-import { SolutionProvider, useExerciseSolution } from '../solution/index.ts'
 
 // The props given to the various parts of the Mono exercise.
 export type MonoProblemProps<TParameters> = { parameters: TParameters, readOnly: boolean }
@@ -31,14 +31,13 @@ export type MonoExerciseContent<TParameters, TSolution> = {
 	Problem: ComponentType<MonoProblemProps<TParameters>>
 	Solution?: ComponentType<MonoSolutionProps<TParameters, TSolution>>
 	getFeedback?: (data: MonoFeedbackData<TParameters, TSolution>) => GradingFeedbackSnapshot['feedback']
-	allowInsertSolution?: boolean
 }
 
 // The props passed to the MonoExercise component.
-export type MonoExerciseProps<TParameters extends InputExerciseParameters, TSolution extends InputExerciseSolution, TDependency, TContext> = MonoExerciseContent<TParameters, TSolution> & { definition: MonoExerciseDefinition<TParameters, TSolution, TDependency, TContext> }
+export type MonoExerciseProps<TParameters extends InputExerciseParameters, TSolution extends InputExerciseSolution, TDependency, TContext> = MonoExerciseContent<TParameters, TSolution> & InputExerciseOptions & { definition: MonoExerciseDefinition<TParameters, TSolution, TDependency, TContext> }
 
 // The MonoExercise component renders an exercise with a single step.
-export function MonoExercise<TParameters extends InputExerciseParameters, TSolution extends InputExerciseSolution, TDependency, TContext>({ definition, ...content }: MonoExerciseProps<TParameters, TSolution, TDependency, TContext>) {
+export function MonoExercise<TParameters extends InputExerciseParameters, TSolution extends InputExerciseSolution, TDependency, TContext>({ definition, allowInsertSolution = false, ...content }: MonoExerciseProps<TParameters, TSolution, TDependency, TContext>) {
 	// Retrieve the raw exercise data.
 	const { attempt, state, context, participantId } = useExercise<InputExerciseAction, MonoExerciseState, ExerciseParameters, InputExerciseReport, TContext>()
 
@@ -56,11 +55,10 @@ export function MonoExercise<TParameters extends InputExerciseParameters, TSolut
 	const storedDependency = useReferencePreservingValue(attempt.mode === 'solo' ? state.inputDependency : dependencyUserId === undefined ? undefined : state.inputDependencies?.[dependencyUserId])
 	const inputDependency = useMemo(() => storedDependency === undefined ? undefined : valueOperations.deserialize(storedDependency) as TDependency, [valueOperations, storedDependency])
 
-	// Wrap the exercise with a solution provider.
-	return <SolutionProvider definition={definition} parameters={parameters} inputDependency={inputDependency} context={context}>
+	return <InputExerciseProvider definition={definition} parameters={parameters} inputDependency={inputDependency} context={context} allowInsertSolution={allowInsertSolution}>
 		<MonoExerciseBody {...content} parameters={parameters} valueOperations={valueOperations} adoptedUserId={adoptedUserId}
 			onAdopt={userId => setAdoptedHistory(userId === undefined ? undefined : { userId, eventCount: attempt.history.length })} />
-	</SolutionProvider>
+	</InputExerciseProvider>
 }
 
 // The props given to the MonoExercise body.
@@ -72,18 +70,17 @@ type MonoBodyProps<TParameters, TSolution> = MonoExerciseContent<TParameters, TS
 }
 
 // The inner part of the MonoExercise, where the actual components are rendered.
-function MonoExerciseBody<TParameters, TSolution extends InputExerciseSolution>({ Problem, Solution, getFeedback, allowInsertSolution = false, parameters, valueOperations, adoptedUserId, onAdopt }: MonoBodyProps<TParameters, TSolution>) {
+function MonoExerciseBody<TParameters, TSolution extends InputExerciseSolution>({ Problem, Solution, getFeedback, parameters, valueOperations, adoptedUserId, onAdopt }: MonoBodyProps<TParameters, TSolution>) {
 	// Load in the exercise data.
 	const { attempt, state, mode, participantId, group, controls, pendingOperation, operationError } = useExercise<InputExerciseAction, MonoExerciseState>()
 	const { submitAction } = controls
+	const { canSubmit, canInsertSolution } = useInputExerciseData()
 
 	// Determine various status properties about how to show the solution.
 	const inspection = mode === 'inspection'
 	const example = mode === 'example'
 	const pending = pendingOperation !== undefined
-	const canSubmit = Boolean(submitAction && (attempt.mode === 'solo' || participantId !== undefined) && !state.done && !inspection)
 	const readOnly = !canSubmit || pending
-	const canInsertSolution = allowInsertSolution && canSubmit && attempt.mode === 'solo'
 
 	// Determine whether or not to show the solution.
 	const canViewSolution = Boolean(Solution && (inspection || example || state.done))

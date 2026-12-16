@@ -1,5 +1,16 @@
 # The Step-Wise front-end exercise system
 
+The app renders exercises through [exercise-manager](../../../../../packages/exercise-manager/README.md). Practice as a guest, examples, and the developer playground run in memory. Signed-in and group practice use the existing server queries and mutations. Teacher inspection supplies a saved attempt and the selected history index.
+
+An exercise renderer remains in its skill's `frontend/src/ui/eduContent/**/exercises/` directory, named after the exercise ID with a `.tsx` or `.js` extension. Export its registered React component as `exerciseComponent`. The loader pairs it with the shared exercise definition and provides the skill's translation scope, the exercise context, and the virtual keyboard. Renderers awaiting migration show an unavailable message. [enterInteger](../../eduContent/demo/inputs/enterInteger/exercises/enterInteger.tsx) shows how to use [input-exercise-components](../../../../../packages/input-exercise-components/README.md).
+
+The exercise registration wrapper enables **Insert solution** for admins, teachers in the current course, and sessions running in test mode. The input exercise components offer it for editable solo attempts.
+
+
+## Legacy renderer reference
+
+The following describes files that are still awaiting migration.
+
 To understand how the front-end exercise system of Step-Wise works, first read about the [back-end exercise system](../../../../../shared/eduTools/). You'll need that knowledge for the part below. It explains how to program your own exercises in the front-end.
 
 

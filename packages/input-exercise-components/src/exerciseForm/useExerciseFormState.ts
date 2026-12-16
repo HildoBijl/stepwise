@@ -7,9 +7,15 @@ export function useExerciseFormState() {
 	const { fieldIds, inputValues, isSubmitting } = useFormSnapshot()
 
 	// Comparison checks.
-	const areInputsEqual = (first: InputValueMap, second: Readonly<typeof inputValues>) => fieldIds.every(fieldId => Object.hasOwn(first, fieldId) && Object.hasOwn(second, fieldId) ? store.areInputValuesEqual(fieldId, first[fieldId], second[fieldId]) : Object.hasOwn(first, fieldId) === Object.hasOwn(second, fieldId))
-	const matchesInput = (input: InputValueMap) => areInputsEqual(input, inputValues)
+	const areInputsEqual = (first: InputValueMap, second: InputValueMap) => {
+		const submittedFieldIds = Object.keys(first)
+		return submittedFieldIds.length === Object.keys(second).length && submittedFieldIds.every(fieldId =>
+			Object.hasOwn(second, fieldId) && store.areInputValuesEqual(fieldId, first[fieldId], second[fieldId]))
+	}
+	const matchesInput = (input: InputValueMap) => fieldIds.every(fieldId => Object.hasOwn(input, fieldId) && Object.hasOwn(inputValues, fieldId)
+		? store.areInputValuesEqual(fieldId, input[fieldId], inputValues[fieldId])
+		: Object.hasOwn(input, fieldId) === Object.hasOwn(inputValues, fieldId))
 
-	// Return the form actions in an object. 
+	// Return the form actions in an object.
 	return { store, fieldIds, inputValues, isSubmitting, areInputsEqual, matchesInput }
 }

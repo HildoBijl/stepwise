@@ -1,6 +1,5 @@
 import { useCallback } from 'react'
 
-import { count } from '@step-wise/js-utils'
 import { getLastAction } from '@step-wise/exercise-definition'
 import { useLatestRef } from '@step-wise/react-utils'
 
@@ -10,6 +9,9 @@ import { useSubmitCall } from 'ui/form'
 import { useExerciseData } from '../containers'
 
 import { useInputHistoryAdoption } from './historyAdoption'
+import { canResolveGroupEvent } from './groupReadiness.ts'
+
+export { canResolveGroupEvent }
 
 // useFormSubmitAction gives a function that is given to a Form, to be called whenever the form is submitted.
 export function useFormSubmitAction() {
@@ -85,20 +87,4 @@ export function useResolveEvent() {
 		// Send the call to resolve the event.
 		return resolveEvent()
 	}, [resolveEvent, activeGroupRef, historyRef])
-}
-
-export function canResolveGroupEvent(group, history) {
-	// Check that there are at least two active members.
-	const numActiveMembers = count(group.members, member => member.active)
-	if (numActiveMembers < 2)
-		return false
-
-	// Check that every active member has a current action.
-	const currentEvent = history.find(event => !('state' in event))
-	const actions = currentEvent?.actions || []
-	if (group.members.some(member => member.active && !actions.some(userAction => userAction.userId === member.userId)))
-		return false
-
-	// All checks are in order.
-	return true
 }

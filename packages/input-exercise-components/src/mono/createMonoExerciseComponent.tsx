@@ -1,4 +1,8 @@
-import type { InputExerciseParameters, InputExerciseSolution, MonoExercise as MonoExerciseDefinition } from '@step-wise/input-exercises'
+import type { ExerciseParameters } from '@step-wise/exercise-definition'
+import type { ExerciseView } from '@step-wise/exercise-manager'
+import type { InputExerciseAction, InputExerciseParameters, InputExerciseReport, InputExerciseSolution, MonoExercise as MonoExerciseDefinition, MonoExerciseState } from '@step-wise/input-exercises'
+
+import type { InputExerciseOptions } from '../inputExercise/index.ts'
 
 import { type MonoExerciseContent, MonoExercise } from './MonoExercise.tsx'
 
@@ -7,7 +11,7 @@ export function createMonoExerciseComponent<TParameters extends InputExercisePar
 	definition: MonoExerciseDefinition<TParameters, TSolution, TDependency, TContext>,
 	content: MonoExerciseContent<NoInfer<TParameters>, NoInfer<TSolution>>,
 ) {
-	return function MonoExerciseComponent() {
-		return <MonoExercise definition={definition} {...content} />
+	return function MonoExerciseComponent({ allowInsertSolution = false }: ExerciseView<InputExerciseAction, MonoExerciseState, ExerciseParameters, InputExerciseReport, TContext> & InputExerciseOptions) {
+		return <MonoExercise definition={definition} {...content} allowInsertSolution={allowInsertSolution} />
 	}
 }

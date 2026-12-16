@@ -50,6 +50,18 @@
 					<target swi18n:sourceContentFingerprint="d1c6f7593461944e" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Oh nee ... er zijn nog geen voorbeelden toegevoegd voor deze vaardigheid. We voegen ze zo snel mogelijk toe. Kijk later nog eens!</target>
 				</segment>
 			</unit>
+			<unit id="exerciseUnavailable">
+				<segment>
+					<source>This exercise is currently unavailable.</source>
+					<target swi18n:sourceContentFingerprint="90672316132bcf64" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Deze opgave is momenteel niet beschikbaar.</target>
+				</segment>
+			</unit>
+			<unit id="retryExercise">
+				<segment>
+					<source>Try again</source>
+					<target swi18n:sourceContentFingerprint="1e46a3e105f241cb" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Probeer opnieuw</target>
+				</segment>
+			</unit>
 		</group>
 		<group id="notifications">
 			<group id="notPartOfCourse">

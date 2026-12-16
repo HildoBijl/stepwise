@@ -44,6 +44,8 @@ Use the exercise's `getFeedback` callback for type-specific feedback and hints. 
 
 Solution resolution is shared within the attempt. It caches the static part separately from the result for the current input dependency. The worked solution, feedback, and solution insertion can use the same result. A problem can render while that data is loading. Descendants that need solution data directly can use `useExerciseSolution()`.
 
-The worked solution is available in examples, inspection, and finished attempts. The panel opens by default after giving up and in inspection. Set `allowInsertSolution` when a solo exercise should offer the answer in an editable form, such as a demo or authoring tool. Insertion fills the matching fields without submitting them.
+The worked solution is available in examples, inspection, and finished attempts. The panel opens by default after giving up and in inspection.
+
+To offer **Insert solution**, pass `allowInsertSolution` to the rendered component from the application’s registration wrapper, for example `component: props => <Exercise {...props} allowInsertSolution />`. The option defaults to `false` and applies to editable solo attempts. Insertion fills the matching fields without submitting them.
 
 The package's shared labels use the `packages/inputExerciseComponents` catalog. The authored problem, explanation, and hints can use the surrounding application's translation scope.

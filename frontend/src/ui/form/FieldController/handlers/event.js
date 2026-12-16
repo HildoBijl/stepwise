@@ -14,8 +14,8 @@ export function useEventHandlers(fieldTrackerRef, keyboardRef, tabbingOnRef, { a
 
 // handleKeyPress process a key press. It checks if it was a tab, and if so increments/decrements the tab index.
 export function handleKeyPress(evt, tabbingOn, incrementTabIndex, decrementTabIndex) {
-	// In case of a tab, cycle through the fields.
-	if (tabbingOn && evt.key === 'Tab') {
+	// Managed exercise pages use native tab navigation.
+	if (tabbingOn && evt.key === 'Tab' && !document.querySelector('[data-native-exercise-tabbing]')) {
 		evt.preventDefault() // Don't apply regular tab control.
 		if (evt.shiftKey)
 			decrementTabIndex()

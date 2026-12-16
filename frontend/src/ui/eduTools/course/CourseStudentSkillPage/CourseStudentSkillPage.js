@@ -51,7 +51,7 @@ export function CourseStudentSkillPageForUser({ courseDefinition, user }) {
 	exerciseIndex = exerciseIndex ?? exercises.length - 1
 	const exercise = exercises[exerciseIndex]
 	const events = exercise.history
-	const lastInputEventIndex = events.length - 1 - [...events].reverse().findIndex(event => event.action.type === 'input')
+	const lastInputEventIndex = events.findLastIndex(event => event.action.type === 'input')
 	submissionIndex = submissionIndex ?? lastInputEventIndex
 	const event = submissionIndex !== undefined ? events[submissionIndex] : undefined
 
@@ -62,6 +62,6 @@ export function CourseStudentSkillPageForUser({ courseDefinition, user }) {
 			<SubmissionButtons {...{ exerciseIndex, submissionIndex, setSubmissionIndex, userSkill, showLabels }} />
 		</TranslationGroup>
 		<SubmissionDate {...{ exercise, submissionIndex, events, event }} />
-		<CurrentExercise {...{ skillId, exercise, submissionIndex }} />
+		<CurrentExercise {...{ skillId, exercise, submissionIndex }} participantId={user.id} />
 	</TranslationCatalog>
 }

@@ -7,7 +7,9 @@ import ResizeObserver from 'resize-observer-polyfill'
 import { ThemeProvider } from '@mui/material/styles'
 
 import { noop } from '@step-wise/js-utils'
+import { ConnectedExerciseSession } from '@step-wise/exercise-manager'
 import { moduleTree } from '@step-wise/module-tree'
+import { VirtualKeyboardProvider } from '@step-wise/input-components'
 import { resolveSolution, resolveStaticSolution } from '@step-wise/input-exercises'
 import { getAllExercises } from '@step-wise/exercises'
 import { I18nProvider, TranslationGroup } from '@step-wise/i18n'
@@ -15,19 +17,17 @@ import { I18nProvider, TranslationGroup } from '@step-wise/i18n'
 import { CURRENT_USER_QUERY } from 'api/user/queries'
 import { ModalManager } from 'ui/components'
 import { ExerciseContext } from 'ui/eduTools'
+import { loadExerciseModule, loadExerciseRegistrations } from 'ui/eduTools/exercises/containers/exerciseRegistrations'
 import { ModuleTranslationScope } from 'ui/eduTools/skills/components'
 import { FieldController } from 'ui/form'
 import theme from 'ui/theme'
 
-const exerciseModules = import.meta.glob('/src/ui/eduContent/**/exercises/*.js')
 const apolloMocks = [{ request: { query: CURRENT_USER_QUERY }, result: { data: { me: null } }, maxUsageCount: Infinity }]
 
-function loadExercise(skill, exerciseId) {
-	const path = `/src/ui/eduContent/${skill.groupPath.join('/')}/${skill.id}/exercises/${exerciseId}.js`
-	const load = exerciseModules[path]
-	if (!load)
-		throw new Error(`No frontend exercise module found at "${path}".`)
-	return load()
+async function loadExercise(skill, exerciseId) {
+	const exercise = await loadExerciseModule(skill.id, exerciseId)
+	if (!exercise) throw new Error(`No frontend exercise module found for "${skill.id}/${exerciseId}".`)
+	return exercise
 }
 
 // Polyfill ResizeObserver for components that measure their layout.
@@ -44,18 +44,45 @@ describe('Check all exercises:', () => {
 			Object.entries(exercises).forEach(([exerciseId, exercise]) => {
 				describe(`Exercise ${exerciseId}`, () => {
 					it('has a front-end exercise component', async () => {
-						const Exercise = (await loadExercise(skill, exerciseId)).default
+						const module = await loadExercise(skill, exerciseId)
+						const Exercise = module.exerciseComponent ?? module.default
 						expect(typeof Exercise).toBe('function')
 					})
 
 					it('renders properly', async () => {
 						const shared = exercise
-						const Exercise = (await loadExercise(skill, exerciseId)).default
-
-						// Emulate the ExerciseContainer.
+						const module = await loadExercise(skill, exerciseId)
 						const storedParameters = await shared.generateParameters({ example: false, context: undefined })
-						const parameters = shared.valueOperations.deserialize(storedParameters)
 						const initialState = await shared.getInitialState({ parameters: storedParameters, context: undefined })
+						if (module.exerciseComponent) {
+							const registrations = await loadExerciseRegistrations(skill.id, 'all')
+							const { container, unmount } = render(<MockedProvider mocks={apolloMocks}>
+								<I18nProvider locale="en" sourceLocale="en">
+									<ThemeProvider theme={theme}>
+										<VirtualKeyboardProvider>
+											<ModuleTranslationScope moduleId={skill.id}>
+												<TranslationGroup path="practice">
+													<ConnectedExerciseSession exercises={registrations} context={undefined}
+														attempt={{ id: 'test', exerciseId, mode: 'solo', parameters: storedParameters, initialState, history: [] }}
+														onSubmitAction={noop}
+													/>
+												</TranslationGroup>
+											</ModuleTranslationScope>
+										</VirtualKeyboardProvider>
+									</ThemeProvider>
+								</I18nProvider>
+							</MockedProvider>)
+							try {
+								expect(container.querySelector('form')).toBeTruthy()
+							} finally {
+								unmount()
+							}
+							return
+						}
+
+						// Keep rendering coverage for the authored files that are still awaiting migration.
+						const Exercise = module.default
+						const parameters = shared.valueOperations.deserialize(storedParameters)
 						const staticSolution = await resolveStaticSolution(shared, parameters, undefined)
 						const exerciseData = {
 							exerciseId,

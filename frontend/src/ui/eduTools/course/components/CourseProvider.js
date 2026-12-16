@@ -29,3 +29,7 @@ function CourseProviderInner({ course, children }) {
 export function useCourseData() {
 	return useContext(CourseContext)
 }
+
+export function useIsCourseTeacher() {
+	return useCourseData()?.course?.subscription?.role === 'teacher'
+}

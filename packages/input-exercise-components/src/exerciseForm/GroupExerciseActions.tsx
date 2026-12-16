@@ -1,17 +1,21 @@
-import { type PropsWithChildren, type ReactNode } from 'react'
-import { Box, Button, Stack, Typography } from '@mui/material'
-import { Check, Clear, Search, Send } from '@mui/icons-material'
+import type { ReactNode } from 'react'
+import { Box, Button, Chip } from '@mui/material'
+import { Check, Clear, Face, Info, Search, Send, Warning } from '@mui/icons-material'
 
 import type { UserExerciseAction } from '@step-wise/exercise-definition'
 import type { ExerciseControls, ExerciseGroup } from '@step-wise/exercise-manager'
 import type { InputExerciseAction } from '@step-wise/input-exercises'
 
-import { ExerciseButtonRow, messages } from '../presentation/index.ts'
+import { messages } from '../presentation/index.ts'
 
 import { useExerciseFormState } from './useExerciseFormState.ts'
 
 type InputAction = Extract<InputExerciseAction, { type: 'input' }>
 type SubmittedInput = UserExerciseAction<InputAction>
+type GroupMember = ExerciseGroup['members'][number]
+
+const firstButton = { gridColumn: { xs: '1 / -1', sm: '3' } }
+const lastButton = { gridColumn: { xs: '1 / -1', sm: '4' } }
 
 export function GroupExerciseActions({ participantId, group, actions, lastAction, adoptedUserId, onAdopt, controls, pending, submitting }: {
 	participantId: string
@@ -34,14 +38,17 @@ export function GroupExerciseActions({ participantId, group, actions, lastAction
 	const inputs = actions.filter((item): item is SubmittedInput => item.action.type === 'input')
 	const submissionGroups: SubmittedInput[][] = []
 	for (const item of inputs) {
-		const matchingSubmissionGroup = submissionGroups.find(([first]) => first.action.adoptUserHistory === item.action.adoptUserHistory && areInputsEqual(first.action.input, item.action.input))
+		const matchingSubmissionGroup = submissionGroups.find(([first]) => areInputsEqual(first.action.input, item.action.input))
 		if (matchingSubmissionGroup) matchingSubmissionGroup.push(item)
 		else submissionGroups.push([item])
 	}
 	submissionGroups.sort((first, second) => Number(second.some(item => item.userId === participantId)) - Number(first.some(item => item.userId === participantId)))
 
 	// Check the group members.
-	const names = new Map(group?.members.map(member => [member.userId, member.name]))
+	const members = new Map(group?.members.map(member => [member.userId, member]))
+	const getMembers = (items: readonly UserExerciseAction<InputExerciseAction>[]) => items
+		.map(({ userId }) => members.get(userId) ?? { userId, name: userId, active: false })
+		.sort((first, second) => Number(second.userId === participantId) - Number(first.userId === participantId) || Number(second.active) - Number(first.active))
 	const voters = actions.filter(item => item.action.type === 'giveUp')
 	const activeMembers = group?.members.filter(member => member.active)
 
@@ -53,55 +60,69 @@ export function GroupExerciseActions({ participantId, group, actions, lastAction
 	// Handler that lets a user see the submission of another user.
 	function showSubmission({ action, userId }: SubmittedInput) {
 		store.setInputValues(action.input)
-		onAdopt(userId === participantId ? undefined : userId)
+		onAdopt(userId === participantId ? action.adoptUserHistory : userId)
 	}
 
 	// Render the exercise buttons.
-	return <>
-		{ownAction?.type === 'input' && !(ownAction.adoptUserHistory === adoptedUserId && matchesInput(ownAction.input)) && <Typography color="warning.main">{messages.unequalSolution}</Typography>}
+	return <Box sx={{
+		display: 'grid', gridTemplateColumns: { xs: 'auto minmax(0, 1fr)', sm: 'auto minmax(0, 1fr) auto auto' },
+		gap: '0.6rem', alignItems: 'center',
+		'& > .MuiButton-root > span.groupActionLabel': { flex: 1 },
+	}}>
+		{ownAction?.type === 'input' && !(ownAction.adoptUserHistory === adoptedUserId && matchesInput(ownAction.input)) &&
+			<GroupStatus gridColumn={{ xs: '1 / -1', sm: '1 / 3' }}>{messages.unequalSolution}</GroupStatus>}
 
-		<ExerciseButtonRow>
-			{ownAction?.type !== 'giveUp' && <Button type="button" variant="contained" color="secondary" startIcon={<Clear />} disabled={disabled}
-				onClick={() => void controls.submitAction?.({ type: 'giveUp' })}>{messages.giveUp}</Button>}
-			<Button type="submit" variant="contained" endIcon={<Send />} disabled={disabled || sameAsLast}>
-				{submitting ? messages.submitting : messages.sendSubmission}
-			</Button>
-		</ExerciseButtonRow>
+		{ownAction?.type !== 'giveUp' && <Button sx={firstButton} type="button" variant="contained" color="secondary" startIcon={<Clear />} disabled={disabled}
+			onClick={() => void controls.submitAction?.({ type: 'giveUp' })}><span className="groupActionLabel">{messages.giveUp}</span></Button>}
+		<Button sx={lastButton} type="submit" variant="contained" endIcon={<Send />} disabled={disabled || sameAsLast}>
+			<span className="groupActionLabel">{submitting ? messages.submitting : messages.sendSubmission}</span>
+		</Button>
 
 		{submissionGroups.map(items => {
 			const own = items.find(item => item.userId === participantId)
 			const submission = own ?? items[items.length - 1]
-			const viewed = adoptedUserId === (own ? undefined : submission.userId) && matchesInput(submission.action.input)
-			return <GroupActionRow key={items[0].userId} description={<>{messages.submitted} {items.map(item => names.get(item.userId) ?? item.userId).join(', ')}</>}>
-				<Button type="button" variant="contained" color="info" startIcon={<Search />} disabled={disabled || viewed} onClick={() => showSubmission(submission)}>{messages.viewSubmission}</Button>
+			const viewed = adoptedUserId === (own ? own.action.adoptUserHistory : submission.userId) && matchesInput(submission.action.input)
+			return <GroupMemberRow key={submission.userId} label={messages.submitted} members={getMembers(items)}>
+				<Button sx={firstButton} type="button" variant="contained" color="info" startIcon={<Search />} disabled={disabled || viewed} onClick={() => showSubmission(submission)}><span className="groupActionLabel">{messages.viewSubmission}</span></Button>
 				{own ? controls.cancelAction &&
-					<Button type="button" variant="contained" color="secondary" startIcon={<Clear />} disabled={disabled} onClick={() => void controls.cancelAction?.()}>{messages.cancelSubmission}</Button> :
-					<Button type="button" variant="contained" endIcon={<Send />} disabled={disabled} onClick={() => {
+					<Button sx={lastButton} type="button" variant="contained" color="secondary" startIcon={<Clear />} disabled={disabled} onClick={() => void controls.cancelAction?.()}><span className="groupActionLabel">{messages.cancelSubmission}</span></Button> :
+					<Button sx={lastButton} type="button" variant="contained" endIcon={<Send />} disabled={disabled} onClick={() => {
 						showSubmission(submission)
 						void controls.submitAction?.({ ...submission.action, adoptUserHistory: submission.userId })
-					}}>{messages.submitTheSame}</Button>}
-			</GroupActionRow>
+					}}><span className="groupActionLabel">{messages.submitTheSame}</span></Button>}
+			</GroupMemberRow>
 		})}
 
-		{voters.length > 0 && <GroupActionRow description={<>{messages.givenUp} {voters.map(voter => names.get(voter.userId) ?? voter.userId).join(', ')}</>}>
-			{ownAction?.type === 'giveUp' && controls.cancelAction && <Button type="button" variant="contained" color="secondary" startIcon={<Clear />} disabled={disabled} onClick={() => void controls.cancelAction?.()}>{messages.cancelGivingUp}</Button>}
-		</GroupActionRow>}
+		{voters.length > 0 && <GroupMemberRow label={messages.givenUp} members={getMembers(voters)}>
+			{ownAction?.type === 'giveUp' && controls.cancelAction && <Button sx={lastButton} type="button" variant="contained" color="secondary" startIcon={<Clear />} disabled={disabled} onClick={() => void controls.cancelAction?.()}><span className="groupActionLabel">{messages.cancelGivingUp}</span></Button>}
+		</GroupMemberRow>}
 
-		{canResolve && <GroupActionRow description={<Typography component="span" sx={{ color: 'info.main', fontWeight: 'bold' }}>{allGaveUp ? messages.allGaveUp : messages.submissionsReceived}</Typography>}>
-			<Button type="button" variant="contained" startIcon={allGaveUp ? <Clear /> : <Check />} disabled={disabled} onClick={() => void controls.resolveEvent?.()}>
-				{allGaveUp ? messages.confirmGivingUp : messages.resolveEvent}
+		{canResolve && <>
+			<GroupStatus info gridColumn={{ xs: '1 / -1', sm: '1 / 4' }}>{allGaveUp ? messages.allGaveUp : messages.submissionsReceived}</GroupStatus>
+			<Button sx={lastButton} type="button" variant="contained" startIcon={allGaveUp ? <Clear /> : <Check />} disabled={disabled} onClick={() => void controls.resolveEvent?.()}>
+				<span className="groupActionLabel">{allGaveUp ? messages.confirmGivingUp : messages.resolveEvent}</span>
 			</Button>
-		</GroupActionRow>}
+		</>}
 
-		{ownAction && !canResolve && missing && missing.length > 0 && <GroupActionRow description={<>{messages.missing} {missing.map(member => member.name).join(', ')}</>} />}
+		{ownAction && !canResolve && missing && missing.length > 0 && <GroupMemberRow label={messages.missing} members={missing} />}
 
-		{ownAction && !canResolve && missing?.length === 0 && activeMembers && activeMembers.length < 2 && <Typography color="warning.main">{messages.notEnoughSubmissions}</Typography>}
+		{ownAction && !canResolve && missing?.length === 0 && activeMembers && activeMembers.length < 2 && <GroupStatus>{messages.notEnoughSubmissions}</GroupStatus>}
+	</Box>
+}
+
+function GroupMemberRow({ label, members, children }: { label: ReactNode, members: readonly GroupMember[], children?: ReactNode }) {
+	return <>
+		<Box sx={{ gridColumn: '1' }}>{label}</Box>
+		<Box role="list" sx={{ gridColumn: '2', display: 'flex', flexWrap: 'wrap', gap: 1, p: 0.5 }}>
+			{members.map(member => <Chip key={member.userId} role="listitem" size="small" icon={<Face />} color={member.active ? 'primary' : 'secondary'} label={member.name} />)}
+		</Box>
+		{children}
 	</>
 }
 
-function GroupActionRow({ description, children }: PropsWithChildren<{ description: ReactNode }>) {
-	return <Box sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, alignItems: { sm: 'center' }, gap: '0.6rem', my: '0.6rem' }}>
-		<Box sx={{ flex: '1 1 auto' }}>{description}</Box>
-		<Stack direction={{ xs: 'column', sm: 'row' }} spacing="0.6rem">{children}</Stack>
+function GroupStatus({ children, info = false, gridColumn = '1 / -1' }: { children: ReactNode, info?: boolean, gridColumn?: string | { xs: string, sm: string } }) {
+	return <Box sx={{ gridColumn, display: 'flex', alignItems: 'center', gap: '0.3rem', py: '0.25rem', color: info ? 'info.main' : 'warning.main', fontWeight: 'bold' }}>
+		{info ? <Info /> : <Warning />}
+		<span>{children}</span>
 	</Box>
 }

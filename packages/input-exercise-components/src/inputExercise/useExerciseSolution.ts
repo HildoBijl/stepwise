@@ -1,17 +1,17 @@
-import { useContext, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import type { InputExerciseSolution } from '@step-wise/input-exercises'
 
-import { SolutionContext } from './SolutionProvider.tsx'
+import { useInputExerciseData } from './InputExerciseProvider.tsx'
 
-// The type of the (potentially resolved) solution that comes out of the hook.
+// Output: The type of the (potentially resolved) solution that comes out of the hook.
 type ResolvedSolution<TSolution> = { status: 'unavailable' } | { status: 'ready', solution: TSolution } | { status: 'error', error: unknown }
 export type ExerciseSolution<TSolution> = ResolvedSolution<TSolution> | { status: 'loading' }
 
-// The hook that provides the solution for the current exercise, if available.
+// The hook that provides the solution for the current exercise, if available. It uses the loadSolution function from the input exercise context.
 export function useExerciseSolution<TSolution extends InputExerciseSolution = InputExerciseSolution>(enabled = true): ExerciseSolution<TSolution> {
 	// Get the solution loading function from the context, and set up state to track the resolved solution.
-	const loadSolution = useContext(SolutionContext)
+	const { loadSolution } = useInputExerciseData()
 	const [resolved, setResolved] = useState<{ load: typeof loadSolution, result: ResolvedSolution<InputExerciseSolution> }>()
 
 	// When the solution is enabled and the load function is available, load the solution and update the state accordingly.

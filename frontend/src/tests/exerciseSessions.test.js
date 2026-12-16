@@ -1,0 +1,184 @@
+import { MemoryRouter, Route, Routes } from 'react-router-dom'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { beforeEach, expect, it, vi } from 'vitest'
+
+import { I18nProvider } from '@step-wise/i18n'
+
+import { CurrentExercise } from 'ui/eduTools/course/CourseStudentSkillPage/CurrentExercise'
+import { ExamplePage } from 'ui/eduTools/exercises/ExamplePage'
+import { ExercisePage } from 'ui/eduTools/exercises/ExercisePage'
+import { BlankExercise } from 'ui/eduTools/exercises/containers/BlankExercise'
+
+const api = vi.hoisted(() => ({
+	user: undefined,
+	isAdmin: false,
+	group: undefined,
+	skill: undefined,
+	latest: undefined,
+	stored: undefined,
+	start: vi.fn(),
+	submit: vi.fn(),
+	startGroup: vi.fn(),
+	submitGroup: vi.fn(),
+	cancel: vi.fn(),
+	resolve: vi.fn(),
+}))
+
+vi.mock('api', async importOriginal => ({
+	...await importOriginal(),
+	useUser: () => api.user,
+	useUserId: () => api.user?.id,
+	useIsAdmin: () => api.isAdmin,
+	useIsUserLoading: () => false,
+	useActiveGroup: () => api.group,
+	useActiveGroupState: () => ({ loading: false }),
+	useSkill: () => ({ skill: api.skill, loading: false }),
+	useStartExercise: () => [api.start],
+	useSubmitExerciseAction: () => [api.submit],
+	useLatestGroupExercise: () => ({ exercise: api.latest, loading: false }),
+	useGroupExercise: () => ({ exercise: api.stored, loading: false }),
+	useStartGroupExercise: () => [api.startGroup],
+	useSubmitGroupAction: () => [api.submitGroup],
+	useCancelGroupAction: () => [api.cancel],
+	useResolveGroupEvent: () => [api.resolve],
+}))
+
+const skillId = 'enterInteger'
+const attempt = {
+	id: 'solo-attempt', exerciseId: skillId, mode: 'solo', parameters: { x: -7 }, initialState: {}, history: [], eventIndex: 0,
+}
+const answer = { type: 'input', input: { ans: { type: 'Integer', value: '7' } } }
+const feedbackEvent = {
+	action: answer, state: { attempted: true }, report: { ans: { correct: false, compare: 1 } },
+}
+
+function Providers({ children }) {
+	return <I18nProvider locale="en" sourceLocale="en">{children}</I18nProvider>
+}
+
+beforeEach(() => {
+	vi.resetAllMocks()
+	api.user = undefined
+	api.isAdmin = false
+	api.group = undefined
+	api.skill = undefined
+	api.latest = undefined
+	api.stored = undefined
+	window.sessionStorage.clear()
+})
+
+it('renders guest practice and examples through the authored exercise', async () => {
+	const { rerender } = render(<ExercisePage skillId={skillId} />, { wrapper: Providers })
+	await screen.findByText('Practice exercise')
+	await screen.findByRole('textbox')
+	fireEvent.click(screen.getByRole('button', { name: 'Submit and check' }))
+	await screen.findByText('Enter a valid integer.')
+	expect(api.submit).not.toHaveBeenCalled()
+
+	rerender(<ExamplePage skillId={skillId} />)
+	await screen.findByText('Example exercise')
+	const input = await screen.findByRole('textbox')
+	fireEvent.change(input, { target: { value: '4' } })
+	fireEvent.click(screen.getByRole('button', { name: 'Refresh example' }))
+	await waitFor(() => expect(screen.getByRole('textbox').value).toBe(''))
+	expect(screen.getByRole('button', { name: 'Solution' }).getAttribute('aria-expanded')).toBe('false')
+})
+
+it('runs the named developer playground exercise locally', async () => {
+	render(<MemoryRouter initialEntries={['/enterInteger/enterInteger']}>
+		<Routes><Route path="/:skillId/:exerciseName" element={<BlankExercise />} /></Routes>
+	</MemoryRouter>, { wrapper: Providers })
+	await screen.findByRole('textbox')
+	fireEvent.click(screen.getByRole('button', { name: 'I give up' }))
+	await waitFor(() => expect(screen.getByRole('button', { name: 'Solution' }).getAttribute('aria-expanded')).toBe('true'))
+	expect(api.start).not.toHaveBeenCalled()
+})
+
+it('starts and resumes signed-in attempts and submits against the current event index', async () => {
+	api.user = { id: 'alice' }
+	const page = <ExercisePage skillId={skillId} />
+	const { rerender } = render(page, { wrapper: Providers })
+	await waitFor(() => expect(api.start).toHaveBeenCalledOnce())
+	api.skill = { latestExercise: { ...attempt, eventIndex: 3 } }
+	rerender(<ExercisePage skillId={skillId} />)
+	const input = await screen.findByRole('textbox')
+	fireEvent.change(input, { target: { value: '7' } })
+	fireEvent.click(screen.getByRole('button', { name: 'Submit and check' }))
+	await waitFor(() => expect(api.submit).toHaveBeenCalledWith('solo-attempt', 3, answer))
+
+	api.skill = { latestExercise: { ...attempt, history: [feedbackEvent], eventIndex: 4 } }
+	rerender(<ExercisePage skillId={skillId} />)
+	await screen.findByText('You forgot the minus sign.')
+	expect(input.value).toBe('7')
+})
+
+it('updates solution insertion access without resetting the exercise input', async () => {
+	api.user = { id: 'alice' }
+	api.skill = { latestExercise: attempt }
+	const { rerender } = render(<ExercisePage skillId={skillId} />, { wrapper: Providers })
+	const input = await screen.findByRole('textbox')
+	expect(screen.queryByRole('button', { name: 'Insert solution' })).toBeNull()
+	fireEvent.change(input, { target: { value: '12' } })
+
+	api.isAdmin = true
+	rerender(<ExercisePage skillId={skillId} />)
+	const insert = await screen.findByRole('button', { name: 'Insert solution' })
+	expect(screen.getByRole('textbox').value).toBe('12')
+	fireEvent.click(insert)
+	expect(screen.getByRole('textbox').value).toBe('−7')
+	expect(api.submit).not.toHaveBeenCalled()
+})
+
+it('connects group submissions, withdrawal and grading to the displayed attempt', async () => {
+	api.user = { id: 'alice' }
+	api.group = { code: 'group', members: [{ userId: 'alice', name: 'Alice', active: true }, { userId: 'bob', name: 'Bob', active: true }] }
+	const groupAttempt = { ...attempt, id: 'group-attempt', mode: 'group', eventIndex: 5 }
+	const alice = { userId: 'alice', action: answer }
+	const bob = { userId: 'bob', action: structuredClone(answer) }
+	api.latest = groupAttempt
+	const { rerender } = render(<ExercisePage skillId={skillId} />, { wrapper: Providers })
+	const input = await screen.findByRole('textbox')
+	fireEvent.change(input, { target: { value: '7' } })
+	fireEvent.click(screen.getByRole('button', { name: 'Send submission' }))
+	await waitFor(() => expect(api.submitGroup).toHaveBeenCalledWith(groupAttempt.id, 5, answer))
+
+	api.latest = { ...groupAttempt, history: [{ actions: [alice] }] }
+	rerender(<ExercisePage skillId={skillId} />)
+	await screen.findByText('Missing:')
+	expect(screen.getByText('Bob')).toBeTruthy()
+	expect(screen.queryByRole('button', { name: 'Check submissions' })).toBeNull()
+	fireEvent.click(screen.getByRole('button', { name: 'Cancel submission' }))
+	await waitFor(() => expect(api.cancel).toHaveBeenCalledWith(groupAttempt.id, 5))
+
+	api.latest = { ...groupAttempt, history: [{ actions: [alice, bob] }] }
+	rerender(<ExercisePage skillId={skillId} />)
+	expect(screen.getByText('Alice').closest('[role="list"]')).toBe(screen.getByText('Bob').closest('[role="list"]'))
+	expect(screen.getAllByRole('button', { name: 'View submission' })).toHaveLength(1)
+	fireEvent.click(await screen.findByRole('button', { name: 'Check submissions' }))
+	await waitFor(() => expect(api.resolve).toHaveBeenCalledWith(groupAttempt.id, 5))
+
+	api.stored = api.latest
+	api.latest = { ...groupAttempt, id: 'later-group-attempt', history: [] }
+	rerender(<ExercisePage skillId={skillId} />)
+	expect(screen.getByRole('button', { name: 'Check submissions' })).toBeTruthy()
+	fireEvent.click(screen.getByRole('button', { name: 'Open latest exercise' }))
+	expect(screen.queryByRole('button', { name: 'Check submissions' })).toBeNull()
+})
+
+it('shows only the selected submission during inspection', async () => {
+	const exercise = { ...attempt, history: [feedbackEvent] }
+	const { rerender } = render(<CurrentExercise {...{ skillId, exercise }} submissionIndex={0} participantId="alice" />, { wrapper: Providers })
+	const input = await screen.findByRole('textbox')
+	expect(input.value).toBe('7')
+	expect(input.readOnly).toBe(true)
+	await screen.findByText('You forgot the minus sign.')
+	rerender(<CurrentExercise {...{ skillId, exercise }} submissionIndex={-1} participantId="alice" />)
+	expect(input.value).toBe('')
+	expect(screen.queryByText('You forgot the minus sign.')).toBeNull()
+})
+
+it('shows an unavailable state for a skill with a legacy renderer', async () => {
+	render(<ExamplePage skillId="multiplication" />, { wrapper: Providers })
+	await screen.findByText('This exercise is currently unavailable.')
+	expect(screen.queryByRole('textbox')).toBeNull()
+})

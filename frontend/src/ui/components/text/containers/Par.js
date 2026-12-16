@@ -6,7 +6,7 @@ import { resolveFunctionValuesDeep } from '@step-wise/js-utils'
 
 import { startEndMarginFix } from 'ui/theme'
 
-function ParBase({ children, sx, ...props }) {
+function ParBase({ children, sx = {}, ...props }) {
 	return <Box sx={theme => ({
 		margin: '0.8rem 0',
 		padding: '0.05px 0.2rem 0 0',

@@ -1,12 +1,9 @@
-import { TranslationGroup } from '@step-wise/i18n'
+import { ExerciseInspection } from '@step-wise/exercise-manager'
 
-import { ExerciseContainer } from '../../exercises'
-import { ModuleTranslationScope } from '../../skills/components'
+import { ManagedExercise, renderExerciseUnavailable } from '../../exercises/containers/ManagedExercise.tsx'
 
-export function CurrentExercise({ skillId, exercise, submissionIndex }) {
-	return <ModuleTranslationScope moduleId={skillId}>
-		<TranslationGroup path="practice">
-			<ExerciseContainer key={exercise.startedAt} skillId={skillId} exercise={exercise} inspection={true} historyIndex={submissionIndex} />
-		</TranslationGroup>
-	</ModuleTranslationScope>
+export function CurrentExercise({ skillId, exercise, submissionIndex, participantId }) {
+	return <ManagedExercise skillId={skillId} kind="all">
+		{exercises => <ExerciseInspection exercises={exercises} context={undefined} attempt={exercise} historyIndex={submissionIndex} participantId={participantId} renderUnavailable={renderExerciseUnavailable} />}
+	</ManagedExercise>
 }

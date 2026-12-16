@@ -1,4 +1,3 @@
-import React from 'react'
 import { Alert, AlertTitle } from '@mui/material'
 
 import { Translation, TranslationCatalog, TranslationGroup } from '@step-wise/i18n'
@@ -6,9 +5,13 @@ import { Translation, TranslationCatalog, TranslationGroup } from '@step-wise/i1
 import { infoEmail } from 'settings'
 import { Par, List, Link } from 'ui/components'
 
-export function ErrorNote({ text, error }) {
-	if (error)
-		console.error(error)
+type ErrorNoteProps = {
+	text?: string
+	error?: unknown
+}
+
+export function ErrorNote({ text, error }: ErrorNoteProps) {
+	if (error) console.error(error)
 	const emailLink = <Link to={infoEmail}>{infoEmail}</Link>
 	return <TranslationCatalog folder={[]} name="main">
 		<TranslationGroup path="errorNote">

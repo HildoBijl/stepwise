@@ -1,2 +1,3 @@
-export * from './ExerciseContainer'
+export * from './ExerciseContext'
 export * from './BlankExercise'
+export * from './ManagedExercise.tsx'

@@ -158,6 +158,7 @@ function TitleWrapper({ index, children }) {
 }
 
 // TitleItem is an element whose name must be the page title (a string). It can translate fixed names or receive dynamic names directly.
+/** @param {{ id?: string, name: string, [key: string]: unknown }} props */
 export function TitleItem({ id, name, ...address }) {
 	if (id) return <TranslatedTitleItem {...address} id={id} name={name} />
 	return <ResolvedTitleItem name={name} />
