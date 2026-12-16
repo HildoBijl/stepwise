@@ -1,6 +1,6 @@
 import { isLetter } from '@step-wise/js-utils'
 
-import { greekAlphabet } from 'ui/form'
+import { greekAlphabet } from '../../greekAlphabet'
 
 export function isAcceptableChar(key) {
 	return isLetter(key) || greekAlphabet[key] !== undefined

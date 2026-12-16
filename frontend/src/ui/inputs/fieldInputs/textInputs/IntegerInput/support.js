@@ -18,30 +18,6 @@ export const mouseClickToCursor = (evt, _, contentsElement) => getClickPosition(
 export const clean = identity
 export const functionalize = value => value.toString() // Just in case we get an integer.
 
-// keyboardSettings takes an FI object and determines what keyboard settings are appropriate.
-export function keyboardSettings(FI, positive = false) {
-	const { value, cursor } = FI
-
-	// Determine which keys to disable.
-	let keySettings = {}
-	if (cursor !== undefined) {
-		if (isCursorAtStart(value, cursor)) {
-			keySettings.Backspace = false
-			keySettings.ArrowLeft = false
-		}
-		if (isCursorAtEnd(value, cursor))
-			keySettings.ArrowRight = false
-	}
-
-	// Pass on settings.
-	return {
-		keySettings,
-		int: {
-			positive: !!positive,
-		},
-	}
-}
-
 // keyPressToFI takes a keyInfo event and an FI object and returns a new FI object.
 export function keyPressToFI(keyInfo, FI, contentsElement, positive) {
 	// Let's walk through a large variety of cases and see what's up.

@@ -9,7 +9,7 @@ import { TranslationArea } from '@step-wise/i18n'
 
 import { useUserId } from 'api'
 import { VerticalAdjuster } from 'ui/components'
-import { useFormData, useFeedbackInput, FormPart, useFieldControllerContext } from 'ui/form'
+import { useFormData, useFeedbackInput, FormPart } from 'ui/form'
 
 import { useExerciseData } from '../../containers'
 import { ExerciseWrapper } from '../../wrappers'
@@ -29,17 +29,16 @@ function StepExerciseInner({ Problem: MainProblem, steps }) {
 	const { instance, parameters, state, history, startNewExercise, example, inspection } = exerciseData
 	const userId = useUserId()
 	const [expandSolution, setExpandSolution] = useState(false)
-	const { isAllInputEqual } = useFormData()
+	const { isAllInputEqual, focusFirstField } = useFormData()
 	const feedbackInput = useFeedbackInput()
-	const { activateFirst } = useFieldControllerContext()
 
-	// Upon loading, or on a change of the last event (something was submitted), focus on the first field. (Delay to ensure all fields are registered.))
+	// After rendering the exercise or a new submission, focus the first field.
 	const lastEventId = last(history, { allowOutOfBounds: true })?.id
 	useEffect(() => {
 		if (inspection || state.done) return undefined
-		const timeoutIndex = setTimeout(activateFirst, 1)
+		const timeoutIndex = setTimeout(focusFirstField)
 		return () => clearTimeout(timeoutIndex)
-	}, [MainProblem, state, lastEventId, inspection, activateFirst])
+	}, [MainProblem, state, lastEventId, inspection, focusFirstField])
 
 	// Determine what to show.
 	const hasMainProblemActions = hasPreviousInputAtStep(instance, 0, userId)

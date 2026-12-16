@@ -2,8 +2,8 @@ import { isNumeric, isLetter, mapValues, identity } from '@step-wise/js-utils'
 import { unitDefinitions, prefixes } from '@step-wise/physics-core'
 import { getHorizontalClickSide } from '@step-wise/browser-utils'
 
-import { type as precisionNumberType, keyboardSettings as precisionNumberKeyboardSettings, keyPressToFI as precisionNumberKeyPressToFI, mouseClickToCursor as precisionNumberMouseClickToCursor, isEmpty as isPrecisionNumberEmpty, getStartCursor as getPrecisionNumberStartCursor, getEndCursor as getPrecisionNumberEndCursor, isCursorAtStart as isCursorAtPrecisionNumberStart, isCursorAtEnd as isCursorAtPrecisionNumberEnd, isValid as isPrecisionNumberValid, clean as cleanPrecisionNumber, functionalize as functionalizePrecisionNumber, errorToMessage as precisionNumberErrorToMessage } from '../PrecisionNumberInput'
-import { type as unitType, keyboardSettings as unitKeyboardSettings, keyPressToFI as unitKeyPressToFI, mouseClickToCursor as unitMouseClickToCursor, isEmpty as isUnitEmpty, getStartCursor as getUnitStartCursor, getEndCursor as getUnitEndCursor, isCursorAtStart as isCursorAtUnitStart, isCursorAtEnd as isCursorAtUnitEnd, isValid as isUnitValid, clean as cleanUnit, functionalize as functionalizeUnit, errorToMessage as unitErrorToMessage } from '../UnitInput'
+import { type as precisionNumberType, keyPressToFI as precisionNumberKeyPressToFI, mouseClickToCursor as precisionNumberMouseClickToCursor, isEmpty as isPrecisionNumberEmpty, getStartCursor as getPrecisionNumberStartCursor, getEndCursor as getPrecisionNumberEndCursor, isCursorAtStart as isCursorAtPrecisionNumberStart, isCursorAtEnd as isCursorAtPrecisionNumberEnd, isValid as isPrecisionNumberValid, clean as cleanPrecisionNumber, functionalize as functionalizePrecisionNumber, errorToMessage as precisionNumberErrorToMessage } from '../PrecisionNumberInput'
+import { type as unitType, keyPressToFI as unitKeyPressToFI, mouseClickToCursor as unitMouseClickToCursor, isEmpty as isUnitEmpty, getStartCursor as getUnitStartCursor, getEndCursor as getUnitEndCursor, isCursorAtStart as isCursorAtUnitStart, isCursorAtEnd as isCursorAtUnitEnd, isValid as isUnitValid, clean as cleanUnit, functionalize as functionalizeUnit, errorToMessage as unitErrorToMessage } from '../UnitInput'
 
 // Define various trivial objects and functions.
 export const type = 'Quantity'
@@ -30,42 +30,6 @@ export const clean = ({ value, unit }) => {
 	return mapValues(result, identity) // Filter out undefined.
 }
 export const functionalize = ({ value, unit }) => ({ value: functionalizePrecisionNumber(value), unit: functionalizeUnit(unit) })
-
-// keyboardSettings takes an FI object and determines what keyboard settings are appropriate.
-export function keyboardSettings(FI, positive = false, allowPower = true) {
-	const { value, cursor } = FI
-
-	// Find the settings for the individual parts and merge the key settings.
-	const precisionNumberSettings = precisionNumberKeyboardSettings({ value: value.value, cursor: cursor.part === 'value' ? cursor.cursor : null }, positive, allowPower)
-	const unitSettings = unitKeyboardSettings({ value: value.unit, cursor: cursor.part === 'unit' ? cursor.cursor : null })
-	const keySettings = {
-		...precisionNumberSettings.keySettings,
-		...unitSettings.keySettings,
-	}
-
-	// Check out special cases in which key settings need to be adjusted.
-	if (cursor.part === 'value') {
-		const precisionNumberCursor = cursor.cursor
-		keySettings.ArrowRight = true
-		keySettings.ArrowDown = keySettings.ArrowUp = false
-		keySettings.Power = false
-		keySettings.Times = precisionNumberCursor.part === 'number'
-	}
-	if (cursor.part === 'unit') {
-		keySettings.ArrowLeft = true
-		keySettings.Backspace = true
-		keySettings.TenPower = false
-		keySettings['.'] = false
-	}
-
-	// Pass on settings.
-	return {
-		keySettings,
-		precisionNumber: precisionNumberSettings.precisionNumber,
-		unit: unitSettings.unit,
-		tab: cursor.part === 'value' ? 'precisionNumber' : 'unit',
-	}
-}
 
 // keyPressToFI takes a keyInfo event and an FI object and returns a new FI object.
 export function keyPressToFI(keyInfo, FI, contentsElement, positive, allowPower) {

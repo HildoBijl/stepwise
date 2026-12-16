@@ -35,6 +35,7 @@ export function useKeyProcessing(processKeyPress, apply = true) {
 	const { part } = useFormPartSettings()
 	const submit = useSubmitCall(part)
 	const keyDownHandler = useCallback(event => {
+		if (event.key === 'Tab' || event.defaultPrevented) return
 		// Prevent browser-back-behavior (backspace), automatic scrolling on keys (home/end and arrows), and the Firefox quick-search button (slash) as well as the Firefox auto-search-on-type functionality.
 		if (!event.key.match(/^F[0-9]$/))
 			event.preventDefault()

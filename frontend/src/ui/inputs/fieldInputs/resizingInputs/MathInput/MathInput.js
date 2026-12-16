@@ -1,6 +1,6 @@
 import React, { useRef, useCallback, useMemo } from 'react'
 
-import { mergeDefaults, pickFromDefaults, omitDefaults, resolveFunctionValue, deepEqual, isEmptyObject } from '@step-wise/js-utils'
+import { mergeDefaults, pickFromDefaults, omitDefaults, deepEqual, isEmptyObject } from '@step-wise/js-utils'
 import { createEmptyExpressionValue, isEmptyExpressionValue, defaultInterpretationSettings } from '@step-wise/math-input-value'
 import { defaultExpressionSettings } from '@step-wise/cas'
 import { useStableCallback } from '@step-wise/react-utils'
@@ -35,15 +35,14 @@ export const defaultMathInputOptions = {
 
 export function MathInput(options) {
 	options = mergeDefaults(options, defaultMathInputOptions)
-	const { keyboardSettings, keyPressToFI } = options
+	const { keyPressToFI } = options
 
 	// To position the cursor in the Maths display, we need to track char elements. Set up the ref and update handler.
 	const charElementsRef = useRef([])
 	const storeCharElements = useCallback(value => { charElementsRef.current = value }, [charElementsRef])
 
-	// Make sure that, when deriving the keyboard settings, the given field settings are known.
+	// Resolve the field settings used by the editor and interpreter.
 	const settings = mergeDefaults(options.settings || {}, defaultFieldSettings)
-	options.keyboardSettings = useStableCallback(FI => resolveFunctionValue(keyboardSettings, FI, settings))
 
 	// Store the interpretation and expression settings in the SI to have them available upon interpretation.
 	options.initialProperties = useMemo(() => getMathInputValueSettings(settings), [settings])

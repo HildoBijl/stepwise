@@ -1,9 +1,9 @@
-import { ensureString, mergeDefaults, resolveFunctionValue } from '@step-wise/js-utils'
+import { ensureString, mergeDefaults } from '@step-wise/js-utils'
 
-import { defaultFieldRegistrationOptions, defaultUseFormParameterOptions } from 'ui/form'
+import { defaultUseFormParameterOptions } from 'ui/form'
 
 import { InputContext } from './context'
-import { useReadOnlyValue, useFormRegistration, useFieldControlRegistration } from './handlers'
+import { useReadOnlyValue, useFormRegistration, useInputFocus } from './handlers'
 
 export const defaultInputOptions = {
 	children: null, // Contents inside the input field.
@@ -14,25 +14,22 @@ export const defaultInputOptions = {
 	...defaultUseFormParameterOptions,
 
 	// For focus and tabbing.
-	...defaultFieldRegistrationOptions,
 	allowFocus: true,
 }
 
 export function Input(options) {
 	// Process and extract the given options.
 	options = mergeDefaults(options, defaultInputOptions)
-	let { id, element, children, readOnly, contextData } = options
+	let { id, children, readOnly, contextData } = options
 	id = ensureValidInputId(id)
 	readOnly = useReadOnlyValue(readOnly)
-	element = resolveFunctionValue(element) // The element may be a getter function.
-	options = { ...options, readOnly, element }
+	options = { ...options, readOnly }
 
-	// Use handlers to register the input field in the right places.
 	const [FI, setFI] = useFormRegistration(options)
-	const fieldControlRegistration = useFieldControlRegistration(options, FI, setFI)
+	const focus = useInputFocus(options)
 
 	// Set up the Input context for child components to use.
-	return <InputContext.Provider value={{ id, readOnly, FI, setFI, ...fieldControlRegistration, ...contextData }}>
+	return <InputContext.Provider value={{ id, readOnly, FI, setFI, ...focus, ...contextData }}>
 		{children}
 	</InputContext.Provider>
 }

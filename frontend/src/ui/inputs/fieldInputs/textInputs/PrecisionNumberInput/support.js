@@ -18,38 +18,6 @@ export const isValid = ({ number }) => number.replace(/[.-]/g, '').length > 0 //
 export const clean = value => mapValues(value, param => param || undefined) // Remove empty strings.
 export const functionalize = value => fromKeys(parts, part => (value || initialValue)[part] || '') // Add empty strings.
 
-// keyboardSettings takes an FI object and determines what keyboard settings are appropriate.
-export function keyboardSettings(FI, positive = false, allowPower = true) {
-	const { value, cursor } = FI
-
-	// Determine which keys to disable.
-	let keySettings = {}
-	if (cursor) {
-		if (cursor.part === 'power') {
-			keySettings['.'] = false
-			keySettings.TenPower = false
-		} else {
-			if (positive)
-				keySettings.Minus = false
-		}
-		if (isCursorAtStart(value, cursor)) {
-			keySettings.Backspace = false
-			keySettings.ArrowLeft = false
-		}
-		if (isCursorAtEnd(value, cursor))
-			keySettings.ArrowRight = false
-	}
-
-	// Pass on settings.
-	return {
-		keySettings,
-		precisionNumber: {
-			positive: !!positive,
-			allowPower: !!allowPower,
-		},
-	}
-}
-
 // keyPressToFI takes a keyInfo event and an FI object and returns a new FI object.
 export function keyPressToFI(keyInfo, FI, contentsElement, positive = false, allowPower = true) {
 	// Let's walk through a large variety of cases and see what's up.

@@ -9,7 +9,7 @@ import { InputTranslation } from 'ui/inputs/InputTranslation'
 import { fieldInputTranslatedProps } from '../../FieldInput'
 import { TextInput, defaultTextInputOptions } from '../TextInput'
 
-import { type, initialValue, isEmpty, keyboardSettings, keyPressToFI, mouseClickToCursor, getStartCursor, getEndCursor, isCursorAtStart, isCursorAtEnd, clean, functionalize, errorToMessage } from './Unit'
+import { type, initialValue, isEmpty, keyPressToFI, mouseClickToCursor, getStartCursor, getEndCursor, isCursorAtStart, isCursorAtEnd, clean, functionalize, errorToMessage } from './Unit'
 import { UnitInputInner } from './UnitInputInner'
 import * as validation from './validation'
 
@@ -98,7 +98,6 @@ export const defaultUnitInputOptions = {
 	type,
 	initialValue,
 	isEmpty,
-	keyboardSettings,
 	keyPressToFI,
 	mouseClickToCursor,
 	getStartCursor,

@@ -9,7 +9,7 @@ import { InputTranslation } from 'ui/inputs/InputTranslation'
 import { fieldInputTranslatedProps } from '../../FieldInput'
 import { TextInput, defaultTextInputOptions } from '../TextInput'
 
-import { type, initialValue, isEmpty, getStartCursor, getEndCursor, isCursorAtStart, isCursorAtEnd, mouseClickToCursor, keyboardSettings, keyPressToFI, clean, functionalize, errorToMessage } from './support'
+import { type, initialValue, isEmpty, getStartCursor, getEndCursor, isCursorAtStart, isCursorAtEnd, mouseClickToCursor, keyPressToFI, clean, functionalize, errorToMessage } from './support'
 import { IntegerInputInner } from './IntegerInputInner'
 import * as validation from './validation'
 
@@ -25,7 +25,6 @@ export const defaultIntegerInputOptions = {
 	type,
 	initialValue,
 	isEmpty,
-	keyboardSettings,
 	keyPressToFI,
 	mouseClickToCursor,
 	getStartCursor,
@@ -45,7 +44,6 @@ function IntegerInputBase(options) {
 	const textInputOptions = {
 		...pickFromDefaults(options, defaultTextInputOptions),
 		keyPressToFI: (keyInfo, FI, contentsElement) => keyPressToFI(keyInfo, FI, contentsElement, positive),
-		keyboardSettings: (FI) => keyboardSettings(FI, positive),
 		className: clsx(options.className, 'integerInput'),
 	}
 

@@ -20,5 +20,4 @@ Fields have several options that you can add (next to `id`). We will list the ge
 
 - `validate`: This function is called prior to submitting the form to see if the input actually makes sense. If the input isn't sensible, then nothing will be submitted/checked in the first place. Think of as if someone entered the number "-." which is obviously invalid. A validation function is a function `(FO, allFieldsFO) => <>Some validation error message.</>`. If the validation function returns anything falsy, then that means the input is acceptable. Available validation functions are generally used through `validate={SomeInput.validation.validationFunctionName}`.
 - `readOnly`: The field cannot be changed. Input fields generally also get data from the form which can set this value automatically.
-- `allowFocus`: Can the input field be focused? This is usually true, but for multiple choice fields its default is false.
-- `autoFocus`: When set to true, the field is automatically activated on loading. This is not often used, since most exercises already automatically focus on the first field upon loading, so input fields do not need to activate itself.
+- `allowFocus`: Controls whether the field container can receive focus. Multiple-choice options use their own native controls.

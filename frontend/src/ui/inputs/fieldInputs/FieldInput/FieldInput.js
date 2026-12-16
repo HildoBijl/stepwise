@@ -1,6 +1,6 @@
 import React, { useRef, forwardRef } from 'react'
 
-import { isEmptyObject, mergeDefaults, pickFromDefaults, resolveFunctionValuesDeep, identity } from '@step-wise/js-utils'
+import { isEmptyObject, mergeDefaults, pickFromDefaults, identity } from '@step-wise/js-utils'
 import { useForwardedRef } from '@step-wise/react-utils'
 
 import { Input, defaultInputOptions } from '../../Input'
@@ -19,10 +19,6 @@ export const defaultFieldInputOptions = {
 	clean: identity,
 	functionalize: identity,
 
-	// Allow various functions to depend on the FI.
-	keyPressToFI: undefined,
-	keyboardSettings: undefined,
-
 	// Add extra options that allow us to determine the initialSI without having descending components (the specific input fields) worry about the structure of the FI.
 	type: undefined,
 	initialValue: undefined,
@@ -34,7 +30,7 @@ export const fieldInputTranslatedProps = ['label', 'prelabel', 'placeholder']
 
 export const FieldInput = forwardRef((options, ref) => {
 	options = mergeDefaults(options, defaultFieldInputOptions)
-	const { type, initialValue, initialSettings, initialProperties, clean, functionalize, keyPressToFI, keyboardSettings } = options
+	const { type, initialValue, initialSettings, initialProperties, clean, functionalize } = options
 	ref = useForwardedRef(ref)
 	const cursorRef = useRef()
 
@@ -57,19 +53,9 @@ export const FieldInput = forwardRef((options, ref) => {
 	if (initialSettings && !isEmptyObject(initialSettings))
 		options.initialSI.settings = initialSettings
 
-	// Expand the keyPressToFI function to automatically receive the contents element and the cursor element.
-	options.keyPressToFI = (keyInfo, FI) => keyPressToFI(keyInfo, FI, ref.current?.contents, cursorRef.current?.element)
-
-	// Define the keyboard set-up (keyFunction and settings together) to be used. This is a function that will take the FI and setFI as input.
-	options.keyboard = (FI, setFI) => FI?.cursor !== undefined && keyboardSettings ? {
-		keyFunction: (keyInfo) => setFI(FI => options.keyPressToFI(keyInfo, FI)),
-		settings: resolveFunctionValuesDeep(keyboardSettings, FI), // keyboardSettings may depend on the FI.
-	} : false // When no settings are provided, no keyboard needs to be shown.
-
 	// Set up the Input field settings.
 	const inputOptions = {
 		...pickFromDefaults(options, defaultInputOptions),
-		element: () => ref.current?.field, // Inform the input field which element it should monitor. Turn this into a function, because these objects may not be updated as much as child components may be rerendered.
 		contextData: { ...options.contextData, inputFieldRef: ref, cursorRef }, // Add the input field ref to the input field context so inner elements can access it.
 	}
 

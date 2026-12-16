@@ -10,7 +10,7 @@ import { TextInput, defaultTextInputOptions } from '../TextInput'
 import { defaultPrecisionNumberInputOptions } from '../PrecisionNumberInput'
 import { defaultUnitInputOptions } from '../UnitInput'
 
-import { type, initialValue, isEmpty, keyboardSettings, keyPressToFI, mouseClickToCursor, getStartCursor, getEndCursor, isCursorAtStart, isCursorAtEnd, clean, functionalize, errorToMessage } from './support'
+import { type, initialValue, isEmpty, keyPressToFI, mouseClickToCursor, getStartCursor, getEndCursor, isCursorAtStart, isCursorAtEnd, clean, functionalize, errorToMessage } from './support'
 import { QuantityInputInner } from './QuantityInputInner'
 import * as validation from './validation'
 
@@ -32,7 +32,6 @@ export const defaultQuantityInputOptions = {
 	type,
 	initialValue,
 	isEmpty,
-	keyboardSettings: keyboardSettings,
 	keyPressToFI,
 	mouseClickToCursor,
 	getStartCursor,
@@ -52,7 +51,6 @@ function QuantityInputBase(options) {
 	const textInputOptions = {
 		...pickFromDefaults(options, defaultTextInputOptions),
 		keyPressToFI: (keyInfo, FI, contentsElement) => keyPressToFI(keyInfo, FI, contentsElement, positive, allowPower),
-		keyboardSettings: (FI) => keyboardSettings(FI, positive, allowPower),
 	}
 
 	// Render the TextInput.

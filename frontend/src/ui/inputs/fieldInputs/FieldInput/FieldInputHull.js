@@ -6,7 +6,7 @@ import { useElementSize } from '@step-wise/react-utils'
 
 import { notSelectable } from 'ui/theme'
 
-import { useInputValue, useReadOnly, useActive, useFeedbackResult } from '../../Input'
+import { useInputData, useInputValue, useFeedbackResult } from '../../Input'
 
 import { useFieldInputHandlers } from './handlers'
 
@@ -59,8 +59,9 @@ export const FieldInputHull = forwardRef((options, hullRef) => {
 	const { prelabel, label, placeholder, className, contentsClassName, style, contentsStyle, size, center, isEmpty, isCursorAtStart, children } = mergeDefaults(options, defaultFieldInputHullOptions)
 
 	// Set up refs.
+	const { active, readOnly, focusProps } = useInputData()
 	const prelabelRef = useRef()
-	const fieldRef = useRef()
+	const fieldRef = focusProps.ref
 	const contentsContainerRef = useRef()
 	const contentsRef = useRef()
 	const labelRef = useRef()
@@ -83,8 +84,6 @@ export const FieldInputHull = forwardRef((options, hullRef) => {
 	// Extract the status of the Input field.
 	const { value, cursor } = useInputValue()
 	const empty = isEmpty(value) && (cursor === undefined || isCursorAtStart(value, cursor))
-	const active = useActive()
-	const readOnly = useReadOnly()
 
 	// Extract feedback to display from the Input field.
 	const feedbackResult = useFeedbackResult()
@@ -145,7 +144,7 @@ export const FieldInputHull = forwardRef((options, hullRef) => {
 				flexFlow: 'column nowrap',
 				minWidth: 0, // A fix to not let flexboxes grow beyond their maximum width.
 			}}>
-				<Box ref={fieldRef} sx={theme => ({ // Field.
+				<Box {...focusProps} sx={theme => ({ // Field.
 					background: theme.palette.inputBackground.main,
 					border: `${border}em solid ${feedbackColor || theme.palette.text.secondary}`,
 					borderRadius: '0.25em',

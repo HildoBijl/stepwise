@@ -1,13 +1,13 @@
 // The MonoExercise is an Exercise that cannot be split. It's just one question and a function that checks whether the input is right or wrong. It must be passed a Problem and Solution component. Optional is a getFeedback parameter to extract feedback from input.
 
-import React, { useEffect, useRef } from 'react'
+import React, { useEffect } from 'react'
 
 import { hasPreviousInput } from '@step-wise/input-exercises'
 import { TranslationArea } from '@step-wise/i18n'
 
 import { useUserId } from 'api'
 import { VerticalAdjuster } from 'ui/components'
-import { useFormData, useFeedbackInput, FormPart, useFieldControllerContext } from 'ui/form'
+import { useFormData, useFeedbackInput, FormPart } from 'ui/form'
 
 import { useExerciseData } from '../containers'
 import { ExerciseWrapper, useSolution } from '../wrappers'
@@ -25,17 +25,15 @@ function MonoExerciseInner({ Problem, Solution }) {
 	const { parameters, state, history, example, inspection, startNewExercise } = exerciseData
 	const solution = useSolution(false) || {}
 	const userId = useUserId()
-	const { isAllInputEqual } = useFormData()
+	const { isAllInputEqual, focusFirstField } = useFormData()
 	const feedbackInput = useFeedbackInput()
-	const { activateFirst } = useFieldControllerContext()
-	const timeoutIndexRef = useRef()
 
-	// Upon loading, or on history updates, focus on the first field. (Delay to ensure all fields are registered.)
+	// After rendering the exercise or a new attempt, focus the first field.
 	useEffect(() => {
-		clearTimeout(timeoutIndexRef.current)
-		if (!inspection && !state.done)
-			timeoutIndexRef.current = setTimeout(activateFirst)
-	}, [Problem, state, history, inspection, activateFirst])
+		if (inspection || state.done) return
+		const timeout = setTimeout(focusFirstField)
+		return () => clearTimeout(timeout)
+	}, [Problem, state, history, inspection, focusFirstField])
 
 	// Determine what to show.
 	const hasPreviousActions = hasPreviousInput(exerciseData, userId) // Has there been an input action?

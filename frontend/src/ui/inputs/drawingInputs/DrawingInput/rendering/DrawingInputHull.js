@@ -36,7 +36,7 @@ export const DrawingInputHull = forwardRef((options, drawingRef) => {
 	let { maxWidth, DrawingElement, className, feedbackIconScale, children, view } = options
 
 	// Get data from the parent contexts.
-	const { active, readOnly, cursor } = useInputData()
+	const { active, readOnly, cursor, focusProps, activateField } = useInputData()
 	const feedbackResult = useFeedbackResult()
 
 	// Determine styling of the object.
@@ -56,7 +56,7 @@ export const DrawingInputHull = forwardRef((options, drawingRef) => {
 		maxWidth: `${maxWidth}px`,
 		'& svg': { display: 'block' },
 	}}>
-		<Box sx={theme => ({
+		<Box {...focusProps} onPointerDownCapture={() => activateField({ preventScroll: true })} sx={theme => ({
 			background: theme.palette.inputBackground.main,
 			border: `${border}em solid ${feedbackColor || theme.palette.text.secondary}`,
 			borderRadius: '0.5rem',

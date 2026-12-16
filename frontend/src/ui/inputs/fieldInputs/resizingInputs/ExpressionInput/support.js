@@ -1,32 +1,6 @@
 import { Condition } from '@step-wise/i18n'
 
 import { InputTranslation } from 'ui/inputs/InputTranslation'
-import { simplifyKey, keyboards, greekAlphabet } from 'ui/form'
-
-import { expressionFunctions } from '../MathInput'
-
-const mathKeys = keyboards.basicMath.keys
-const keysToCheck = [...mathKeys, ...Object.keys(greekAlphabet)]
-
-// keyboardSettings takes an FI object and determines what keyboard settings are appropriate.
-export function keyboardSettings(FI, settings) {
-	// Determine which keys to disable based on the position.
-	const keySettings = {}
-	keysToCheck.forEach(keyboardKey => {
-		const key = simplifyKey(keyboardKey)
-		keySettings[keyboardKey] = expressionFunctions.acceptsKey({ key }, FI, settings)
-	})
-	if (!settings.textMath && !settings.eMath)
-		keySettings.eMath = false // A manual fix to hide the "e" mathematical button when no text keyboard is shown. (Because the eMath key is simplified to "e" for the acceptance check.)
-
-	// Pass on settings.
-	return {
-		keySettings,
-		basicMath: settings.basicMath && {},
-		textMath: settings.textMath && {},
-		greek: settings.greek && {},
-	}
-}
 
 // errorToMessage turns an error during interpretation into a message to be displayed.
 export function errorToMessage(error) {

@@ -8,7 +8,7 @@ import { InputTranslation } from 'ui/inputs/InputTranslation'
 import { fieldInputTranslatedProps } from '../../FieldInput'
 import { MathInput, defaultMathInputOptions } from '../MathInput'
 
-import { keyboardSettings, errorToMessage } from './support'
+import { errorToMessage } from './support'
 import * as settings from './settings'
 import * as validation from './validation'
 
@@ -18,7 +18,6 @@ const defaultEquationInputOptions = {
 	size: 'l', // Equation Inputs are by default large.
 	type: 'Equation',
 	placeholder: <InputTranslation input="equationInput" id="placeHolder">Equation</InputTranslation>,
-	keyboardSettings,
 	errorToMessage,
 }
 

@@ -1,9 +1,7 @@
 import React from 'react'
 
-import { useRoute } from 'ui/routingTools'
+import { TabProvider, useRoute } from 'ui/routingTools'
 import { ModalManager, OfflineNotification, RecommendSignIn } from 'ui/components'
-import { TabProvider } from 'ui/routingTools'
-import { FieldController } from 'ui/form'
 
 import { PageContainer } from './PageContainer'
 import { Header } from './Header'
@@ -45,11 +43,9 @@ function Contents() {
 function PageWrapper({ children }) {
 	return (
 		<TabProvider>
-			<FieldController>
-				<ModalManager>
-					{children}
-				</ModalManager>
-			</FieldController>
+			<ModalManager>
+				{children}
+			</ModalManager>
 		</TabProvider>
 	)
 }

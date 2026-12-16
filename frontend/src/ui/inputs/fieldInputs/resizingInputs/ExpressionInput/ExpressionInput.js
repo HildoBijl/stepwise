@@ -8,7 +8,7 @@ import { InputTranslation } from 'ui/inputs/InputTranslation'
 import { fieldInputTranslatedProps } from '../../FieldInput'
 import { MathInput, defaultMathInputOptions } from '../MathInput'
 
-import { keyboardSettings, errorToMessage } from './support'
+import { errorToMessage } from './support'
 import * as settings from './settings'
 import * as validation from './validation'
 
@@ -17,7 +17,6 @@ const defaultExpressionInputOptions = {
 	size: 's', // Expression Inputs are by default small.
 	type: 'Expression',
 	placeholder: <InputTranslation input="expressionInput" id="placeHolder">Expression</InputTranslation>,
-	keyboardSettings,
 	errorToMessage,
 }
 

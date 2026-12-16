@@ -1,9 +1,6 @@
 import { InputTranslation } from 'ui/inputs/InputTranslation'
 
-import { keyboardSettings, errorToMessage as expressionErrorToMessage } from '../ExpressionInput'
-
-// keyboardSettings are the same as for the ExpressionInput.
-export { keyboardSettings }
+import { errorToMessage as expressionErrorToMessage } from '../ExpressionInput'
 
 // errorToMessage turns an error during interpretation into a message to be displayed.
 export function errorToMessage(error) {

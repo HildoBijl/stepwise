@@ -4,7 +4,7 @@ import { accentNames, constructTypes, textFunctions } from '@step-wise/cas'
 import { getHorizontalClickSide } from '@step-wise/browser-utils'
 import { latexMinus } from '@step-wise/math-display'
 
-import { greekAlphabet } from 'ui/form'
+import { greekAlphabet } from '../greekAlphabet'
 
 import { emptyElementChar, emptyElementCharLatex } from '../settings'
 import { isCharElementEmpty, getCursorPropertiesFromElements, getClosestElement } from '../support'

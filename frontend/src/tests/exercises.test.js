@@ -19,7 +19,6 @@ import { ModalManager } from 'ui/components'
 import { ExerciseContext } from 'ui/eduTools'
 import { loadExerciseModule, loadExerciseRegistrations } from 'ui/eduTools/exercises/containers/exerciseRegistrations'
 import { ModuleTranslationScope } from 'ui/eduTools/skills/components'
-import { FieldController } from 'ui/form'
 import theme from 'ui/theme'
 
 const apolloMocks = [{ request: { query: CURRENT_USER_QUERY }, result: { data: { me: null } }, maxUsageCount: Infinity }]
@@ -102,17 +101,15 @@ describe('Check all exercises:', () => {
 							<MockedProvider mocks={apolloMocks}>
 								<I18nProvider locale="en" sourceLocale="en">
 									<ThemeProvider theme={theme}>
-										<FieldController>
-											<ModalManager>
-												<ModuleTranslationScope moduleId={skill.id}>
-													<TranslationGroup path="practice">
-														<ExerciseContext.Provider value={exerciseData}>
-															<Exercise />
-														</ExerciseContext.Provider>
-													</TranslationGroup>
-												</ModuleTranslationScope>
-											</ModalManager>
-										</FieldController>
+										<ModalManager>
+											<ModuleTranslationScope moduleId={skill.id}>
+												<TranslationGroup path="practice">
+													<ExerciseContext.Provider value={exerciseData}>
+														<Exercise />
+													</ExerciseContext.Provider>
+												</TranslationGroup>
+											</ModuleTranslationScope>
+										</ModalManager>
 									</ThemeProvider>
 								</I18nProvider>
 							</MockedProvider>

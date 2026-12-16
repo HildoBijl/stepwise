@@ -5,7 +5,7 @@ import { type ExerciseCollection, type ExerciseUnavailable, LocalExerciseSession
 import { Translation, TranslationGroup, useTextTranslation } from '@step-wise/i18n'
 import type { SkillId } from '@step-wise/module-tree-definition'
 
-import { ErrorBoundary, ErrorNote, LoadingNote, useVisible } from 'ui/components'
+import { ErrorBoundary, ErrorNote, LoadingNote } from 'ui/components'
 import { PageVirtualKeyboard } from 'ui/layout/VirtualKeyboard/PageVirtualKeyboard'
 
 import { ModuleTranslationScope } from '../../skills/components'
@@ -25,7 +25,6 @@ export function ManagedExercise({ skillId, kind, children }: {
 function RegisteredExercise({ skillId, kind, children }: Parameters<typeof ManagedExercise>[0]) {
 	const loading = useTextTranslation({ ...notes, id: 'loadingExerciseComponent', source: 'Loading exercise component...' })
 	const crashed = useTextTranslation({ ...notes, id: 'exerciseCrashed', source: 'Oops ... the exercise crashed.' })
-	const visible = useVisible()
 	const [result, setResult] = useState<{ exercises: ExerciseCollection<undefined> } | { error: unknown }>()
 	useEffect(() => {
 		let active = true
@@ -40,13 +39,11 @@ function RegisteredExercise({ skillId, kind, children }: Parameters<typeof Manag
 	if ('error' in result) return <ErrorNote error={result.error} />
 	if (result.exercises.length === 0) return <ExerciseUnavailableNote />
 	return <ErrorBoundary text={crashed}>
-		<div data-native-exercise-tabbing={visible || undefined}>
-			<ModuleTranslationScope moduleId={skillId}>
-				<TranslationGroup path="practice">
-					<PageVirtualKeyboard>{children(result.exercises)}</PageVirtualKeyboard>
-				</TranslationGroup>
-			</ModuleTranslationScope>
-		</div>
+		<ModuleTranslationScope moduleId={skillId}>
+			<TranslationGroup path="practice">
+				<PageVirtualKeyboard>{children(result.exercises)}</PageVirtualKeyboard>
+			</TranslationGroup>
+		</ModuleTranslationScope>
 	</ErrorBoundary>
 }
 

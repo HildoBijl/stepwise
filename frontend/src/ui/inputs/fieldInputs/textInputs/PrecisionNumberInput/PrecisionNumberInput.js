@@ -8,7 +8,7 @@ import { InputTranslation } from 'ui/inputs/InputTranslation'
 import { fieldInputTranslatedProps } from '../../FieldInput'
 import { TextInput, defaultTextInputOptions } from '../TextInput'
 
-import { type, initialValue, isEmpty, keyboardSettings, keyPressToFI, mouseClickToCursor, getStartCursor, getEndCursor, isCursorAtStart, isCursorAtEnd, clean, functionalize, errorToMessage } from './support'
+import { type, initialValue, isEmpty, keyPressToFI, mouseClickToCursor, getStartCursor, getEndCursor, isCursorAtStart, isCursorAtEnd, clean, functionalize, errorToMessage } from './support'
 import { PrecisionNumberInputInner } from './PrecisionNumberInputInner'
 import * as validation from './validation'
 
@@ -25,7 +25,6 @@ export const defaultPrecisionNumberInputOptions = {
 	type,
 	initialValue,
 	isEmpty,
-	keyboardSettings,
 	keyPressToFI,
 	mouseClickToCursor,
 	getStartCursor,
@@ -45,7 +44,6 @@ function PrecisionNumberInputBase(options) {
 	const textInputOptions = {
 		...pickFromDefaults(options, defaultTextInputOptions),
 		keyPressToFI: (keyInfo, FI, contentsElement) => keyPressToFI(keyInfo, FI, contentsElement, positive, allowPower),
-		keyboardSettings: (FI) => keyboardSettings(FI, positive, allowPower),
 	}
 
 	// Render the TextInput.

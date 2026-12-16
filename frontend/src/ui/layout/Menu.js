@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react'
+import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useTheme, Box, SwipeableDrawer, List, Divider, IconButton, useMediaQuery } from '@mui/material'
 import { Menu as MenuIcon, ArrowBack, Home, MenuBook, Info, ExitToApp, Policy, SupervisorAccount, Settings, People } from '@mui/icons-material'
@@ -8,7 +8,6 @@ import { TranslationGroup } from '@step-wise/i18n'
 import { useUser, isTeacher, isAdmin } from 'api'
 import { usePaths, useParentPath } from 'ui/routingTools'
 import { Student, Teacher } from 'ui/components'
-import { useFieldRegistration, useFieldControllerContext } from 'ui/form'
 
 import MenuLink from './MenuLink'
 
@@ -22,16 +21,6 @@ export default function Menu({ titleCollapsed, sx }) {
 	const theme = useTheme()
 	const onComputer = useMediaQuery(theme.breakpoints.up('lg'))
 	const parentPath = useParentPath()
-
-	// Include the menu button in the tabbing.
-	const menuButtonRef = useRef()
-	useFieldRegistration({ id: 'menuButton', element: menuButtonRef, focusRefOnActive: true, manualIndex: 1 }) // Put the tab index at the end.
-
-	// Deactivate the usual tab control when the menu is open.
-	const { turnTabbingOn, turnTabbingOff } = useFieldControllerContext()
-	useEffect(() => {
-		open ? turnTabbingOff() : turnTabbingOn()
-	}, [open, turnTabbingOn, turnTabbingOff])
 
 	// Most often we show a hamburger menu. But on a deeper page we may show a back button.
 	if (onComputer || !titleCollapsed) {
@@ -66,7 +55,7 @@ export default function Menu({ titleCollapsed, sx }) {
 			</>
 
 		return <TranslationGroup path="menu">
-			<IconButton edge="start" color="inherit" aria-label="menu" onClick={toggleDrawer(true)} ref={menuButtonRef} sx={sx}>
+			<IconButton edge="start" color="inherit" aria-label="menu" onClick={toggleDrawer(true)} sx={sx}>
 				<MenuIcon />
 			</IconButton>
 			<SwipeableDrawer anchor='left' open={open} onClose={toggleDrawer(false)} onOpen={toggleDrawer(true)} ModalProps={{ keepMounted: true }} disableBackdropTransition={!iOS} disableDiscovery={iOS}>
@@ -93,7 +82,7 @@ export default function Menu({ titleCollapsed, sx }) {
 	} else {
 		const goToParent = () => navigate(parentPath)
 		return (
-			<IconButton edge="start" color="inherit" aria-label="menu" onClick={goToParent} ref={menuButtonRef} sx={sx}>
+			<IconButton edge="start" color="inherit" aria-label="menu" onClick={goToParent} sx={sx}>
 				<ArrowBack />
 			</IconButton>
 		)

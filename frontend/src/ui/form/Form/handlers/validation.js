@@ -1,10 +1,7 @@
 import { useLatestRef, useStableCallback } from '@step-wise/react-utils'
 
-import { useFieldControllerContext } from '../../FieldController'
-
 // The validation handlers compare and evaluate the full form input.
-export function useValidationHandlers(validation, setValidation, { getFieldIds, getFieldIdsForPart, getFieldData, getInputSI, getAllInputSI, getAllInputFO }) {
-	const { activateFirst } = useFieldControllerContext()
+export function useValidationHandlers(validation, setValidation, { getFieldIds, getFieldIdsForPart, getFieldData, getInputSI, getAllInputSI, getAllInputFO, focusFirstField }) {
 	const validationRef = useLatestRef(validation)
 
 	// isInputEqual is used to compare SI objects. It should be given the ID of the field to compare. It is then also given either two SI values (and these are compared) or it is given one, in which case the current SI is compared.
@@ -45,7 +42,7 @@ export function useValidationHandlers(validation, setValidation, { getFieldIds, 
 			}
 		})
 		setValidation({ result, input: inputSI })
-		activateFirst(Object.keys(result))
+		if (!isValidationValid(result)) focusFirstField(Object.keys(result))
 		return isValidationValid(result)
 	})
 

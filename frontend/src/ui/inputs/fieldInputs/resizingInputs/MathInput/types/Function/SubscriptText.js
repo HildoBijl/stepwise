@@ -2,7 +2,7 @@
 import { isNumeric, isLetter, removeAt } from '@step-wise/js-utils'
 import { latexMinus } from '@step-wise/math-display'
 
-import { greekAlphabet } from 'ui/form'
+import { greekAlphabet } from '../../greekAlphabet'
 
 import { emptyElementChar, emptyElementCharLatex } from '../..'
 

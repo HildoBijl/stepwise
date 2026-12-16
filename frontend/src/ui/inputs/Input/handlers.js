@@ -1,7 +1,8 @@
-import { pickFromDefaults, resolveFunctionValue } from '@step-wise/js-utils'
-import { resolveHTMLElement } from '@step-wise/browser-utils'
+import { pickFromDefaults } from '@step-wise/js-utils'
+import { useFocusableInput } from '@step-wise/input-components'
 
-import { useFormParameter, defaultUseFormParameterOptions, useFieldRegistration, defaultFieldRegistrationOptions, useFormPartSettings } from 'ui/form'
+import { useVisible } from 'ui/components'
+import { useFormParameter, defaultUseFormParameterOptions, useFormPartSettings } from 'ui/form'
 
 // useReadOnlyValue takes a given readOnly value and also checks the readOnly value provided by the FormPart status. It uses the provided value, or if that's undefined uses the FormPart value.
 export function useReadOnlyValue(readOnly) {
@@ -16,13 +17,19 @@ export function useFormRegistration(options) {
 	return useFormParameter(pickFromDefaults(options, defaultUseFormParameterOptions))
 }
 
-// useFieldControlRegistration registers this field for tabbing at the field controller if needed.
-export function useFieldControlRegistration(options, FI, setFI) {
-	const { allowFocus, readOnly, keyboard, element } = options
-	const [active, activateField, deactivateField] = useFieldRegistration({
-		...pickFromDefaults(options, defaultFieldRegistrationOptions),
-		apply: allowFocus && !readOnly && !!resolveHTMLElement(element), // Only apply when the element has loaded.
-		keyboard: resolveFunctionValue(keyboard, FI, setFI), // The keyboard set-up may depend on the input field value, and the keyFunction may use the setFI function.
-	})
-	return { active, activateField, deactivateField }
+// Use the browser's focus and tab order for legacy input fields.
+export function useInputFocus({ id, allowFocus, readOnly }) {
+	const visible = useVisible()
+	const enabled = allowFocus && !readOnly && visible
+	const { focusProps, isFocused, focus, blur } = useFocusableInput({ disabled: !enabled })
+	return {
+		focusProps: {
+			...focusProps,
+			tabIndex: enabled ? focusProps.tabIndex : undefined,
+			'data-legacy-input': enabled ? id : undefined,
+		},
+		active: enabled && isFocused,
+		activateField: focus,
+		deactivateField: blur,
+	}
 }

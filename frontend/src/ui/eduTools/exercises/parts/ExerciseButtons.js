@@ -1,4 +1,4 @@
-import React, { useRef, useMemo, useCallback } from 'react'
+import React, { useMemo, useCallback } from 'react'
 import { Box, FormControl, Select, MenuItem } from '@mui/material'
 import { Check, Clear, Send, Search, Warning } from '@mui/icons-material'
 
@@ -11,7 +11,7 @@ import { useLatestRef, useReferencePreservingValue } from '@step-wise/react-util
 import { useUserId, useIsAdmin, useActiveGroup, useSortedGroupMembers } from 'api'
 import { getIcon } from 'ui/theme'
 import { Button, useModal, PictureConfirmation, QuickPractice, MemberList } from 'ui/components'
-import { useFormData, useFieldRegistration, useFeedbackContext } from 'ui/form'
+import { useFormData, useFeedbackContext } from 'ui/form'
 import { useTestContext } from 'ui/admin'
 
 import { useCourseData } from '../../course/components/CourseProvider'
@@ -55,12 +55,6 @@ function SingleUserExerciseButtons({ stepwise = false }) {
 	// Set up button handlers.
 	const submit = useSubmitAction(part)
 	const giveUp = useGiveUpAction()
-
-	// Include the buttons in the tabbing.
-	const insertSolutionButtonRef = useRef(), giveUpButtonRef = useRef(), submitButtonRef = useRef()
-	useFieldRegistration({ id: 'insertSolutionButton', element: insertSolutionButtonRef, apply: !inspection && !state.done && isTeacher, focusRefOnActive: true })
-	useFieldRegistration({ id: 'submitButton', element: submitButtonRef, apply: !inspection && !state.done, focusRefOnActive: true })
-	useFieldRegistration({ id: 'giveUpButton', element: giveUpButtonRef, apply: !inspection && !example && !state.done, focusRefOnActive: true })
 
 	// Set up a warning Modal for when the user gives up a step exercise without even trying.
 	const [, setModalOpen] = useModal(<PictureConfirmation
@@ -135,9 +129,9 @@ function SingleUserExerciseButtons({ stepwise = false }) {
 			},
 		}
 	})}>
-		{isTeacher && solution ? <Button variant="contained" startIcon={<QuickPractice />} onClick={insertSolution} disabled={submitting} color="info" ref={insertSolutionButtonRef}>{translateExercise('Insert solution', 'buttons.solve')}</Button> : null}
-		<Button variant="contained" startIcon={<Check />} onClick={submit} disabled={submitting || inputIsEqualToLastInput} color="primary" ref={submitButtonRef}>{translateExercise('Submit and check', 'buttons.check')}</Button>
-		{example ? null : <Button variant="contained" startIcon={<Clear />} onClick={checkGiveUp} disabled={submitting} color="secondary" ref={giveUpButtonRef}>{giveUpText}</Button>}
+		{isTeacher && solution ? <Button variant="contained" startIcon={<QuickPractice />} onClick={insertSolution} disabled={submitting} color="info">{translateExercise('Insert solution', 'buttons.solve')}</Button> : null}
+		<Button variant="contained" startIcon={<Check />} onClick={submit} disabled={submitting || inputIsEqualToLastInput} color="primary">{translateExercise('Submit and check', 'buttons.check')}</Button>
+		{example ? null : <Button variant="contained" startIcon={<Clear />} onClick={checkGiveUp} disabled={submitting} color="secondary">{giveUpText}</Button>}
 		{example && stepwise ? <StepSelect /> : null}
 	</Box>
 }
@@ -263,10 +257,6 @@ function GiveUpAndSubmitButtons({ stepwise, part, currentAction }) {
 	const hasGivenUp = currentAction && currentAction.type === 'giveUp'
 
 	// Register the buttons to tab control.
-	const giveUpButtonRef = useRef(), submitButtonRef = useRef()
-	useFieldRegistration({ id: 'giveUpButton', element: giveUpButtonRef, apply: !hasGivenUp, focusRefOnActive: true })
-	useFieldRegistration({ id: 'submitButton', element: submitButtonRef, focusRefOnActive: true })
-
 	// Determine if the input is the same as the previous or current action.
 	const lastAction = getLastAction(instance, userId)
 	const isAllInputEqualToLastInput = lastAction && lastAction.type === 'input' && lastAction.adoptUserHistory === adoptUserHistory && isAllInputEqual(lastAction.input, currentInput)
@@ -281,17 +271,17 @@ function GiveUpAndSubmitButtons({ stepwise, part, currentAction }) {
 	const WarningIcon = getIcon('warning')
 	return <>
 		{currentAction && currentAction.type === 'input' && !isAllInputEqualToCurrentAction ? <div className="description2 warning"><WarningIcon />{translateGroupExercise('The above input is not equal to your submitted solution.', 'unequalSolutionWarning')}</div> : null}
-		{hasGivenUp ? null : <Button className="button1" variant="contained" startIcon={<Clear />} onClick={giveUp} disabled={submitting} color="secondary" ref={giveUpButtonRef}><span className="buttonText">{giveUpText}</span></Button>}
-		<Button className="button2" variant="contained" endIcon={<Send />} onClick={submit} disabled={submitting || isAllInputEqualToLastInput || isAllInputEqualToCurrentAction} color="primary" ref={submitButtonRef}><span className="buttonText">{translateGroupExercise('Send submission', 'buttons.sendSubmission')}</span></Button>
+		{hasGivenUp ? null : <Button className="button1" variant="contained" startIcon={<Clear />} onClick={giveUp} disabled={submitting} color="secondary"><span className="buttonText">{giveUpText}</span></Button>}
+		<Button className="button2" variant="contained" endIcon={<Send />} onClick={submit} disabled={submitting || isAllInputEqualToLastInput || isAllInputEqualToCurrentAction} color="primary"><span className="buttonText">{translateGroupExercise('Send submission', 'buttons.sendSubmission')}</span></Button>
 	</>
 }
 
 function CurrentActions(derivedProperties) {
 	const { groupedActions } = derivedProperties
-	return groupedActions.input.map((actionList, index) => <CurrentActionRow key={index} {...{ ...derivedProperties, index, actionList }} />)
+	return groupedActions.input.map((actionList, index) => <CurrentActionRow key={index} {...{ ...derivedProperties, actionList }} />)
 }
 
-function CurrentActionRow({ actionList, submitting, index, part }) {
+function CurrentActionRow({ actionList, submitting, part }) {
 	const exerciseData = useExerciseData()
 	const { history, submitAction } = exerciseData
 	const userId = useUserId()
@@ -305,10 +295,6 @@ function CurrentActionRow({ actionList, submitting, index, part }) {
 	const cancel = useCancelAction()
 
 	// Register the buttons to tab control.
-	const viewButtonRef = useRef(), copyCancelButtonRef = useRef()
-	useFieldRegistration({ id: `viewButton${index}`, element: viewButtonRef, focusRefOnActive: true })
-	useFieldRegistration({ id: `copyCancelButton${index}`, element: copyCancelButtonRef, focusRefOnActive: true })
-
 	// Determine the members and their names for display purposes.
 	const actionMembers = actionList.map(userAction => {
 		const member = activeGroup.members.find(member => member.userId === userAction.userId)
@@ -347,10 +333,10 @@ function CurrentActionRow({ actionList, submitting, index, part }) {
 		<div className="inBetween" />
 		<div className="description1">{translateGroupExercise('Submitted:', 'status.submitted')}</div>
 		<div className="memberList"><MemberList members={membersSorted} /></div>
-		<Button className="button1" variant="contained" startIcon={<Search />} disabled={isEqual} onClick={setFormInput} color="info" ref={viewButtonRef}><span className="buttonText">{translateGroupExercise('View submission', 'buttons.viewSubmission')}</span></Button>
+		<Button className="button1" variant="contained" startIcon={<Search />} disabled={isEqual} onClick={setFormInput} color="info"><span className="buttonText">{translateGroupExercise('View submission', 'buttons.viewSubmission')}</span></Button>
 		{isSelfPresent ?
-			<Button className="button2" variant="contained" startIcon={<Clear />} onClick={cancel} disabled={submitting} color="secondary" ref={copyCancelButtonRef}><span className="buttonText">{translateGroupExercise('Cancel submission', 'buttons.cancelSubmission')}</span></Button> :
-			<Button className="button2" variant="contained" endIcon={<Send />} onClick={setAndSubmitFormInput} disabled={submitting} color="primary" ref={copyCancelButtonRef}><span className="buttonText">{translateGroupExercise('Submit the same', 'buttons.submitTheSame')}</span></Button>
+			<Button className="button2" variant="contained" startIcon={<Clear />} onClick={cancel} disabled={submitting} color="secondary"><span className="buttonText">{translateGroupExercise('Cancel submission', 'buttons.cancelSubmission')}</span></Button> :
+			<Button className="button2" variant="contained" endIcon={<Send />} onClick={setAndSubmitFormInput} disabled={submitting} color="primary"><span className="buttonText">{translateGroupExercise('Submit the same', 'buttons.submitTheSame')}</span></Button>
 		}
 	</>
 }
@@ -361,9 +347,6 @@ function GivenUpNote({ stepwise, gaveUp, submitting, groupedActions }) {
 
 	// Set up a cancel button ref and register it to tab control.
 	const cancel = useCancelAction()
-	const cancelButtonRef = useRef()
-	useFieldRegistration({ id: 'cancelButton', element: cancelButtonRef, apply: gaveUp, focusRefOnActive: true })
-
 	// Determine who gave up.
 	const giveUpMembers = groupedActions.giveUp.map(userAction => activeGroup.members.find(member => member.userId === userAction.userId))
 	const membersSorted = useSortedGroupMembers(giveUpMembers)
@@ -377,7 +360,7 @@ function GivenUpNote({ stepwise, gaveUp, submitting, groupedActions }) {
 		<div className="inBetween" />
 		<div className="description1">{!stepwise || state.step ? translateGroupExercise('Given up:', 'status.givenUp') : translateGroupExercise('Solve Step-Wise:', 'status.solveStepWise')}</div>
 		<div className="memberList"><MemberList members={membersSorted} /></div>
-		{gaveUp ? <Button className="button2" variant="contained" startIcon={<Clear />} onClick={cancel} disabled={submitting} color="secondary" ref={cancelButtonRef}><span className="buttonText">{!stepwise || state.step ? translateGroupExercise('Cancel giving up', 'buttons.cancelGivingUp') : translateGroupExercise('Cancel solving Step-Wise', 'buttons.cancelSolveStepWise')}</span></Button> : null}
+		{gaveUp ? <Button className="button2" variant="contained" startIcon={<Clear />} onClick={cancel} disabled={submitting} color="secondary"><span className="buttonText">{!stepwise || state.step ? translateGroupExercise('Cancel giving up', 'buttons.cancelGivingUp') : translateGroupExercise('Cancel solving Step-Wise', 'buttons.cancelSolveStepWise')}</span></Button> : null}
 	</>
 }
 
@@ -386,9 +369,6 @@ function ResolveNote({ stepwise, hasUserAction, canResolve, allGaveUp, submittin
 
 	// Set up a resolve button ref and register it to tab control.
 	const resolve = useResolveEvent()
-	const resolveButtonRef = useRef()
-	useFieldRegistration({ id: 'resolveButton', element: resolveButtonRef, apply: canResolve, focusRefOnActive: true })
-
 	// If the user has no current action, do not show anything.
 	if (!hasUserAction)
 		return null
@@ -399,7 +379,7 @@ function ResolveNote({ stepwise, hasUserAction, canResolve, allGaveUp, submittin
 		return <>
 			<div className="inBetween" />
 			<div className="description3 info"><InfoIcon />{!stepwise || state.step ? translateGroupExercise('Everyone gave up.', 'status.allGaveUp') : translateGroupExercise('Everyone votes for solving this Step-Wise.', 'status.allStepWise')}</div>
-			<Button className="button2" variant="contained" startIcon={<Clear />} onClick={resolve} disabled={submitting} color="primary" ref={resolveButtonRef}><span className="buttonText">{!stepwise || state.step ? translateGroupExercise('Confirm giving up', 'buttons.confirmGivingUp') : translateGroupExercise('Confirm solving Step-Wise', 'buttons.confirmSolvingStepWise')}</span></Button>
+			<Button className="button2" variant="contained" startIcon={<Clear />} onClick={resolve} disabled={submitting} color="primary"><span className="buttonText">{!stepwise || state.step ? translateGroupExercise('Confirm giving up', 'buttons.confirmGivingUp') : translateGroupExercise('Confirm solving Step-Wise', 'buttons.confirmSolvingStepWise')}</span></Button>
 		</>
 	}
 
@@ -408,7 +388,7 @@ function ResolveNote({ stepwise, hasUserAction, canResolve, allGaveUp, submittin
 		return <>
 			<div className="inBetween" />
 			<div className="description3 info"><InfoIcon />{translateGroupExercise('All submissions have been received.', 'status.submissionsReceived')}</div>
-			<Button className="button2" variant="contained" startIcon={<Check />} onClick={resolve} disabled={submitting} color="primary" ref={resolveButtonRef}><span className="buttonText">{translateGroupExercise('Check submissions', 'buttons.checkSubmissions')}</span></Button>
+			<Button className="button2" variant="contained" startIcon={<Check />} onClick={resolve} disabled={submitting} color="primary"><span className="buttonText">{translateGroupExercise('Check submissions', 'buttons.checkSubmissions')}</span></Button>
 		</>
 	}
 

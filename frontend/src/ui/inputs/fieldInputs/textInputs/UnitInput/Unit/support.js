@@ -1,9 +1,9 @@
-import { last, mapValues, fromKeys, repeat } from '@step-wise/js-utils'
+import { last, mapValues, fromKeys } from '@step-wise/js-utils'
 
 import { selectRandomInvalidUnit } from '../../../../util'
 
 import { type as unitArrayType, initialValue as initialUnitArrayValue, isEmpty as isUnitArrayEmpty, getStartCursor as getUnitArrayStartCursor, getEndCursor as getUnitArrayEndCursor, isCursorAtStart as isCursorAtUnitArrayStart, isCursorAtEnd as isCursorAtUnitArrayEnd, isValid as isUnitArrayValid, mergeElements, splitElement, getCursorFromOffset as getUnitArrayCursorFromOffset, clean as cleanUnitArray, functionalize as functionalizeUnitArray, keyPressToFI as unitArrayKeyPressToFI, mouseClickToCursor as unitArrayMouseClickToCursor } from '../UnitArray'
-import { isEmpty as isUnitFactorEmpty, getStartCursor as getUnitFactorStartCursor, getEndCursor as getUnitFactorEndCursor, isCursorAtStart as isCursorAtUnitFactorStart } from '../UnitFactor'
+import { getStartCursor as getUnitFactorStartCursor, getEndCursor as getUnitFactorEndCursor, isCursorAtStart as isCursorAtUnitFactorStart } from '../UnitFactor'
 
 // Define various trivial objects and functions.
 export const type = 'Unit'
@@ -21,42 +21,6 @@ export const isCursorAtEnd = (value, cursor) => isDenominatorVisible(value, curs
 export const isValid = (value) => parts.every(part => isUnitArrayValid(value[part]))
 export const clean = value => mapValues(value, cleanUnitArray)
 export const functionalize = value => fromKeys(parts, part => functionalizeUnitArray((value || initialValue)[part]))
-
-// FIToKeyboardSettings takes an FI object and determines what keyboard settings are appropriate.
-export function keyboardSettings(FI) {
-	const { value: unit, cursor: unitCursor } = FI
-
-	let keySettings = {}
-	if (unitCursor) {
-		// Get the exact cursor position.
-		const unitArray = unit[unitCursor.part]
-		const unitArrayCursor = unitCursor.cursor
-		const unitFactor = unitArray[unitArrayCursor.part]
-		const unitFactorCursor = unitArrayCursor.cursor
-
-		// Determine which keys to disable.
-		keySettings = {
-			Backspace: !isCursorAtStart(unit, unitCursor),
-			ArrowLeft: !isCursorAtStart(unit, unitCursor),
-			ArrowRight: !isCursorAtEnd(unit, unitCursor),
-			ArrowUp: unitCursor.part === 'denominator',
-			ArrowDown: unitCursor.part === 'numerator',
-			Minus: unitFactorCursor.part === 'power',
-			Times: !isUnitFactorEmpty(unitFactor) && !isCursorAtUnitFactorStart(unitFactor, unitFactorCursor),
-			Divide: unitCursor.part === 'numerator' || (unitCursor.part === 'denominator' && !isCursorAtUnitArrayStart(unitArray, unitArrayCursor)),
-			Power: unitFactorCursor.part === 'text' && !isCursorAtUnitFactorStart(unitFactor, unitFactorCursor),
-		}
-		if (unitFactorCursor.part === 'text' && unitFactorCursor.cursor === 0 && unitFactor.prefix.length + unitFactor.unit.length > 0)
-			repeat(10, (index) => keySettings[index] = false)
-	}
-
-	// Pass on settings.
-	return {
-		keySettings,
-		unit: {},
-		tab: 'unit',
-	}
-}
 
 // keyPressToFI takes a keyInfo event and an FI object and returns a new FI object.
 export function keyPressToFI(keyInfo, FI, contentsElement) {

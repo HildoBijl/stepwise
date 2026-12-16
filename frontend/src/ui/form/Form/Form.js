@@ -1,7 +1,7 @@
 import React, { useEffect, useEffectEvent, useState, useRef } from 'react'
 
 import { isPlainObject, preserveRefs } from '@step-wise/js-utils'
-import { useLatestRef } from '@step-wise/react-utils'
+import { useLatestRef, useStableCallback } from '@step-wise/react-utils'
 
 import { FormContext } from './context'
 import { useSubscriptionHandlers, useReadHandlers, useWriteHandlers, useValidationHandlers } from './handlers'
@@ -14,12 +14,22 @@ export function Form({ children, initialInput, submit, interpretInput }) {
 	// Define refs. These store important data that do not require rerenders.
 	const fieldsRef = useRef({}) // Stores all subscribed fields, processed versions of their input, and whether these data points are valid.
 	const submitRef = useLatestRef(submit) // Stores the submit function.
+	const formRef = useRef()
+
+	const focusFirstField = useStableCallback(ids => {
+		const fields = formRef.current?.querySelectorAll('[data-legacy-input]') ?? []
+		for (const field of fields) {
+			if (ids && !ids.includes(field.dataset.legacyInput)) continue
+			field.focus()
+			if (field.ownerDocument.activeElement === field) break
+		}
+	})
 
 	// Define handler functions.
 	const subscriptionHandlers = useSubscriptionHandlers(initialInput, setInput, fieldsRef)
 	const readHandlers = useReadHandlers(input, subscriptionHandlers, interpretInput)
 	const writeHandlers = useWriteHandlers(setInput, subscriptionHandlers)
-	const validationHandlers = useValidationHandlers(validation, setValidation, { ...subscriptionHandlers, ...readHandlers })
+	const validationHandlers = useValidationHandlers(validation, setValidation, { ...subscriptionHandlers, ...readHandlers, focusFirstField })
 
 	// Upon a change of the initialInput, try to implement it.
 	useInitialInputUpdating(initialInput, setInput, subscriptionHandlers.getFieldData)
@@ -28,12 +38,13 @@ export function Form({ children, initialInput, submit, interpretInput }) {
 	return <FormContext.Provider value={{
 		input, validation, // State
 		submitRef,
+		focusFirstField,
 		...subscriptionHandlers,
 		...readHandlers,
 		...writeHandlers,
 		...validationHandlers,
 	}}>
-		<form onSubmit={(evt) => evt.preventDefault()}>
+		<form ref={formRef} onSubmit={(evt) => evt.preventDefault()}>
 			{children}
 		</form>
 	</FormContext.Provider>
