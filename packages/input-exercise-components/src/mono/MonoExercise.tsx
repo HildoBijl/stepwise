@@ -26,6 +26,13 @@ export type MonoFeedbackData<TParameters, TSolution> = {
 	correct: boolean | undefined
 }
 
+// Argument types for frontend functions declared separately from the factory call.
+export type MonoExerciseComponentData<TDefinition> = TDefinition extends MonoExerciseDefinition<infer TParameters, infer TSolution, infer _TDependency, infer _TContext> ? {
+	Problem: MonoProblemProps<TParameters>
+	Solution: MonoSolutionProps<TParameters, TSolution>
+	getFeedback: MonoFeedbackData<TParameters, TSolution>
+} : never
+
 // The parameters that are needed to render a Mono exercise.
 export type MonoExerciseContent<TParameters, TSolution> = {
 	Problem: ComponentType<MonoProblemProps<TParameters>>
@@ -137,10 +144,9 @@ function MonoExerciseBody<TParameters, TSolution extends InputExerciseSolution>(
 	// Render the MonoExercise.
 	return <>
 		<ExercisePanel title={example ? messages.example : messages.practice} refresh={example ? controls.startNewExercise : undefined} refreshing={pending}>
-			<ExerciseForm valueOperations={valueOperations} initialInputValues={lastInput?.action.input} feedback={feedback}
-				readOnly={readOnly} restoreInput={inspection} onSubmit={submitAction && (input => submitAction({
-					type: 'input', input, ...(adoptedUserId !== undefined && { adoptUserHistory: adoptedUserId }),
-				}))}>
+			<ExerciseForm valueOperations={valueOperations} initialInputValues={lastInput?.action.input} feedback={feedback} readOnly={readOnly} restoreInput={inspection} onSubmit={submitAction && (input => submitAction({
+				type: 'input', input, ...(adoptedUserId !== undefined && { adoptUserHistory: adoptedUserId }),
+			}))}>
 				<ExerciseTranslationArea name="problem">
 					<Problem parameters={parameters} />
 				</ExerciseTranslationArea>

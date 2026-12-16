@@ -29,6 +29,16 @@ const component = createMonoExerciseComponent(enterInteger, {
 const exercises = [{ exerciseId: 'enterInteger', definition: enterInteger, component }]
 ```
 
+For functions declared outside the factory call, import `MonoExerciseComponentData` and derive their argument types from the definition.
+
+```tsx
+type Content = MonoExerciseComponentData<typeof enterInteger>
+
+function Problem({ parameters: { x } }: Content['Problem']) {
+	return <p>Enter the number {x}.</p>
+}
+```
+
 Pass the collection to a local, connected, or inspection session. Supply the virtual keyboard provider at the page level when using fields that register a keyboard. For group attempts, pass `participantId` to the connected session or inspection to select whose answer and feedback are displayed. The connected session supplies the available group controls.
 
 Solo practice checks answers immediately. Group practice sends individual actions and shows the pending submissions and give-up votes. Supply the connected session's `group` prop with the roster and resolution readiness to display who's missing and when the round can be checked.

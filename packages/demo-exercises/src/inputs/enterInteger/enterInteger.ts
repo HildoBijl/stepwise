@@ -1,33 +1,47 @@
 import { randomInteger } from '@step-wise/js-utils'
-import { buildMonoExercise } from '@step-wise/input-exercises'
+import type { GenerateExerciseParametersInput } from '@step-wise/exercise-definition'
+import { type MonoExerciseCallbackData, type MonoExerciseMetadata, buildMonoExercise } from '@step-wise/input-exercises'
 import { compareInputs } from '@step-wise/exercise-grading'
 
-export default buildMonoExercise({
-	metadata: {
-		skill: 'enterInteger',
-	},
+// Metadata.
+const metadata = {
+	skill: 'enterInteger',
+} satisfies MonoExerciseMetadata
 
-	generateParameters({ example }) {
-		const limit = example ? 20 : 100
-		return { x: randomInteger(-limit, limit) }
-	},
+// Parameters.
+type ExerciseParameters = { x: number }
+function generateParameters({ example }: GenerateExerciseParametersInput) {
+	const limit = example ? 20 : 100
+	return { x: randomInteger(-limit, limit) }
+}
 
-	getSolution({ parameters: { x } }) {
-		return { ans: x }
-	},
+// Solution.
+type ExerciseSolution = { ans: number }
+type CallbackData = MonoExerciseCallbackData<ExerciseParameters, ExerciseSolution>
+function getSolution({ parameters: { x } }: CallbackData['getSolution']) {
+	return { ans: x }
+}
 
-	checkInput(data) {
-		const given = data.input.ans as number
-		const expected = data.solution!.ans as number
-		const correct = compareInputs('ans', data)
-		return {
-			correct,
-			report: {
-				ans: {
-					correct,
-					compare: given < expected ? -1 : given > expected ? 1 : 0,
-				},
+// Grading.
+function checkInput(data: CallbackData['checkInput']) {
+	const given = data.input.ans as number
+	const expected = data.solution!.ans
+	const correct = compareInputs('ans', data)
+	return {
+		correct,
+		report: {
+			ans: {
+				correct,
+				compare: given < expected ? -1 : given > expected ? 1 : 0,
 			},
-		}
-	},
+		},
+	}
+}
+
+// Build.
+export default buildMonoExercise<ExerciseParameters, ExerciseSolution>({
+	metadata,
+	generateParameters,
+	getSolution,
+	checkInput,
 })

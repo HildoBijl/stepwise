@@ -39,6 +39,16 @@ An input exercise specification commonly contains:
 
 Only `metadata` and `checkInput` are required. Omitting `generateParameters` uses an empty object.
 
+For callbacks declared outside the builder call, import `MonoExerciseCallbackData` and bind the exercise types once. Use the callback name to select its argument type.
+
+```ts
+type CallbackData = MonoExerciseCallbackData<Parameters, Solution>
+
+function getSolution({ parameters }: CallbackData['getSolution']) {
+	return { answer: parameters.left + parameters.right }
+}
+```
+
 Returning a structured result lets grading retain plain-data details about the transition without putting them in the exercise state:
 
 ```ts
