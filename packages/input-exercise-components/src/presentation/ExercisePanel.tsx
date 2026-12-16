@@ -30,12 +30,16 @@ const toggleStyle = {
 		pointerEvents: 'none',
 		backgroundColor: 'currentColor',
 		opacity: 0.22,
-		animation: 'exercisePanelFocus 2.4s ease-in-out infinite alternate',
+		animation: 'exercisePanelFocusIn 220ms ease-out both, exercisePanelFocusPulse 2.4s ease-in-out 220ms infinite alternate',
 		'@media (prefers-reduced-motion: reduce)': { animation: 'none' },
 	},
-	'@keyframes exercisePanelFocus': {
-		from: { width: 'calc(110% + 0.3em)' },
-		to: { width: 'calc(110% + 0.6em)' },
+	'@keyframes exercisePanelFocusIn': {
+		from: { transform: 'scale(0)' },
+		to: { transform: 'scale(1)' },
+	},
+	'@keyframes exercisePanelFocusPulse': {
+		from: { width: 'calc(110% + 0.6em)' },
+		to: { width: 'calc(110% + 0.3em)' },
 	},
 } as const
 
