@@ -153,27 +153,29 @@
 					</unit>
 				</group>
 			</group>
-			<group id="crossExercise">
-				<unit id="missingFactor">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Your answer should be of the form <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</pc></source>
-					</segment>
-				</unit>
-				<unit id="incorrectFractionDenominator">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Your answer should be in the given starting form. Have you put the factor <ph id="c2" type="ui" subType="swi18n:inline-math"/> in the denominator of a fraction?</pc></source>
-					</segment>
-				</unit>
-				<unit id="incorrectFractionNumerator">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Your answer should be in the given starting form. Have you put the original expression <ph id="c2" type="ui" subType="swi18n:inline-math"/> in the numerator of a fraction?</pc></source>
-					</segment>
-				</unit>
-				<unit id="hasFractionBeenSplit">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Have you split up the fraction into a summation?</pc></source>
-					</segment>
-				</unit>
+			<group id="shared">
+				<group id="feedback">
+					<unit id="missingFactor">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Your answer should be of the form <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</pc></source>
+						</segment>
+					</unit>
+					<unit id="incorrectFractionDenominator">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Your answer should be in the given starting form. Have you put the factor <ph id="c2" type="ui" subType="swi18n:inline-math"/> in the denominator of a fraction?</pc></source>
+						</segment>
+					</unit>
+					<unit id="incorrectFractionNumerator">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Your answer should be in the given starting form. Have you put the original expression <ph id="c2" type="ui" subType="swi18n:inline-math"/> in the numerator of a fraction?</pc></source>
+						</segment>
+					</unit>
+					<unit id="hasFractionBeenSplit">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Have you split up the fraction into a summation?</pc></source>
+						</segment>
+					</unit>
+				</group>
 			</group>
 		</group>
 	</file>

@@ -20,7 +20,7 @@ type ExerciseModule = {
 }
 
 const exerciseModules = import.meta.glob<ExerciseModule>('/src/ui/eduContent/**/exercises/*.{js,tsx}')
-const sharedFeedbackGroup = ['practice', 'crossExercise'] as const
+const sharedFeedbackGroup = ['practice', 'shared', 'feedback'] as const
 
 export function loadExerciseModule(skillId: SkillId, exerciseId: string) {
 	const skill = getSkill(skillId)

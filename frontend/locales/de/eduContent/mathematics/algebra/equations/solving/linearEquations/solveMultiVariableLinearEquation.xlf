@@ -200,61 +200,63 @@
 					</unit>
 				</group>
 			</group>
-			<group id="crossExercise">
-				<unit id="variableOnBothSides">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Both sides of the equation still contain <ph id="c2" type="ui" subType="swi18n:inline-math"/>. Pull all terms with <ph id="c3" type="ui" subType="swi18n:inline-math"/> to the <pc id="c4" type="ui" subType="swi18n:em" swi18n:slot="children">same</pc> side.</pc></source>
-						<target swi18n:sourceContentFingerprint="2cecbd394cb75fd2" swi18n:sourceStructureFingerprint="1ef2829971c2d5c5"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Beide Seiten der Gleichung enthalten ein weiteres <ph id="c2" type="ui" subType="swi18n:inline-math"/>. Bringe alle Terme mit <ph id="c3" type="ui" subType="swi18n:inline-math"/> auf <pc id="c4" type="ui" subType="swi18n:em" swi18n:slot="children">dieselbe</pc> Seite.</pc></target>
-					</segment>
-				</unit>
-				<unit id="missingVariable">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Your solution does not contain <ph id="c2" type="ui" subType="swi18n:inline-math"/>. Where did it go?</pc></source>
-						<target swi18n:sourceContentFingerprint="8ee645affaea321d" swi18n:sourceStructureFingerprint="902ab596e11695cf"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Deine Antwort enthält überhaupt kein <ph id="c2" type="ui" subType="swi18n:inline-math"/>. Wo ist es geblieben?</pc></target>
-					</segment>
-				</unit>
-				<unit id="oneVariable">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">There were multiple terms with <ph id="c2" type="ui" subType="swi18n:inline-math"/>, but you only wrote down one.</pc></source>
-						<target swi18n:sourceContentFingerprint="8cb5c943bdb31fb8" swi18n:sourceStructureFingerprint="902ab596e11695cf"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Es gab mehrere Terme mit <ph id="c2" type="ui" subType="swi18n:inline-math"/>, aber du hast nur einen aufgeschrieben.</pc></target>
-					</segment>
-				</unit>
-				<unit id="termWithoutVariable">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">You did bring all terms with <ph id="c2" type="ui" subType="swi18n:inline-math"/> to one side, but there's also a term <ph id="c3" type="ui" subType="swi18n:inline-math"/> that does not contain <ph id="c4" type="ui" subType="swi18n:inline-math"/>.</pc></source>
-						<target swi18n:sourceContentFingerprint="dbda0a075f0159cb" swi18n:sourceStructureFingerprint="553d0cff4c8b717b"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Du hast zwar alle Terme mit <ph id="c2" type="ui" subType="swi18n:inline-math"/> auf eine Seite bekommen, aber hier ist auch ein Term <ph id="c3" type="ui" subType="swi18n:inline-math"/>, der kein <ph id="c4" type="ui" subType="swi18n:inline-math"/> enthält.</pc></target>
-					</segment>
-				</unit>
-				<unit id="noSideWithoutVariable">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">You put the variable <ph id="c2" type="ui" subType="swi18n:inline-math"/> on both sides of the equation again. That was not supposed to happen.</pc></source>
-						<target swi18n:sourceContentFingerprint="646c76be1be9b243" swi18n:sourceStructureFingerprint="902ab596e11695cf"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Du hast wieder ein <ph id="c2" type="ui" subType="swi18n:inline-math"/> auf beide Seiten der Gleichung gesetzt. Das war nicht die Absicht.</pc></target>
-					</segment>
-				</unit>
-				<unit id="unequalSideWithoutVariable">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">The side without <ph id="c2" type="ui" subType="swi18n:inline-math"/> should remain the same!</pc></source>
-						<target swi18n:sourceContentFingerprint="b53e4d86ba220f46" swi18n:sourceStructureFingerprint="902ab596e11695cf"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Die Seite ohne <ph id="c2" type="ui" subType="swi18n:inline-math"/> muss die gleiche bleiben!</pc></target>
-					</segment>
-				</unit>
-				<unit id="disappearedVariable">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">You somehow let <ph id="c2" type="ui" subType="swi18n:inline-math"/> disappear entirely. That was not supposed to happen.</pc></source>
-						<target swi18n:sourceContentFingerprint="6e4f0306f67bb349" swi18n:sourceStructureFingerprint="902ab596e11695cf"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Du hast <ph id="c2" type="ui" subType="swi18n:inline-math"/> komplett verschwinden lassen. Das war nicht die Absicht.</pc></target>
-					</segment>
-				</unit>
-				<unit id="unequalSide">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">The side with <ph id="c2" type="ui" subType="swi18n:inline-math"/> is not equal to what it was before. Something went wrong during the rewriting.</pc></source>
-						<target swi18n:sourceContentFingerprint="2b7d8598a736c052" swi18n:sourceStructureFingerprint="902ab596e11695cf"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Die Seite mit <ph id="c2" type="ui" subType="swi18n:inline-math"/> ist nicht mehr das, was sie vorher war. Beim Umschreiben ist etwas schief gegangen.</pc></target>
-					</segment>
-				</unit>
-				<unit id="notOutsideOfBrackets">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">You did not pull <ph id="c2" type="ui" subType="swi18n:inline-math"/> outside of brackets. You should write the side containing <ph id="c3" type="ui" subType="swi18n:inline-math"/> as <ph id="c4" type="ui" subType="swi18n:inline-math"/>, with on the dots an expression that's as simple as possible.</pc></source>
-						<target swi18n:sourceContentFingerprint="545a62b79e4adaae" swi18n:sourceStructureFingerprint="553d0cff4c8b717b"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Du hast <ph id="c2" type="ui" subType="swi18n:inline-math"/> nicht aus der Klammer genommen. Du solltest die Seite mit <ph id="c3" type="ui" subType="swi18n:inline-math"/> als <ph id="c4" type="ui" subType="swi18n:inline-math"/> schreiben, mit dem einfachsten möglichen Ausdruck in den Punkten.</pc></target>
-					</segment>
-				</unit>
+			<group id="shared">
+				<group id="feedback">
+					<unit id="variableOnBothSides">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Both sides of the equation still contain <ph id="c2" type="ui" subType="swi18n:inline-math"/>. Pull all terms with <ph id="c3" type="ui" subType="swi18n:inline-math"/> to the <pc id="c4" type="ui" subType="swi18n:em" swi18n:slot="children">same</pc> side.</pc></source>
+							<target swi18n:sourceContentFingerprint="2cecbd394cb75fd2" swi18n:sourceStructureFingerprint="1ef2829971c2d5c5"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Beide Seiten der Gleichung enthalten ein weiteres <ph id="c2" type="ui" subType="swi18n:inline-math"/>. Bringe alle Terme mit <ph id="c3" type="ui" subType="swi18n:inline-math"/> auf <pc id="c4" type="ui" subType="swi18n:em" swi18n:slot="children">dieselbe</pc> Seite.</pc></target>
+						</segment>
+					</unit>
+					<unit id="missingVariable">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Your solution does not contain <ph id="c2" type="ui" subType="swi18n:inline-math"/>. Where did it go?</pc></source>
+							<target swi18n:sourceContentFingerprint="8ee645affaea321d" swi18n:sourceStructureFingerprint="902ab596e11695cf"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Deine Antwort enthält überhaupt kein <ph id="c2" type="ui" subType="swi18n:inline-math"/>. Wo ist es geblieben?</pc></target>
+						</segment>
+					</unit>
+					<unit id="oneVariable">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">There were multiple terms with <ph id="c2" type="ui" subType="swi18n:inline-math"/>, but you only wrote down one.</pc></source>
+							<target swi18n:sourceContentFingerprint="8cb5c943bdb31fb8" swi18n:sourceStructureFingerprint="902ab596e11695cf"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Es gab mehrere Terme mit <ph id="c2" type="ui" subType="swi18n:inline-math"/>, aber du hast nur einen aufgeschrieben.</pc></target>
+						</segment>
+					</unit>
+					<unit id="termWithoutVariable">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">You did bring all terms with <ph id="c2" type="ui" subType="swi18n:inline-math"/> to one side, but there's also a term <ph id="c3" type="ui" subType="swi18n:inline-math"/> that does not contain <ph id="c4" type="ui" subType="swi18n:inline-math"/>.</pc></source>
+							<target swi18n:sourceContentFingerprint="dbda0a075f0159cb" swi18n:sourceStructureFingerprint="553d0cff4c8b717b"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Du hast zwar alle Terme mit <ph id="c2" type="ui" subType="swi18n:inline-math"/> auf eine Seite bekommen, aber hier ist auch ein Term <ph id="c3" type="ui" subType="swi18n:inline-math"/>, der kein <ph id="c4" type="ui" subType="swi18n:inline-math"/> enthält.</pc></target>
+						</segment>
+					</unit>
+					<unit id="noSideWithoutVariable">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">You put the variable <ph id="c2" type="ui" subType="swi18n:inline-math"/> on both sides of the equation again. That was not supposed to happen.</pc></source>
+							<target swi18n:sourceContentFingerprint="646c76be1be9b243" swi18n:sourceStructureFingerprint="902ab596e11695cf"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Du hast wieder ein <ph id="c2" type="ui" subType="swi18n:inline-math"/> auf beide Seiten der Gleichung gesetzt. Das war nicht die Absicht.</pc></target>
+						</segment>
+					</unit>
+					<unit id="unequalSideWithoutVariable">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">The side without <ph id="c2" type="ui" subType="swi18n:inline-math"/> should remain the same!</pc></source>
+							<target swi18n:sourceContentFingerprint="b53e4d86ba220f46" swi18n:sourceStructureFingerprint="902ab596e11695cf"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Die Seite ohne <ph id="c2" type="ui" subType="swi18n:inline-math"/> muss die gleiche bleiben!</pc></target>
+						</segment>
+					</unit>
+					<unit id="disappearedVariable">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">You somehow let <ph id="c2" type="ui" subType="swi18n:inline-math"/> disappear entirely. That was not supposed to happen.</pc></source>
+							<target swi18n:sourceContentFingerprint="6e4f0306f67bb349" swi18n:sourceStructureFingerprint="902ab596e11695cf"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Du hast <ph id="c2" type="ui" subType="swi18n:inline-math"/> komplett verschwinden lassen. Das war nicht die Absicht.</pc></target>
+						</segment>
+					</unit>
+					<unit id="unequalSide">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">The side with <ph id="c2" type="ui" subType="swi18n:inline-math"/> is not equal to what it was before. Something went wrong during the rewriting.</pc></source>
+							<target swi18n:sourceContentFingerprint="2b7d8598a736c052" swi18n:sourceStructureFingerprint="902ab596e11695cf"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Die Seite mit <ph id="c2" type="ui" subType="swi18n:inline-math"/> ist nicht mehr das, was sie vorher war. Beim Umschreiben ist etwas schief gegangen.</pc></target>
+						</segment>
+					</unit>
+					<unit id="notOutsideOfBrackets">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">You did not pull <ph id="c2" type="ui" subType="swi18n:inline-math"/> outside of brackets. You should write the side containing <ph id="c3" type="ui" subType="swi18n:inline-math"/> as <ph id="c4" type="ui" subType="swi18n:inline-math"/>, with on the dots an expression that's as simple as possible.</pc></source>
+							<target swi18n:sourceContentFingerprint="545a62b79e4adaae" swi18n:sourceStructureFingerprint="553d0cff4c8b717b"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Du hast <ph id="c2" type="ui" subType="swi18n:inline-math"/> nicht aus der Klammer genommen. Du solltest die Seite mit <ph id="c3" type="ui" subType="swi18n:inline-math"/> als <ph id="c4" type="ui" subType="swi18n:inline-math"/> schreiben, mit dem einfachsten möglichen Ausdruck in den Punkten.</pc></target>
+						</segment>
+					</unit>
+				</group>
 			</group>
 		</group>
 	</file>

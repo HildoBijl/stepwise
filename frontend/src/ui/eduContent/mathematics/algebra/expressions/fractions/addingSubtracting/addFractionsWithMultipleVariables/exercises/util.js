@@ -1,13 +1,13 @@
 import { expressionComparisons } from '@step-wise/cas'
 import { M } from '@step-wise/math-display'
 
-import { FeedbackTranslation } from 'ui/eduTools'
+import { FeedbackTranslation, SharedProblemTranslation } from 'ui/eduTools'
 
 const { areEqualExceptOrder, areEquivalent: equivalent, areIntegerMultiples, areConstantMultiples } = expressionComparisons
 
 export function LCM() {
 	return <>
-		<FeedbackTranslation shared id="leastCommonMultiple">Least common multiple</FeedbackTranslation>:
+		<SharedProblemTranslation id="leastCommonMultiple">Least common multiple</SharedProblemTranslation>:
 	</>
 }
 

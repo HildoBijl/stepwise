@@ -210,22 +210,24 @@
 					</unit>
 				</group>
 			</group>
-			<group id="crossExercise">
-				<unit id="wrongBracketsExpanded">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Make sure to expand all brackets, except for <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</pc></source>
-					</segment>
-				</unit>
-				<unit id="stillHasPower">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">There are still brackets with an exponent above it.</pc></source>
-					</segment>
-				</unit>
-				<unit id="bracketProductRemains">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Make sure to expand one set of brackets: you cannot have brackets multiplied by brackets anymore.</pc></source>
-					</segment>
-				</unit>
+			<group id="shared">
+				<group id="feedback">
+					<unit id="wrongBracketsExpanded">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Make sure to expand all brackets, except for <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</pc></source>
+						</segment>
+					</unit>
+					<unit id="stillHasPower">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">There are still brackets with an exponent above it.</pc></source>
+						</segment>
+					</unit>
+					<unit id="bracketProductRemains">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Make sure to expand one set of brackets: you cannot have brackets multiplied by brackets anymore.</pc></source>
+						</segment>
+					</unit>
+				</group>
 			</group>
 		</group>
 	</file>

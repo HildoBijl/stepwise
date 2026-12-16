@@ -114,25 +114,27 @@
 					</unit>
 				</group>
 			</group>
-			<group id="crossExercise">
-				<unit id="termsNotCanceled">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">You <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">subtracted the correct term from</pc><pc id="x3" type="other" subType="swi18n:condition-false">added the correct term to</pc></pc> both sides, but you still have to cancel some terms.</pc></source>
-						<target swi18n:sourceContentFingerprint="f5d7f57a084d2c53" swi18n:sourceStructureFingerprint="98d6f0606d32c709"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children"><pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">Je hebt de juiste term van beide kanten afgehaald</pc><pc id="x3" type="other" subType="swi18n:condition-false">Je hebt de juiste term bij beide kanten opgeteld</pc></pc>, maar je moet nog enkele term wegstrepen.</pc></target>
-					</segment>
-				</unit>
-				<unit id="termsLeft">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">There are still terms left on the <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">right</pc><pc id="x3" type="other" subType="swi18n:condition-false">left</pc></pc> side of the equation.</pc></source>
-						<target swi18n:sourceContentFingerprint="91323880ded5c3a5" swi18n:sourceStructureFingerprint="98d6f0606d32c709"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Er staan nog steeds termen aan de <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">rechter</pc><pc id="x3" type="other" subType="swi18n:condition-false">linker</pc></pc> kant van de vergelijking.</pc></target>
-					</segment>
-				</unit>
-				<unit id="wrongSignUsed">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">If the term is <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">added (with plus sign)</pc><pc id="x3" type="other" subType="swi18n:condition-false">subtracted (with minus sign)</pc></pc> on one side, then when it's brought to the other side it should be <pc id="x4" type="other" subType="swi18n:condition" swi18n:variable="$condition2"><pc id="x5" type="other" subType="swi18n:condition-true">subtracted (with minus sign)</pc><pc id="x6" type="other" subType="swi18n:condition-false">added (with plus sign)</pc></pc>.</pc></source>
-						<target swi18n:sourceContentFingerprint="8291dbd98cbff9a3" swi18n:sourceStructureFingerprint="495daec44e9415c0"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Als de term aan de ene kant <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">opgeteld wordt (met plusteken)</pc><pc id="x3" type="other" subType="swi18n:condition-false">afgetrokken wordt (met minteken)</pc></pc>, dan moet hij aan de andere kant juist <pc id="x4" type="other" subType="swi18n:condition" swi18n:variable="$condition2"><pc id="x5" type="other" subType="swi18n:condition-true">afgetrokken worden (met minteken)</pc><pc id="x6" type="other" subType="swi18n:condition-false">opgeteld worden (met plusteken)</pc></pc>.</pc></target>
-					</segment>
-				</unit>
+			<group id="shared">
+				<group id="feedback">
+					<unit id="termsNotCanceled">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">You <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">subtracted the correct term from</pc><pc id="x3" type="other" subType="swi18n:condition-false">added the correct term to</pc></pc> both sides, but you still have to cancel some terms.</pc></source>
+							<target swi18n:sourceContentFingerprint="f5d7f57a084d2c53" swi18n:sourceStructureFingerprint="98d6f0606d32c709"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children"><pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">Je hebt de juiste term van beide kanten afgehaald</pc><pc id="x3" type="other" subType="swi18n:condition-false">Je hebt de juiste term bij beide kanten opgeteld</pc></pc>, maar je moet nog enkele term wegstrepen.</pc></target>
+						</segment>
+					</unit>
+					<unit id="termsLeft">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">There are still terms left on the <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">right</pc><pc id="x3" type="other" subType="swi18n:condition-false">left</pc></pc> side of the equation.</pc></source>
+							<target swi18n:sourceContentFingerprint="91323880ded5c3a5" swi18n:sourceStructureFingerprint="98d6f0606d32c709"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Er staan nog steeds termen aan de <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">rechter</pc><pc id="x3" type="other" subType="swi18n:condition-false">linker</pc></pc> kant van de vergelijking.</pc></target>
+						</segment>
+					</unit>
+					<unit id="wrongSignUsed">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">If the term is <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">added (with plus sign)</pc><pc id="x3" type="other" subType="swi18n:condition-false">subtracted (with minus sign)</pc></pc> on one side, then when it's brought to the other side it should be <pc id="x4" type="other" subType="swi18n:condition" swi18n:variable="$condition2"><pc id="x5" type="other" subType="swi18n:condition-true">subtracted (with minus sign)</pc><pc id="x6" type="other" subType="swi18n:condition-false">added (with plus sign)</pc></pc>.</pc></source>
+							<target swi18n:sourceContentFingerprint="8291dbd98cbff9a3" swi18n:sourceStructureFingerprint="495daec44e9415c0"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Als de term aan de ene kant <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">opgeteld wordt (met plusteken)</pc><pc id="x3" type="other" subType="swi18n:condition-false">afgetrokken wordt (met minteken)</pc></pc>, dan moet hij aan de andere kant juist <pc id="x4" type="other" subType="swi18n:condition" swi18n:variable="$condition2"><pc id="x5" type="other" subType="swi18n:condition-true">afgetrokken worden (met minteken)</pc><pc id="x6" type="other" subType="swi18n:condition-false">opgeteld worden (met plusteken)</pc></pc>.</pc></target>
+						</segment>
+					</unit>
+				</group>
 			</group>
 		</group>
 	</file>

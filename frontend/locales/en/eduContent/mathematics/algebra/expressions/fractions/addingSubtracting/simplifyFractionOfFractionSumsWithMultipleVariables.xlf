@@ -179,22 +179,24 @@
 					</unit>
 				</group>
 			</group>
-			<group id="crossExercise">
-				<unit id="wrongDenominatorWithLCM">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Your fraction does not have the right denominator. Is your denominator the least common multiple of <ph id="c2" type="ui" subType="swi18n:inline-math"/> and <ph id="c3" type="ui" subType="swi18n:inline-math"/>?</pc></source>
-					</segment>
-				</unit>
-				<unit id="wrongDenominatorWithExpectation">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Your fraction does not have the right denominator. Try setting up a fraction with <ph id="c2" type="ui" subType="swi18n:inline-math"/> in the denominator.</pc></source>
-					</segment>
-				</unit>
-				<unit id="wrongNumerator">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">The denominator is correct, but there's something wrong in the numerator of your fraction.</pc></source>
-					</segment>
-				</unit>
+			<group id="shared">
+				<group id="feedback">
+					<unit id="wrongDenominatorWithLCM">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Your fraction does not have the right denominator. Is your denominator the least common multiple of <ph id="c2" type="ui" subType="swi18n:inline-math"/> and <ph id="c3" type="ui" subType="swi18n:inline-math"/>?</pc></source>
+						</segment>
+					</unit>
+					<unit id="wrongDenominatorWithExpectation">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Your fraction does not have the right denominator. Try setting up a fraction with <ph id="c2" type="ui" subType="swi18n:inline-math"/> in the denominator.</pc></source>
+						</segment>
+					</unit>
+					<unit id="wrongNumerator">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">The denominator is correct, but there's something wrong in the numerator of your fraction.</pc></source>
+						</segment>
+					</unit>
+				</group>
 			</group>
 		</group>
 	</file>

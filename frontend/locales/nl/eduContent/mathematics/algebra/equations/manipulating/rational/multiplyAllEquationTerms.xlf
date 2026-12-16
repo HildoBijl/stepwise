@@ -142,19 +142,21 @@
 					</unit>
 				</group>
 			</group>
-			<group id="crossExercise">
-				<unit id="incorrectForm">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Both sides should be of the form <ph id="c2" type="ui" subType="swi18n:inline-math"/>. Your <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">left</pc><pc id="x3" type="other" subType="swi18n:condition-false">right</pc></pc> side is not set up this way.</pc></source>
-						<target swi18n:sourceContentFingerprint="aedcfdc1e014a118" swi18n:sourceStructureFingerprint="7639c0897d55ebf3"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Beide kanten moeten van de vorm <ph id="c2" type="ui" subType="swi18n:inline-math"/> zijn. Je <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">linker</pc><pc id="x3" type="other" subType="swi18n:condition-false">rechter</pc></pc>kant is niet op deze manier opgezet.</pc></target>
-					</segment>
-				</unit>
-				<unit id="incorrectCopy">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">It looks like you didn't copy the original equation properly on the <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">left</pc><pc id="x3" type="other" subType="swi18n:condition-false">right</pc></pc> side.</pc></source>
-						<target swi18n:sourceContentFingerprint="34506ebd9a8ed5da" swi18n:sourceStructureFingerprint="98d6f0606d32c709"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Het lijkt erop dat je de oorspronkelijke vergelijking aan de <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">linker</pc><pc id="x3" type="other" subType="swi18n:condition-false">rechter</pc></pc>kant niet correct overgenomen hebt.</pc></target>
-					</segment>
-				</unit>
+			<group id="shared">
+				<group id="feedback">
+					<unit id="incorrectForm">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Both sides should be of the form <ph id="c2" type="ui" subType="swi18n:inline-math"/>. Your <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">left</pc><pc id="x3" type="other" subType="swi18n:condition-false">right</pc></pc> side is not set up this way.</pc></source>
+							<target swi18n:sourceContentFingerprint="aedcfdc1e014a118" swi18n:sourceStructureFingerprint="7639c0897d55ebf3"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Beide kanten moeten van de vorm <ph id="c2" type="ui" subType="swi18n:inline-math"/> zijn. Je <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">linker</pc><pc id="x3" type="other" subType="swi18n:condition-false">rechter</pc></pc>kant is niet op deze manier opgezet.</pc></target>
+						</segment>
+					</unit>
+					<unit id="incorrectCopy">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">It looks like you didn't copy the original equation properly on the <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">left</pc><pc id="x3" type="other" subType="swi18n:condition-false">right</pc></pc> side.</pc></source>
+							<target swi18n:sourceContentFingerprint="34506ebd9a8ed5da" swi18n:sourceStructureFingerprint="98d6f0606d32c709"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Het lijkt erop dat je de oorspronkelijke vergelijking aan de <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">linker</pc><pc id="x3" type="other" subType="swi18n:condition-false">rechter</pc></pc>kant niet correct overgenomen hebt.</pc></target>
+						</segment>
+					</unit>
+				</group>
 			</group>
 		</group>
 	</file>

@@ -6,6 +6,8 @@ An exercise renderer remains in its skill's `frontend/src/ui/eduContent/**/exerc
 
 The exercise registration wrapper enables **Insert solution** for admins, teachers in the current course, and sessions running in test mode. The input exercise components offer it for editable solo attempts.
 
+In each skill catalog, `practice/shared/feedback` holds hints reused across exercises, and `practice/shared/problem` holds shared prompts, labels, and answer choices. Use `<FeedbackTranslation shared>` for shared feedback and `<SharedProblemTranslation>` for shared problem content. Exercise-specific feedback uses `practice/<exerciseId>/feedback`.
+
 
 ## Legacy renderer reference
 

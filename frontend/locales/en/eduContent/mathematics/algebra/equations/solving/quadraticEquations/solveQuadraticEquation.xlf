@@ -307,47 +307,51 @@
 					</unit>
 				</group>
 			</group>
-			<group id="crossExercise">
-				<unit id="numSolutionsInput">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:multiple-choice"><pc id="x1" type="other" subType="swi18n:slot" swi18n:name="choice-1">There are no possible solutions for <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</pc><pc id="x2" type="other" subType="swi18n:slot" swi18n:name="choice-2">There is <ph id="c3" type="ui" subType="swi18n:inline-math"/> solution for <ph id="c4" type="ui" subType="swi18n:inline-math"/>.</pc><pc id="x3" type="other" subType="swi18n:slot" swi18n:name="choice-3">There are <ph id="c5" type="ui" subType="swi18n:inline-math"/> solutions for <ph id="c6" type="ui" subType="swi18n:inline-math"/>.</pc><pc id="x4" type="other" subType="swi18n:slot" swi18n:name="choice-4">There are <ph id="c7" type="ui" subType="swi18n:inline-math"/> solutions for <ph id="c8" type="ui" subType="swi18n:inline-math"/>.</pc></pc></source>
-					</segment>
-				</unit>
-				<unit id="0Correct">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Exactly. The discriminant <ph id="c2" type="ui" subType="swi18n:inline-math"/> is negative, so the square root has no valid outcomes.</pc></source>
-					</segment>
-				</unit>
-				<unit id="0Incorrect">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">This is not correct. This would be the case when the discriminant <ph id="c2" type="ui" subType="swi18n:inline-math"/> is smaller than zero.</pc></source>
-					</segment>
-				</unit>
-				<unit id="1Correct">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Spot on! The discriminant <ph id="c2" type="ui" subType="swi18n:inline-math"/> is equal to zero.</pc></source>
-					</segment>
-				</unit>
-				<unit id="1Incorrect">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">That can't be true. This is only the case when the discriminant <ph id="c2" type="ui" subType="swi18n:inline-math"/> is equal to zero.</pc></source>
-					</segment>
-				</unit>
-				<unit id="2Correct">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Exactly! After all, the discriminant <ph id="c2" type="ui" subType="swi18n:inline-math"/> is larger than zero.</pc></source>
-					</segment>
-				</unit>
-				<unit id="2Incorrect">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">This doesn't add up. This would be the case when the discriminant <ph id="c2" type="ui" subType="swi18n:inline-math"/> is larger than zero.</pc></source>
-					</segment>
-				</unit>
-				<unit id="3Incorrect">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">No, this cannot be the case. A quadratic equation never has more than two solutions.</pc></source>
-					</segment>
-				</unit>
+			<group id="shared">
+				<group id="problem">
+					<unit id="numSolutionsInput">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:multiple-choice"><pc id="x1" type="other" subType="swi18n:slot" swi18n:name="choice-1">There are no possible solutions for <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</pc><pc id="x2" type="other" subType="swi18n:slot" swi18n:name="choice-2">There is <ph id="c3" type="ui" subType="swi18n:inline-math"/> solution for <ph id="c4" type="ui" subType="swi18n:inline-math"/>.</pc><pc id="x3" type="other" subType="swi18n:slot" swi18n:name="choice-3">There are <ph id="c5" type="ui" subType="swi18n:inline-math"/> solutions for <ph id="c6" type="ui" subType="swi18n:inline-math"/>.</pc><pc id="x4" type="other" subType="swi18n:slot" swi18n:name="choice-4">There are <ph id="c7" type="ui" subType="swi18n:inline-math"/> solutions for <ph id="c8" type="ui" subType="swi18n:inline-math"/>.</pc></pc></source>
+						</segment>
+					</unit>
+				</group>
+				<group id="feedback">
+					<unit id="0Correct">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Exactly. The discriminant <ph id="c2" type="ui" subType="swi18n:inline-math"/> is negative, so the square root has no valid outcomes.</pc></source>
+						</segment>
+					</unit>
+					<unit id="0Incorrect">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">This is not correct. This would be the case when the discriminant <ph id="c2" type="ui" subType="swi18n:inline-math"/> is smaller than zero.</pc></source>
+						</segment>
+					</unit>
+					<unit id="1Correct">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Spot on! The discriminant <ph id="c2" type="ui" subType="swi18n:inline-math"/> is equal to zero.</pc></source>
+						</segment>
+					</unit>
+					<unit id="1Incorrect">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">That can't be true. This is only the case when the discriminant <ph id="c2" type="ui" subType="swi18n:inline-math"/> is equal to zero.</pc></source>
+						</segment>
+					</unit>
+					<unit id="2Correct">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Exactly! After all, the discriminant <ph id="c2" type="ui" subType="swi18n:inline-math"/> is larger than zero.</pc></source>
+						</segment>
+					</unit>
+					<unit id="2Incorrect">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">This doesn't add up. This would be the case when the discriminant <ph id="c2" type="ui" subType="swi18n:inline-math"/> is larger than zero.</pc></source>
+						</segment>
+					</unit>
+					<unit id="3Incorrect">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">No, this cannot be the case. A quadratic equation never has more than two solutions.</pc></source>
+						</segment>
+					</unit>
+				</group>
 			</group>
 		</group>
 	</file>

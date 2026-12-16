@@ -7,7 +7,7 @@ import { Translation } from '@step-wise/i18n'
 import { Par } from 'ui/components'
 import { InputSpace, useInput, selectRandomIncorrect } from 'ui/form'
 import { MultipleChoice, ExpressionInput } from 'ui/inputs'
-import { useSolution, StepExercise, getFieldInputFeedback, getMCFeedback, FeedbackTranslation } from 'ui/eduTools'
+import { useSolution, StepExercise, getFieldInputFeedback, getMCFeedback, FeedbackTranslation, SharedProblemTranslation } from 'ui/eduTools'
 
 export default function Exercise() {
 	return <StepExercise Problem={Problem} steps={steps} getFeedback={getFeedback} />
@@ -119,12 +119,12 @@ function getFeedback(exerciseData) {
 
 function NumSolutionsInput() {
 	const { x } = useSolution()
-	return <FeedbackTranslation shared id="numSolutionsInput">
+	return <SharedProblemTranslation id="numSolutionsInput">
 		<MultipleChoice id="numSolutions" choices={[
 			<>There are no possible solutions for <M>{x}</M>.</>,
 			<>There is <M>1</M> solution for <M>{x}</M>.</>,
 			<>There are <M>2</M> solutions for <M>{x}</M>.</>,
 			<>There are <M>3</M> solutions for <M>{x}</M>.</>,
 		]} />
-	</FeedbackTranslation>
+	</SharedProblemTranslation>
 }

@@ -92,25 +92,27 @@
 					</unit>
 				</group>
 			</group>
-			<group id="crossExercise">
-				<unit id="unequalDenominators">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">The two fractions do not have the same denominator.</pc></source>
-						<target swi18n:sourceContentFingerprint="f43a5d9e9f59e6a4" swi18n:sourceStructureFingerprint="beaa593419cd9789"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">De twee breuken hebben niet dezelfde noemer.</pc></target>
-					</segment>
-				</unit>
-				<unit id="notTwoFractions">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">We are expecting a sum of two fractions. Only rewrite the fractions and don't merge them together yet.</pc></source>
-						<target swi18n:sourceContentFingerprint="22a80bf46f85da2f" swi18n:sourceStructureFingerprint="beaa593419cd9789"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">We verwachten een som met twee breuken. Herschrijf alleen de breuken en voeg ze nog niet samen.</pc></target>
-					</segment>
-				</unit>
-				<unit id="unsimplifiedNumerator">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">You can still further simplify the numerators.</pc></source>
-						<target swi18n:sourceContentFingerprint="cfbace6ab10c4ce0" swi18n:sourceStructureFingerprint="beaa593419cd9789"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Je kunt de tellers nog verder vereenvoudigen.</pc></target>
-					</segment>
-				</unit>
+			<group id="shared">
+				<group id="feedback">
+					<unit id="unequalDenominators">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">The two fractions do not have the same denominator.</pc></source>
+							<target swi18n:sourceContentFingerprint="f43a5d9e9f59e6a4" swi18n:sourceStructureFingerprint="beaa593419cd9789"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">De twee breuken hebben niet dezelfde noemer.</pc></target>
+						</segment>
+					</unit>
+					<unit id="notTwoFractions">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">We are expecting a sum of two fractions. Only rewrite the fractions and don't merge them together yet.</pc></source>
+							<target swi18n:sourceContentFingerprint="22a80bf46f85da2f" swi18n:sourceStructureFingerprint="beaa593419cd9789"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">We verwachten een som met twee breuken. Herschrijf alleen de breuken en voeg ze nog niet samen.</pc></target>
+						</segment>
+					</unit>
+					<unit id="unsimplifiedNumerator">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">You can still further simplify the numerators.</pc></source>
+							<target swi18n:sourceContentFingerprint="cfbace6ab10c4ce0" swi18n:sourceStructureFingerprint="beaa593419cd9789"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Je kunt de tellers nog verder vereenvoudigen.</pc></target>
+						</segment>
+					</unit>
+				</group>
 			</group>
 		</group>
 	</file>

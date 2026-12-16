@@ -336,85 +336,89 @@
 					</unit>
 				</group>
 			</group>
-			<group id="crossExercise">
-				<unit id="leastCommonMultiple">
-					<segment>
-						<source>Least common multiple</source>
-						<target swi18n:sourceContentFingerprint="cf3c4ad19234d7f6" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Kleinste gedeelde veelvoud</target>
-					</segment>
-				</unit>
-				<unit id="denominatorEquivalent">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Technically correct, but you can still simplify this.</pc></source>
-						<target swi18n:sourceContentFingerprint="616b0ebfbc7c2d6c" swi18n:sourceStructureFingerprint="beaa593419cd9789"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Technisch correct, maar je kan dit nog makkelijker schrijven.</pc></target>
-					</segment>
-				</unit>
-				<unit id="denominatorNotSmallestMultiple">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">This is indeed a multiple of both denominators, but it is not the <pc id="c2" type="ui" subType="swi18n:strong" swi18n:slot="children">smallest</pc> common multiple.</pc></source>
-						<target swi18n:sourceContentFingerprint="e305a0c390e43dc5" swi18n:sourceStructureFingerprint="01706d2c9df487ac"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Dit is wel een veelvoud van de twee noemers, maar niet de <pc id="c2" type="ui" subType="swi18n:strong" swi18n:slot="children">kleinste</pc> gedeelde veelvoud.</pc></target>
-					</segment>
-				</unit>
-				<unit id="denominatorWrongFactor">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">You've got the variables correct, but something is wrong with the number that you entered.</pc></source>
-						<target swi18n:sourceContentFingerprint="8e48281117817e1d" swi18n:sourceStructureFingerprint="beaa593419cd9789"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">De variabelen kloppen, maar er gaat iets mis met het getal dat je ingevoerd hebt.</pc></target>
-					</segment>
-				</unit>
-				<unit id="denominatorMissingDependency">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">I can't find any <ph id="c2" type="ui" subType="swi18n:inline-math"/> in your answer. This variable was expected somewhere.</pc></source>
-						<target swi18n:sourceContentFingerprint="5d763f763a87e0f8" swi18n:sourceStructureFingerprint="902ab596e11695cf"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Er zit helemaal geen <ph id="c2" type="ui" subType="swi18n:inline-math"/> in je antwoord. Deze variabele werd wel ergens verwacht.</pc></target>
-					</segment>
-				</unit>
-				<unit id="wrongDenominator">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Your fraction doesn't have the desired denominator <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</pc></source>
-						<target swi18n:sourceContentFingerprint="f57e17dac71d6c6d" swi18n:sourceStructureFingerprint="902ab596e11695cf"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Je breuk heeft niet de beoogde noemer <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</pc></target>
-					</segment>
-				</unit>
-				<unit id="wrongNumerator">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">The denominator is correct, but something is off in the numerator of your fraction.</pc></source>
-						<target swi18n:sourceContentFingerprint="eebd5f348d48f23f" swi18n:sourceStructureFingerprint="beaa593419cd9789"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">De noemer klopt, maar er gaat iets mis in de teller van je breuk.</pc></target>
-					</segment>
-				</unit>
-				<unit id="nonSimplifiedNumerator">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">You can still simplify the numerator of your fraction.</pc></source>
-						<target swi18n:sourceContentFingerprint="b92d013e1cfa10ad" swi18n:sourceStructureFingerprint="beaa593419cd9789"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Je kunt de teller van je breuk nog makkelijker schrijven.</pc></target>
-					</segment>
-				</unit>
-				<unit id="correctFraction">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">The fraction is correct, but you can still simplify it further.</pc></source>
-						<target swi18n:sourceContentFingerprint="45b55a1647687fc8" swi18n:sourceStructureFingerprint="beaa593419cd9789"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">De breuk klopt, maar je kunt hem nog makkelijker schrijven.</pc></target>
-					</segment>
-				</unit>
-				<unit id="ansEquivalent">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">This is correct, but it can be written simpler.</pc></source>
-						<target swi18n:sourceContentFingerprint="9c26373f8be01bf9" swi18n:sourceStructureFingerprint="beaa593419cd9789"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Dit klopt wel, maar je kunt het nog simpeler schrijven.</pc></target>
-					</segment>
-				</unit>
-				<unit id="denominatorCorrect">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">The denominator is correct, but something is off in the numerator of your fraction.</pc></source>
-						<target swi18n:sourceContentFingerprint="eebd5f348d48f23f" swi18n:sourceStructureFingerprint="beaa593419cd9789"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">De noemer klopt, maar er gaat iets mis in de teller van je breuk.</pc></target>
-					</segment>
-				</unit>
-				<unit id="nonSimplifiedFirstTerm">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">The first term of your answer can be simplified further.</pc></source>
-						<target swi18n:sourceContentFingerprint="9b522a3ce1578ae1" swi18n:sourceStructureFingerprint="beaa593419cd9789"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">De eerste term van je antwoord kan nog verder vereenvoudigd worden.</pc></target>
-					</segment>
-				</unit>
-				<unit id="nonSimplifiedSecondTerm">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">The second term of your answer can be simplified further.</pc></source>
-						<target swi18n:sourceContentFingerprint="3a70523a15f6d5fb" swi18n:sourceStructureFingerprint="beaa593419cd9789"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">De tweede term van je antwoord kan nog verder vereenvoudigd worden.</pc></target>
-					</segment>
-				</unit>
+			<group id="shared">
+				<group id="problem">
+					<unit id="leastCommonMultiple">
+						<segment>
+							<source>Least common multiple</source>
+							<target swi18n:sourceContentFingerprint="cf3c4ad19234d7f6" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Kleinste gedeelde veelvoud</target>
+						</segment>
+					</unit>
+				</group>
+				<group id="feedback">
+					<unit id="denominatorEquivalent">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Technically correct, but you can still simplify this.</pc></source>
+							<target swi18n:sourceContentFingerprint="616b0ebfbc7c2d6c" swi18n:sourceStructureFingerprint="beaa593419cd9789"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Technisch correct, maar je kan dit nog makkelijker schrijven.</pc></target>
+						</segment>
+					</unit>
+					<unit id="denominatorNotSmallestMultiple">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">This is indeed a multiple of both denominators, but it is not the <pc id="c2" type="ui" subType="swi18n:strong" swi18n:slot="children">smallest</pc> common multiple.</pc></source>
+							<target swi18n:sourceContentFingerprint="e305a0c390e43dc5" swi18n:sourceStructureFingerprint="01706d2c9df487ac"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Dit is wel een veelvoud van de twee noemers, maar niet de <pc id="c2" type="ui" subType="swi18n:strong" swi18n:slot="children">kleinste</pc> gedeelde veelvoud.</pc></target>
+						</segment>
+					</unit>
+					<unit id="denominatorWrongFactor">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">You've got the variables correct, but something is wrong with the number that you entered.</pc></source>
+							<target swi18n:sourceContentFingerprint="8e48281117817e1d" swi18n:sourceStructureFingerprint="beaa593419cd9789"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">De variabelen kloppen, maar er gaat iets mis met het getal dat je ingevoerd hebt.</pc></target>
+						</segment>
+					</unit>
+					<unit id="denominatorMissingDependency">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">I can't find any <ph id="c2" type="ui" subType="swi18n:inline-math"/> in your answer. This variable was expected somewhere.</pc></source>
+							<target swi18n:sourceContentFingerprint="5d763f763a87e0f8" swi18n:sourceStructureFingerprint="902ab596e11695cf"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Er zit helemaal geen <ph id="c2" type="ui" subType="swi18n:inline-math"/> in je antwoord. Deze variabele werd wel ergens verwacht.</pc></target>
+						</segment>
+					</unit>
+					<unit id="wrongDenominator">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Your fraction doesn't have the desired denominator <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</pc></source>
+							<target swi18n:sourceContentFingerprint="f57e17dac71d6c6d" swi18n:sourceStructureFingerprint="902ab596e11695cf"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Je breuk heeft niet de beoogde noemer <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</pc></target>
+						</segment>
+					</unit>
+					<unit id="wrongNumerator">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">The denominator is correct, but something is off in the numerator of your fraction.</pc></source>
+							<target swi18n:sourceContentFingerprint="eebd5f348d48f23f" swi18n:sourceStructureFingerprint="beaa593419cd9789"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">De noemer klopt, maar er gaat iets mis in de teller van je breuk.</pc></target>
+						</segment>
+					</unit>
+					<unit id="nonSimplifiedNumerator">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">You can still simplify the numerator of your fraction.</pc></source>
+							<target swi18n:sourceContentFingerprint="b92d013e1cfa10ad" swi18n:sourceStructureFingerprint="beaa593419cd9789"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Je kunt de teller van je breuk nog makkelijker schrijven.</pc></target>
+						</segment>
+					</unit>
+					<unit id="correctFraction">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">The fraction is correct, but you can still simplify it further.</pc></source>
+							<target swi18n:sourceContentFingerprint="45b55a1647687fc8" swi18n:sourceStructureFingerprint="beaa593419cd9789"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">De breuk klopt, maar je kunt hem nog makkelijker schrijven.</pc></target>
+						</segment>
+					</unit>
+					<unit id="ansEquivalent">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">This is correct, but it can be written simpler.</pc></source>
+							<target swi18n:sourceContentFingerprint="9c26373f8be01bf9" swi18n:sourceStructureFingerprint="beaa593419cd9789"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Dit klopt wel, maar je kunt het nog simpeler schrijven.</pc></target>
+						</segment>
+					</unit>
+					<unit id="denominatorCorrect">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">The denominator is correct, but something is off in the numerator of your fraction.</pc></source>
+							<target swi18n:sourceContentFingerprint="eebd5f348d48f23f" swi18n:sourceStructureFingerprint="beaa593419cd9789"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">De noemer klopt, maar er gaat iets mis in de teller van je breuk.</pc></target>
+						</segment>
+					</unit>
+					<unit id="nonSimplifiedFirstTerm">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">The first term of your answer can be simplified further.</pc></source>
+							<target swi18n:sourceContentFingerprint="9b522a3ce1578ae1" swi18n:sourceStructureFingerprint="beaa593419cd9789"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">De eerste term van je antwoord kan nog verder vereenvoudigd worden.</pc></target>
+						</segment>
+					</unit>
+					<unit id="nonSimplifiedSecondTerm">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">The second term of your answer can be simplified further.</pc></source>
+							<target swi18n:sourceContentFingerprint="3a70523a15f6d5fb" swi18n:sourceStructureFingerprint="beaa593419cd9789"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">De tweede term van je antwoord kan nog verder vereenvoudigd worden.</pc></target>
+						</segment>
+					</unit>
+				</group>
 			</group>
 		</group>
 	</file>

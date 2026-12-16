@@ -134,12 +134,14 @@
 					</unit>
 				</group>
 			</group>
-			<group id="crossExercise">
-				<unit id="unbalancedEquation">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">The two sides of the equation should in the end be the same. This value is not equal to the other one.</pc></source>
-					</segment>
-				</unit>
+			<group id="shared">
+				<group id="feedback">
+					<unit id="unbalancedEquation">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">The two sides of the equation should in the end be the same. This value is not equal to the other one.</pc></source>
+						</segment>
+					</unit>
+				</group>
 			</group>
 		</group>
 	</file>

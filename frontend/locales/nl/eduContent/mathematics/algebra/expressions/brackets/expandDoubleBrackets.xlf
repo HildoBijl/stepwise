@@ -244,25 +244,27 @@
 					</unit>
 				</group>
 			</group>
-			<group id="crossExercise">
-				<unit id="wrongBracketsExpanded">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Make sure to expand all brackets, except for <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</pc></source>
-						<target swi18n:sourceContentFingerprint="544d977439eb22b3" swi18n:sourceStructureFingerprint="902ab596e11695cf"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Zorg ervoor dat je alle haakjes uitwerkt behalve <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</pc></target>
-					</segment>
-				</unit>
-				<unit id="stillHasPower">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">There are still brackets with an exponent above it.</pc></source>
-						<target swi18n:sourceContentFingerprint="04bebc8df33cee78" swi18n:sourceStructureFingerprint="beaa593419cd9789"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Er zijn nog steeds haakjes met een macht erboven.</pc></target>
-					</segment>
-				</unit>
-				<unit id="bracketProductRemains">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Make sure to expand one set of brackets: you cannot have brackets multiplied by brackets anymore.</pc></source>
-						<target swi18n:sourceContentFingerprint="654e748b010e4704" swi18n:sourceStructureFingerprint="beaa593419cd9789"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Zorg ervoor dat je één set haakjes uitwerkt: je mag niet meer haakjes vermenigvuldigd met haakjes hebben.</pc></target>
-					</segment>
-				</unit>
+			<group id="shared">
+				<group id="feedback">
+					<unit id="wrongBracketsExpanded">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Make sure to expand all brackets, except for <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</pc></source>
+							<target swi18n:sourceContentFingerprint="544d977439eb22b3" swi18n:sourceStructureFingerprint="902ab596e11695cf"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Zorg ervoor dat je alle haakjes uitwerkt behalve <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</pc></target>
+						</segment>
+					</unit>
+					<unit id="stillHasPower">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">There are still brackets with an exponent above it.</pc></source>
+							<target swi18n:sourceContentFingerprint="04bebc8df33cee78" swi18n:sourceStructureFingerprint="beaa593419cd9789"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Er zijn nog steeds haakjes met een macht erboven.</pc></target>
+						</segment>
+					</unit>
+					<unit id="bracketProductRemains">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Make sure to expand one set of brackets: you cannot have brackets multiplied by brackets anymore.</pc></source>
+							<target swi18n:sourceContentFingerprint="654e748b010e4704" swi18n:sourceStructureFingerprint="beaa593419cd9789"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Zorg ervoor dat je één set haakjes uitwerkt: je mag niet meer haakjes vermenigvuldigd met haakjes hebben.</pc></target>
+						</segment>
+					</unit>
+				</group>
 			</group>
 		</group>
 	</file>

@@ -178,13 +178,15 @@
 					</unit>
 				</group>
 			</group>
-			<group id="crossExercise">
-				<unit id="rightSideChanged">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Leave the right side of the equation unchanged!</pc></source>
-						<target swi18n:sourceContentFingerprint="feece742c73c8f08" swi18n:sourceStructureFingerprint="beaa593419cd9789"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Laat de rechterkant van de vergelijking onveranderd staan!</pc></target>
-					</segment>
-				</unit>
+			<group id="shared">
+				<group id="feedback">
+					<unit id="rightSideChanged">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Leave the right side of the equation unchanged!</pc></source>
+							<target swi18n:sourceContentFingerprint="feece742c73c8f08" swi18n:sourceStructureFingerprint="beaa593419cd9789"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Laat de rechterkant van de vergelijking onveranderd staan!</pc></target>
+						</segment>
+					</unit>
+				</group>
 			</group>
 		</group>
 	</file>

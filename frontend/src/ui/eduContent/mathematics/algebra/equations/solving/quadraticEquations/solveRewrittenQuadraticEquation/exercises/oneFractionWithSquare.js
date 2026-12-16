@@ -8,7 +8,7 @@ import { Translation, Condition, Plural } from '@step-wise/i18n'
 import { Par } from 'ui/components'
 import { InputSpace, useInput, selectRandomIncorrect } from 'ui/form'
 import { ExpressionInput, EquationInput, MultipleChoice } from 'ui/inputs'
-import { useSolution, StepExercise, getFieldInputFeedback, getFieldInputListFeedback, getMCFeedback, equationChecks, FeedbackTranslation } from 'ui/eduTools'
+import { useSolution, StepExercise, getFieldInputFeedback, getFieldInputListFeedback, getMCFeedback, equationChecks, FeedbackTranslation, SharedProblemTranslation } from 'ui/eduTools'
 
 const { areEqualExceptOrder } = expressionComparisons
 const { originalEquation, sumWithUnsimplifiedTerms } = equationChecks
@@ -109,12 +109,12 @@ function getFeedback(exerciseData) {
 
 function NumSolutionsInput() {
 	const { x } = useSolution()
-	return <FeedbackTranslation shared id="numSolutionsInput">
+	return <SharedProblemTranslation id="numSolutionsInput">
 		<MultipleChoice id="numSolutions" choices={[
 			<>There are no possible solutions for <M>{x}</M>.</>,
 			<>There is <M>1</M> solution for <M>{x}</M>.</>,
 			<>There are <M>2</M> solutions for <M>{x}</M>.</>,
 			<>There are <M>3</M> solutions for <M>{x}</M>.</>,
 		]} />
-	</FeedbackTranslation>
+	</SharedProblemTranslation>
 }

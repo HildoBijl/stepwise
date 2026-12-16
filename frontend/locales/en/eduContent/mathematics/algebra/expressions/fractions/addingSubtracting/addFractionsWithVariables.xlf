@@ -79,22 +79,24 @@
 					</unit>
 				</group>
 			</group>
-			<group id="crossExercise">
-				<unit id="unequalDenominators">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">The two fractions do not have the same denominator.</pc></source>
-					</segment>
-				</unit>
-				<unit id="notTwoFractions">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">We are expecting a sum of two fractions. Only rewrite the fractions and don't merge them together yet.</pc></source>
-					</segment>
-				</unit>
-				<unit id="unsimplifiedNumerator">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">You can still further simplify the numerators.</pc></source>
-					</segment>
-				</unit>
+			<group id="shared">
+				<group id="feedback">
+					<unit id="unequalDenominators">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">The two fractions do not have the same denominator.</pc></source>
+						</segment>
+					</unit>
+					<unit id="notTwoFractions">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">We are expecting a sum of two fractions. Only rewrite the fractions and don't merge them together yet.</pc></source>
+						</segment>
+					</unit>
+					<unit id="unsimplifiedNumerator">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">You can still further simplify the numerators.</pc></source>
+						</segment>
+					</unit>
+				</group>
 			</group>
 		</group>
 	</file>

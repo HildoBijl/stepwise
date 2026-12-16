@@ -289,72 +289,76 @@
 					</unit>
 				</group>
 			</group>
-			<group id="crossExercise">
-				<unit id="leastCommonMultiple">
-					<segment>
-						<source>Least common multiple</source>
-					</segment>
-				</unit>
-				<unit id="denominatorEquivalent">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Technically correct, but you can still simplify this.</pc></source>
-					</segment>
-				</unit>
-				<unit id="denominatorNotSmallestMultiple">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">This is indeed a multiple of both denominators, but it is not the <pc id="c2" type="ui" subType="swi18n:strong" swi18n:slot="children">smallest</pc> common multiple.</pc></source>
-					</segment>
-				</unit>
-				<unit id="denominatorWrongFactor">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">You've got the variables correct, but something is wrong with the number that you entered.</pc></source>
-					</segment>
-				</unit>
-				<unit id="denominatorMissingDependency">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">I can't find any <ph id="c2" type="ui" subType="swi18n:inline-math"/> in your answer. This variable was expected somewhere.</pc></source>
-					</segment>
-				</unit>
-				<unit id="wrongDenominator">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Your fraction doesn't have the desired denominator <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</pc></source>
-					</segment>
-				</unit>
-				<unit id="wrongNumerator">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">The denominator is correct, but something is off in the numerator of your fraction.</pc></source>
-					</segment>
-				</unit>
-				<unit id="nonSimplifiedNumerator">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">You can still simplify the numerator of your fraction.</pc></source>
-					</segment>
-				</unit>
-				<unit id="correctFraction">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">The fraction is correct, but you can still simplify it further.</pc></source>
-					</segment>
-				</unit>
-				<unit id="ansEquivalent">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">This is correct, but it can be written simpler.</pc></source>
-					</segment>
-				</unit>
-				<unit id="denominatorCorrect">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">The denominator is correct, but something is off in the numerator of your fraction.</pc></source>
-					</segment>
-				</unit>
-				<unit id="nonSimplifiedFirstTerm">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">The first term of your answer can be simplified further.</pc></source>
-					</segment>
-				</unit>
-				<unit id="nonSimplifiedSecondTerm">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">The second term of your answer can be simplified further.</pc></source>
-					</segment>
-				</unit>
+			<group id="shared">
+				<group id="problem">
+					<unit id="leastCommonMultiple">
+						<segment>
+							<source>Least common multiple</source>
+						</segment>
+					</unit>
+				</group>
+				<group id="feedback">
+					<unit id="denominatorEquivalent">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Technically correct, but you can still simplify this.</pc></source>
+						</segment>
+					</unit>
+					<unit id="denominatorNotSmallestMultiple">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">This is indeed a multiple of both denominators, but it is not the <pc id="c2" type="ui" subType="swi18n:strong" swi18n:slot="children">smallest</pc> common multiple.</pc></source>
+						</segment>
+					</unit>
+					<unit id="denominatorWrongFactor">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">You've got the variables correct, but something is wrong with the number that you entered.</pc></source>
+						</segment>
+					</unit>
+					<unit id="denominatorMissingDependency">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">I can't find any <ph id="c2" type="ui" subType="swi18n:inline-math"/> in your answer. This variable was expected somewhere.</pc></source>
+						</segment>
+					</unit>
+					<unit id="wrongDenominator">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Your fraction doesn't have the desired denominator <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</pc></source>
+						</segment>
+					</unit>
+					<unit id="wrongNumerator">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">The denominator is correct, but something is off in the numerator of your fraction.</pc></source>
+						</segment>
+					</unit>
+					<unit id="nonSimplifiedNumerator">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">You can still simplify the numerator of your fraction.</pc></source>
+						</segment>
+					</unit>
+					<unit id="correctFraction">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">The fraction is correct, but you can still simplify it further.</pc></source>
+						</segment>
+					</unit>
+					<unit id="ansEquivalent">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">This is correct, but it can be written simpler.</pc></source>
+						</segment>
+					</unit>
+					<unit id="denominatorCorrect">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">The denominator is correct, but something is off in the numerator of your fraction.</pc></source>
+						</segment>
+					</unit>
+					<unit id="nonSimplifiedFirstTerm">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">The first term of your answer can be simplified further.</pc></source>
+						</segment>
+					</unit>
+					<unit id="nonSimplifiedSecondTerm">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">The second term of your answer can be simplified further.</pc></source>
+						</segment>
+					</unit>
+				</group>
 			</group>
 		</group>
 	</file>

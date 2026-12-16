@@ -31,7 +31,7 @@ function register(exercise = definition, allowInsertSolution = false): ExerciseC
 				<span><FeedbackTranslation shared group="signs" id="checkSign">Check the sign.</FeedbackTranslation></span>
 			</> } } : { ans: getIntegerFeedback(input.ans, report?.ans) },
 	})
-	return [{ exerciseId: 'enterInteger', definition: exercise, component: props => <Exercise {...props} allowInsertSolution={allowInsertSolution} sharedFeedbackGroup={['practice', 'crossExercise']} /> }]
+	return [{ exerciseId: 'enterInteger', definition: exercise, component: props => <Exercise {...props} allowInsertSolution={allowInsertSolution} sharedFeedbackGroup={['practice', 'shared', 'feedback']} /> }]
 }
 
 afterEach(cleanup)
@@ -128,7 +128,7 @@ it('registers problem, solution and feedback messages in their authoring scopes'
 		expect.objectContaining({ catalog: 'integer', group: ['practice', 'enterInteger', 'problem'], id: 'label' }),
 		expect.objectContaining({ catalog: 'integer', group: ['practice', 'enterInteger'], id: 'solution' }),
 		expect.objectContaining({ catalog: 'integer', group: ['practice', 'enterInteger', 'feedback'], id: 'minusSign' }),
-		expect.objectContaining({ catalog: 'integer', group: ['practice', 'crossExercise', 'signs'], id: 'checkSign' }),
+		expect.objectContaining({ catalog: 'integer', group: ['practice', 'shared', 'feedback', 'signs'], id: 'checkSign' }),
 	]))
 })
 

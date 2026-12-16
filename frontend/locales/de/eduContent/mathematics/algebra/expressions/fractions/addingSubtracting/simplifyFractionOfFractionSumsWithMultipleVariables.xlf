@@ -208,25 +208,27 @@
 					</unit>
 				</group>
 			</group>
-			<group id="crossExercise">
-				<unit id="wrongDenominatorWithLCM">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Your fraction does not have the right denominator. Is your denominator the least common multiple of <ph id="c2" type="ui" subType="swi18n:inline-math"/> and <ph id="c3" type="ui" subType="swi18n:inline-math"/>?</pc></source>
-						<target swi18n:sourceContentFingerprint="4d0b7fcac0ac55f4" swi18n:sourceStructureFingerprint="aa316bdd4fd56075"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Dein Bruch hat nicht den richtigen Nenner. Ist dein Nenner tatsächlich das kleinste gemeinsame Vielfache von <ph id="c2" type="ui" subType="swi18n:inline-math"/> und <ph id="c3" type="ui" subType="swi18n:inline-math"/>?</pc></target>
-					</segment>
-				</unit>
-				<unit id="wrongDenominatorWithExpectation">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Your fraction does not have the right denominator. Try setting up a fraction with <ph id="c2" type="ui" subType="swi18n:inline-math"/> in the denominator.</pc></source>
-						<target swi18n:sourceContentFingerprint="f48c523f49de354e" swi18n:sourceStructureFingerprint="902ab596e11695cf"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Dein Bruch hat nicht den richtigen Nenner. Versuche, einen Bruch mit <ph id="c2" type="ui" subType="swi18n:inline-math"/> im Nenner aufzustellen.</pc></target>
-					</segment>
-				</unit>
-				<unit id="wrongNumerator">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">The denominator is correct, but there's something wrong in the numerator of your fraction.</pc></source>
-						<target swi18n:sourceContentFingerprint="948b8508dad8aff5" swi18n:sourceStructureFingerprint="beaa593419cd9789"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Der Nenner ist richtig, aber im Zähler deines Bruchs stimmt etwas nicht.</pc></target>
-					</segment>
-				</unit>
+			<group id="shared">
+				<group id="feedback">
+					<unit id="wrongDenominatorWithLCM">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Your fraction does not have the right denominator. Is your denominator the least common multiple of <ph id="c2" type="ui" subType="swi18n:inline-math"/> and <ph id="c3" type="ui" subType="swi18n:inline-math"/>?</pc></source>
+							<target swi18n:sourceContentFingerprint="4d0b7fcac0ac55f4" swi18n:sourceStructureFingerprint="aa316bdd4fd56075"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Dein Bruch hat nicht den richtigen Nenner. Ist dein Nenner tatsächlich das kleinste gemeinsame Vielfache von <ph id="c2" type="ui" subType="swi18n:inline-math"/> und <ph id="c3" type="ui" subType="swi18n:inline-math"/>?</pc></target>
+						</segment>
+					</unit>
+					<unit id="wrongDenominatorWithExpectation">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Your fraction does not have the right denominator. Try setting up a fraction with <ph id="c2" type="ui" subType="swi18n:inline-math"/> in the denominator.</pc></source>
+							<target swi18n:sourceContentFingerprint="f48c523f49de354e" swi18n:sourceStructureFingerprint="902ab596e11695cf"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Dein Bruch hat nicht den richtigen Nenner. Versuche, einen Bruch mit <ph id="c2" type="ui" subType="swi18n:inline-math"/> im Nenner aufzustellen.</pc></target>
+						</segment>
+					</unit>
+					<unit id="wrongNumerator">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">The denominator is correct, but there's something wrong in the numerator of your fraction.</pc></source>
+							<target swi18n:sourceContentFingerprint="948b8508dad8aff5" swi18n:sourceStructureFingerprint="beaa593419cd9789"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Der Nenner ist richtig, aber im Zähler deines Bruchs stimmt etwas nicht.</pc></target>
+						</segment>
+					</unit>
+				</group>
 			</group>
 		</group>
 	</file>
