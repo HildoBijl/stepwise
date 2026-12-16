@@ -123,6 +123,8 @@ import { FormSection } from '@step-wise/form'
 
 Set `readOnly` on `Form`, `FormProvider`, `FormSection`, or in the options passed to `useFormField`. The hook returns an effective `readOnly` flag when any enclosing scope or the field enables it. Use this flag to control editor interactions. Store operations remain available for loading saved answers, validating fields, and submitting values.
 
+The same scopes accept `displayOnly`. It also sets the effective `readOnly` flag. Use the field controller's `displayOnly` flag to render a static value in place of its editor.
+
 
 ## Reading live domain values
 

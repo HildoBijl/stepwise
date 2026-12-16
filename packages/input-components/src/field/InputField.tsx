@@ -25,8 +25,8 @@ export function InputField<
 	TDomainValues extends FormDomainValues = FormDomainValues,
 >({ children, ...options }: InputFieldProps<TInputState, TInputValue, TDomainValue, TInputValues, TDomainValues>) {
 	const field = useInputField(options)
-	const { fieldId, readOnly, disabled, validationState, feedback } = field
-	const presentation = useMemo(() => ({ fieldId, readOnly, disabled, validationState, feedback }), [fieldId, readOnly, disabled, validationState, feedback])
+	const { fieldId, readOnly, displayOnly, disabled, validationState, feedback } = field
+	const presentation = useMemo(() => ({ fieldId, readOnly, displayOnly, disabled, validationState, feedback }), [fieldId, readOnly, displayOnly, disabled, validationState, feedback])
 
 	return <InputFieldContext value={presentation}>
 		{typeof children === 'function' ? children(field) : children}

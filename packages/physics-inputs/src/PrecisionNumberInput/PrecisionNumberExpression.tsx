@@ -17,8 +17,8 @@ export const precisionNumberSelectionStyles = {
 type ExpressionProps = {
 	draft: EditorDraft
 	showPower: boolean
-	separatorSelected: boolean
-	onSeparatorClick: (position: EditorPosition) => void
+	separatorSelected?: boolean
+	onSeparatorClick?: (position: EditorPosition) => void
 }
 
 export function PrecisionNumberExpression({ draft, showPower, separatorSelected, onSeparatorClick }: ExpressionProps) {
@@ -28,12 +28,12 @@ export function PrecisionNumberExpression({ draft, showPower, separatorSelected,
 			<Box component="span" data-separator contentEditable={false} sx={theme => separatorSelected
 				? { bgcolor: 'Highlight', color: 'HighlightText' }
 				: { color: `color-mix(in srgb, currentColor 50%, ${theme.palette.text.secondary})` }}
-				onClick={event => {
+				onClick={onSeparatorClick && (event => {
 					const separator = event.currentTarget
 					if (!separator.ownerDocument.getSelection()?.isCollapsed) return
 					const { left, width } = separator.getBoundingClientRect()
 					onSeparatorClick(event.clientX < left + width / 2 ? { part: 'number', offset: draft.number.length } : { part: 'power', offset: 0 })
-				}}>{' '}<MultiplicationDot />{' 10'}</Box>
+				})}>{' '}<MultiplicationDot />{' 10'}</Box>
 			<sup data-part="power" data-empty-part={!draft.power || undefined}>{displayText(draft.power)}</sup>
 		</>}
 	</>

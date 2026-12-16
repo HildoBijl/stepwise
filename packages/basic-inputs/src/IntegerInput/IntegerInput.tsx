@@ -2,7 +2,7 @@ import { type ComponentPropsWithRef, type ReactNode, useCallback, useEffectEvent
 
 import type { FormFieldId, FormSectionId, LiveValidation } from '@step-wise/form'
 import { withTranslation } from '@step-wise/i18n'
-import { type InputFieldFeedbackOptions, type InputFrameProps, type InputHistoryEditKind, InputFrame, getFeedbackPresentation, useInputField, useInputHistory, useVirtualKeyboardTarget } from '@step-wise/input-components'
+import { type InputFieldFeedbackOptions, type InputFrameProps, type InputHistoryEditKind, InputDisplay, InputFrame, getFeedbackPresentation, useInputField, useInputHistory, useVirtualKeyboardTarget } from '@step-wise/input-components'
 
 import { type IntegerEditState, type IntegerSelection, editInteger, isAllowedIntegerInputState, isCaretBeforeMinus } from './editing.ts'
 import { useIntegerInputText } from './messages.tsx'
@@ -26,6 +26,7 @@ export interface IntegerInputProps extends InputFieldFeedbackOptions {
 	readonly 'aria-describedby'?: string
 	readonly positive?: boolean
 	readonly readOnly?: boolean
+	readonly displayOnly?: boolean
 	readonly disabled?: boolean
 	readonly autoFocus?: boolean
 
@@ -38,7 +39,7 @@ function IntegerInputBase({
 	fieldId, sectionId, id,
 	label, prefix, placeholder,
 	fullWidth = false, 'aria-label': ariaLabel, 'aria-describedby': describedBy,
-	positive = false, readOnly: fieldReadOnly = false, disabled = false, autoFocus,
+	positive = false, readOnly: fieldReadOnly = false, displayOnly: fieldDisplayOnly = false, disabled = false, autoFocus,
 	feedbackDependencies, liveValidation = false, staleFeedback, validateDomainValue,
 }: IntegerInputProps) {
 	// Generate a unique ID for the input if none is provided.
@@ -48,7 +49,7 @@ function IntegerInputBase({
 
 	// Set up the field definition and register it to the form.
 	const definition = useMemo(() => getIntegerFieldDefinition(positive, liveValidation, validateDomainValue), [positive, liveValidation, validateDomainValue])
-	const { inputState: text, readOnly, setInputState, validationState, feedback: fieldFeedback } = useInputField({ fieldId, sectionId, definition, readOnly: fieldReadOnly, disabled, feedbackDependencies })
+	const { inputState: text, readOnly, displayOnly, setInputState, validationState, feedback: fieldFeedback } = useInputField({ fieldId, sectionId, definition, readOnly: fieldReadOnly, displayOnly: fieldDisplayOnly, disabled, feedbackDependencies })
 	const { message: feedback, tone: feedbackTone, invalid, stale: staleValidation } = getFeedbackPresentation(fieldFeedback)
 
 	// Track the native selection separately from the form's normalized value.
@@ -194,7 +195,7 @@ function IntegerInputBase({
 	}
 
 	// Render the input field with the label and feedback.
-	return <InputFrame prefix={prefix} fullWidth={fullWidth} label={label} htmlFor={inputId} filled={text !== ''} disabled={disabled} feedbackTone={feedbackTone} feedback={feedback} feedbackId={feedbackId} feedbackStale={staleValidation} staleFeedback={staleFeedback}
+	return <InputFrame prefix={prefix} fullWidth={fullWidth} label={label} htmlFor={displayOnly ? undefined : inputId} labelId={displayOnly ? `${inputId}-label` : undefined} filled={text !== ''} disabled={disabled} feedbackTone={feedbackTone} feedback={feedback} feedbackId={feedbackId} feedbackStale={staleValidation} staleFeedback={staleFeedback}
 		sx={theme => ({
 			[`& .${editorClass}::placeholder`]: {
 				fontFamily: theme.typography.fontFamily,
@@ -202,7 +203,9 @@ function IntegerInputBase({
 			},
 		})}
 	>
-		<input {...inputProps} />
+		{displayOnly
+			? <InputDisplay aria-label={inputProps['aria-label']} aria-labelledby={inputProps['aria-label'] ? undefined : `${inputId}-label`} aria-describedby={inputProps['aria-describedby']} style={inputProps.style}>{inputProps.value}</InputDisplay>
+			: <input {...inputProps} />}
 	</InputFrame>
 }
 

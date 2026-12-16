@@ -18,6 +18,7 @@ export type InputFieldOptions<
 	definition: FormFieldDefinition<TInputState, TInputValue, TDomainValue, TInputValues, TDomainValues>
 	sectionId?: FormSectionId
 	readOnly?: boolean
+	displayOnly?: boolean
 	disabled?: boolean
 }
 
@@ -25,6 +26,7 @@ export type InputFieldOptions<
 export type InputFieldPresentation<TInputValue extends FormInputValue = FormInputValue> = {
 	fieldId: FormFieldId
 	readOnly: boolean
+	displayOnly: boolean
 	disabled: boolean
 	validationState: FieldValidationState<TInputValue>
 	feedback: FieldFeedback | undefined

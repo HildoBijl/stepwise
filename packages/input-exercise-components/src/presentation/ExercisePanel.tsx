@@ -1,4 +1,4 @@
-import { type PropsWithChildren, type ReactNode, useId, useRef } from 'react'
+import { type PropsWithChildren, type ReactNode, type Ref, useId, useRef } from 'react'
 import { Box, Button, ButtonBase, Collapse, SvgIcon } from '@mui/material'
 import { ArrowForward, Refresh } from '@mui/icons-material'
 
@@ -90,13 +90,14 @@ export function ExerciseButtonRow({ children }: PropsWithChildren) {
 }
 
 // The next-exercise-button, shown on its own row.
-export function NextExerciseButton({ start, pending, starting }: {
+export function NextExerciseButton({ start, pending, starting, buttonRef }: {
 	start: () => Promise<boolean>
 	pending: boolean
 	starting: boolean
+	buttonRef?: Ref<HTMLButtonElement>
 }) {
 	return <ExerciseButtonRow>
-		<Button type="button" variant="contained" endIcon={<ArrowForward />} disabled={pending} onClick={() => void start()}>
+		<Button ref={buttonRef} type="button" variant="contained" endIcon={<ArrowForward />} disabled={pending} onClick={() => void start()}>
 			{starting ? messages.starting : messages.next}
 		</Button>
 	</ExerciseButtonRow>

@@ -3,7 +3,7 @@ import { Box } from '@mui/material'
 
 import { deepEqual } from '@step-wise/js-utils'
 import type { ExpressionValue } from '@step-wise/math-input-value'
-import { type InputHistoryEditKind, useInputHistory, useVirtualKeyboardTarget } from '@step-wise/input-components'
+import { type InputHistoryEditKind, InputDisplay, useInputHistory, useVirtualKeyboardTarget } from '@step-wise/input-components'
 
 import { copyExpression, pasteExpression } from './clipboard.ts'
 import { type EditOptions, editExpression } from './editing.ts'
@@ -29,6 +29,17 @@ type Props = EditOptions & {
 }
 
 const emptyGeometry: Geometry = { carets: [], highlights: [] }
+
+function useRenderedMath(draft: Props['draft'], notation: Props['notation'], decimal: string) {
+	return useMemo(() => renderMath(draft, word => notation.command(word)?.kind === 'function', decimal), [draft, notation, decimal])
+}
+
+export function MathDisplay({ draft, notation, decimal, centered, ariaLabel, labelId, describedBy }: Pick<Props, 'draft' | 'notation' | 'decimal' | 'centered' | 'ariaLabel' | 'labelId' | 'describedBy'>) {
+	const { html } = useRenderedMath(draft, notation, decimal)
+	return <InputDisplay aria-label={ariaLabel} aria-labelledby={labelId} aria-describedby={describedBy} sx={{ py: '0.2em', textAlign: centered ? 'center' : undefined }}>
+		<span dangerouslySetInnerHTML={{ __html: html }} />
+	</InputDisplay>
+}
 
 export function MathEditor({ draft, setDraft, placeholder, ariaLabel, labelId, describedBy, invalid, validating, readOnly, disabled, onRejectedPaste, notation, features, decimal, centered, allowEquals }: Props) {
 	const editorRef = useRef<HTMLDivElement>(null)
@@ -62,7 +73,7 @@ export function MathEditor({ draft, setDraft, placeholder, ariaLabel, labelId, d
 		}
 	}, [draft])
 
-	const rendered = useMemo(() => renderMath(draft, word => notation.command(word)?.kind === 'function', decimal), [draft, notation, decimal])
+	const rendered = useRenderedMath(draft, notation, decimal)
 	const markup = useMemo(() => ({ __html: rendered.html }), [rendered])
 	const stopIndexes = useMemo(() => new Map(getStops(draft).map((position, index) => [positionKey(position), index])), [draft])
 	useLayoutEffect(() => {

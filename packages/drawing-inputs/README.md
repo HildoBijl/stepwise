@@ -12,6 +12,8 @@ Run `npm ci` at the repository root. The package is workspace-private and uses t
 
 Mount `DrawingInput` in a `Form` or `FormProvider`. Pass a stable `FormFieldDefinition` with `normalizeInput` and `hydrateInput` to connect your committed drawing to its stored InputValue. The form's interpreter and field definition determine DomainValue and validation.
 
+Set `displayOnly` on the field or its enclosing form or section to show the drawing and feedback without editing controls or a tab stop.
+
 ```tsx
 <DrawingInput
 	fieldId="circles"

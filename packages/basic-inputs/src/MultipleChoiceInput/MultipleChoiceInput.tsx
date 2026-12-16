@@ -20,11 +20,12 @@ export interface MultipleChoiceInputProps extends InputFieldFeedbackOptions {
 	readonly multiple?: boolean
 	readonly required?: boolean
 	readonly readOnly?: boolean
+	readonly displayOnly?: boolean
 	readonly disabled?: boolean
 	readonly sx?: SxProps<Theme>
 }
 
-function MultipleChoiceInputBase({ fieldId, sectionId, 'aria-label': ariaLabel, choices, mapping, multiple = false, required = true, readOnly: fieldReadOnly = false, disabled = false, feedbackDependencies, sx }: MultipleChoiceInputProps) {
+function MultipleChoiceInputBase({ fieldId, sectionId, 'aria-label': ariaLabel, choices, mapping, multiple = false, required = true, readOnly: fieldReadOnly = false, displayOnly: fieldDisplayOnly = false, disabled = false, feedbackDependencies, sx }: MultipleChoiceInputProps) {
 	// Set up IDs for the respective parts.
 	const groupId = useId()
 	const messageId = `${groupId}-feedback`
@@ -36,7 +37,7 @@ function MultipleChoiceInputBase({ fieldId, sectionId, 'aria-label': ariaLabel, 
 
 	// Register the input field to the form.
 	const definition = useMemo(() => createMultipleChoiceFieldDefinition(multiple, required, availableIndicesKey === '' ? [] : availableIndicesKey.split(',').map(Number)), [multiple, required, availableIndicesKey])
-	const { inputState, readOnly, setInputState, feedback } = useInputField({ fieldId, sectionId, definition, readOnly: fieldReadOnly, disabled, feedbackDependencies })
+	const { inputState, readOnly, displayOnly, setInputState, feedback } = useInputField({ fieldId, sectionId, definition, readOnly: fieldReadOnly, displayOnly: fieldDisplayOnly, disabled, feedbackDependencies })
 	const { message, tone, invalid, subfields } = getFeedbackPresentation(feedback)
 
 	// Handler to update the choice value of a given option index.
@@ -56,7 +57,7 @@ function MultipleChoiceInputBase({ fieldId, sectionId, 'aria-label': ariaLabel, 
 	// Render the input field by showing its options.
 	return <Box role={multiple ? 'group' : 'radiogroup'} aria-label={ariaLabel ?? defaultLabel} aria-invalid={invalid || undefined} aria-describedby={message ? messageId : undefined} sx={[{ width: '100%' }, ...(Array.isArray(sx) ? sx : [sx ?? {}])]}>
 		<Box component="ul" sx={{ display: 'grid', gap: '0.6rem', listStyleType: 'none', m: '2px 3px 4px', p: 0 }}>
-			{indices.map(index => <ChoiceOption key={index} name={groupId} index={index} multiple={multiple} checked={multiple ? Array.isArray(inputState) && inputState.includes(index) : inputState === index} disabled={disabled} readOnly={readOnly} feedback={subfields?.[index]} onChange={checked => changeChoice(index, checked)}>
+			{indices.map(index => <ChoiceOption key={index} name={groupId} index={index} multiple={multiple} checked={multiple ? Array.isArray(inputState) && inputState.includes(index) : inputState === index} disabled={disabled} readOnly={readOnly} displayOnly={displayOnly} feedback={subfields?.[index]} onChange={checked => changeChoice(index, checked)}>
 				{choices[index]}
 			</ChoiceOption>)}
 		</Box>

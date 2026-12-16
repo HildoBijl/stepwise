@@ -5,7 +5,7 @@ import { type InputFieldFeedbackOptions, type InputFrameProps, InputFrame, getFe
 import { isEmptyExpressionValue } from '@step-wise/math-input-value'
 
 import { type MathFeatures, type MathPreset, resolveMathFeatures, useMathNotation } from '../settings/index.ts'
-import { MathEditor } from '../editor/index.ts'
+import { MathDisplay, MathEditor } from '../editor/index.ts'
 
 import { type MathDomainValidator, type MathInputKind, type MathInputSettings, createMathFieldDefinition } from './fieldDefinition.tsx'
 
@@ -18,6 +18,7 @@ export interface MathInputProps<TKind extends MathInputKind> extends InputFieldF
 	readonly 'aria-label'?: string
 	readonly fullWidth?: boolean
 	readonly readOnly?: boolean
+	readonly displayOnly?: boolean
 	readonly disabled?: boolean
 	readonly preset?: MathPreset
 	readonly features?: Partial<MathFeatures>
@@ -26,7 +27,7 @@ export interface MathInputProps<TKind extends MathInputKind> extends InputFieldF
 	readonly validateDomainValue?: MathDomainValidator<TKind>
 }
 
-export function MathInput<TKind extends MathInputKind>({ kind, defaultPlaceholder, fieldId, sectionId, label, prefix, placeholder, 'aria-label': ariaLabel, fullWidth, readOnly: fieldReadOnly = false, disabled = false, preset, features, interpretationSettings, expressionSettings, feedbackDependencies, liveValidation = false, staleFeedback, validateDomainValue }: MathInputProps<TKind> & { kind: TKind, defaultPlaceholder: string }) {
+export function MathInput<TKind extends MathInputKind>({ kind, defaultPlaceholder, fieldId, sectionId, label, prefix, placeholder, 'aria-label': ariaLabel, fullWidth, readOnly: fieldReadOnly = false, displayOnly: fieldDisplayOnly = false, disabled = false, preset, features, interpretationSettings, expressionSettings, feedbackDependencies, liveValidation = false, staleFeedback, validateDomainValue }: MathInputProps<TKind> & { kind: TKind, defaultPlaceholder: string }) {
 	const equation = kind === 'Equation'
 	const math = useMathNotation()
 	const store = useFormStore()
@@ -34,7 +35,7 @@ export function MathInput<TKind extends MathInputKind>({ kind, defaultPlaceholde
 	const options = useRef({ notation: math.notation, settings, validateDomainValue })
 	options.current = { notation: math.notation, settings, validateDomainValue }
 	const definition = useMemo(() => createMathFieldDefinition(kind, liveValidation, () => options.current), [kind, liveValidation])
-	const { inputState, readOnly, setInputState, feedback, validationState } = useInputField({ fieldId, sectionId, definition, readOnly: fieldReadOnly, disabled, feedbackDependencies })
+	const { inputState, readOnly, displayOnly, setInputState, feedback, validationState } = useInputField({ fieldId, sectionId, definition, readOnly: fieldReadOnly, displayOnly: fieldDisplayOnly, disabled, feedbackDependencies })
 
 	// Preserve the draft during editing and preserve the canonical value when refreshing loaded work.
 	const previousMath = useRef(math)
@@ -51,6 +52,15 @@ export function MathInput<TKind extends MathInputKind>({ kind, defaultPlaceholde
 	const { message, tone, stale, invalid } = getFeedbackPresentation(feedback)
 	const describedBy = !stale && message != null && message !== false && message !== '' ? feedbackId : undefined
 	const [warningFlashKey, setWarningFlashKey] = useState<number>()
+	const presentation = {
+		centered: equation,
+		draft: inputState.value,
+		notation: math.notation,
+		decimal: new Intl.NumberFormat(math.locale).formatToParts(1.1).find(part => part.type === 'decimal')?.value ?? '.',
+		ariaLabel: ariaLabel ?? (labelId ? undefined : defaultPlaceholder),
+		labelId: ariaLabel ? undefined : labelId,
+		describedBy,
+	}
 
 	return <InputFrame
 		label={label}
@@ -65,22 +75,18 @@ export function MathInput<TKind extends MathInputKind>({ kind, defaultPlaceholde
 		feedbackStale={stale}
 		staleFeedback={staleFeedback}
 		warningFlashKey={warningFlashKey}>
-		<MathEditor
-			centered={equation}
-			allowEquals={equation}
-			draft={inputState.value}
-			setDraft={value => setInputState(current => ({ ...current, value, edited: true }))}
-			notation={math.notation}
-			features={resolveMathFeatures(preset, features)}
-			readOnly={readOnly}
-			disabled={disabled}
-			ariaLabel={ariaLabel ?? (labelId ? undefined : defaultPlaceholder)}
-			labelId={ariaLabel ? undefined : labelId}
-			placeholder={placeholder ?? defaultPlaceholder}
-			describedBy={describedBy}
-			invalid={invalid}
-			validating={validationState.status === 'validating'}
-			onRejectedPaste={() => setWarningFlashKey(key => (key ?? 0) + 1)}
-			decimal={new Intl.NumberFormat(math.locale).formatToParts(1.1).find(part => part.type === 'decimal')?.value ?? '.'} />
+		{displayOnly
+			? <MathDisplay {...presentation} />
+			: <MathEditor
+				{...presentation}
+				allowEquals={equation}
+				setDraft={value => setInputState(current => ({ ...current, value, edited: true }))}
+				features={resolveMathFeatures(preset, features)}
+				readOnly={readOnly}
+				disabled={disabled}
+				placeholder={placeholder ?? defaultPlaceholder}
+				invalid={invalid}
+				validating={validationState.status === 'validating'}
+				onRejectedPaste={() => setWarningFlashKey(key => (key ?? 0) + 1)} />}
 	</InputFrame>
 }

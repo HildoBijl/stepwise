@@ -20,9 +20,9 @@ const definition: FormFieldDefinition<TestInputState, TestInputValue, number, In
 	hydrateInput: value => ({ value: value.value }),
 }
 
-function AnswerField({ id = 'answer', label = 'Answer', readOnly = false }: { id?: string, label?: string, readOnly?: boolean }) {
-	const field = useFormField(id, definition, { readOnly })
-	return <input aria-label={label} value={field.inputState.value} readOnly={field.readOnly} onChange={event => field.setInputState({ value: event.target.value })} />
+function AnswerField({ id = 'answer', label = 'Answer', readOnly = false, displayOnly = false }: { id?: string, label?: string, readOnly?: boolean, displayOnly?: boolean }) {
+	const field = useFormField(id, definition, { readOnly, displayOnly })
+	return <input aria-label={label} value={field.inputState.value} data-display-only={field.displayOnly || undefined} readOnly={field.readOnly} onChange={event => field.setInputState({ value: event.target.value })} />
 }
 
 const interpretInputValue = (inputValue: TestInputValue) => Number(inputValue.value)
@@ -30,6 +30,30 @@ const interpretInputValue = (inputValue: TestInputValue) => Number(inputValue.va
 afterEach(cleanup)
 
 describe('Form', () => {
+	it('inherits display-only mode and treats displayed fields as read-only', () => {
+		const onSubmit = vi.fn()
+		const example = (displayOnly: boolean) => <Form<InputValues, DomainValues> displayOnly={displayOnly} interpretInputValue={interpretInputValue} onSubmit={onSubmit}>
+			<AnswerField />
+			<AnswerField id="field" label="Displayed field" displayOnly />
+			<FormSection displayOnly>
+				<FormSection displayOnly={false}>
+					<AnswerField id="section" label="Displayed section" />
+				</FormSection>
+			</FormSection>
+		</Form>
+		const { rerender } = render(example(false))
+		const answer = screen.getByRole<HTMLInputElement>('textbox', { name: 'Answer' })
+		expect(answer.hasAttribute('data-display-only')).toBe(false)
+		for (const name of ['Displayed field', 'Displayed section']) {
+			const field = screen.getByRole<HTMLInputElement>('textbox', { name })
+			expect(field.hasAttribute('data-display-only')).toBe(true)
+			expect(field.readOnly).toBe(true)
+		}
+		rerender(example(true))
+		expect(answer.hasAttribute('data-display-only')).toBe(true)
+		expect(answer.readOnly).toBe(true)
+	})
+
 	it('inherits read-only settings from the form, nested sections, and the field', () => {
 		const onSubmit = vi.fn()
 		const example = (readOnly: boolean) => <Form<InputValues, DomainValues> readOnly={readOnly} interpretInputValue={interpretInputValue} onSubmit={onSubmit}>

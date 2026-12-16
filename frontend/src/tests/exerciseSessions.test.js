@@ -169,12 +169,12 @@ it('connects group submissions, withdrawal and grading to the displayed attempt'
 it('shows only the selected submission during inspection', async () => {
 	const exercise = { ...attempt, history: [feedbackEvent] }
 	const { rerender } = render(<CurrentExercise {...{ skillId, exercise }} submissionIndex={0} participantId="alice" />, { wrapper: Providers })
-	const input = await screen.findByRole('textbox')
-	expect(input.value).toBe('7')
-	expect(input.readOnly).toBe(true)
+	const answer = await screen.findByRole('group', { name: /Enter.*here/ })
+	expect(answer.textContent).toBe('7')
+	expect(screen.queryByRole('textbox')).toBeNull()
 	await screen.findByText('You forgot the minus sign.')
 	rerender(<CurrentExercise {...{ skillId, exercise }} submissionIndex={-1} participantId="alice" />)
-	expect(input.value).toBe('')
+	expect(answer.textContent).toBe('')
 	expect(screen.queryByText('You forgot the minus sign.')).toBeNull()
 })
 
@@ -183,7 +183,7 @@ it('uses the existing Dutch catalog for the exercise and its field feedback', as
 	render(<I18nProvider locale="nl" sourceLocale="en" loadCatalog={loadCatalog}>
 		<CurrentExercise {...{ skillId, exercise }} submissionIndex={0} participantId="alice" />
 	</I18nProvider>)
-	await screen.findByRole('textbox', { name: /Vul hier/ })
+	await screen.findByRole('group', { name: /Vul hier/ })
 	await screen.findByText(/Je klikt op het invoervak/)
 	await screen.findByText('Je bent het minteken vergeten.')
 })

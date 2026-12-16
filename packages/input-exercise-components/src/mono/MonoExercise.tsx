@@ -1,4 +1,4 @@
-import { type ComponentType, useMemo, useState } from 'react'
+import { type ComponentType, useLayoutEffect, useMemo, useRef, useState } from 'react'
 
 import { type ExerciseParameters, getLastAction } from '@step-wise/exercise-definition'
 import { useExercise } from '@step-wise/exercise-manager'
@@ -99,6 +99,18 @@ function MonoExerciseBody<TParameters, TSolution extends InputExerciseSolution>(
 	const example = mode === 'example'
 	const pending = pendingOperation !== undefined
 	const readOnly = !canSubmit || pending
+	const displayOnly = inspection || !!state.done
+	const focusedEditor = useRef<HTMLElement | null>(null)
+	const nextButton = useRef<HTMLButtonElement>(null)
+
+	useLayoutEffect(() => {
+		const button = nextButton.current
+		const editor = focusedEditor.current
+		if (!button || button.disabled || !editor) return
+		const { activeElement, body } = button.ownerDocument
+		if (activeElement === editor || activeElement === body) button.focus()
+		focusedEditor.current = null
+	}, [displayOnly, pending])
 
 	// Determine whether or not to show the solution.
 	const canViewSolution = Boolean(Solution && (inspection || example || state.done))
@@ -144,7 +156,13 @@ function MonoExerciseBody<TParameters, TSolution extends InputExerciseSolution>(
 	// Render the MonoExercise.
 	return <>
 		<ExercisePanel title={example ? messages.example : messages.practice} refresh={example ? controls.startNewExercise : undefined} refreshing={pending}>
-			<ExerciseForm valueOperations={valueOperations} initialInputValues={lastInput?.action.input} feedback={feedback} readOnly={readOnly} restoreInput={inspection} onSubmit={submitAction && (input => submitAction({
+			<ExerciseForm valueOperations={valueOperations} initialInputValues={lastInput?.action.input} feedback={feedback}
+				readOnly={readOnly} displayOnly={displayOnly} restoreInput={inspection}
+				onFocusCapture={event => {
+					focusedEditor.current = event.target.matches('input, textarea, select, [role="textbox"], [role="group"][tabindex]') ? event.target : null
+				}}
+				onBlurCapture={() => { focusedEditor.current = null }}
+				onSubmit={submitAction && (input => submitAction({
 				type: 'input', input, ...(adoptedUserId !== undefined && { adoptUserHistory: adoptedUserId }),
 			}))}>
 				<ExerciseTranslationArea name="problem">
@@ -172,7 +190,7 @@ function MonoExerciseBody<TParameters, TSolution extends InputExerciseSolution>(
 					</ExerciseTranslationArea>}
 		</ExercisePanel>}
 		{!inspection && controls.startNewExercise && state.done &&
-			<NextExerciseButton start={controls.startNewExercise} pending={pending} starting={pendingOperation === 'startNewExercise'} />}
+			<NextExerciseButton buttonRef={nextButton} start={controls.startNewExercise} pending={pending} starting={pendingOperation === 'startNewExercise'} />}
 	</>
 }
 

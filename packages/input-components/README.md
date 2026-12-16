@@ -47,6 +47,8 @@ export function AnswerField({ readOnly = false }: { readOnly?: boolean }) {
 
 Apply the controller's `readOnly` and `disabled` flags to the editor's interaction handlers or DOM properties. `readOnly` combines the field option with the settings inherited from `Form` and `FormSection`. The field stays registered with Form and can still be updated programmatically, validated, and submitted.
 
+`displayOnly` inherits from the same scopes and implies `readOnly`. Render the value without interactive editor controls. `InputDisplay` can display a value next to its existing label and feedback.
+
 
 ## Input history
 

@@ -17,6 +17,7 @@ export type FormProviderProps<
 > = PropsWithChildren<{
 	store: FormStore<TInputValues, TDomainValues, TResult>
 	readOnly?: boolean
+	displayOnly?: boolean
 }>
 
 // The provider component for the form store context.
@@ -24,8 +25,8 @@ export function FormProvider<
 	TInputValues extends FormInputValues = FormInputValues,
 	TDomainValues extends FormDomainValues = FormDomainValues,
 	TResult = void,
->({ store, readOnly = false, children }: FormProviderProps<TInputValues, TDomainValues, TResult>) {
-	const scope = useMemo(() => ({ readOnly }), [readOnly])
+>({ store, readOnly = false, displayOnly = false, children }: FormProviderProps<TInputValues, TDomainValues, TResult>) {
+	const scope = useMemo(() => ({ readOnly, displayOnly }), [readOnly, displayOnly])
 	return <FormStoreContext value={store as unknown as FormStore}>
 		<FormScopeContext value={scope}>{children}</FormScopeContext>
 	</FormStoreContext>

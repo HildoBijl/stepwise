@@ -22,7 +22,7 @@ export function DrawingInput<
 	TDomain = unknown,
 	TInputs extends FormInputValues = FormInputValues,
 	TDomains extends FormDomainValues = FormDomainValues,
->({ fieldId, definition, sectionId, feedbackDependencies, readOnly: fieldReadOnly = false, disabled = false, ref, DrawingComponent = DrawingFigure, view, maxWidth, alignment = 'center', sx, 'aria-label': label, snappers, applySnapping = true, snapDistance = 20, snapOnDrag = true, selection: selectionOptions, clipboard, onDraw, onGestureStart, onKeyDown, children, style, ...figureProps }: DrawingInputProps<TState, TValue, TDomain, TInputs, TDomains>) {
+>({ fieldId, definition, sectionId, feedbackDependencies, readOnly: fieldReadOnly = false, displayOnly: fieldDisplayOnly = false, disabled = false, ref, DrawingComponent = DrawingFigure, view, maxWidth, alignment = 'center', sx, 'aria-label': label, snappers, applySnapping = true, snapDistance = 20, snapOnDrag = true, selection: selectionOptions, clipboard, onDraw, onGestureStart, onKeyDown, children, style, ...figureProps }: DrawingInputProps<TState, TValue, TDomain, TInputs, TDomains>) {
 	const feedbackId = useId()
 
 	/*
@@ -30,9 +30,9 @@ export function DrawingInput<
 	 */
 
 	// Register the input field at the form.
-	const { inputState, readOnly, inputValue, feedback, setInputState } = useInputField({ fieldId, definition, sectionId, feedbackDependencies, readOnly: fieldReadOnly, disabled })
+	const { inputState, readOnly, displayOnly, inputValue, feedback, setInputState } = useInputField({ fieldId, definition, sectionId, feedbackDependencies, readOnly: fieldReadOnly, displayOnly: fieldDisplayOnly, disabled })
 	const editable = !readOnly && !disabled
-	const { focus, blur, focusProps, isFocused } = useFocusableInput<HTMLDivElement>({ disabled })
+	const { focus, blur, focusProps, isFocused } = useFocusableInput<HTMLDivElement>({ disabled: disabled || displayOnly })
 
 	// Set up the drawing ref.
 	const drawingRef = useRef<DrawingHandle>(null)
@@ -228,7 +228,7 @@ export function DrawingInput<
 		feedback={feedback}
 		feedbackId={feedbackId}
 		active={isFocused && editable}
-		focusProps={{
+		focusProps={displayOnly ? { role: 'group', 'aria-label': label } : {
 			...focusProps,
 			...clipboardHandlers,
 			role: 'group',
@@ -247,7 +247,7 @@ export function DrawingInput<
 			deleteSelected()
 		}} />}
 	>
-		<DrawingComponent {...figureProps} {...gestures.pointerProps} ref={setDrawingRef} view={view} maxWidth="none"
+		<DrawingComponent {...figureProps} {...(!displayOnly && gestures.pointerProps)} ref={setDrawingRef} view={view} maxWidth="none"
 			style={{ ...style, touchAction: editable ? 'none' : undefined, cursor: editable ? gestures.cursor : undefined, userSelect: 'none' }}>
 			<DrawingInputContext value={editor}>
 				{typeof children === 'function' ? children(editor) : children}

@@ -24,6 +24,8 @@ function Example() {
 
 Both fields accept separate `interpretationSettings` and `expressionSettings` for the stored value. Validation runs on submit by default. Supply `liveValidation` or `validateDomainValue` for additional checks.
 
+Set `displayOnly` on either field or its enclosing form or section to show the formatted mathematics without an editor.
+
 
 ## EquationInput
 

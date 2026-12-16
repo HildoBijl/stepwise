@@ -49,6 +49,8 @@ Provide a plain-text `placeholder` to override the default, and a `label` or `ar
 
 The keypad disables keys when they cannot change the text or selection. For example, at the start of the input, Backspace stays disabled until the caret moves right or text is selected.
 
+`IntegerInput` and `MultipleChoiceInput` accept `displayOnly` directly or inherit it from their form or section. Display-only fields show the saved answer and feedback outside the tab order.
+
 Use Ctrl+Z or Cmd+Z to undo, and Ctrl+Shift+Z, Cmd+Shift+Z, or Ctrl+Y to redo. Physical and virtual typing share one history, and undo restores the selection. Replacing the value from the form clears the field's history.
 
 Use `prefix` for content outside the border, such as `x =`. Inside a surrounding `Translation`, `label` and `prefix` are translatable slots. To translate a custom placeholder, supply a string from `useTextTranslation`.

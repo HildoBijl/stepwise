@@ -9,8 +9,8 @@ import { type FactorDraft, factorText, isFactorPowerValid, parseUnitDraft } from
 import { type Selection, implicitNumeratorStart } from './editing.ts'
 
 type SelectionProps = {
-	selection: Selection | undefined
-	onDecorationClick: (event: MouseEvent, offset: number, nextOffset?: number) => void
+	selection?: Selection | undefined
+	onDecorationClick?: ((event: MouseEvent, offset: number, nextOffset?: number) => void) | undefined
 	leadingCaretAnchor?: boolean
 }
 
@@ -45,7 +45,7 @@ function UnitProduct({ factors, offset, selection, onDecorationClick, showEmptyM
 		const factorStart = start
 		start += factorText(factor).length + 1
 		return <Fragment key={index}>
-			{index > 0 && <Box component="span" contentEditable={false} sx={{ color: 'info.main' }} onClick={event => onDecorationClick(event, factorStart - 1, factorStart)}>
+			{index > 0 && <Box component="span" contentEditable={false} sx={{ color: 'info.main' }} onClick={onDecorationClick && ((event: MouseEvent) => onDecorationClick(event, factorStart - 1, factorStart))}>
 				{' '}<MultiplicationDot />{' '}
 			</Box>}
 			<UnitFactor factor={factor} offset={factorStart} selection={selection} onDecorationClick={onDecorationClick} showEmptyMarker={showEmptyMarkers} leadingCaretAnchor={leadingCaretAnchor && index === 0} />
@@ -76,7 +76,7 @@ function UnitFactor({ factor, offset, selection, onDecorationClick, showEmptyMar
 }
 
 function EmptyUnitText({ offset, active, onDecorationClick }: { offset: number, active: boolean, onDecorationClick: SelectionProps['onDecorationClick'] }) {
-	return <Box component="span" data-unit-active-slot={active || undefined} sx={{ display: 'inline-block', position: 'relative', width: '0.75em', textAlign: 'center' }} onClick={event => onDecorationClick(event, offset)}>
+	return <Box component="span" data-unit-active-slot={active || undefined} sx={{ display: 'inline-block', position: 'relative', width: '0.75em', textAlign: 'center' }} onClick={onDecorationClick && ((event: MouseEvent) => onDecorationClick(event, offset))}>
 		<UnitText offset={offset} text="" />
 		<Box component="span" data-unit-missing-base data-unit-decoration aria-hidden="true" contentEditable={false} sx={{
 			position: 'absolute', inset: 0, opacity: active ? 0 : 0.35, pointerEvents: 'none', userSelect: 'none',

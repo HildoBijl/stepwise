@@ -15,6 +15,7 @@ export type FormFieldController<TInputState, TInputValue extends FormInputValue>
 	inputState: TInputState
 	inputValue: TInputValue
 	readOnly: boolean
+	displayOnly: boolean
 	validationState: FieldValidationState<TInputValue>
 	setInputState: (update: FieldInputStateUpdater<TInputState>) => void
 	setInputValue: (inputValue: TInputValue) => void
@@ -24,6 +25,7 @@ export type FormFieldController<TInputState, TInputValue extends FormInputValue>
 export type UseFormFieldOptions = {
 	sectionId?: FormSectionId
 	readOnly?: boolean
+	displayOnly?: boolean
 }
 
 // Hook to access a form field's state and operations.
@@ -36,7 +38,7 @@ export function useFormField<
 >(
 	fieldId: FormFieldId,
 	definition: FormFieldDefinition<TInputState, TInputValue, TDomainValue, TInputValues, TDomainValues>,
-	{ sectionId, readOnly = false }: UseFormFieldOptions = {},
+	{ sectionId, readOnly = false, displayOnly = false }: UseFormFieldOptions = {},
 ): FormFieldController<TInputState, TInputValue> {
 	// Access the form store, the form scope and the form snapshot.
 	const store = useFormStore<TInputValues, TDomainValues>()
@@ -45,6 +47,7 @@ export function useFormField<
 
 	// Determine some fundamental field properties.
 	const effectiveSectionId = sectionId ?? scope.sectionId
+	const effectiveDisplayOnly = displayOnly || scope.displayOnly
 	const defaultInputState = useMemo(() => definition.hydrateInput(definition.defaultInputValue), [definition])
 	const registered = Object.hasOwn(snapshot.inputValues, fieldId)
 
@@ -66,7 +69,8 @@ export function useFormField<
 	return {
 		inputState: registered ? snapshot.inputStates[fieldId] as TInputState : defaultInputState,
 		inputValue: registered ? snapshot.inputValues[fieldId] as TInputValue : definition.defaultInputValue,
-		readOnly: readOnly || scope.readOnly,
+		readOnly: readOnly || scope.readOnly || effectiveDisplayOnly,
+		displayOnly: effectiveDisplayOnly,
 		validationState: registered ? snapshot.validationStates[fieldId] as FieldValidationState<TInputValue> : { status: 'unvalidated' },
 		setInputState,
 		setInputValue,
