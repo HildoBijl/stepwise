@@ -1,4 +1,4 @@
-import { type PropsWithChildren, type ReactNode, type Ref, useId, useRef } from 'react'
+import { type PropsWithChildren, type ReactNode, type Ref, useId, useRef, useState } from 'react'
 import { Box, Button, ButtonBase, Collapse, SvgIcon } from '@mui/material'
 import { ArrowForward, Refresh } from '@mui/icons-material'
 
@@ -12,6 +12,31 @@ const rowStyle = {
 	font: 'inherit',
 	textAlign: 'left',
 	userSelect: 'none',
+} as const
+
+const toggleStyle = {
+	...rowStyle,
+	overflow: 'hidden',
+	'&[data-keyboard-focus] [data-exercise-panel-title]::before': {
+		content: '""',
+		position: 'absolute',
+		top: '50%',
+		left: '50%',
+		width: 'calc(110% + 0.6em)',
+		aspectRatio: '1',
+		translate: '-50% -50%',
+		borderRadius: '50%',
+		zIndex: -1,
+		pointerEvents: 'none',
+		backgroundColor: 'currentColor',
+		opacity: 0.22,
+		animation: 'exercisePanelFocus 2.4s ease-in-out infinite alternate',
+		'@media (prefers-reduced-motion: reduce)': { animation: 'none' },
+	},
+	'@keyframes exercisePanelFocus': {
+		from: { width: 'calc(110% + 0.3em)' },
+		to: { width: 'calc(110% + 0.6em)' },
+	},
 } as const
 
 const railStyle = {
@@ -33,6 +58,7 @@ export function ExercisePanel({ title, children, expanded = true, onToggle, refr
 	const headingId = useId()
 	const contentId = useId()
 	const refreshLabel = useRefreshLabel()
+	const [keyboardFocus, setKeyboardFocus] = useState(false)
 
 	// Set up references for the panel and whether or not to scroll.
 	const panel = useRef<HTMLDivElement>(null)
@@ -53,14 +79,21 @@ export function ExercisePanel({ title, children, expanded = true, onToggle, refr
 		})}>
 			{onToggle ? <path d="M9 18l6-6-6-6v12z" /> : <circle cx="12" cy="12" r="4" />}
 		</SvgIcon>
-		<Box component="span" id={headingId} sx={{ fontWeight: 'bold', marginInline: '0.2em 0.8em' }}>{title}</Box>
+		<Box component="span" id={headingId} data-exercise-panel-title sx={{
+			fontWeight: 'bold', marginInline: '0.2em 0.8em', position: 'relative', isolation: 'isolate',
+		}}>{title}</Box>
 		<Box component="span" sx={{ borderTop: '1px solid currentColor', flex: 1 }} />
 	</>
 
 	// Render the panel with the header and the contents.
 	return <Box ref={panel} sx={{ mb: '0.5em', scrollMarginTop: '5rem' }}>
 		<Box sx={{ ...rowStyle, color: onToggle ? 'success.main' : 'text.primary' }}>
-			{onToggle ? <ButtonBase type="button" onClick={toggle} aria-expanded={expanded} aria-controls={contentId} sx={rowStyle}>{heading}</ButtonBase> : <Box sx={rowStyle}>{heading}</Box>}
+			{onToggle ? <ButtonBase type="button" onClick={toggle} aria-expanded={expanded} aria-controls={contentId}
+				data-keyboard-focus={keyboardFocus || undefined}
+				onFocusVisible={() => setKeyboardFocus(true)}
+				onPointerDown={() => setKeyboardFocus(false)}
+				onBlur={() => setKeyboardFocus(false)}
+				sx={toggleStyle}>{heading}</ButtonBase> : <Box sx={rowStyle}>{heading}</Box>}
 			{refresh && <Button type="button" variant="contained" size="small" color="info" aria-label={refreshLabel} disabled={refreshing} onClick={() => void refresh()} sx={{ minWidth: 'auto', ml: '1rem', padding: '2px 4px' }}><Refresh /></Button>}
 		</Box>
 		<Collapse in={expanded} mountOnEnter unmountOnExit onEntered={() => {
