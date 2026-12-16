@@ -17,6 +17,7 @@ export type FormProps<
 > = PropsWithChildren<Omit<ComponentPropsWithoutRef<'form'>, 'children' | 'onSubmit'> & Pick<FormStoreOptions<TInputValues, TDomainValues, TResult>, 'interpretInputValue'> & {
 	initialInputValues?: TInputValues
 	initialInputUpdatePolicy?: InitialInputUpdatePolicy
+	readOnly?: boolean
 	onSubmit: FormSubmitHandler<TInputValues, TDomainValues, TResult>
 }>
 
@@ -28,6 +29,7 @@ export function Form<
 >({
 	initialInputValues,
 	initialInputUpdatePolicy = 'untouched',
+	readOnly = false,
 	interpretInputValue,
 	onSubmit,
 	children,
@@ -67,7 +69,7 @@ export function Form<
 	}
 
 	// Render the form provider and the form element, passing along the form props and handling submission.
-	return <FormProvider store={store}>
+	return <FormProvider store={store} readOnly={readOnly}>
 		<form {...formProps} onSubmit={handleSubmit}>
 			{children}
 		</form>

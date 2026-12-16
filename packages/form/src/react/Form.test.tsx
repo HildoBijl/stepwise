@@ -6,6 +6,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { FormFieldDefinition } from '../fields/index.ts'
 
 import { Form } from './Form.tsx'
+import { FormSection } from './FormSection.tsx'
 import { useFormField } from './useFormField.ts'
 
 type TestInputValue = { type: 'Test', value: string }
@@ -19,9 +20,9 @@ const definition: FormFieldDefinition<TestInputState, TestInputValue, number, In
 	hydrateInput: value => ({ value: value.value }),
 }
 
-function AnswerField() {
-	const field = useFormField('answer', definition)
-	return <input aria-label="Answer" value={field.inputState.value} onChange={event => field.setInputState({ value: event.target.value })} />
+function AnswerField({ id = 'answer', label = 'Answer', readOnly = false }: { id?: string, label?: string, readOnly?: boolean }) {
+	const field = useFormField(id, definition, { readOnly })
+	return <input aria-label={label} value={field.inputState.value} readOnly={field.readOnly} onChange={event => field.setInputState({ value: event.target.value })} />
 }
 
 const interpretInputValue = (inputValue: TestInputValue) => Number(inputValue.value)
@@ -29,6 +30,31 @@ const interpretInputValue = (inputValue: TestInputValue) => Number(inputValue.va
 afterEach(cleanup)
 
 describe('Form', () => {
+	it('inherits read-only settings from the form, nested sections, and the field', () => {
+		const onSubmit = vi.fn()
+		const example = (readOnly: boolean) => <Form<InputValues, DomainValues> readOnly={readOnly} interpretInputValue={interpretInputValue} onSubmit={onSubmit}>
+			<AnswerField />
+			<AnswerField id="field" label="Locked field" readOnly />
+			<FormSection sectionId="previous" readOnly>
+				<FormSection readOnly={false}>
+					<AnswerField id="previous" label="Locked section" />
+				</FormSection>
+			</FormSection>
+		</Form>
+		const { rerender } = render(example(false))
+		const answer = screen.getByRole<HTMLInputElement>('textbox', { name: 'Answer' })
+		expect(answer.readOnly).toBe(false)
+		expect(screen.getByRole<HTMLInputElement>('textbox', { name: 'Locked field' }).readOnly).toBe(true)
+		expect(screen.getByRole<HTMLInputElement>('textbox', { name: 'Locked section' }).readOnly).toBe(true)
+		fireEvent.change(answer, { target: { value: '3' } })
+
+		rerender(example(true))
+		expect(answer.readOnly).toBe(true)
+		expect(answer.value).toBe('3')
+		rerender(example(false))
+		expect(answer.readOnly).toBe(false)
+	})
+
 	it('creates its store and validates before native form submission', async () => {
 		const onSubmit = vi.fn()
 		render(

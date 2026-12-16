@@ -1,8 +1,10 @@
-import { type PropsWithChildren, createContext, useContext } from 'react'
+import { type PropsWithChildren, createContext, useContext, useMemo } from 'react'
 
 import type { FormInputValues } from '../input/index.ts'
 import type { FormDomainValues } from '../interpretation/index.ts'
 import type { FormStore } from '../store/index.ts'
+
+import { FormScopeContext } from './formScope.ts'
 
 // The context for the form store.
 const FormStoreContext = createContext<FormStore | undefined>(undefined)
@@ -14,6 +16,7 @@ export type FormProviderProps<
 	TResult = void,
 > = PropsWithChildren<{
 	store: FormStore<TInputValues, TDomainValues, TResult>
+	readOnly?: boolean
 }>
 
 // The provider component for the form store context.
@@ -21,8 +24,11 @@ export function FormProvider<
 	TInputValues extends FormInputValues = FormInputValues,
 	TDomainValues extends FormDomainValues = FormDomainValues,
 	TResult = void,
->({ store, children }: FormProviderProps<TInputValues, TDomainValues, TResult>) {
-	return <FormStoreContext value={store as unknown as FormStore}>{children}</FormStoreContext>
+>({ store, readOnly = false, children }: FormProviderProps<TInputValues, TDomainValues, TResult>) {
+	const scope = useMemo(() => ({ readOnly }), [readOnly])
+	return <FormStoreContext value={store as unknown as FormStore}>
+		<FormScopeContext value={scope}>{children}</FormScopeContext>
+	</FormStoreContext>
 }
 
 // The main hook to access the form store from the context.

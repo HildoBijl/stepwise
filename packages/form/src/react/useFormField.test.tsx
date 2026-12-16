@@ -8,6 +8,7 @@ import type { FormFieldDefinition } from '../fields/index.ts'
 import { createFormStore } from '../store/index.ts'
 
 import { FormProvider } from './context.tsx'
+import { FormSection } from './FormSection.tsx'
 import { useFormField } from './useFormField.ts'
 
 type TestInputValue = { type: 'Test', value: string }
@@ -33,6 +34,28 @@ function createStore() {
 }
 
 describe('useFormField', () => {
+	it('uses the nearest section ID unless the field supplies one', async () => {
+		const store = createStore()
+		const wrapper = ({ children }: PropsWithChildren) => <FormProvider store={store}>
+			<FormSection sectionId="outer">
+				<FormSection sectionId="inner">
+					<FormSection>{children}</FormSection>
+				</FormSection>
+			</FormSection>
+		</FormProvider>
+		const { rerender } = renderHook(({ override }: { override?: string }) => useFormField('answer', definition, override === undefined ? {} : { sectionId: override }), { wrapper, initialProps: {} })
+
+		await act(async () => {
+			expect(Object.keys((await store.validateSection('inner')).inputValues)).toEqual(['answer'])
+			expect(Object.keys((await store.validateSection('outer')).inputValues)).toEqual([])
+		})
+		rerender({ override: 'explicit' })
+		await act(async () => {
+			expect(Object.keys((await store.validateSection('explicit')).inputValues)).toEqual(['answer'])
+			expect(Object.keys((await store.validateSection('inner')).inputValues)).toEqual([])
+		})
+	})
+
 	it('registers, updates, validates and unregisters a typed field', async () => {
 		const store = createStore()
 		const wrapper = ({ children }: PropsWithChildren) => <FormProvider store={store}>{children}</FormProvider>

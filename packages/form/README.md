@@ -76,6 +76,7 @@ function AnswerField() {
 		<>
 			<input
 				value={field.inputState.text}
+				readOnly={field.readOnly}
 				onChange={event => field.setInputState(current => ({ ...current, text: event.target.value }))}
 				onBlur={() => void field.validate()}
 			/>
@@ -110,11 +111,17 @@ When `initialInputValues` changes after mounting, `initialInputUpdatePolicy` con
 | `always` | Replace current field values whenever the supplied initial values change. |
 | `never` | Ignore later changes to the supplied initial values. |
 
-Pass `{ sectionId }` as the third `useFormField` argument when fields should be validated as a group:
+Use `FormSection` to assign a section ID to descendant fields so you can validate them together with `store.validateSection(sectionId)`. A field uses the nearest enclosing section ID unless it supplies its own `{ sectionId }` in `useFormField`.
 
-```ts
-useFormField('answer', integerFieldDefinition, { sectionId: 'step-1' })
+```tsx
+import { FormSection } from '@step-wise/form'
+
+<FormSection sectionId="step-1" readOnly>
+	<AnswerField />
+</FormSection>
 ```
+
+Set `readOnly` on `Form`, `FormProvider`, `FormSection`, or in the options passed to `useFormField`. The hook returns an effective `readOnly` flag when any enclosing scope or the field enables it. Use this flag to control editor interactions. Store operations remain available for loading saved answers, validating fields, and submitting values.
 
 
 ## Reading live domain values
@@ -218,6 +225,7 @@ The main high-level exports are:
 | `Form` | Creates, provides, validates, and submits a form through a native form element. |
 | `createFormStore` | Creates the coordinated headless form store. |
 | `FormProvider` | Places a store in React context. |
+| `FormSection` | Supplies section membership and read-only state to descendant fields. |
 | `useFormStore` | Retrieves the current store without subscribing to its state. |
 | `useFormSnapshot` | Subscribes to complete form snapshots. |
 | `useFormField` | Registers and controls one typed field. |
