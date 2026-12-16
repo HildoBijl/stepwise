@@ -27,10 +27,10 @@ export interface QuantityInputProps extends InputFieldFeedbackOptions {
 	readonly validateDomainValue?: QuantityDomainValidator
 }
 
-function QuantityInputBase({ fieldId, sectionId, label, prefix, placeholder, 'aria-label': ariaLabel, fullWidth, positive = false, allowPower = true, requireUnit = true, readOnly = false, disabled = false, feedbackDependencies, liveValidation = false, staleFeedback, validateDomainValue }: QuantityInputProps) {
+function QuantityInputBase({ fieldId, sectionId, label, prefix, placeholder, 'aria-label': ariaLabel, fullWidth, positive = false, allowPower = true, requireUnit = true, readOnly: fieldReadOnly = false, disabled = false, feedbackDependencies, liveValidation = false, staleFeedback, validateDomainValue }: QuantityInputProps) {
 	// Set up the field definition to register with the Form.
 	const definition = useMemo(() => createQuantityFieldDefinition({ positive, allowPower, requireUnit, liveValidation }, validateDomainValue), [positive, allowPower, requireUnit, liveValidation, validateDomainValue])
-	const { inputState, inputValue, setInputState, feedback, validationState } = useInputField({ fieldId, sectionId, definition, readOnly, disabled, feedbackDependencies })
+	const { inputState, readOnly, inputValue, setInputState, feedback, validationState } = useInputField({ fieldId, sectionId, definition, readOnly: fieldReadOnly, disabled, feedbackDependencies })
 
 	// Set up other properties for the input frame.
 	const defaultPlaceholder = useTextTranslation({ ...quantityMessages, id: 'placeholder', source: 'Enter a number with a unit' })
@@ -51,7 +51,8 @@ function QuantityInputBase({ fieldId, sectionId, label, prefix, placeholder, 'ar
 			setDraft={setInputState}
 			positive={positive}
 			allowPower={allowPower}
-			readOnly={readOnly} disabled={disabled} />
+			readOnly={readOnly}
+			disabled={disabled} />
 	</InputFrame>
 }
 

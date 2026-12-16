@@ -7,9 +7,9 @@ import { M } from '@step-wise/math-display'
 const enterInteger = demoExercises.inputs.enterInteger.exercises.enterInteger
 
 export const exerciseComponent = createMonoExerciseComponent(enterInteger, {
-	Problem: ({ parameters: { x }, readOnly }) => <>
+	Problem: ({ parameters: { x } }) => <>
 		<p><Translation id="text">Enter the number <M>{x}</M>.</Translation></p>
-		<IntegerInput fieldId="ans" label={<Translation id="label">Enter <M>{x}</M> here</Translation>} prefix={<M>{x}=</M>} readOnly={readOnly} />
+		<IntegerInput fieldId="ans" label={<Translation id="label">Enter <M>{x}</M> here</Translation>} prefix={<M>{x}=</M>} />
 	</>,
 	Solution: ({ parameters: { x } }) => <p>
 		<Translation>You can click on the input field and type in the number <M>{x}</M>.<Condition value={x < 0}><Condition.True> A potential minus sign can also be added after typing in the number. The input field is smart enough to know that the minus sign must be at the front.</Condition.True></Condition></Translation>

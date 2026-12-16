@@ -26,10 +26,10 @@ export interface PrecisionNumberInputProps extends InputFieldFeedbackOptions {
 	readonly validateDomainValue?: PrecisionNumberDomainValidator
 }
 
-function PrecisionNumberInputBase({ fieldId, sectionId, label, prefix, placeholder, 'aria-label': ariaLabel, fullWidth, positive = false, allowPower = true, readOnly = false, disabled = false, feedbackDependencies, liveValidation = false, staleFeedback, validateDomainValue }: PrecisionNumberInputProps) {
+function PrecisionNumberInputBase({ fieldId, sectionId, label, prefix, placeholder, 'aria-label': ariaLabel, fullWidth, positive = false, allowPower = true, readOnly: fieldReadOnly = false, disabled = false, feedbackDependencies, liveValidation = false, staleFeedback, validateDomainValue }: PrecisionNumberInputProps) {
 	// Set up the field definition and register the field.
 	const definition = useMemo(() => createPrecisionNumberFieldDefinition({ positive, allowPower, liveValidation }, validateDomainValue), [positive, allowPower, liveValidation, validateDomainValue])
-	const { inputState, setInputState, feedback, validationState } = useInputField({ fieldId, sectionId, definition, readOnly, disabled, feedbackDependencies })
+	const { inputState, readOnly, setInputState, feedback, validationState } = useInputField({ fieldId, sectionId, definition, readOnly: fieldReadOnly, disabled, feedbackDependencies })
 
 	// Set up a (translated) placeholder.
 	const defaultPlaceholder = useTextTranslation({ ...precisionNumberMessages, id: 'placeholder', source: 'Enter a number' })

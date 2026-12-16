@@ -24,7 +24,7 @@ export interface MultipleChoiceInputProps extends InputFieldFeedbackOptions {
 	readonly sx?: SxProps<Theme>
 }
 
-function MultipleChoiceInputBase({ fieldId, sectionId, 'aria-label': ariaLabel, choices, mapping, multiple = false, required = true, readOnly = false, disabled = false, feedbackDependencies, sx }: MultipleChoiceInputProps) {
+function MultipleChoiceInputBase({ fieldId, sectionId, 'aria-label': ariaLabel, choices, mapping, multiple = false, required = true, readOnly: fieldReadOnly = false, disabled = false, feedbackDependencies, sx }: MultipleChoiceInputProps) {
 	// Set up IDs for the respective parts.
 	const groupId = useId()
 	const messageId = `${groupId}-feedback`
@@ -36,7 +36,7 @@ function MultipleChoiceInputBase({ fieldId, sectionId, 'aria-label': ariaLabel, 
 
 	// Register the input field to the form.
 	const definition = useMemo(() => createMultipleChoiceFieldDefinition(multiple, required, availableIndicesKey === '' ? [] : availableIndicesKey.split(',').map(Number)), [multiple, required, availableIndicesKey])
-	const { inputState, setInputState, feedback } = useInputField({ fieldId, sectionId, definition, readOnly, disabled, feedbackDependencies })
+	const { inputState, readOnly, setInputState, feedback } = useInputField({ fieldId, sectionId, definition, readOnly: fieldReadOnly, disabled, feedbackDependencies })
 	const { message, tone, invalid, subfields } = getFeedbackPresentation(feedback)
 
 	// Handler to update the choice value of a given option index.

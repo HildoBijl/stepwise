@@ -20,6 +20,7 @@ export function ExerciseForm({ valueOperations, initialInputValues, feedback, re
 
 	// Render the form with the initial input values, the input interpretation function, and the submit handler.
 	return <Form<InputValueMap>
+		readOnly={readOnly}
 		initialInputValues={initialInputValues}
 		initialInputUpdatePolicy={restoreInput ? 'always' : 'untouched'}
 		interpretInputValue={interpretInputValue} onSubmit={async ({ inputValues }) => {

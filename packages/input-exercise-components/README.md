@@ -14,9 +14,9 @@ import { createMonoExerciseComponent, getIntegerFeedback } from '@step-wise/inpu
 import enterInteger from './enterIntegerDefinition.ts'
 
 const component = createMonoExerciseComponent(enterInteger, {
-	Problem: ({ parameters: { x }, readOnly }) => <>
+	Problem: ({ parameters: { x } }) => <>
 		<p>Enter the number {x}.</p>
-		<IntegerInput fieldId="ans" label="Answer" readOnly={readOnly} />
+		<IntegerInput fieldId="ans" label="Answer" />
 	</>,
 	Solution: ({ parameters: { x } }) => <p>Type {x} in the field.</p>,
 	getFeedback: ({ input, solution, report, correct }) => {
@@ -33,7 +33,7 @@ Pass the collection to a local, connected, or inspection session. Supply the vir
 
 Solo practice checks answers immediately. Group practice sends individual actions and shows the pending submissions and give-up votes. Supply the connected session's `group` prop with the roster and resolution readiness to display who's missing and when the round can be checked.
 
-The `Problem` component forwards `readOnly` to its fields. This applies during inspection, after completion, and while grading is pending. The form validates the input before sending it to the session. Inspection restores the selected historical input. The original submit controls are available again after a failed connected submission.
+Problem fields inherit the form's read-only setting during inspection, after completion, and while grading is pending. The form validates the input before sending it to the session. Inspection restores the selected historical input. The original submit controls are available again after a failed connected submission.
 
 
 ## Feedback and solutions

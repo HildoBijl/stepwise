@@ -38,7 +38,7 @@ function IntegerInputBase({
 	fieldId, sectionId, id,
 	label, prefix, placeholder,
 	fullWidth = false, 'aria-label': ariaLabel, 'aria-describedby': describedBy,
-	positive = false, readOnly = false, disabled = false, autoFocus,
+	positive = false, readOnly: fieldReadOnly = false, disabled = false, autoFocus,
 	feedbackDependencies, liveValidation = false, staleFeedback, validateDomainValue,
 }: IntegerInputProps) {
 	// Generate a unique ID for the input if none is provided.
@@ -48,7 +48,7 @@ function IntegerInputBase({
 
 	// Set up the field definition and register it to the form.
 	const definition = useMemo(() => getIntegerFieldDefinition(positive, liveValidation, validateDomainValue), [positive, liveValidation, validateDomainValue])
-	const { inputState: text, setInputState, validationState, feedback: fieldFeedback } = useInputField({ fieldId, sectionId, definition, readOnly, disabled, feedbackDependencies })
+	const { inputState: text, readOnly, setInputState, validationState, feedback: fieldFeedback } = useInputField({ fieldId, sectionId, definition, readOnly: fieldReadOnly, disabled, feedbackDependencies })
 	const { message: feedback, tone: feedbackTone, invalid, stale: staleValidation } = getFeedbackPresentation(fieldFeedback)
 
 	// Track the native selection separately from the form's normalized value.

@@ -13,7 +13,7 @@ import { type InputExerciseOptions, ExerciseTranslationArea, InputExerciseProvid
 import { ExercisePanel, NextExerciseButton, messages } from '../presentation/index.ts'
 
 // The props given to the various parts of the Mono exercise.
-export type MonoProblemProps<TParameters> = { parameters: TParameters, readOnly: boolean }
+export type MonoProblemProps<TParameters> = { parameters: TParameters }
 export type MonoSolutionProps<TParameters, TSolution> = { parameters: TParameters, solution: TSolution | undefined }
 
 // The type of the feedback data that is passed to the getFeedback function, if provided.
@@ -142,7 +142,7 @@ function MonoExerciseBody<TParameters, TSolution extends InputExerciseSolution>(
 					type: 'input', input, ...(adoptedUserId !== undefined && { adoptUserHistory: adoptedUserId }),
 				}))}>
 				<ExerciseTranslationArea name="problem">
-					<Problem parameters={parameters} readOnly={readOnly} />
+					<Problem parameters={parameters} />
 				</ExerciseTranslationArea>
 				{canSubmit && (attempt.mode === 'solo' ? <SoloExerciseActions
 					pending={pending} submitting={pendingOperation === 'submitAction'} example={example}

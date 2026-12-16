@@ -45,7 +45,7 @@ export function AnswerField({ readOnly = false }: { readOnly?: boolean }) {
 }
 ```
 
-Apply `readOnly` and `disabled` to the editor's interaction handlers or DOM properties. Both are presentation flags. The field stays registered with Form and can still be updated programmatically, validated, and submitted.
+Apply the controller's `readOnly` and `disabled` flags to the editor's interaction handlers or DOM properties. `readOnly` combines the field option with the settings inherited from `Form` and `FormSection`. The field stays registered with Form and can still be updated programmatically, validated, and submitted.
 
 
 ## Input history

@@ -23,11 +23,11 @@ afterEach(() => {
 	vi.restoreAllMocks()
 })
 
-function renderDrawing(readOnly = false, selectionMode?: DrawingSelectionMode) {
+function renderDrawing(readOnly = false, selectionMode?: DrawingSelectionMode, formReadOnly = false) {
 	const store = createFormStore({ interpretInputValue: value => value, onSubmit: () => {} })
 	const drawing = createRef<DrawingHandle>()
 	const onDraw = vi.fn((state: number[]) => ({ inputState: [...state, 50], selection: [state.length] }))
-	render(<FormProvider store={store}>
+	render(<FormProvider store={store} readOnly={formReadOnly}>
 		<DrawingInput
 			aria-label="Drawing" fieldId="drawing" definition={definition} view={view} readOnly={readOnly} ref={drawing}
 			data-testid="drawing-figure"
@@ -142,8 +142,8 @@ it('clears selection on an outside pointer down and resets history after a form 
 	expect(store.getSnapshot().inputValues.drawing).toEqual([90])
 })
 
-it('does not edit, select, or delete in read-only mode', () => {
-	const { store, frame, surface, onDraw, readGesturePreview } = renderDrawing(true)
+it.each(['field', 'form'])('does not edit, select, or delete when the %s is read-only', source => {
+	const { store, frame, surface, onDraw, readGesturePreview } = renderDrawing(source === 'field', undefined, source === 'form')
 	act(() => store.setFieldInputValue('drawing', [50]))
 	fireEvent.pointerDown(surface, { ...mouse, clientX: 25, clientY: 25 })
 	fireEvent.pointerUp(surface, { ...mouse, clientX: 65, clientY: 60 })

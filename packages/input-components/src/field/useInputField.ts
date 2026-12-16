@@ -12,7 +12,7 @@ export function useInputField<
 	TInputValues extends FormInputValues = FormInputValues,
 	TDomainValues extends FormDomainValues = FormDomainValues,
 >({ fieldId, definition, sectionId, readOnly = false, disabled = false, feedbackDependencies }: InputFieldOptions<TInputState, TInputValue, TDomainValue, TInputValues, TDomainValues>): InputFieldController<TInputState, TInputValue> {
-	const field = useFormField(fieldId, definition, { sectionId })
+	const field = useFormField(fieldId, definition, { sectionId, readOnly })
 	const feedback = useFieldFeedback(fieldId, field.validationState, feedbackDependencies)
-	return { ...field, fieldId, readOnly, disabled, feedback }
+	return { ...field, fieldId, disabled, feedback }
 }

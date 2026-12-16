@@ -26,7 +26,7 @@ export interface MathInputProps<TKind extends MathInputKind> extends InputFieldF
 	readonly validateDomainValue?: MathDomainValidator<TKind>
 }
 
-export function MathInput<TKind extends MathInputKind>({ kind, defaultPlaceholder, fieldId, sectionId, label, prefix, placeholder, 'aria-label': ariaLabel, fullWidth, readOnly = false, disabled = false, preset, features, interpretationSettings, expressionSettings, feedbackDependencies, liveValidation = false, staleFeedback, validateDomainValue }: MathInputProps<TKind> & { kind: TKind, defaultPlaceholder: string }) {
+export function MathInput<TKind extends MathInputKind>({ kind, defaultPlaceholder, fieldId, sectionId, label, prefix, placeholder, 'aria-label': ariaLabel, fullWidth, readOnly: fieldReadOnly = false, disabled = false, preset, features, interpretationSettings, expressionSettings, feedbackDependencies, liveValidation = false, staleFeedback, validateDomainValue }: MathInputProps<TKind> & { kind: TKind, defaultPlaceholder: string }) {
 	const equation = kind === 'Equation'
 	const math = useMathNotation()
 	const store = useFormStore()
@@ -34,7 +34,7 @@ export function MathInput<TKind extends MathInputKind>({ kind, defaultPlaceholde
 	const options = useRef({ notation: math.notation, settings, validateDomainValue })
 	options.current = { notation: math.notation, settings, validateDomainValue }
 	const definition = useMemo(() => createMathFieldDefinition(kind, liveValidation, () => options.current), [kind, liveValidation])
-	const { inputState, setInputState, feedback, validationState } = useInputField({ fieldId, sectionId, definition, readOnly, disabled, feedbackDependencies })
+	const { inputState, readOnly, setInputState, feedback, validationState } = useInputField({ fieldId, sectionId, definition, readOnly: fieldReadOnly, disabled, feedbackDependencies })
 
 	// Preserve the draft during editing and preserve the canonical value when refreshing loaded work.
 	const previousMath = useRef(math)

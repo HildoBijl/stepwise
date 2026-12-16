@@ -20,9 +20,9 @@ const minusHint = 'You forgot the minus sign.'
 
 function register(exercise = definition, allowInsertSolution = false): ExerciseCollection<undefined> {
 	const Exercise = createMonoExerciseComponent(exercise, {
-		Problem: ({ parameters: { x }, readOnly }) => <>
+		Problem: ({ parameters: { x } }) => <>
 			<p>Enter the number {x}.</p>
-			<IntegerInput fieldId="ans" label={<Translation id="label" allowMissingProvider>Answer</Translation>} readOnly={readOnly} />
+			<IntegerInput fieldId="ans" label={<Translation id="label" allowMissingProvider>Answer</Translation>} />
 		</>,
 		Solution: ({ solution }) => <p><Translation allowMissingProvider>Type {String(solution?.ans)} in the field.</Translation></p>,
 		getFeedback: ({ input, solution, report, correct }) => !correct && typeof solution?.ans === 'number' && input.ans === -solution.ans

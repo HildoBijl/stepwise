@@ -22,7 +22,7 @@ export function DrawingInput<
 	TDomain = unknown,
 	TInputs extends FormInputValues = FormInputValues,
 	TDomains extends FormDomainValues = FormDomainValues,
->({ fieldId, definition, sectionId, feedbackDependencies, readOnly = false, disabled = false, ref, DrawingComponent = DrawingFigure, view, maxWidth, alignment = 'center', sx, 'aria-label': label, snappers, applySnapping = true, snapDistance = 20, snapOnDrag = true, selection: selectionOptions, clipboard, onDraw, onGestureStart, onKeyDown, children, style, ...figureProps }: DrawingInputProps<TState, TValue, TDomain, TInputs, TDomains>) {
+>({ fieldId, definition, sectionId, feedbackDependencies, readOnly: fieldReadOnly = false, disabled = false, ref, DrawingComponent = DrawingFigure, view, maxWidth, alignment = 'center', sx, 'aria-label': label, snappers, applySnapping = true, snapDistance = 20, snapOnDrag = true, selection: selectionOptions, clipboard, onDraw, onGestureStart, onKeyDown, children, style, ...figureProps }: DrawingInputProps<TState, TValue, TDomain, TInputs, TDomains>) {
 	const feedbackId = useId()
 
 	/*
@@ -30,7 +30,7 @@ export function DrawingInput<
 	 */
 
 	// Register the input field at the form.
-	const { inputState, inputValue, feedback, setInputState } = useInputField({ fieldId, definition, sectionId, feedbackDependencies, readOnly, disabled })
+	const { inputState, readOnly, inputValue, feedback, setInputState } = useInputField({ fieldId, definition, sectionId, feedbackDependencies, readOnly: fieldReadOnly, disabled })
 	const editable = !readOnly && !disabled
 	const { focus, blur, focusProps, isFocused } = useFocusableInput<HTMLDivElement>({ disabled })
 

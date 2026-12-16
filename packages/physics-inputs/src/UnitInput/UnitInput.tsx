@@ -25,10 +25,10 @@ export interface UnitInputProps extends InputFieldFeedbackOptions {
 	readonly validateDomainValue?: UnitDomainValidator
 }
 
-function UnitInputBase({ fieldId, sectionId, label, prefix, placeholder, 'aria-label': ariaLabel, fullWidth, required = true, readOnly = false, disabled = false, feedbackDependencies, liveValidation = false, staleFeedback, validateDomainValue }: UnitInputProps) {
+function UnitInputBase({ fieldId, sectionId, label, prefix, placeholder, 'aria-label': ariaLabel, fullWidth, required = true, readOnly: fieldReadOnly = false, disabled = false, feedbackDependencies, liveValidation = false, staleFeedback, validateDomainValue }: UnitInputProps) {
 	// Set up the field definition to register with the Form.
 	const definition = useMemo(() => createUnitFieldDefinition({ required, liveValidation }, validateDomainValue), [required, liveValidation, validateDomainValue])
-	const { inputState, inputValue, setInputState, feedback, validationState } = useInputField({ fieldId, sectionId, definition, readOnly, disabled, feedbackDependencies })
+	const { inputState, readOnly, inputValue, setInputState, feedback, validationState } = useInputField({ fieldId, sectionId, definition, readOnly: fieldReadOnly, disabled, feedbackDependencies })
 
 	// Set up other properties for the input frame.
 	const { numerator, denominator } = inputValue.value
@@ -49,7 +49,8 @@ function UnitInputBase({ fieldId, sectionId, label, prefix, placeholder, 'aria-l
 			{...editorProps}
 			draft={inputState}
 			setDraft={setInputState}
-			readOnly={readOnly} disabled={disabled} />
+			readOnly={readOnly}
+			disabled={disabled} />
 	</InputFrame>
 }
 
