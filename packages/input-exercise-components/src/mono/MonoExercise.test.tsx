@@ -6,10 +6,11 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { IntegerInput } from '@step-wise/basic-inputs'
 import { exercises as demoExercises } from '@step-wise/demo-exercises'
 import { type ExerciseAttempt, type ExerciseCollection, ConnectedExerciseSession, ExerciseInspection, LocalExerciseSession } from '@step-wise/exercise-manager'
+import { I18nProvider, Translation, TranslationCatalog, TranslationGroup } from '@step-wise/i18n'
 import { VirtualKeyboardProvider } from '@step-wise/input-components'
 import type { InputExerciseAction, InputExerciseReport, MonoExerciseState } from '@step-wise/input-exercises'
 
-import { getIntegerFeedback } from '../feedback/index.ts'
+import { FeedbackTranslation, getIntegerFeedback } from '../feedback/index.ts'
 
 import { createMonoExerciseComponent } from './createMonoExerciseComponent.tsx'
 
@@ -21,13 +22,16 @@ function register(exercise = definition, allowInsertSolution = false): ExerciseC
 	const Exercise = createMonoExerciseComponent(exercise, {
 		Problem: ({ parameters: { x }, readOnly }) => <>
 			<p>Enter the number {x}.</p>
-			<IntegerInput fieldId="ans" label="Answer" readOnly={readOnly} />
+			<IntegerInput fieldId="ans" label={<Translation id="label" allowMissingProvider>Answer</Translation>} readOnly={readOnly} />
 		</>,
-		Solution: ({ solution }) => <p>Type {String(solution?.ans)} in the field.</p>,
+		Solution: ({ solution }) => <p><Translation allowMissingProvider>Type {String(solution?.ans)} in the field.</Translation></p>,
 		getFeedback: ({ input, solution, report, correct }) => !correct && typeof solution?.ans === 'number' && input.ans === -solution.ans
-			? { ans: { correct: false, message: minusHint } } : { ans: getIntegerFeedback(input.ans, report?.ans) },
+			? { ans: { correct: false, message: <>
+				<span><FeedbackTranslation id="minusSign">{minusHint}</FeedbackTranslation></span>
+				<span><FeedbackTranslation shared group="signs" id="checkSign">Check the sign.</FeedbackTranslation></span>
+			</> } } : { ans: getIntegerFeedback(input.ans, report?.ans) },
 	})
-	return [{ exerciseId: 'enterInteger', definition: exercise, component: props => <Exercise {...props} allowInsertSolution={allowInsertSolution} /> }]
+	return [{ exerciseId: 'enterInteger', definition: exercise, component: props => <Exercise {...props} allowInsertSolution={allowInsertSolution} sharedFeedbackGroup={['practice', 'crossExercise']} /> }]
 }
 
 afterEach(cleanup)
@@ -108,6 +112,25 @@ const wrongAction = { type: 'input', input: { ans: { type: 'Integer', value: '7'
 const gradedAttempt: Attempt = {
 	...emptyAttempt, history: [{ action: wrongAction, state: { attempted: true }, report: { ans: { correct: false, compare: 1 } } }],
 }
+
+it('registers problem, solution and feedback messages in their authoring scopes', async () => {
+	const registerSource = vi.fn()
+	render(<I18nProvider locale="en" sourceLocale="en" registerSource={registerSource}>
+		<TranslationCatalog folder={['skills']} name="integer">
+			<TranslationGroup path={['practice', 'enterInteger']}>
+				<ExerciseInspection context={undefined} exercises={register()} attempt={gradedAttempt} />
+			</TranslationGroup>
+		</TranslationCatalog>
+	</I18nProvider>, { wrapper: VirtualKeyboardProvider })
+	await screen.findByText(minusHint)
+	await screen.findByText('Type -7 in the field.')
+	expect(registerSource.mock.calls.map(([address]) => address)).toEqual(expect.arrayContaining([
+		expect.objectContaining({ catalog: 'integer', group: ['practice', 'enterInteger', 'problem'], id: 'label' }),
+		expect.objectContaining({ catalog: 'integer', group: ['practice', 'enterInteger'], id: 'solution' }),
+		expect.objectContaining({ catalog: 'integer', group: ['practice', 'enterInteger', 'feedback'], id: 'minusSign' }),
+		expect.objectContaining({ catalog: 'integer', group: ['practice', 'crossExercise', 'signs'], id: 'checkSign' }),
+	]))
+})
 
 it('locks the input during a connected submission and shows feedback from the resulting history', async () => {
 	let finish!: () => void

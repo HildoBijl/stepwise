@@ -11,7 +11,7 @@ export function createMonoExerciseComponent<TParameters extends InputExercisePar
 	definition: MonoExerciseDefinition<TParameters, TSolution, TDependency, TContext>,
 	content: MonoExerciseContent<NoInfer<TParameters>, NoInfer<TSolution>>,
 ) {
-	return function MonoExerciseComponent({ allowInsertSolution = false }: ExerciseView<InputExerciseAction, MonoExerciseState, ExerciseParameters, InputExerciseReport, TContext> & InputExerciseOptions) {
-		return <MonoExercise definition={definition} {...content} allowInsertSolution={allowInsertSolution} />
+	return function MonoExerciseComponent({ allowInsertSolution = false, sharedFeedbackGroup }: ExerciseView<InputExerciseAction, MonoExerciseState, ExerciseParameters, InputExerciseReport, TContext> & InputExerciseOptions) {
+		return <MonoExercise definition={definition} {...content} allowInsertSolution={allowInsertSolution} {...(sharedFeedbackGroup && { sharedFeedbackGroup })} />
 	}
 }

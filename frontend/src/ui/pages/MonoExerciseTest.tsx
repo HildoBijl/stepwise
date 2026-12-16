@@ -4,14 +4,20 @@ import { Button, Stack } from '@mui/material'
 import { exercises as demoExercises } from '@step-wise/demo-exercises'
 import { type GroupExerciseInstance, getCurrentState } from '@step-wise/exercise-definition'
 import { type ExerciseCollection, type ExerciseGroup, ConnectedExerciseSession, LocalExerciseSession } from '@step-wise/exercise-manager'
+import { TranslationGroup } from '@step-wise/i18n'
 import type { GroupInputExerciseReport, InputExerciseAction, MonoExerciseState } from '@step-wise/input-exercises'
 
 import { exerciseComponent as EnterInteger } from 'ui/eduContent/demo/inputs/enterInteger/exercises/enterInteger'
 import { canResolveGroupEvent } from 'ui/eduTools/exercises/util/groupReadiness'
+import { ModuleTranslationScope } from 'ui/eduTools/skills/components'
 
 const enterInteger = demoExercises.inputs.enterInteger.exercises.enterInteger
 const exercises: ExerciseCollection<undefined> = [{
-	exerciseId: 'enterInteger', definition: enterInteger, component: props => <EnterInteger {...props} allowInsertSolution />,
+	exerciseId: 'enterInteger', definition: enterInteger, component: props => <ModuleTranslationScope moduleId="enterInteger">
+		<TranslationGroup path={['practice', 'enterInteger']}>
+			<EnterInteger {...props} allowInsertSolution />
+		</TranslationGroup>
+	</ModuleTranslationScope>,
 }]
 
 export function MonoExerciseTest() {

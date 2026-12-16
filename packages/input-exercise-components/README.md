@@ -48,4 +48,11 @@ The worked solution is available in examples, inspection, and finished attempts.
 
 To offer **Insert solution**, pass `allowInsertSolution` to the rendered component from the application’s registration wrapper, for example `component: props => <Exercise {...props} allowInsertSolution />`. The option defaults to `false` and applies to editable solo attempts. Insertion fills the matching fields without submitting them.
 
-The package's shared labels use the `packages/inputExerciseComponents` catalog. The authored problem, explanation, and hints can use the surrounding application's translation scope.
+
+## Translations
+
+Wrap localized exercises in the application's `TranslationCatalog` and exercise `TranslationGroup`. `MonoExercise` adds the `problem` and `solution` areas. Omit the ID for a single `<Translation>` covering a complete section, or give each independently translated message an ID to group those messages under the section name.
+
+Use `<FeedbackTranslation id="checkSign">Check the sign.</FeedbackTranslation>` for an authored hint. The helper resolves the message under the exercise's `feedback` group, including when a field renders the hint inside the problem. Add `shared` for hints used across exercises in a skill. The host can pass `sharedFeedbackGroup` as an absolute group path within the current catalog. Shared hints default to the catalog's top-level `feedback` group. An optional `group` adds a subgroup to either path.
+
+Package labels and reusable feedback use the `packages/inputExerciseComponents` catalog. They and `FeedbackTranslation` render in their source language without an `I18nProvider`. For authored problem and solution messages that also need to work standalone, add `allowMissingProvider` to their `<Translation>` tags.

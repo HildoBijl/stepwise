@@ -20,6 +20,7 @@ type ExerciseModule = {
 }
 
 const exerciseModules = import.meta.glob<ExerciseModule>('/src/ui/eduContent/**/exercises/*.{js,tsx}')
+const sharedFeedbackGroup = ['practice', 'crossExercise'] as const
 
 export function loadExerciseModule(skillId: SkillId, exerciseId: string) {
 	const skill = getSkill(skillId)
@@ -42,7 +43,7 @@ export async function loadExerciseRegistrations(skillId: SkillId, kind: Exercise
 			const isCourseTeacher = useIsCourseTeacher()
 			const testMode = useTestContext()
 			return <TranslationGroup path={exerciseId}>
-				<Exercise {...props} allowInsertSolution={isAdmin || isCourseTeacher || testMode} />
+				<Exercise {...props} allowInsertSolution={isAdmin || isCourseTeacher || testMode} sharedFeedbackGroup={sharedFeedbackGroup} />
 			</TranslationGroup>
 		}
 

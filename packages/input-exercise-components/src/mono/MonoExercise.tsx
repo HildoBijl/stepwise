@@ -9,7 +9,7 @@ import { useReferencePreservingValue } from '@step-wise/react-utils'
 
 import { ExerciseForm, GroupExerciseActions, SoloExerciseActions } from '../exerciseForm/index.ts'
 import { getCorrectnessFeedback } from '../feedback/index.ts'
-import { type InputExerciseOptions, InputExerciseProvider, useExerciseSolution, useInputExerciseData } from '../inputExercise/index.ts'
+import { type InputExerciseOptions, ExerciseTranslationArea, InputExerciseProvider, useExerciseSolution, useInputExerciseData } from '../inputExercise/index.ts'
 import { ExercisePanel, NextExerciseButton, messages } from '../presentation/index.ts'
 
 // The props given to the various parts of the Mono exercise.
@@ -37,7 +37,7 @@ export type MonoExerciseContent<TParameters, TSolution> = {
 export type MonoExerciseProps<TParameters extends InputExerciseParameters, TSolution extends InputExerciseSolution, TDependency, TContext> = MonoExerciseContent<TParameters, TSolution> & InputExerciseOptions & { definition: MonoExerciseDefinition<TParameters, TSolution, TDependency, TContext> }
 
 // The MonoExercise component renders an exercise with a single step.
-export function MonoExercise<TParameters extends InputExerciseParameters, TSolution extends InputExerciseSolution, TDependency, TContext>({ definition, allowInsertSolution = false, ...content }: MonoExerciseProps<TParameters, TSolution, TDependency, TContext>) {
+export function MonoExercise<TParameters extends InputExerciseParameters, TSolution extends InputExerciseSolution, TDependency, TContext>({ definition, allowInsertSolution = false, sharedFeedbackGroup, ...content }: MonoExerciseProps<TParameters, TSolution, TDependency, TContext>) {
 	// Retrieve the raw exercise data.
 	const { attempt, state, context, participantId } = useExercise<InputExerciseAction, MonoExerciseState, ExerciseParameters, InputExerciseReport, TContext>()
 
@@ -55,8 +55,19 @@ export function MonoExercise<TParameters extends InputExerciseParameters, TSolut
 	const storedDependency = useReferencePreservingValue(attempt.mode === 'solo' ? state.inputDependency : dependencyUserId === undefined ? undefined : state.inputDependencies?.[dependencyUserId])
 	const inputDependency = useMemo(() => storedDependency === undefined ? undefined : valueOperations.deserialize(storedDependency) as TDependency, [valueOperations, storedDependency])
 
-	return <InputExerciseProvider definition={definition} parameters={parameters} inputDependency={inputDependency} context={context} allowInsertSolution={allowInsertSolution}>
-		<MonoExerciseBody {...content} parameters={parameters} valueOperations={valueOperations} adoptedUserId={adoptedUserId}
+	// Wrap the MonoExercise contents in the InputExerciseProvider to give it its proper info.
+	return <InputExerciseProvider
+		definition={definition}
+		parameters={parameters}
+		inputDependency={inputDependency}
+		context={context}
+		allowInsertSolution={allowInsertSolution}
+		{...(sharedFeedbackGroup && { sharedFeedbackGroup })}>
+		<MonoExerciseBody
+			{...content}
+			parameters={parameters}
+			valueOperations={valueOperations}
+			adoptedUserId={adoptedUserId}
 			onAdopt={userId => setAdoptedHistory(userId === undefined ? undefined : { userId, eventCount: attempt.history.length })} />
 	</InputExerciseProvider>
 }
@@ -130,7 +141,9 @@ function MonoExerciseBody<TParameters, TSolution extends InputExerciseSolution>(
 				readOnly={readOnly} restoreInput={inspection} onSubmit={submitAction && (input => submitAction({
 					type: 'input', input, ...(adoptedUserId !== undefined && { adoptUserHistory: adoptedUserId }),
 				}))}>
-				<Problem parameters={parameters} readOnly={readOnly} />
+				<ExerciseTranslationArea name="problem">
+					<Problem parameters={parameters} readOnly={readOnly} />
+				</ExerciseTranslationArea>
 				{canSubmit && (attempt.mode === 'solo' ? <SoloExerciseActions
 					pending={pending} submitting={pendingOperation === 'submitAction'} example={example}
 					giveUp={() => void submitAction?.({ type: 'giveUp' })} solution={canInsertSolution ? solutionValue : undefined}
@@ -144,9 +157,13 @@ function MonoExerciseBody<TParameters, TSolution extends InputExerciseSolution>(
 			{canInsertSolution && !showSolution && solution.status === 'error' && <p role="alert">{messages.solutionError}</p>}
 		</ExercisePanel>
 		{canViewSolution && <ExercisePanel title={messages.solution} expanded={showSolution} onToggle={() => setSolutionOpen(!showSolution)}>
-			{solution.status === 'loading' ? <p role="status">{messages.loadingSolution}</p> :
-				solution.status === 'error' ? <p role="alert">{messages.solutionError}</p> :
-					Solution && <Solution parameters={parameters} solution={solutionValue} />}
+			{solution.status === 'loading'
+				? <p role="status">{messages.loadingSolution}</p>
+				: solution.status === 'error'
+					? <p role="alert">{messages.solutionError}</p>
+					: Solution && <ExerciseTranslationArea name="solution">
+						<Solution parameters={parameters} solution={solutionValue} />
+					</ExerciseTranslationArea>}
 		</ExercisePanel>}
 		{!inspection && controls.startNewExercise && state.done &&
 			<NextExerciseButton start={controls.startNewExercise} pending={pending} starting={pendingOperation === 'startNewExercise'} />}

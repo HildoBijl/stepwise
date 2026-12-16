@@ -4,6 +4,7 @@ import { beforeEach, expect, it, vi } from 'vitest'
 
 import { I18nProvider } from '@step-wise/i18n'
 
+import { loadCatalog } from 'i18n/loadCatalog'
 import { CurrentExercise } from 'ui/eduTools/course/CourseStudentSkillPage/CurrentExercise'
 import { ExamplePage } from 'ui/eduTools/exercises/ExamplePage'
 import { ExercisePage } from 'ui/eduTools/exercises/ExercisePage'
@@ -175,6 +176,16 @@ it('shows only the selected submission during inspection', async () => {
 	rerender(<CurrentExercise {...{ skillId, exercise }} submissionIndex={-1} participantId="alice" />)
 	expect(input.value).toBe('')
 	expect(screen.queryByText('You forgot the minus sign.')).toBeNull()
+})
+
+it('uses the existing Dutch catalog for the exercise and its field feedback', async () => {
+	const exercise = { ...attempt, history: [feedbackEvent] }
+	render(<I18nProvider locale="nl" sourceLocale="en" loadCatalog={loadCatalog}>
+		<CurrentExercise {...{ skillId, exercise }} submissionIndex={0} participantId="alice" />
+	</I18nProvider>)
+	await screen.findByRole('textbox', { name: /Vul hier/ })
+	await screen.findByText(/Je klikt op het invoervak/)
+	await screen.findByText('Je bent het minteken vergeten.')
 })
 
 it('shows an unavailable state for a skill with a legacy renderer', async () => {
