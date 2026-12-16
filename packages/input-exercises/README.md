@@ -39,6 +39,8 @@ An input exercise specification commonly contains:
 
 Only `metadata` and `checkInput` are required. Omitting `generateParameters` uses an empty object.
 
+The mono builder preserves whether a concrete definition supplies `getSolution`. A frontend can use that distinction when typing its feedback callback.
+
 For callbacks declared outside the builder call, import `MonoExerciseCallbackData` and bind the exercise types once. Use the callback name to select its argument type.
 
 ```ts

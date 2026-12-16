@@ -20,7 +20,7 @@ const component = createMonoExerciseComponent(enterInteger, {
 	</>,
 	Solution: ({ parameters: { x } }) => <p>Type {x} in the field.</p>,
 	getFeedback: ({ input, solution, report, correct }) => {
-		if (!correct && typeof solution?.ans === 'number' && input.ans === -solution.ans)
+		if (!correct && input.ans === -solution.ans)
 			return { ans: { message: 'Check the sign.' } }
 		return { ans: getIntegerFeedback(input.ans, report?.ans) }
 	},
@@ -51,6 +51,8 @@ Problem fields inherit display-only mode during inspection and after completion.
 The component reads the current participant's latest graded submission and its report from the attempt. A field report of the form `{ correct: boolean }` supplies default feedback beneath the field. `getCorrectnessFeedback(correct)` picks a translated phrase for that result.
 
 Use the exercise's `getFeedback` callback for type-specific feedback and hints. For an integer field, `getIntegerFeedback(answer, report)` can use a field report with `correct: false` and a `compare` value of `-1` or `1` to provide a directional hint. When the callback leaves a field's message unspecified, the field uses the general phrase. Feedback stays tied to the submitted values.
+
+When the definition supplies `getSolution`, the exercise calls `getFeedback` after the solution resolves and passes the resolved value. If loading fails, feedback can still come from the grading report. For a definition without `getSolution`, the callback receives `solution: undefined`.
 
 Solution resolution is shared within the attempt. It caches the static part separately from the result for the current input dependency. The worked solution, feedback, and solution insertion can use the same result. A problem can render while that data is loading. Descendants that need solution data directly can use `useExerciseSolution()`.
 

@@ -26,8 +26,8 @@ function Solution({ parameters: { x } }: Content['Solution']) {
 // Feedback.
 function getFeedback({ input, solution, report, correct }: Content['getFeedback']) {
 	const answer = input.ans
-	const expected = solution?.ans
-	if (!correct && expected !== undefined && expected !== 0 && answer === -expected) {
+	const expected = solution.ans
+	if (!correct && expected !== 0 && answer === -expected) {
 		return { ans: { correct: false, message: answer > 0
 			? <FeedbackTranslation id="noMinusSign">You forgot the minus sign.</FeedbackTranslation>
 			: <FeedbackTranslation id="unnecessaryMinusSign">Try removing the minus sign.</FeedbackTranslation> } }

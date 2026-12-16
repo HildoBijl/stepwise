@@ -21,30 +21,38 @@ export type MonoFeedbackData<TParameters, TSolution> = {
 	parameters: TParameters
 	inputValues: InputValueMap
 	input: InputExerciseInput
-	solution: TSolution | undefined
+	solution: TSolution
 	report: InputExerciseReport | undefined
 	correct: boolean | undefined
 }
+
+// The solution for a MonoExercise feedback is either a Solution object if getSolution is defined, or possibly undefined if it's not.
+export type MonoFeedbackSolution<TDefinition, TSolution> =
+	TDefinition extends { getSolution: (...args: never[]) => unknown } ? TSolution :
+	TDefinition extends { getSolution?: undefined } ? undefined :
+	TSolution | undefined
 
 // Argument types for frontend functions declared separately from the factory call.
 export type MonoExerciseComponentData<TDefinition> = TDefinition extends MonoExerciseDefinition<infer TParameters, infer TSolution, infer _TDependency, infer _TContext> ? {
 	Problem: MonoProblemProps<TParameters>
 	Solution: MonoSolutionProps<TParameters, TSolution>
-	getFeedback: MonoFeedbackData<TParameters, TSolution>
+	getFeedback: MonoFeedbackData<TParameters, MonoFeedbackSolution<TDefinition, TSolution>>
 } : never
 
 // The parameters that are needed to render a Mono exercise.
-export type MonoExerciseContent<TParameters, TSolution> = {
+export type MonoExerciseContent<TParameters, TSolution, TFeedbackSolution = TSolution | undefined> = {
 	Problem: ComponentType<MonoProblemProps<TParameters>>
 	Solution?: ComponentType<MonoSolutionProps<TParameters, TSolution>>
-	getFeedback?: (data: MonoFeedbackData<TParameters, TSolution>) => GradingFeedbackSnapshot['feedback']
+	getFeedback?: (data: MonoFeedbackData<TParameters, TFeedbackSolution>) => GradingFeedbackSnapshot['feedback']
 }
 
 // The props passed to the MonoExercise component.
-export type MonoExerciseProps<TParameters extends InputExerciseParameters, TSolution extends InputExerciseSolution, TDependency, TContext> = MonoExerciseContent<TParameters, TSolution> & InputExerciseOptions & { definition: MonoExerciseDefinition<TParameters, TSolution, TDependency, TContext> }
+export type MonoExerciseProps<TParameters extends InputExerciseParameters, TSolution extends InputExerciseSolution, TDependency, TContext, TDefinition = MonoExerciseDefinition<TParameters, TSolution, TDependency, TContext>> = MonoExerciseContent<TParameters, TSolution, MonoFeedbackSolution<TDefinition, TSolution>> & InputExerciseOptions & {
+	definition: MonoExerciseDefinition<TParameters, TSolution, TDependency, TContext> & TDefinition
+}
 
 // The MonoExercise component renders an exercise with a single step.
-export function MonoExercise<TParameters extends InputExerciseParameters, TSolution extends InputExerciseSolution, TDependency, TContext>({ definition, allowInsertSolution = false, sharedFeedbackGroup, ...content }: MonoExerciseProps<TParameters, TSolution, TDependency, TContext>) {
+export function MonoExercise<TParameters extends InputExerciseParameters, TSolution extends InputExerciseSolution, TDependency, TContext, TDefinition = MonoExerciseDefinition<TParameters, TSolution, TDependency, TContext>>({ definition, allowInsertSolution = false, sharedFeedbackGroup, ...content }: MonoExerciseProps<TParameters, TSolution, TDependency, TContext, TDefinition>) {
 	// Retrieve the raw exercise data.
 	const { attempt, state, context, participantId } = useExercise<InputExerciseAction, MonoExerciseState, ExerciseParameters, InputExerciseReport, TContext>()
 
@@ -70,8 +78,9 @@ export function MonoExercise<TParameters extends InputExerciseParameters, TSolut
 		context={context}
 		allowInsertSolution={allowInsertSolution}
 		{...(sharedFeedbackGroup && { sharedFeedbackGroup })}>
-		<MonoExerciseBody
+		<MonoExerciseBody<TParameters, TSolution, MonoFeedbackSolution<TDefinition, TSolution>>
 			{...content}
+			hasSolution={definition.getSolution !== undefined}
 			parameters={parameters}
 			valueOperations={valueOperations}
 			adoptedUserId={adoptedUserId}
@@ -80,7 +89,8 @@ export function MonoExercise<TParameters extends InputExerciseParameters, TSolut
 }
 
 // The props given to the MonoExercise body.
-type MonoBodyProps<TParameters, TSolution> = MonoExerciseContent<TParameters, TSolution> & {
+type MonoBodyProps<TParameters, TSolution, TFeedbackSolution> = MonoExerciseContent<TParameters, TSolution, TFeedbackSolution> & {
+	hasSolution: boolean
 	parameters: TParameters
 	valueOperations: InputExerciseValueOperations
 	adoptedUserId?: string
@@ -88,7 +98,7 @@ type MonoBodyProps<TParameters, TSolution> = MonoExerciseContent<TParameters, TS
 }
 
 // The inner part of the MonoExercise, where the actual components are rendered.
-function MonoExerciseBody<TParameters, TSolution extends InputExerciseSolution>({ Problem, Solution, getFeedback, parameters, valueOperations, adoptedUserId, onAdopt }: MonoBodyProps<TParameters, TSolution>) {
+function MonoExerciseBody<TParameters, TSolution extends InputExerciseSolution, TFeedbackSolution>({ Problem, Solution, getFeedback, hasSolution, parameters, valueOperations, adoptedUserId, onAdopt }: MonoBodyProps<TParameters, TSolution, TFeedbackSolution>) {
 	// Load in the exercise data.
 	const { attempt, state, mode, participantId, group, controls, pendingOperation, operationError } = useExercise<InputExerciseAction, MonoExerciseState>()
 	const { submitAction } = controls
@@ -140,7 +150,10 @@ function MonoExerciseBody<TParameters, TSolution extends InputExerciseSolution>(
 	const feedback = useMemo((): GradingFeedbackSnapshot | undefined => {
 		if (!gradedValues) return undefined
 		const fieldFeedback = getReportedFields(report, gradedValues, correct)
-		const customFieldFeedback = getFeedback && solution.status !== 'loading' ? getFeedback({ parameters, inputValues: gradedValues, input: valueOperations.interpretInput(gradedValues), solution: solutionValue, report, correct }) : undefined
+		// Feedback for a definition with a solution runs only after that solution resolves.
+		const customFieldFeedback = getFeedback && (!hasSolution || solutionValue !== undefined)
+			? getFeedback({ parameters, inputValues: gradedValues, input: valueOperations.interpretInput(gradedValues), solution: solutionValue as TFeedbackSolution, report, correct })
+			: undefined
 		if (customFieldFeedback) {
 			for (const [fieldId, feedback] of Object.entries(customFieldFeedback)) {
 				if (feedback) fieldFeedback[fieldId] = { ...fieldFeedback[fieldId], ...feedback }
@@ -151,7 +164,7 @@ function MonoExerciseBody<TParameters, TSolution extends InputExerciseSolution>(
 			fieldFeedback[fieldId] = { ...feedback, message: getCorrectnessFeedback(feedback.correct) }
 		}
 		return { inputValues: gradedValues, feedback: fieldFeedback }
-	}, [gradedValues, getFeedback, parameters, valueOperations, solution.status, solutionValue, report, correct])
+	}, [gradedValues, getFeedback, hasSolution, parameters, valueOperations, solutionValue, report, correct])
 
 	// Render the MonoExercise.
 	return <>
@@ -163,8 +176,8 @@ function MonoExerciseBody<TParameters, TSolution extends InputExerciseSolution>(
 				}}
 				onBlurCapture={() => { focusedEditor.current = null }}
 				onSubmit={submitAction && (input => submitAction({
-				type: 'input', input, ...(adoptedUserId !== undefined && { adoptUserHistory: adoptedUserId }),
-			}))}>
+					type: 'input', input, ...(adoptedUserId !== undefined && { adoptUserHistory: adoptedUserId }),
+				}))}>
 				<ExerciseTranslationArea name="problem">
 					<Problem parameters={parameters} />
 				</ExerciseTranslationArea>

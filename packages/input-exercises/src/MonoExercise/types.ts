@@ -20,6 +20,9 @@ export type MonoExerciseCheckInput<TParameters extends InputExerciseParameters =
 // Author-facing definition before the mode-specific reducers are added.
 export type MonoExerciseSpec<TParameters extends InputExerciseParameters = InputExerciseParameters, TSolution extends InputExerciseSolution = InputExerciseSolution, TInputDependency = InputDependency, TContext = undefined> = InputExerciseSpec<MonoExerciseMetadata, TParameters, TSolution, TInputDependency, TContext> & { checkInput: MonoExerciseCheckInput<TParameters, TInputDependency, TSolution, TContext> }
 
+export type WithMonoExerciseSolution<T extends { getSolution?: unknown }> = T & Required<Pick<T, 'getSolution'>>
+export type WithoutMonoExerciseSolution<T> = T & { getSolution?: undefined }
+
 // Types for exercise functions within the exercise definition file.
 type MonoExerciseCallback = 'generateParameters' | 'getStaticSolution' | 'getSolution' | 'updateInputDependency' | 'checkInput'
 export type MonoExerciseCallbackData<TParameters extends InputExerciseParameters = InputExerciseParameters, TSolution extends InputExerciseSolution = InputExerciseSolution, TInputDependency = InputDependency, TContext = undefined> = {

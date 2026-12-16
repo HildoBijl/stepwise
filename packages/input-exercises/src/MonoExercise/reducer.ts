@@ -7,9 +7,12 @@ import { deserializeInputExerciseParameters, resolveInputExerciseParameters, ser
 import { createInputExerciseValueOperations } from '../InputExercise/valueOperations.ts'
 import { type InputExerciseActionsReduction, type InputExerciseReducerInput, addAttemptsToState, getInputDependency, hasAttempted, setInputDependencies } from '../support/reducer.ts'
 
-import type { MonoExerciseState, MonoExercise, MonoExerciseSpec } from './types.ts'
+import type { MonoExerciseState, MonoExercise, MonoExerciseSpec, WithMonoExerciseSolution, WithoutMonoExerciseSolution } from './types.ts'
 
 // Build a MonoExercise from its author-facing spec.
+export function buildMonoExercise<TParameters extends InputExerciseParameters = InputExerciseParameters, TSolution extends InputExerciseSolution = InputExerciseSolution, TInputDependency = InputDependency, TContext = undefined>(spec: WithMonoExerciseSolution<MonoExerciseSpec<TParameters, TSolution, TInputDependency, TContext>>): WithMonoExerciseSolution<MonoExercise<TParameters, TSolution, TInputDependency, TContext>>
+export function buildMonoExercise<TParameters extends InputExerciseParameters = InputExerciseParameters, TSolution extends InputExerciseSolution = InputExerciseSolution, TInputDependency = InputDependency, TContext = undefined>(spec: WithoutMonoExerciseSolution<MonoExerciseSpec<TParameters, TSolution, TInputDependency, TContext>>): WithoutMonoExerciseSolution<MonoExercise<TParameters, TSolution, TInputDependency, TContext>>
+export function buildMonoExercise<TParameters extends InputExerciseParameters = InputExerciseParameters, TSolution extends InputExerciseSolution = InputExerciseSolution, TInputDependency = InputDependency, TContext = undefined>(spec: MonoExerciseSpec<TParameters, TSolution, TInputDependency, TContext>): MonoExercise<TParameters, TSolution, TInputDependency, TContext>
 export function buildMonoExercise<TParameters extends InputExerciseParameters = InputExerciseParameters, TSolution extends InputExerciseSolution = InputExerciseSolution, TInputDependency = InputDependency, TContext = undefined>(spec: MonoExerciseSpec<TParameters, TSolution, TInputDependency, TContext>): MonoExercise<TParameters, TSolution, TInputDependency, TContext> {
 	const { valueTypes, ...definition } = spec
 	const valueOperations = createInputExerciseValueOperations(valueTypes)

@@ -5,10 +5,11 @@ import { afterEach, expect, it, vi } from 'vitest'
 
 import { IntegerInput } from '@step-wise/basic-inputs'
 import { exercises as demoExercises } from '@step-wise/demo-exercises'
+import type { UserExerciseAction } from '@step-wise/exercise-definition'
 import { type ExerciseAttempt, type ExerciseCollection, ConnectedExerciseSession, ExerciseInspection, LocalExerciseSession } from '@step-wise/exercise-manager'
 import { I18nProvider, Translation, TranslationCatalog, TranslationGroup } from '@step-wise/i18n'
 import { VirtualKeyboardProvider } from '@step-wise/input-components'
-import type { InputExerciseAction, InputExerciseReport, MonoExerciseState } from '@step-wise/input-exercises'
+import { type InputExerciseAction, type InputExerciseReport, type MonoExerciseState, buildMonoExercise } from '@step-wise/input-exercises'
 
 import { FeedbackTranslation, getIntegerFeedback } from '../feedback/index.ts'
 
@@ -117,6 +118,46 @@ const gradedAttempt: Attempt = {
 	...emptyAttempt, history: [{ action: wrongAction, state: { attempted: true }, report: { ans: { correct: false, compare: 1 } } }],
 }
 
+it('waits for the solution and keeps report feedback if solution loading fails', async () => {
+	let rejectSolution!: (error: Error) => void
+	const getSolution = vi.fn(() => new Promise<{ ans: number }>((_resolve, reject) => { rejectSolution = reject }))
+	const exercise = { ...definition, getSolution }
+	const onFeedback = vi.fn()
+	const component = createMonoExerciseComponent(exercise, {
+		Problem: () => <IntegerInput fieldId="ans" label="Answer" />,
+		getFeedback: ({ solution }) => {
+			onFeedback(solution.ans)
+			return {}
+		},
+	})
+	const exercises = [{ exerciseId: gradedAttempt.exerciseId, definition: exercise, component }]
+	render(<VirtualKeyboardProvider><ConnectedExerciseSession context={undefined} exercises={exercises} attempt={gradedAttempt} /></VirtualKeyboardProvider>)
+
+	await waitFor(() => expect(getSolution).toHaveBeenCalledOnce())
+	expect(onFeedback).not.toHaveBeenCalled()
+	await act(async () => rejectSolution(new Error('Solution could not be calculated.')))
+	expect(onFeedback).not.toHaveBeenCalled()
+	const answer = screen.getByRole('textbox', { name: 'Answer' })
+	expect(document.getElementById(answer.getAttribute('aria-describedby') ?? '')?.textContent).toBeTruthy()
+})
+
+it('passes undefined to feedback for an exercise defined without a solution', async () => {
+	const exercise = buildMonoExercise<{ x: number }>({ metadata: {}, checkInput: () => false })
+	const onFeedback = vi.fn<(solution: undefined) => void>()
+	const component = createMonoExerciseComponent(exercise, {
+		Problem: () => <IntegerInput fieldId="ans" label="Answer" />,
+		getFeedback: ({ solution }) => {
+			onFeedback(solution)
+			return { ans: { message: 'Check the answer format.' } }
+		},
+	})
+	const exercises = [{ exerciseId: gradedAttempt.exerciseId, definition: exercise, component }]
+	render(<VirtualKeyboardProvider><ConnectedExerciseSession context={undefined} exercises={exercises} attempt={gradedAttempt} /></VirtualKeyboardProvider>)
+
+	await screen.findByText('Check the answer format.')
+	expect(onFeedback).toHaveBeenCalledWith(undefined)
+})
+
 it('registers problem, solution and feedback messages in their authoring scopes', async () => {
 	const registerSource = vi.fn()
 	render(<I18nProvider locale="en" sourceLocale="en" registerSource={registerSource}>
@@ -208,7 +249,7 @@ it('uses group readiness and supports withdrawing, viewing, and copying pending 
 	const onResolveEvent = vi.fn()
 	const onCancelAction = vi.fn()
 	const onSubmitAction = vi.fn()
-	const session = (actions: (typeof alice | typeof bob)[], canResolveEvent: boolean) => <ConnectedExerciseSession
+	const session = (actions: UserExerciseAction<InputExerciseAction>[], canResolveEvent: boolean) => <ConnectedExerciseSession
 		context={undefined} participantId="alice" exercises={exercises} attempt={{ ...emptyAttempt, mode: 'group', history: [{ actions }] }}
 		group={{ members, canResolveEvent }} onSubmitAction={onSubmitAction} onResolveEvent={onResolveEvent} onCancelAction={onCancelAction}
 	/>

@@ -1,14 +1,18 @@
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { ThemeProvider } from '@mui/material/styles'
 import { beforeEach, expect, it, vi } from 'vitest'
 
+import { exercises } from '@step-wise/exercises'
 import { I18nProvider } from '@step-wise/i18n'
+import { PrecisionNumber, serializePrecisionNumber } from '@step-wise/physics-core'
 
 import { loadCatalog } from 'i18n/loadCatalog'
 import { CurrentExercise } from 'ui/eduTools/course/CourseStudentSkillPage/CurrentExercise'
 import { ExamplePage } from 'ui/eduTools/exercises/ExamplePage'
 import { ExercisePage } from 'ui/eduTools/exercises/ExercisePage'
 import { BlankExercise } from 'ui/eduTools/exercises/containers/BlankExercise'
+import theme from 'ui/theme'
 
 const api = vi.hoisted(() => ({
 	user: undefined,
@@ -54,7 +58,9 @@ const feedbackEvent = {
 }
 
 function Providers({ children }) {
-	return <I18nProvider locale="en" sourceLocale="en">{children}</I18nProvider>
+	return <ThemeProvider theme={theme}>
+		<I18nProvider locale="en" sourceLocale="en">{children}</I18nProvider>
+	</ThemeProvider>
 }
 
 beforeEach(() => {
@@ -83,6 +89,30 @@ it('renders guest practice and examples through the authored exercise', async ()
 	fireEvent.click(screen.getByRole('button', { name: 'Refresh example' }))
 	await waitFor(() => expect(screen.getByRole('textbox').value).toBe(''))
 	expect(screen.getByRole('button', { name: 'Solution' }).getAttribute('aria-expanded')).toBe('false')
+})
+
+it('grades scientific notation in the migrated enterFloat exercise', async () => {
+	const definition = exercises.physics.inputs.enterFloat.exercises.enterFloat
+	const generateParameters = vi.spyOn(definition, 'generateParameters')
+		.mockResolvedValueOnce({ x: serializePrecisionNumber(new PrecisionNumber('1.20 * 10^3')) })
+	try {
+		render(<ExercisePage skillId="enterFloat" />, { wrapper: Providers })
+		const editor = await screen.findByRole('textbox')
+		act(() => editor.focus())
+		fireEvent.paste(editor, { clipboardData: { getData: () => '-1.20 * 10^3' } })
+		const check = screen.getByRole('button', { name: 'Submit and check' })
+		fireEvent.click(check)
+		await screen.findByText("You haven't used the right sign. Check your pluses and minuses.")
+
+		fireEvent.keyDown(editor, { key: 'a', ctrlKey: true })
+		fireEvent.paste(editor, { clipboardData: { getData: () => '1.20 * 10^3' } })
+		fireEvent.click(check)
+		await screen.findByRole('button', { name: 'Next exercise' })
+		expect(screen.queryByRole('textbox')).toBeNull()
+		expect(screen.getByText('3', { selector: 'sup[data-part="power"]' })).toBeTruthy()
+	} finally {
+		generateParameters.mockRestore()
+	}
 })
 
 it('runs the named developer playground exercise locally', async () => {

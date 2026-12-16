@@ -1,10 +1,22 @@
 import { randomInteger } from '@step-wise/js-utils'
-import { getRandomExponentialPrecisionNumber } from '@step-wise/physics-core'
+import type { GenerateExerciseParametersInput } from '@step-wise/exercise-definition'
+import { type PrecisionNumber, getRandomExponentialPrecisionNumber } from '@step-wise/physics-core'
+import type { MonoExerciseCallbackData, MonoExerciseMetadata } from '@step-wise/input-exercises'
 import { compareInputs } from '@step-wise/exercise-grading'
 
 import { buildMonoExercise } from '#physicsExerciseBuilding'
 
-function generateParameters(example: boolean) {
+// Metadata.
+const metadata = {
+	skill: 'enterFloat',
+	comparisons: {
+		ans: { significantDigitTolerance: 0, checkPower: true },
+	},
+} satisfies MonoExerciseMetadata
+
+// Parameters.
+type ExerciseParameters = { x: PrecisionNumber }
+function generateParameters({ example }: GenerateExerciseParametersInput) {
 	for (let attempt = 0; attempt < 100; attempt++) {
 		const x = getRandomExponentialPrecisionNumber({ min: example ? 1e-4 : 1e-8, max: example ? 1e5 : 1e9, randomSign: true, significantDigits: randomInteger(2, example ? 2 : 4) })
 		if (x.getDisplayPower() !== 0) return { x }
@@ -12,20 +24,23 @@ function generateParameters(example: boolean) {
 	throw new Error('Failed to generate a number with a nonzero display power after 100 attempts.')
 }
 
-export default buildMonoExercise({
-	metadata: {
-		skill: 'enterFloat',
-		comparisons: {
-			ans: { significantDigitTolerance: 0, checkPower: true },
-		},
-	},
+// Solution.
+type ExerciseSolution = { ans: PrecisionNumber }
+type CallbackData = MonoExerciseCallbackData<ExerciseParameters, ExerciseSolution>
+function getSolution({ parameters: { x } }: CallbackData['getSolution']) {
+	return { ans: x }
+}
 
-	generateParameters: ({ example }) => generateParameters(example),
-	getSolution({ parameters: { x } }) {
-		return { ans: x }
-	},
+// Grading.
+function checkInput(data: CallbackData['checkInput']) {
+	const correct = compareInputs('ans', data)
+	return { correct, report: { ans: { correct } } }
+}
 
-	checkInput(data) {
-		return compareInputs('ans', data)
-	},
+// Build.
+export default buildMonoExercise<ExerciseParameters, ExerciseSolution>({
+	metadata,
+	generateParameters,
+	getSolution,
+	checkInput,
 })
