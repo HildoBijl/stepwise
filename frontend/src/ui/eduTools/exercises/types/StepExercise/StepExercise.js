@@ -3,8 +3,7 @@
 import React, { useState, useEffect } from 'react'
 
 import { last } from '@step-wise/js-utils'
-import { getPreviousState } from '@step-wise/exercise-definition'
-import { getCurrentStep, hasPreviousInputAtStep } from '@step-wise/input-exercises'
+import { hasPreviousInputAtStep, readFieldGradeReport } from '@step-wise/input-exercises'
 import { TranslationArea } from '@step-wise/i18n'
 
 import { useUserId } from 'api'
@@ -65,28 +64,16 @@ function StepExerciseInner({ Problem: MainProblem, steps }) {
 	</>
 }
 
-async function stepExerciseGetFeedback(data) {
-	const { state, history, shared } = data
-
+function stepExerciseGetFeedback(data) {
 	// If a getSolution parameter is present (which is for most exercises) then give input on each individual field.
-	if (shared.getSolution)
+	if (data.shared?.getSolution)
 		return getAllFieldInputsFeedback(data)
 
-	// If there's only a checkInput (which is in the remaining cases) then use it for a main feedback display.
-	if (shared.checkInput) {
-		// If the exercise is not split, only do so for the main problem.
-		if (!state.split)
-			return { main: await shared.checkInput(data, 0) }
-
-		// If the exercise is split, give main feedback to each step that has just been submitted.
-		const feedback = {}
-		const previousState = getPreviousState(data.instance)
-		const step = getCurrentStep(previousState)
-		for (let index = 0; index < step; index++)
-			feedback[`step${index + 1}main`] = await shared.checkInput(data, index + 1)
-		return feedback
+	const feedback = {}
+	for (const key of Object.keys(data.report ?? {})) {
+		if (data.state.split ? !/^step[1-9]\d*main$/.test(key) : key !== 'main') continue
+		const verdict = readFieldGradeReport(data.report, key)
+		if (verdict) feedback[key] = verdict.correct
 	}
-
-	// There is nothing to give feedback based on.
-	return {}
+	return feedback
 }

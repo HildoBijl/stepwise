@@ -60,7 +60,7 @@ describe('input-exercise value types', () => {
 			valueTypes,
 			generateParameters: () => ({ answer: new CustomValue('correct') }),
 			getSolution: ({ parameters }) => ({ answer: parameters.answer }),
-			checkInput: ({ parameters, input, solution, areValuesEqual }) => {
+			gradeInput: ({ parameters, input, solution, areValuesEqual }) => {
 				expect(parameters.answer).toBeInstanceOf(CustomValue)
 				expect(input.answer).toBeInstanceOf(CustomValue)
 				expect(areValuesEqual(CustomType, input.answer, solution!.answer)).toBe(true)
@@ -80,22 +80,22 @@ describe('input-exercise value types', () => {
 			metadata: createStepExerciseMetadata(['custom-step']),
 			valueTypes,
 			generateParameters: () => ({ answer: new CustomValue('correct') }),
-			checkInput: ({ parameters, input, areValuesEqual }) => parameters.answer instanceof CustomValue && input.answer instanceof CustomValue && areValuesEqual(CustomType, input.answer, parameters.answer),
+			gradeInput: ({ parameters, input, areValuesEqual }) => parameters.answer instanceof CustomValue && input.answer instanceof CustomValue && areValuesEqual(CustomType, input.answer, parameters.answer),
 		})
 		const parameters = await exercise.generateParameters({ example: false, context: undefined })
 		expect((await exercise.processSoloAction({ parameters, context: undefined, state: {}, action: { type: 'input', input: rawInput('correct') } })).state).toMatchObject({ solved: true, done: true })
 	})
 
 	it('uses the exercise value types when interpreting history', () => {
-		const exercise = buildMonoExercise({ metadata: {}, valueTypes, checkInput: () => false })
+		const exercise = buildMonoExercise({ metadata: {}, valueTypes, gradeInput: () => false })
 		const instance = { mode: 'solo', initialState: {}, history: [{ action: { type: 'input', input: rawInput('previous') }, state: {} }] } as const
 		expect(getLastInput(exercise, instance)).toEqual({ answer: new CustomValue('previous') })
 	})
 
 	it('rejects incomplete supplied adapters while allowing omitted value types', () => {
-		const exercise = buildMonoExercise({ metadata: {}, checkInput: () => false })
+		const exercise = buildMonoExercise({ metadata: {}, gradeInput: () => false })
 		expect(exercise.valueOperations.interpretInput({ answer: { type: IntegerType, value: '2' } })).toEqual({ answer: 2 })
 		expect(exercise.valueOperations.toInputValue([1], MultipleChoiceType)).toEqual({ type: MultipleChoiceType, value: [1] })
-		expect(() => buildMonoExercise({ metadata: {}, valueTypes: { Broken: { serialization: { serialize: () => ({}) } } } as never, checkInput: () => false })).toThrow(/complete/)
+		expect(() => buildMonoExercise({ metadata: {}, valueTypes: { Broken: { serialization: { serialize: () => ({}) } } } as never, gradeInput: () => false })).toThrow(/complete/)
 	})
 })

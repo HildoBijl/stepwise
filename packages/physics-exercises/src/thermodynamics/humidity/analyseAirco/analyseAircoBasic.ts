@@ -36,7 +36,7 @@ export default buildStepExercise({
 		return { T2, startAH, startAHmax, endRH, endAH, endAHmax }
 	},
 
-	checkInput(data, step) {
+	gradeInput(data, step) {
 		switch (step) {
 			case 1: return unavailableGrading('startAH')
 			case 2: return unavailableGrading('endAH')

@@ -58,7 +58,7 @@ export default buildStepExercise({
 		return { ...parameters, variables, factor, sum, expression, startingForm, splitUp, ans, check }
 	},
 
-	checkInput(data, step) {
+	gradeInput(data, step) {
 		switch (step) {
 			case 1: return unavailableGrading('startingForm')
 			case 2: return unavailableGrading('splitUp')

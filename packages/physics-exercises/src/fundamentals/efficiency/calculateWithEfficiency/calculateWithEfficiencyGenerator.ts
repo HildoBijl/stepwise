@@ -31,7 +31,7 @@ export default buildMonoExercise({
 		return { eta: P.divide(Pin).setUnit('') }
 	},
 
-	checkInput(data) {
+	gradeInput(data) {
 		return unavailableGrading('eta')
 	},
 })

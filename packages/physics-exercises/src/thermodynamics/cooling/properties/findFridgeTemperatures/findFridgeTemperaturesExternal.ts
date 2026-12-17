@@ -23,7 +23,7 @@ export default buildMonoExercise({
 		return { TCold, TWarm }
 	},
 
-	checkInput(data) {
+	gradeInput(data) {
 		return unavailableGrading(['TCold', 'TWarm'])
 	},
 })

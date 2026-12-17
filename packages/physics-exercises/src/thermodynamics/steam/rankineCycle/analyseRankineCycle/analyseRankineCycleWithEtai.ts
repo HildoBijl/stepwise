@@ -56,7 +56,7 @@ export default buildStepExercise({
 		return { hx0, hx1, sx0, sx1, h1, s1, h2, s2, h3p, s3p, x3p, h3, h4, s4, wt, q, eta, mdot, P }
 	},
 
-	checkInput(data, step, substep) {
+	gradeInput(data, step, substep) {
 		const toCheck = data.parameters.type === 1 ? 'P' : 'mdot'
 		switch (step) {
 			case 1: return unavailableGrading(['h1', 'h2', 'h3p', 'h4'])

@@ -61,7 +61,7 @@ export default buildStepExercise({
 		return { refrigerant, TCold, TWarm, dTCold, dTWarm, dTSuperheating, dTSubcooling, TEvap, TCond, pEvap, pCond, T1, T3, h1, h2, h2p, h3, h4, s1, wtp, wt, etai, qin, qout, epsilon, COP, mdot, P }
 	},
 
-	checkInput(data, step, substep) {
+	gradeInput(data, step, substep) {
 		switch (step) {
 			case 1: return unavailableGrading(['h1', 'h2p', 'h3', 'h4'])
 			case 2: return unavailableGrading('h2')

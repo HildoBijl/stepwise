@@ -52,7 +52,7 @@ export default buildStepExercise({
 		return { ...parameters, variables, equation, solutionFull, rootFull, DFull, D, solutionHalfSimplified, solution, solutions, numSolutions, equationsSubstituted, ans1 }
 	},
 
-	checkInput(data, step) {
+	gradeInput(data, step) {
 		switch (step) {
 			case 1: return unavailableGrading(['a', 'b', 'c'])
 			case 2: return unavailableGrading('solutionFull')

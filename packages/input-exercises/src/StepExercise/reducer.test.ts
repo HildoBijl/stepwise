@@ -10,7 +10,7 @@ function buildExercise(steps: StepExerciseSteps = ['step-one', 'step-two']) {
 	return buildStepExercise({
 		metadata: createStepExerciseMetadata([...steps]),
 		generateParameters: () => ({ answer: 0 }),
-		checkInput: ({ input }, step, substep = 0) => input.answer === (substep || step),
+		gradeInput: ({ input }, step, substep = 0) => input.answer === (substep || step),
 	})
 }
 
@@ -19,20 +19,23 @@ describe('buildStepExercise', () => {
 		const exercise = buildExercise()
 		const parameters = await exercise.generateParameters({ example: false, context: undefined })
 		expect(await exercise.getInitialState({ parameters, context: undefined })).toEqual({})
-		expect((await exercise.processSoloAction({ parameters, context: undefined, state: {}, action: { type: 'input', input: rawInput(0) } })).state).toEqual({ attempted: true, solved: true, done: true })
+		expect(await exercise.processSoloAction({ parameters, context: undefined, state: {}, action: { type: 'input', input: rawInput(0) } })).toEqual({
+			state: { attempted: true, solved: true, done: true },
+			report: {},
+		})
 	})
 
 	it('splits on give-up and advances through ordinary steps', async () => {
 		const exercise = buildExercise()
 		const parameters = await exercise.generateParameters({ example: false, context: undefined })
-		let { state } = await exercise.processSoloAction({ parameters, context: undefined, state: {}, action: { type: 'giveUp' } })
-		expect(state).toEqual({ split: true, step: 1, 1: {} })
+		const split = await exercise.processSoloAction({ parameters, context: undefined, state: {}, action: { type: 'giveUp' } })
+		expect(split).toEqual({ state: { split: true, step: 1, 1: {} } })
 
-		state = (await exercise.processSoloAction({ parameters, context: undefined, state, action: { type: 'input', input: rawInput(1) } })).state
-		expect(state).toMatchObject({ split: true, step: 2, 1: { attempted: true, solved: true, done: true }, 2: {} })
+		const first = await exercise.processSoloAction({ parameters, context: undefined, state: split.state, action: { type: 'input', input: rawInput(1) } })
+		expect(first).toMatchObject({ state: { split: true, step: 2, 1: { attempted: true, solved: true, done: true }, 2: {} }, report: {} })
 
-		state = (await exercise.processSoloAction({ parameters, context: undefined, state, action: { type: 'input', input: rawInput(2) } })).state
-		expect(state).toMatchObject({ done: true, 2: { attempted: true, solved: true, done: true } })
+		const second = await exercise.processSoloAction({ parameters, context: undefined, state: first.state, action: { type: 'input', input: rawInput(2) } })
+		expect(second.state).toMatchObject({ done: true, 2: { attempted: true, solved: true, done: true } })
 	})
 
 	it('tracks incorrect attempts at the current step', async () => {
@@ -47,7 +50,9 @@ describe('buildStepExercise', () => {
 		const exercise = buildExercise([['sub-one', 'sub-two']] as const)
 		const parameters = await exercise.generateParameters({ example: false, context: undefined })
 		let { state } = await exercise.processSoloAction({ parameters, context: undefined, state: {}, action: { type: 'giveUp' } })
-		state = (await exercise.processSoloAction({ parameters, context: undefined, state, action: { type: 'input', input: rawInput(1) } })).state
+		const first = await exercise.processSoloAction({ parameters, context: undefined, state, action: { type: 'input', input: rawInput(1) } })
+		expect(first.report).toEqual({})
+		state = first.state
 		expect(state).toMatchObject({ step: 1, 1: { attempted: true, 1: true } })
 		expect((state as StepExerciseSplitState)['1']).not.toHaveProperty('2')
 
@@ -58,7 +63,7 @@ describe('buildStepExercise', () => {
 	it('reports only the substeps checked for each action', async () => {
 		const exercise = buildStepExercise({
 			metadata: createStepExerciseMetadata([['sub-one', 'sub-two']]),
-			checkInput: ({ input }, _step, substep) => {
+			gradeInput: ({ input }, _step, substep) => {
 				const correct = substep === 2 || input.answer === 1
 				return { correct, report: { [`substep${substep}`]: { correct } } }
 			},
@@ -115,7 +120,7 @@ describe('buildStepExercise', () => {
 				return (previousInputDependency ?? 0) + Number(input.increment)
 			},
 			getSolution: ({ inputDependency }) => ({ answer: inputDependency! }),
-			checkInput: ({ input, inputDependency, solution }) => inputDependency === 2 && input.answer === solution?.answer,
+			gradeInput: ({ input, inputDependency, solution }) => inputDependency === 2 && input.answer === solution?.answer,
 		})
 		const parameters = await exercise.generateParameters({ example: false, context: undefined })
 		let state = await exercise.getInitialState({ parameters, context: undefined })

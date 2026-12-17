@@ -23,7 +23,7 @@ function getSolution({ parameters: { x } }: CallbackData['getSolution']) {
 }
 
 // Grading.
-function checkInput(data: CallbackData['checkInput']) {
+function gradeInput(data: CallbackData['gradeInput']) {
 	return gradeFields(data, { ans: gradeInteger })
 }
 
@@ -32,5 +32,5 @@ export default buildMonoExercise<ExerciseParameters, ExerciseSolution>({
 	metadata,
 	generateParameters,
 	getSolution,
-	checkInput,
+	gradeInput,
 })

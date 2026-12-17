@@ -36,7 +36,7 @@ export default buildStepExercise({
 		return { k, p1s, p2s, T1s, T2, eq }
 	},
 
-	checkInput(data, step, substep) {
+	gradeInput(data, step, substep) {
 		switch (step) {
 			case 1:
 				switch (substep) {

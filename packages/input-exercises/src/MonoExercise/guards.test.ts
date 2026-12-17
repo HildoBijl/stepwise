@@ -9,7 +9,7 @@ const exercise = {
 	getInitialState: () => ({}),
 	processSoloAction: () => ({ state: {} }),
 	processGroupActions: () => ({ state: {} }),
-	checkInput: () => true,
+	gradeInput: () => true,
 	valueOperations: { serialize: (value: unknown) => value as never, deserialize: (value: unknown) => value, interpretInput: () => ({}), toInputValue: () => ({ type: 'Integer', value: '0' }), areValuesEqual: () => true },
 }
 

@@ -23,7 +23,7 @@ export default buildMonoExercise({
 		return { qs, Qdots, mdot }
 	},
 
-	checkInput(data) {
+	gradeInput(data) {
 		return unavailableGrading('mdot')
 	},
 })

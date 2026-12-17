@@ -64,7 +64,7 @@ export default buildStepExercise({
 		return { ...parameters, variables, fractions, expression, sameDenominator, bracketsExpanded, ans, ansCleaned, isFurtherSimplificationPossible }
 	},
 
-	checkInput(data, step) {
+	gradeInput(data, step) {
 		switch (step) {
 			case 1: return unavailableGrading('sameDenominator')
 			case 2: return unavailableGrading('bracketsExpanded')

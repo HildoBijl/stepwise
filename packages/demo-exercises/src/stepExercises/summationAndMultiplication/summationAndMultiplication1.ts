@@ -24,7 +24,7 @@ export default buildStepExercise<{ a: number, b: number, c: number }, { order: n
 		}
 	},
 
-	checkInput(data, step) {
+	gradeInput(data, step) {
 		switch (step) {
 			case 1: return gradeFields(data, { order: (answer, expected) => ({ correct: answer === expected }) })
 			case 2: return gradeFields(data, { ab: gradeInteger })

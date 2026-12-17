@@ -27,7 +27,7 @@ export default buildStepExercise({
 		return { etai, wti, wt, h2 }
 	},
 
-	checkInput(data, step) {
+	gradeInput(data, step) {
 		switch (step) {
 			case 1: return unavailableGrading('wti')
 			case 2: return unavailableGrading('wt')

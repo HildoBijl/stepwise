@@ -18,7 +18,7 @@ export function isInputExerciseAction(value: unknown): value is InputExerciseAct
 export function hasInputExerciseProperties(value: unknown): value is Record<string, unknown> & { metadata: Record<string, unknown> } {
 	if (!isPlainObject(value) || !isExercise(value)) return false
 	if (!isInputExerciseValueOperations(value.valueOperations)) return false
-	if (typeof value.checkInput !== 'function' || typeof value.processSoloAction !== 'function' || typeof value.processGroupActions !== 'function') return false
+	if (typeof value.gradeInput !== 'function' || typeof value.processSoloAction !== 'function' || typeof value.processGroupActions !== 'function') return false
 	if (value.updateInputDependency !== undefined && typeof value.updateInputDependency !== 'function') return false
 	if (value.getStaticSolution !== undefined && typeof value.getStaticSolution !== 'function') return false
 	if (value.getSolution !== undefined && typeof value.getSolution !== 'function') return false

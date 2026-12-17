@@ -56,7 +56,7 @@ export default buildStepExercise({
 		return { ...parameters, variables, terms, equation, termIsLeft, positive, termToMove, bothSidesChanged, ans, ansWithWrongSignUsed }
 	},
 
-	checkInput(data, step) {
+	gradeInput(data, step) {
 		switch (step) {
 			case 1: return unavailableGrading('bothSidesChanged')
 			default: return unavailableGrading('ans')

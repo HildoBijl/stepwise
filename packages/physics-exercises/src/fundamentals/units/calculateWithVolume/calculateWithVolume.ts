@@ -49,7 +49,7 @@ export default buildMonoExercise({
 		return { ...parameters, ans: parameters.type === 0 ? V.setUnit('l') : V }
 	},
 
-	checkInput(data) {
+	gradeInput(data) {
 		return unavailableGrading('ans')
 	},
 })

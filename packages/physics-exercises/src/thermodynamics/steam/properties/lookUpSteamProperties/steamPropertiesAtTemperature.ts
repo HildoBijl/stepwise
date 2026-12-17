@@ -25,7 +25,7 @@ export default buildMonoExercise({
 		return { T, type, p, h, s }
 	},
 
-	checkInput(data) {
+	gradeInput(data) {
 		return unavailableGrading(['p', 'h', 's'])
 	},
 })

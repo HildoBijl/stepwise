@@ -46,7 +46,7 @@ export default buildStepExercise({
 		return { ...parameters, variables, factor, sum, expression, expanded, numbersMerged, ans }
 	},
 
-	checkInput(data, step) {
+	gradeInput(data, step) {
 		switch (step) {
 			case 1: return unavailableGrading('expanded')
 			case 2: return unavailableGrading('numbersMerged')

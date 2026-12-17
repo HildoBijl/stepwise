@@ -31,7 +31,7 @@ export default buildStepExercise({
 		return { cp: cpSimplified, wts, dh, q }
 	},
 
-	checkInput(data, step) {
+	gradeInput(data, step) {
 		switch (step) {
 			case 1: return unavailableGrading('dh')
 			default: return unavailableGrading('q')

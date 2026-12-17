@@ -38,7 +38,7 @@ export default buildMonoExercise({
 		return { ans: expression }
 	},
 
-	checkInput(data) {
+	gradeInput(data) {
 		return unavailableGrading('ans')
 	},
 })

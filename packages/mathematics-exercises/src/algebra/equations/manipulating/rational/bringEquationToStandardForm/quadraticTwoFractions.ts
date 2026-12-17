@@ -89,7 +89,7 @@ export default buildStepExercise({
 		return { ...parameters, variables, equation, multiplied, expanded, merged, moved, coefficients, divisor, ans }
 	},
 
-	checkInput(data, step) {
+	gradeInput(data, step) {
 		switch (step) {
 			case 1: return unavailableGrading('multiplied')
 			case 2: return unavailableGrading('expanded')

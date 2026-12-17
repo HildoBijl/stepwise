@@ -2,7 +2,7 @@ import type { PlainDataObject } from '@step-wise/js-utils'
 import type { GroupExerciseReducer, SoloExerciseReducer } from '@step-wise/exercise-definition'
 
 import { type InputDependency, type InputExerciseAction, type InputExerciseParameters, type InputExerciseSolution, type InputExerciseValueOperations, resolveSolution, resolveStaticSolution, resolveUpdatedInputDependency } from '../InputExercise/index.ts'
-import { getGroupInputExerciseReport, normalizeCheckInputResult } from '../InputExercise/checkInput.ts'
+import { getGroupInputExerciseReport, normalizeGradeInputResult } from '../InputExercise/gradeInput.ts'
 import { deserializeInputExerciseParameters, resolveInputExerciseParameters, serializeInputExerciseParameters } from '../InputExercise/parameterSerialization.ts'
 import { createInputExerciseValueOperations } from '../InputExercise/valueOperations.ts'
 import type { GroupInputExerciseReport, InputExerciseReport } from '../report/index.ts'
@@ -52,19 +52,19 @@ function buildMonoExerciseGroupReducer<TParameters extends InputExerciseParamete
 
 // Reduce a normalized set of solo or group actions.
 async function reduceActions<TParameters extends InputExerciseParameters, TSolution extends InputExerciseSolution, TInputDependency, TContext>(spec: MonoExerciseSpec<TParameters, TSolution, TInputDependency, TContext>, reducerInput: InputExerciseReducerInput<InputExerciseAction, MonoExerciseState, TParameters, TContext>, valueOperations: InputExerciseValueOperations): Promise<InputExerciseActionsReduction<MonoExerciseState>> {
-	const { metadata, checkInput } = spec
+	const { metadata, gradeInput } = spec
 	const { mode, state, actions, parameters, context, updateSkills } = reducerInput
 	let newState = addAttemptsToState(state, mode, actions.filter(userAction => userAction.action.type === 'input').map(userAction => userAction.userId))
 
-	// Run the checkInput function for all input actions, and also update the inputDependencies.
+	// Run the gradeInput function for all input actions, and also update the inputDependencies.
 	const staticSolution = actions.some(userAction => userAction.action.type === 'input') ? await resolveStaticSolution(spec, parameters, context) : {}
 	const results = await Promise.all(actions.map(async userAction => {
-		if (userAction.action.type !== 'input') return { correct: false }
+		if (userAction.action.type !== 'input') return { correct: false, report: undefined }
 		const input = valueOperations.interpretInput(userAction.action.input)
 		const previousInputDependency = getInputDependency<TInputDependency>(state, mode, valueOperations, mode === 'group' ? userAction.action.adoptUserHistory ?? userAction.userId : userAction.userId)
 		const inputDependency = await resolveUpdatedInputDependency(spec, { parameters, previousInputDependency, staticSolution, input: input, step: 0, context })
 		const solution = await resolveSolution(spec, parameters, inputDependency, staticSolution, context)
-		const result = normalizeCheckInputResult(await checkInput({ metadata, parameters, rawInput: userAction.action.input, input, inputDependency, solution, context, areValuesEqual: valueOperations.areValuesEqual }))
+		const result = normalizeGradeInputResult(await gradeInput({ metadata, parameters, rawInput: userAction.action.input, input, inputDependency, solution, context, areValuesEqual: valueOperations.areValuesEqual }))
 		return { ...result, inputDependency }
 	}))
 	if (spec.updateInputDependency !== undefined) newState = setInputDependencies(newState, mode, results.flatMap((result, index) => 'inputDependency' in result ? [{ userId: actions[index].userId, value: result.inputDependency }] : []), valueOperations)
@@ -85,7 +85,7 @@ async function reduceActions<TParameters extends InputExerciseParameters, TSolut
 	}
 
 	// Update the state and return it together with the reports.
-	const reports = results.map(result => 'report' in result ? result.report : undefined)
+	const reports = results.map(result => result.report)
 	if (someCorrect) return { state: { ...newState, solved: true, done: true }, reports }
 	else if (allGaveUp) return { state: { ...newState, givenUp: true, done: true }, reports }
 	else return { state: newState, reports }

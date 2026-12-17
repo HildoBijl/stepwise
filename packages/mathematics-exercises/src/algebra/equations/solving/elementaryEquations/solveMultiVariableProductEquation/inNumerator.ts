@@ -55,7 +55,7 @@ export default buildStepExercise({
 		return { ...parameters, variables, equation, factor1, factor2, isolated, isolatedSolution, canSimplifyFraction, ans, equationWithSolution, equationWithSolutionCleaned, checkLeft, checkRight }
 	},
 
-	checkInput(data, step) {
+	gradeInput(data, step) {
 		switch (step) {
 			case 1: return unavailableGrading('isolated')
 			case 3: return unavailableGrading(['checkLeft', 'checkRight'])

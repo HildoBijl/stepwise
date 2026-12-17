@@ -44,7 +44,7 @@ export default buildStepExercise({
 		return { ...parameters, variables, expression, powersReducedStep, powersReduced, powersMergedStep, ans }
 	},
 
-	checkInput(data, step) {
+	gradeInput(data, step) {
 		switch (step) {
 			case 1: return unavailableGrading('powersReduced')
 			default: return unavailableGrading('ans')

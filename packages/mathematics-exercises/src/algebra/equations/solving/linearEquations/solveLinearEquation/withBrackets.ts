@@ -51,7 +51,7 @@ export default buildStepExercise({
 		return { ...parameters, variables, equation, expanded: equation.combine(['expandProductsOfSums']), moved, cleaned, factor, solution, ans, canCleanSolution, equationInserted, sideValue }
 	},
 
-	checkInput(data, step) {
+	gradeInput(data, step) {
 		switch (step) {
 			case 1: return unavailableGrading('expanded')
 			case 2: return unavailableGrading('moved')

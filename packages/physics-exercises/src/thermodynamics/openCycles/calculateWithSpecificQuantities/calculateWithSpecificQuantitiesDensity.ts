@@ -18,7 +18,7 @@ export default buildMonoExercise({
 		return { v: rho.invert() }
 	},
 
-	checkInput(data) {
+	gradeInput(data) {
 		return unavailableGrading('v')
 	},
 })

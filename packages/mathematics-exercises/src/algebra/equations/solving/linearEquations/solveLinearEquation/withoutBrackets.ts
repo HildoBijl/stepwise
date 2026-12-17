@@ -46,7 +46,7 @@ export default buildStepExercise({
 		return { ...parameters, variables, equation, moved, cleaned, factor, solution, ans, canCleanSolution, equationInserted, sideValue }
 	},
 
-	checkInput(data, step) {
+	gradeInput(data, step) {
 		switch (step) {
 			case 1: return unavailableGrading('moved')
 			case 2: return unavailableGrading('cleaned')

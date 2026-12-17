@@ -27,7 +27,7 @@ export default buildMonoExercise({
 		return { power, bDivA, ans }
 	},
 
-	checkInput(data) {
+	gradeInput(data) {
 		return unavailableGrading('ans')
 	},
 })

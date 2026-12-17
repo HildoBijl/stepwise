@@ -57,7 +57,7 @@ export default buildStepExercise({
 		return { ...parameters, variables, equation, factor, moved, isolated, isolatedSolution, fractionGcd, canSimplifyFraction, ans, equationWithSolution, equationWithSolutionCleaned, checkLeft, checkRight }
 	},
 
-	checkInput(data, step) {
+	gradeInput(data, step) {
 		switch (step) {
 			case 1: return unavailableGrading('moved')
 			case 2: return unavailableGrading('isolated')

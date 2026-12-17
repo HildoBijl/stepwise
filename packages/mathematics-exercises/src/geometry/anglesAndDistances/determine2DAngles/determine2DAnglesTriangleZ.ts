@@ -42,7 +42,7 @@ export default buildStepExercise({
 		return { ...parameters, variables, alpha, beta, gamma }
 	},
 
-	checkInput(data, step) {
+	gradeInput(data, step) {
 		switch (step) {
 			case 1: return unavailableGrading('alpha')
 			case 2: return unavailableGrading('beta')

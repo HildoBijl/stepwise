@@ -54,7 +54,7 @@ export default buildStepExercise({
 		return { ...parameters, variables, equation, termsMoved, pulledOut, bracketTerm, ans, ansCleaned, equationWithSolution, equationWithSolutionMergedFractions, equationWithSolutionExpandedBrackets }
 	},
 
-	checkInput(data, step) {
+	gradeInput(data, step) {
 		switch (step) {
 			case 1: return unavailableGrading('termsMoved')
 			case 2: return unavailableGrading('pulledOut')

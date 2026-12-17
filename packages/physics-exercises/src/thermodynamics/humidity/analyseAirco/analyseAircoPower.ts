@@ -44,7 +44,7 @@ export default buildStepExercise({
 		return { T2, T3, startAH, startAHmax, endAH, endAHmax, cp, qcool, qheat, Pcool, Pheat }
 	},
 
-	checkInput(data, step) {
+	gradeInput(data, step) {
 		switch (step) {
 			case 1: return unavailableGrading('T3')
 			case 2: return unavailableGrading(['qcool', 'qheat'])

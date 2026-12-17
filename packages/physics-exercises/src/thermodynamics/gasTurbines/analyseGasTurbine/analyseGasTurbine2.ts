@@ -52,7 +52,7 @@ export default buildStepExercise({
 		return { k, cp, p1, T1, p2, T2, T2p, p3, T3, p4, T4, T4p, etai, q12, wt12, q23, wt23, q34, wt34, q41, wt41, wn, qin, eta, mdot, P }
 	},
 
-	checkInput(data, step, substep) {
+	gradeInput(data, step, substep) {
 		switch (step) {
 			case 1: return unavailableGrading(['p1', 'T1', 'p2', 'T2p', 'p3', 'T3', 'p4', 'T4p'])
 			case 2: return unavailableGrading('etai')

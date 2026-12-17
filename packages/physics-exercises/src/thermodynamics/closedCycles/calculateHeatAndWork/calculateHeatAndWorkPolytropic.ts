@@ -44,7 +44,7 @@ export default buildStepExercise({
 		return { process: 4, eq: 9, Rs, cv: cvSimplified, n, ms, c, T1s, T2s, Q, W }
 	},
 
-	checkInput(data, step, substep) {
+	gradeInput(data, step, substep) {
 		switch (step) {
 			case 1: return unavailableGrading('process')
 			case 2: return unavailableGrading('eq')

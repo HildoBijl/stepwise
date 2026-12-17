@@ -35,7 +35,7 @@ export default buildMonoExercise({
 		return { ans: equation.switchSides() }
 	},
 
-	checkInput(data) {
+	gradeInput(data) {
 		return unavailableGrading('ans')
 	},
 })

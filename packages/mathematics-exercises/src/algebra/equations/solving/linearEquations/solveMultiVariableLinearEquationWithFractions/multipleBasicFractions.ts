@@ -48,7 +48,7 @@ export default buildStepExercise({
 		return { ...parameters, variables, equation, factor1, factor2, factor, multiplied, expanded, merged, shifted, pulledOut, bracketFactor, ans }
 	},
 
-	checkInput(data, step) {
+	gradeInput(data, step) {
 		switch (step) {
 			case 1: return unavailableGrading('multiplied')
 			default: return unavailableGrading('ans')

@@ -76,7 +76,7 @@ export default buildStepExercise({
 		return { ...parameters, toFind, a, b, c, x, equation, ansSquared, ansSquaredSimplified, ansRaw, ans, ansCanBeSimplified }
 	},
 
-	checkInput(data, step) {
+	gradeInput(data, step) {
 		switch (step) {
 			case 1: return unavailableGrading('equation')
 			case 2: return unavailableGrading('ansSquared')

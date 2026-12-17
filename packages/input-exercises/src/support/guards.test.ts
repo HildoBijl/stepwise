@@ -10,7 +10,7 @@ const commonExerciseProperties = {
 	getInitialState: () => ({}),
 	processSoloAction: () => ({ state: {} }),
 	processGroupActions: () => ({ state: {} }),
-	checkInput: () => true,
+	gradeInput: () => true,
 	valueOperations: { serialize: (value: unknown) => value as never, deserialize: (value: unknown) => value, interpretInput: () => ({}), toInputValue: () => ({ type: 'Integer', value: '0' }), areValuesEqual: () => true },
 }
 
@@ -36,7 +36,7 @@ describe('input exercise guards', () => {
 		undefined,
 		{},
 		{ ...monoExercise, type: 'other' },
-		{ ...monoExercise, checkInput: undefined },
+		{ ...monoExercise, gradeInput: undefined },
 		{ ...monoExercise, processSoloAction: undefined },
 		{ ...monoExercise, processGroupActions: undefined },
 		{ ...monoExercise, getSolution: {} },

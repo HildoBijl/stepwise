@@ -26,7 +26,7 @@ const addition = buildMonoExercise<Parameters, Solution>({
 	metadata: { skill: 'addition' },
 	generateParameters: ({ example }) => example ? { left: 2, right: 3 } : { left: 7, right: 8 },
 	getSolution: ({ parameters }) => ({ answer: parameters.left + parameters.right }),
-	checkInput: data => getInput('answer', data, 'number') === data.solution?.answer,
+	gradeInput: data => getInput('answer', data, 'number') === data.solution?.answer,
 })
 ```
 
@@ -35,9 +35,9 @@ An input exercise specification commonly contains:
 - `metadata` includes the practiced `skill` or a more involved skill `setup`.
 - `generateParameters({ example, context })` creates the fixed problem parameters. It generally uses randomization and may be synchronous or asynchronous.
 - `getSolution({ parameters, inputDependency, staticSolution, context })` builds the solution. Exercises without input dependencies normally use only `parameters`.
-- `checkInput(data)` decides whether the interpreted learner input is correct. Its data includes the raw and interpreted input, current input dependency, and corresponding solution. It may return either a boolean or `{ correct, report? }`, immediately or through a promise.
+- `gradeInput(data)` decides whether the interpreted learner input is correct. Its data includes the raw and interpreted input, current input dependency, and corresponding solution. It may return either a boolean or `{ correct, report? }`, immediately or through a promise.
 
-Only `metadata` and `checkInput` are required. Omitting `generateParameters` uses an empty object.
+Only `metadata` and `gradeInput` are required. Omitting `generateParameters` uses an empty object.
 
 The mono builder preserves whether a concrete definition supplies `getSolution`. A frontend can use that distinction when typing its feedback callback.
 
@@ -54,13 +54,13 @@ function getSolution({ parameters }: CallbackData['getSolution']) {
 Returning a structured result lets grading retain each checked field's verdict without putting it in the exercise state. `InputExerciseReport` is a flat map of field IDs to `FieldGradeReport` entries. An incorrect entry can include an issue, and a correct one can include an advisory. Use `readFieldGradeReport(report, fieldId)` to read an entry from stored data.
 
 ```ts
-checkInput: data => {
+gradeInput: data => {
 	const correct = getInput('answer', data, 'number') === data.solution?.answer
 	return { correct, report: { answer: { correct } } }
 }
 ```
 
-Existing boolean checks are normalized to `{ correct }` and therefore produce no report. A solo reducer exposes the report directly in its result. A group reducer collects reports by user ID. If `checkInput` omits its report, the reducer result omits it too; an explicit empty object remains an explicit report.
+A grading result always includes a report. A boolean result or a result with an omitted report gets an empty report. A solo reducer exposes the report directly, and a group reducer collects graded submissions' reports by user ID. Give-up actions bypass grading and omit the report.
 
 `buildMonoExercise` creates both `processSoloAction` and `processGroupActions`. Consumers therefore do not need separate exercise definitions for solo and group use.
 
@@ -79,7 +79,7 @@ const multiplication = buildStepExercise({
 	},
 	generateParameters: () => ({ left: 12, right: 3 }),
 	getSolution: ({ parameters: { left, right } }) => ({ answer: left * right }),
-	checkInput: (data, step) => {
+	gradeInput: (data, step) => {
 		const answer = getInput('answer', data, 'number')
 		switch (step) {
 			case 1: return answer === 6
@@ -106,7 +106,7 @@ const metadata = createStepExerciseMetadata(['expand-brackets', ['combine-like-t
 A substep array must contain at least two entries; otherwise it should be an ordinary step. Substeps are numbered from `1`. For the main problem and ordinary steps, `substep` is `0`:
 
 ```ts
-checkInput: (data, step, substep) => {
+gradeInput: (data, step, substep) => {
 	if (step === 0) return checkCompleteProblem(data)
 	if (step === 1) return checkExpansion(data)
 	if (substep === 1) return checkLikeTerms(data)
@@ -114,7 +114,7 @@ checkInput: (data, step, substep) => {
 }
 ```
 
-One input may solve one or more substeps if `checkInput` accepts that same input for them. Attempts are stored per step, not separately for every substep.
+One input may solve one or more substeps if `gradeInput` accepts that same input for them. Attempts are stored per step, not separately for every substep.
 
 A submission report contains only the entries produced by its checks. The reducer combines reports from substeps using `mergeInputExerciseReports`, which throws on duplicate keys within a submission. Across submissions, `getAccumulatedReport` keeps the latest entry for each field.
 
@@ -131,7 +131,7 @@ const exercise = buildMonoExercise<{ expression: Expression }, { answer: Express
 	valueTypes: mathematicsValueTypes,
 	generateParameters: () => ({ expression: createExpression() }),
 	getSolution: ({ parameters }) => ({ answer: parameters.expression }),
-	checkInput: data => gradeFields(data, {
+	gradeInput: data => gradeFields(data, {
 		answer: (input, expected) => ({ correct: data.areValuesEqual('Expression', input, expected) }),
 	}),
 })
@@ -144,10 +144,10 @@ Use `combineValueTypes` from [@step-wise/value-types](https://www.npmjs.com/pack
 
 ## Raw and interpreted input
 
-Input actions contain serializable raw input values. Their object shape is exported by `@step-wise/input-interpretation` as `InputValueMap`, with input-field identifiers mapped to `InputValue` objects. Before `checkInput` runs, the package interprets those values into their domain values. Its argument contains both forms:
+Input actions contain serializable raw input values. Their object shape is exported by `@step-wise/input-interpretation` as `InputValueMap`, with input-field identifiers mapped to `InputValue` objects. Before `gradeInput` runs, the package interprets those values into their domain values. Its argument contains both forms:
 
 ```ts
-checkInput: ({ rawInput, input, parameters, solution, metadata }) => {
+gradeInput: ({ rawInput, input, parameters, solution, metadata }) => {
 	// rawInput: values suitable for storage and transport
 	// input: interpreted numbers, quantities, expressions, and other domain values
 	return input.answer === solution?.answer
@@ -174,10 +174,10 @@ Both helpers throw when a field is missing or has an unexpected type. Interpreta
 
 ## Defining a solution
 
-`getSolution` is optional. If it is absent, `data.solution` is `undefined`, and `checkInput` can compare the interpreted input directly with the parameters:
+`getSolution` is optional. If it is absent, `data.solution` is `undefined`, and `gradeInput` can compare the interpreted input directly with the parameters:
 
 ```ts
-checkInput: ({ input, parameters }) => input.answer === parameters.left + parameters.right
+gradeInput: ({ input, parameters }) => input.answer === parameters.left + parameters.right
 ```
 
 Most exercises derive their complete solution directly from the parameters:
@@ -239,7 +239,7 @@ The same context is passed through the complete author-facing lifecycle:
 - `getStaticSolution({ parameters, context })`
 - `updateInputDependency({ ..., context })`
 - `getSolution({ parameters, inputDependency, staticSolution, context })`
-- `checkInput({ ..., context })`
+- `gradeInput({ ..., context })`
 
 For example, an exercise can depend on a platform-provided database interface without depending on a browser or server implementation:
 
@@ -254,7 +254,7 @@ const exercise = buildMonoExercise<Parameters, Solution, InputDependency, Contex
 	generateParameters: async ({ context }) => ({
 		table: await context.database.createTable(),
 	}),
-	checkInput: async ({ input, context }) => {
+	gradeInput: async ({ input, context }) => {
 		return context.database.checkQuery(input.query)
 	},
 })
@@ -290,7 +290,7 @@ The main author-facing types are:
 - `MonoExerciseSpec` and `MonoExercise` for single-stage exercises.
 - `StepExerciseSpec` and `StepExercise` for guided exercises.
 - `InputExerciseParameters`, `InputExerciseInput`, and `InputExerciseSolution` for exercise-specific data.
-- `CheckInputData` for the object supplied to `checkInput`, including context and the exercise-bound `areValuesEqual` operation.
+- `GradeInputData` for the object supplied to `gradeInput`, including context and the exercise-bound `areValuesEqual` operation.
 - `ValueTypes` for optional domain capabilities on an exercise specification, and `InputExerciseValueOperations` for the operations exposed by a built exercise.
 - `GetSolution`, `GetSolutionData`, `GetStaticSolution`, `GetStaticSolutionData`, and `UpdateInputDependency` for solution generation.
 - `StepExerciseSteps`, `StepExerciseState`, and `StepExerciseMetadata` for step structures.
@@ -298,4 +298,4 @@ The main author-facing types are:
 
 Use `isInputExerciseAction`, `isInputExerciseInstance`, `isMonoExerciseState`, `isMonoExerciseHistory`, `isStepExerciseState`, and `isStepExerciseHistory` to validate unknown stored data and narrow it to the corresponding TypeScript types. `isInputExerciseInstance` accepts enriched API events and user-action records as long as they contain valid input-exercise actions, making it suitable for generic instances returned by application hooks.
 
-Prefer supplying concrete parameter and solution types to the builders. This gives `generateParameters`, the solution callbacks, and `checkInput` a shared inferred contract.
+Prefer supplying concrete parameter and solution types to the builders. This gives `generateParameters`, the solution callbacks, and `gradeInput` a shared inferred contract.

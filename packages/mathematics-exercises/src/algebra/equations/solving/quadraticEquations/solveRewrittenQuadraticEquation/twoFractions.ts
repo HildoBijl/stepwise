@@ -113,7 +113,7 @@ export default buildStepExercise({
 		return { ...parameters, variables, equation, multiplied, expanded, merged, moved, coefficients, divisor, standardForm, p, q, r, solutionFull, rootFull, DFull, D, solutionHalfSimplified, solution, solutionsSplit, solutions, numSolutions, equationsSubstituted, ans1, ans2 }
 	},
 
-	checkInput(data, step) {
+	gradeInput(data, step) {
 		const { numSolutions } = data.solution!
 		switch (step) {
 			case 1: return unavailableGrading('standardForm')

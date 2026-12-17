@@ -22,7 +22,7 @@ export default buildMonoExercise({
 		return gasProperties[medium]
 	},
 
-	checkInput(data) {
+	gradeInput(data) {
 		return unavailableGrading(['cv', 'cp'])
 	},
 })

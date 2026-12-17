@@ -30,7 +30,7 @@ export default buildMonoExercise({
 		return { ans: unit }
 	},
 
-	checkInput(data) {
+	gradeInput(data) {
 		return unavailableGrading('ans')
 	},
 })

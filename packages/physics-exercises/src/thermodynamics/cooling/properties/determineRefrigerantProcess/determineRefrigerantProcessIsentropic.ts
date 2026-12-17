@@ -73,7 +73,7 @@ export default buildMonoExercise({
 		}
 	},
 
-	checkInput(data) {
+	gradeInput(data) {
 		return unavailableGrading(['h1', 'h2'])
 	},
 })

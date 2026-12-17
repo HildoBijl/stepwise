@@ -41,7 +41,7 @@ export default buildStepExercise({
 		return { ...parameters, variables, expression, leftExpression, rightExpression, split, leftAns, rightAns, ans }
 	},
 
-	checkInput(data, step) {
+	gradeInput(data, step) {
 		switch (step) {
 			case 1: return unavailableGrading('split')
 			case 2: return unavailableGrading(['leftAns', 'rightAns'])

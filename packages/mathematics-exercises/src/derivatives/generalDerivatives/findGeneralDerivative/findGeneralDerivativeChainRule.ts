@@ -36,7 +36,7 @@ export default buildStepExercise({
 		return { ...parameters, method, x, f, h, fDerivative, gDerivative, derivativeRaw, derivative }
 	},
 
-	checkInput(data, step) {
+	gradeInput(data, step) {
 		switch (step) {
 			case 1: return unavailableGrading('method')
 			case 2: return unavailableGrading(['f', 'g'])

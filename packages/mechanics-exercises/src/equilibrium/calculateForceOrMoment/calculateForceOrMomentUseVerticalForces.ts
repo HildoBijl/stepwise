@@ -55,7 +55,7 @@ export default buildStepExercise({
 		return { ...parameters, A, B, C, D, angleRad, method, loads, loadNames, decomposedLoads, decomposedLoadNames, FAy, FA }
 	},
 
-	checkInput(data, step) {
+	gradeInput(data, step) {
 		switch (step) {
 			case 1: return unavailableGrading('method')
 			case 2: return unavailableGrading('FAy')

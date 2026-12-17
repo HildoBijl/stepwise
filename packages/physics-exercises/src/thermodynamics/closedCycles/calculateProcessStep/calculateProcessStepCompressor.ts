@@ -40,7 +40,7 @@ export default buildStepExercise({
 		return { process: 3, m, T1, V1, V2, k, Rs, ms, p1, V1s, T1s, p2, V2s, T2 }
 	},
 
-	checkInput(data, step) {
+	gradeInput(data, step) {
 		switch (step) {
 			case 1: return unavailableGrading(['p1', 'V1', 'T1'])
 			case 2: return unavailableGrading('process')

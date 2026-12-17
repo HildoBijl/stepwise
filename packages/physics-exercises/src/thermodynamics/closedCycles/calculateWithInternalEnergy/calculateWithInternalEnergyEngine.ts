@@ -39,7 +39,7 @@ export default buildStepExercise({
 		return { cv: cvSimplified, Rs, c, p1s, V1s, p2, p2s, V2s, n, Q, W, dU }
 	},
 
-	checkInput(data, step) {
+	gradeInput(data, step) {
 		switch (step) {
 			case 1: return unavailableGrading('p2')
 			case 2: return unavailableGrading(['Q', 'W'])

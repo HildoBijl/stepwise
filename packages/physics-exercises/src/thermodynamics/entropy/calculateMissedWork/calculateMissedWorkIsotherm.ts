@@ -18,7 +18,7 @@ export default buildStepExercise({
 		return { ...solution, Wm }
 	},
 
-	checkInput(data, step) {
+	gradeInput(data, step) {
 		switch (step) {
 			case 1: return unavailableGrading('dS')
 			default: return unavailableGrading('Wm')

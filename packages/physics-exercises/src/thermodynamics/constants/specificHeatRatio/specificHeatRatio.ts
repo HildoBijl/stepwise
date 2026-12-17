@@ -22,7 +22,7 @@ export default buildMonoExercise({
 		return { k: gasProperties[medium].k }
 	},
 
-	checkInput(data) {
+	gradeInput(data) {
 		return unavailableGrading('k')
 	},
 })

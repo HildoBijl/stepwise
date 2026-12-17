@@ -1,6 +1,6 @@
 import { describe, expect, expectTypeOf, it } from 'vitest'
 
-import type { CheckInputData } from './types.ts'
+import type { GradeInputData } from './types.ts'
 import { getInput, getInputs } from './getInput.ts'
 
 class ExampleInput {
@@ -8,7 +8,7 @@ class ExampleInput {
 }
 
 const objectInput = new ExampleInput(4)
-const data = { input: { count: 3, label: 'three', accepted: true, objectInput } } as unknown as CheckInputData
+const data = { input: { count: 3, label: 'three', accepted: true, objectInput } } as unknown as GradeInputData
 
 describe('getInput', () => {
 	it.each([
@@ -34,7 +34,7 @@ describe('getInput', () => {
 
 describe('getInputs', () => {
 	it('retrieves multiple values sharing one type', () => {
-		const input = { input: { left: 2, right: 5 } } as unknown as CheckInputData
+		const input = { input: { left: 2, right: 5 } } as unknown as GradeInputData
 		const values = getInputs(['left', 'right'], input, 'number')
 		expectTypeOf(values).toEqualTypeOf<readonly [number, number]>()
 		expect(values).toEqual([2, 5])

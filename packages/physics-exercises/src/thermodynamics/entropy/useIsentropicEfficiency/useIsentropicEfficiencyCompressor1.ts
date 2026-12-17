@@ -32,7 +32,7 @@ export default buildStepExercise({
 		return { k, cp, T2p, wt, wti, etai }
 	},
 
-	checkInput(data, step) {
+	gradeInput(data, step) {
 		switch (step) {
 			case 1: return unavailableGrading('T2p')
 			case 2: return unavailableGrading(['wt', 'wti'])

@@ -41,7 +41,7 @@ export default buildMonoExercise({
 	metadata: {},
 	valueTypes: physicsValueTypes,
 	generateParameters: () => ({ /* ... */ }),
-	checkInput: data => { /* ... */ },
+	gradeInput: data => { /* ... */ },
 })
 ```
 

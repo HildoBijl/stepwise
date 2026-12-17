@@ -18,7 +18,7 @@ export default buildMonoExercise<{ a: number, b: number }, { ans: number }>({
 		return { ans: a * b }
 	},
 
-	checkInput(data) {
+	gradeInput(data) {
 		return gradeFields(data, { ans: gradeInteger })
 	},
 })

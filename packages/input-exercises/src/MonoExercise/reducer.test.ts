@@ -11,7 +11,7 @@ function buildExercise(overrides: Partial<MonoExerciseSpec<{ answer: number }, {
 	return buildMonoExercise({
 		metadata: { skill: 'main-skill' },
 		generateParameters: ({ example }) => ({ answer: example ? 1 : 2 }),
-		checkInput: ({ input, parameters }) => input.answer === parameters.answer,
+		gradeInput: ({ input, parameters }) => input.answer === parameters.answer,
 		...overrides,
 	})
 }
@@ -25,7 +25,7 @@ describe('buildMonoExercise', () => {
 	})
 
 	it('uses empty parameters and state when their generators are omitted', async () => {
-		const exercise = buildMonoExercise({ metadata: {}, checkInput: () => false })
+		const exercise = buildMonoExercise({ metadata: {}, gradeInput: () => false })
 		const parameters = await exercise.generateParameters({ example: false, context: undefined })
 		expect(parameters).toEqual({})
 		expect(await exercise.getInitialState({ parameters, context: undefined })).toEqual({})
@@ -104,9 +104,9 @@ describe('buildMonoExercise', () => {
 		const getStaticSolution = vi.fn(({ context }: { parameters: { answer: number }, context: Context }) => ({ expected: context.answer }))
 		const updateInputDependency = vi.fn(({ context }: { context: Context }) => context.answer)
 		const getSolution = vi.fn(({ staticSolution, context }: { parameters: { answer: number }, inputDependency: number | undefined, staticSolution: Partial<{ expected: number }>, context: Context }) => ({ expected: staticSolution.expected ?? context.answer }))
-		const checkInput = vi.fn(({ input, solution, context }: { input: Record<string, unknown>, solution?: { expected: number }, context: Context }) => solution !== undefined && input.answer === solution.expected && context.answer === solution.expected)
+		const gradeInput = vi.fn(({ input, solution, context }: { input: Record<string, unknown>, solution?: { expected: number }, context: Context }) => solution !== undefined && input.answer === solution.expected && context.answer === solution.expected)
 		const exercise = buildMonoExercise<{ answer: number }, { expected: number }, number, Context>({
-			metadata: {}, generateParameters, getStaticSolution, updateInputDependency, getSolution, checkInput,
+			metadata: {}, generateParameters, getStaticSolution, updateInputDependency, getSolution, gradeInput,
 		})
 		const context = { answer: 4 }
 		const parameters = await exercise.generateParameters({ example: false, context })
@@ -116,13 +116,13 @@ describe('buildMonoExercise', () => {
 		expect(getStaticSolution).toHaveBeenCalledWith({ parameters: { answer: 4 }, context })
 		expect(updateInputDependency).toHaveBeenCalledWith(expect.objectContaining({ context }))
 		expect(getSolution).toHaveBeenCalledWith({ parameters: { answer: 4 }, inputDependency: 4, staticSolution: { expected: 4 }, context })
-		expect(checkInput).toHaveBeenCalledWith(expect.objectContaining({ context }))
+		expect(gradeInput).toHaveBeenCalledWith(expect.objectContaining({ context }))
 	})
 
 	it('awaits asynchronous solution generation and input checking', async () => {
 		const exercise = buildExercise({
 			getSolution: async ({ parameters: { answer } }) => ({ answer }),
-			checkInput: async ({ input, solution }) => input.answer === solution?.answer,
+			gradeInput: async ({ input, solution }) => input.answer === solution?.answer,
 		})
 		const parameters = await exercise.generateParameters({ example: false, context: undefined })
 
@@ -130,7 +130,7 @@ describe('buildMonoExercise', () => {
 	})
 
 	it('returns structured check reports for solo and group reducers', async () => {
-		const exercise = buildExercise({ checkInput: ({ input, parameters }) => {
+		const exercise = buildExercise({ gradeInput: ({ input, parameters }) => {
 			const correct = input.answer === parameters.answer
 			return { correct, report: { answer: { correct } } }
 		} })
@@ -143,22 +143,28 @@ describe('buildMonoExercise', () => {
 		] })).resolves.toMatchObject({ report: { one: { answer: { correct: false } }, two: { answer: { correct: true } } } })
 	})
 
-	it('distinguishes an omitted report from an explicit empty report', async () => {
-		const parameters = await buildExercise().generateParameters({ example: false, context: undefined })
-		const withoutReport = buildExercise({ checkInput: () => ({ correct: false }) })
-		const withEmptyReport = buildExercise({ checkInput: () => ({ correct: false, report: {} }) })
+	it.each([false, { correct: false }, { correct: false, report: {} }])('stores an empty report for the grading result %j', async result => {
+		const exercise = buildExercise({ gradeInput: () => result })
+		const parameters = await exercise.generateParameters({ example: false, context: undefined })
+		const input = { parameters, context: undefined, state: {} }
+		const submission = { type: 'input', input: rawInput(1) } as const
+		const giveUp = { type: 'giveUp' } as const
 
-		expect(await withoutReport.processSoloAction({ parameters, context: undefined, state: {}, action: { type: 'input', input: rawInput(1) } })).not.toHaveProperty('report')
-		expect(await withEmptyReport.processSoloAction({ parameters, context: undefined, state: {}, action: { type: 'input', input: rawInput(1) } })).toHaveProperty('report', {})
+		expect(await exercise.processSoloAction({ ...input, action: submission })).toHaveProperty('report', {})
+		expect(await exercise.processSoloAction({ ...input, action: giveUp })).not.toHaveProperty('report')
+		expect(await exercise.processGroupActions({ ...input, actions: [
+			{ userId: 'one', action: submission },
+			{ userId: 'two', action: giveUp },
+		] })).toHaveProperty('report', { one: {} })
 	})
 
 	it('rejects invalid structured check results and reports', async () => {
 		const parameters = await buildExercise().generateParameters({ example: false, context: undefined })
-		const invalidResult = buildExercise({ checkInput: () => ({ correct: 'yes' }) as never })
-		const invalidReport = buildExercise({ checkInput: () => ({ correct: false, report: { answer: true } }) as never })
+		const invalidResult = buildExercise({ gradeInput: () => ({ correct: 'yes' }) as never })
+		const invalidReport = buildExercise({ gradeInput: () => ({ correct: false, report: { answer: true } }) as never })
 
-		await expect(invalidResult.processSoloAction({ parameters, context: undefined, state: {}, action: { type: 'input', input: rawInput(1) } })).rejects.toThrow(/checkInput result/)
-		await expect(invalidReport.processSoloAction({ parameters, context: undefined, state: {}, action: { type: 'input', input: rawInput(1) } })).rejects.toThrow(/checkInput report/)
+		await expect(invalidResult.processSoloAction({ parameters, context: undefined, state: {}, action: { type: 'input', input: rawInput(1) } })).rejects.toThrow(/gradeInput result/)
+		await expect(invalidReport.processSoloAction({ parameters, context: undefined, state: {}, action: { type: 'input', input: rawInput(1) } })).rejects.toThrow(/gradeInput report/)
 	})
 
 	it('updates an input dependency before generating and checking the solution', async () => {
@@ -172,7 +178,7 @@ describe('buildMonoExercise', () => {
 			updateInputDependency,
 			getStaticSolution: ({ parameters: { base } }) => ({ answer: base }),
 			getSolution: ({ inputDependency, staticSolution }) => ({ answer: staticSolution.answer! + inputDependency! }),
-			checkInput: ({ input, inputDependency, solution }) => inputDependency === 2 && input.answer === solution?.answer,
+			gradeInput: ({ input, inputDependency, solution }) => inputDependency === 2 && input.answer === solution?.answer,
 		})
 		const parameters = await exercise.generateParameters({ example: false, context: undefined })
 		const initialState = await exercise.getInitialState({ parameters, context: undefined })
@@ -188,7 +194,7 @@ describe('buildMonoExercise', () => {
 			metadata: {},
 			updateInputDependency: ({ previousInputDependency, input }) => (previousInputDependency ?? 0) + Number(input.increment),
 			getSolution: ({ inputDependency }) => ({ answer: inputDependency! }),
-			checkInput: ({ input, solution }) => input.answer === solution?.answer,
+			gradeInput: ({ input, solution }) => input.answer === solution?.answer,
 		})
 		const parameters = await exercise.generateParameters({ example: false, context: undefined })
 		const initialState = await exercise.getInitialState({ parameters, context: undefined })
@@ -207,7 +213,7 @@ describe('buildMonoExercise', () => {
 				return undefined
 			},
 			getSolution: () => ({}),
-			checkInput: () => false,
+			gradeInput: () => false,
 		})
 		const parameters = await exercise.generateParameters({ example: false, context: undefined })
 		let state = await exercise.getInitialState({ parameters, context: undefined })

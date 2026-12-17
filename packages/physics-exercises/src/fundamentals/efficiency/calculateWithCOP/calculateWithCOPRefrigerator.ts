@@ -30,7 +30,7 @@ export default buildMonoExercise({
 		}
 	},
 
-	checkInput(data) {
+	gradeInput(data) {
 		return unavailableGrading('epsilon')
 	},
 })

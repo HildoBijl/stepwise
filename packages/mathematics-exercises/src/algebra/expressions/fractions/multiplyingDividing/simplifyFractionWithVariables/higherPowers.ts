@@ -55,7 +55,7 @@ export default buildStepExercise({
 		return { ...parameters, variables, expression, factor1, factor2, numericPartOriginal, numericPart, factor, numericSimplified, ans }
 	},
 
-	checkInput(data, step) {
+	gradeInput(data, step) {
 		switch (step) {
 			case 1: return unavailableGrading('numericSimplified')
 			default: return unavailableGrading('ans')

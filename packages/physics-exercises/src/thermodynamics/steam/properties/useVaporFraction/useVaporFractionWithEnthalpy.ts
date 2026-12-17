@@ -50,7 +50,7 @@ export default buildStepExercise({
 		return { hx0, hx1, x, sx0, sx1, s }
 	},
 
-	checkInput(data, step) {
+	gradeInput(data, step) {
 		switch (step) {
 			case 1: return unavailableGrading(['hx0', 'hx1', 'sx0', 'sx1'])
 			case 2: return unavailableGrading('x')

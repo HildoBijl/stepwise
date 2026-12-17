@@ -42,7 +42,7 @@ export default buildStepExercise({
 		return { ...parameters, c1, c2, c3, f1, f2, f3, f1Derivative, f2Derivative, f3Derivative, derivative }
 	},
 
-	checkInput(data, step, substep) {
+	gradeInput(data, step, substep) {
 		switch (step) {
 			case 1:
 				switch (substep) {

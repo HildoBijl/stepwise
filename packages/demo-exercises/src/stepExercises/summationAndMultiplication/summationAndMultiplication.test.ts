@@ -7,7 +7,7 @@ import { IntegerType, integerEqualityAdapter } from '@step-wise/value-types'
 import summationAndMultiplication1 from './summationAndMultiplication1.ts'
 import summationAndMultiplication2 from './summationAndMultiplication2.ts'
 
-function createCheckInputData<TParameters extends Record<string, unknown>, TSolution extends InputExerciseSolution>(metadata: StepExerciseMetadata, parameters: TParameters, solution: TSolution, key: string, value: number) {
+function createGradeInputData<TParameters extends Record<string, unknown>, TSolution extends InputExerciseSolution>(metadata: StepExerciseMetadata, parameters: TParameters, solution: TSolution, key: string, value: number) {
 	return {
 		metadata,
 		parameters,
@@ -26,8 +26,8 @@ describe('summation and multiplication exercises', () => {
 	it('checks the field belonging to each step', () => {
 		const parameters = { a: 2, b: 3, c: 4 }
 		const solution = { order: 1, ab: 6, ans: 10 }
-		const check = (key: string, value: number, step: number) => summationAndMultiplication1.checkInput(
-			createCheckInputData(summationAndMultiplication1.metadata, parameters, solution, key, value),
+		const check = (key: string, value: number, step: number) => summationAndMultiplication1.gradeInput(
+			createGradeInputData(summationAndMultiplication1.metadata, parameters, solution, key, value),
 			step,
 		)
 
@@ -40,8 +40,8 @@ describe('summation and multiplication exercises', () => {
 	it('checks both multiplication substeps independently', () => {
 		const parameters = { a: 2, b: 3, c: 4, d: 5 }
 		const solution = { order: 1, ab: 6, cd: 20, ans: 26 }
-		const check = (key: string, value: number, step: number, substep = 0) => summationAndMultiplication2.checkInput(
-			createCheckInputData(summationAndMultiplication2.metadata, parameters, solution, key, value),
+		const check = (key: string, value: number, step: number, substep = 0) => summationAndMultiplication2.gradeInput(
+			createGradeInputData(summationAndMultiplication2.metadata, parameters, solution, key, value),
 			step,
 			substep,
 		)

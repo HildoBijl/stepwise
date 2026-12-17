@@ -2,7 +2,7 @@
 
 import React, { useEffect } from 'react'
 
-import { hasPreviousInput } from '@step-wise/input-exercises'
+import { hasPreviousInput, readFieldGradeReport } from '@step-wise/input-exercises'
 import { TranslationArea } from '@step-wise/i18n'
 
 import { useUserId } from 'api'
@@ -65,18 +65,11 @@ function MonoExerciseInner({ Problem, Solution }) {
 	</>
 }
 
-async function monoExerciseGetFeedback(data) {
-	const { shared } = data
-	const { getSolution, checkInput } = shared || {}
-
+function monoExerciseGetFeedback(data) {
 	// If a getSolution parameter is present (which is for most exercises) then give input on each individual field.
-	if (getSolution)
+	if (data.shared?.getSolution)
 		return getAllFieldInputsFeedback(data)
 
-	// If there's only a checkInput (which is in the remaining cases) then use it for a main feedback display.
-	if (checkInput)
-		return { main: await checkInput(data) }
-
-	// There is nothing to give feedback based on. (Should never happen.)
-	return {}
+	const verdict = readFieldGradeReport(data.report, 'main')
+	return verdict ? { main: verdict.correct } : {}
 }

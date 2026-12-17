@@ -22,7 +22,7 @@ export default buildMonoExercise({
 		return { v, Vdot }
 	},
 
-	checkInput(data) {
+	gradeInput(data) {
 		return unavailableGrading('Vdot')
 	},
 })

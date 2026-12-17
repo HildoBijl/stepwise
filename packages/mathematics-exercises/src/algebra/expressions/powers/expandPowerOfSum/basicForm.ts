@@ -52,7 +52,7 @@ export default buildStepExercise({
 		return { ...parameters, variables, t1, t2, expression, terms, termsSimplified, coefficients, sum, ans, ...fromKeysAndValues(termsNames, termsSimplified), termsNames, ...fromKeysAndValues(coefficientsNames, coefficients), coefficientsNames }
 	},
 
-	checkInput(data, step) {
+	gradeInput(data, step) {
 		switch (step) {
 			case 1: return unavailableGrading(data.solution!.termsNames as string[])
 			case 2: return unavailableGrading(data.solution!.coefficientsNames as string[])

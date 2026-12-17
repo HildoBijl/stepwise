@@ -44,7 +44,7 @@ export default buildStepExercise({
 		return { type, h1, h2, W1, W2, x, h, W }
 	},
 
-	checkInput(data, step) {
+	gradeInput(data, step) {
 		switch (step) {
 			case 1: return unavailableGrading('x')
 			default: return unavailableGrading(data.parameters.type === 1 ? 'W' : 'h')

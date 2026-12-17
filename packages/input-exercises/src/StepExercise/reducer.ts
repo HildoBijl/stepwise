@@ -4,7 +4,7 @@ import type { SkillSetupLike } from '@step-wise/skill-setup'
 import type { GroupExerciseReducer, SoloExerciseReducer } from '@step-wise/exercise-definition'
 
 import { type InputDependency, type InputExerciseAction, type InputExerciseInput, type InputExerciseParameters, type InputExerciseSolution, type InputExerciseValueOperations, resolveSolution, resolveStaticSolution, resolveUpdatedInputDependency } from '../InputExercise/index.ts'
-import { getGroupInputExerciseReport, normalizeCheckInputResult } from '../InputExercise/checkInput.ts'
+import { getGroupInputExerciseReport, normalizeGradeInputResult } from '../InputExercise/gradeInput.ts'
 import { deserializeInputExerciseParameters, resolveInputExerciseParameters, serializeInputExerciseParameters } from '../InputExercise/parameterSerialization.ts'
 import { createInputExerciseValueOperations } from '../InputExercise/valueOperations.ts'
 import { type GroupInputExerciseReport, type InputExerciseReport, mergeInputExerciseReports } from '../report/index.ts'
@@ -102,14 +102,14 @@ async function reduceMainProblem<
 	input: InputExerciseReducerInput<InputExerciseAction, StepExerciseState, TParameters, TContext>,
 	valueOperations: InputExerciseValueOperations
 ): Promise<InputExerciseActionsReduction<StepExerciseState>> {
-	const { metadata, checkInput } = spec
+	const { metadata, gradeInput } = spec
 	const { mode, state, actions, parameters, context, updateSkills } = input
 	let newState = addAttemptsToState(state, mode, getAttemptingUserIds(actions))
 
-	// Run the checkInput function for all input actions, and also update the inputDependencies.
+	// Run the gradeInput function for all input actions, and also update the inputDependencies.
 	const inputActionsData = await resolveInputActionsData(spec, input, valueOperations, 0)
 	newState = addDependenciesToState(newState, mode, actions, inputActionsData, valueOperations, spec.updateInputDependency !== undefined)
-	const checkResults = await Promise.all(inputActionsData.map(async inputActionData => inputActionData === undefined ? { correct: false } : normalizeCheckInputResult(await checkInput({ metadata, parameters, ...inputActionData, context, areValuesEqual: valueOperations.areValuesEqual }, 0, 0))))
+	const checkResults = await Promise.all(inputActionsData.map(async inputActionData => inputActionData === undefined ? { correct: false, report: undefined } : normalizeGradeInputResult(await gradeInput({ metadata, parameters, ...inputActionData, context, areValuesEqual: valueOperations.areValuesEqual }, 0, 0))))
 
 	// Determine if the exercise is solved or given up, and update skills if applicable.
 	const correct = checkResults.map(result => result.correct)
@@ -163,16 +163,16 @@ async function reduceStepWithoutSubsteps<
 	valueOperations: InputExerciseValueOperations,
 	skill: SkillSetupLike | undefined
 ): Promise<InputExerciseActionsReduction<StepExerciseState>> {
-	const { metadata, checkInput } = spec
+	const { metadata, gradeInput } = spec
 	const { mode, state, actions, parameters, context, updateSkills } = input
 	const step = getCurrentStep(state)
 	const stepState = getStepState(state, step)
 	const newStepState = addAttemptsToState(stepState, mode, getAttemptingUserIds(actions))
 
-	// Run the checkInput function for all input actions, and also update the inputDependencies.
+	// Run the gradeInput function for all input actions, and also update the inputDependencies.
 	const inputActionsData = await resolveInputActionsData(spec, input, valueOperations, step)
 	const stateWithDependencies = addDependenciesToState(state, mode, actions, inputActionsData, valueOperations, spec.updateInputDependency !== undefined)
-	const checkResults = await Promise.all(inputActionsData.map(async inputActionData => inputActionData === undefined ? { correct: false } : normalizeCheckInputResult(await checkInput({ metadata, parameters, ...inputActionData, context, areValuesEqual: valueOperations.areValuesEqual }, step, 0))))
+	const checkResults = await Promise.all(inputActionsData.map(async inputActionData => inputActionData === undefined ? { correct: false, report: undefined } : normalizeGradeInputResult(await gradeInput({ metadata, parameters, ...inputActionData, context, areValuesEqual: valueOperations.areValuesEqual }, step, 0))))
 
 	// Determine if the exercise is solved or given up, and update skills if applicable.
 	const correct = checkResults.map(result => result.correct)
@@ -206,7 +206,7 @@ async function reduceStepWithSubsteps<
 	input: InputExerciseReducerInput<InputExerciseAction, StepExerciseState, TParameters, TContext>,
 	valueOperations: InputExerciseValueOperations
 ): Promise<InputExerciseActionsReduction<StepExerciseState>> {
-	const { metadata, checkInput } = spec
+	const { metadata, gradeInput } = spec
 	const { mode, state, actions, parameters, context, updateSkills } = input
 	const step = getCurrentStep(state)
 	const previousStepState = getStepState(state, step)
@@ -214,7 +214,7 @@ async function reduceStepWithSubsteps<
 	const skill = metadata.steps[step - 1]
 	if (!Array.isArray(skill)) throw new Error(`Invalid reduceStepWithSubsteps call: expected step ${step} to have substeps.`)
 
-	// Run the checkInput function for all input actions, and also update the inputDependencies.
+	// Run the gradeInput function for all input actions, and also update the inputDependencies.
 	const inputActionsData = await resolveInputActionsData(spec, input, valueOperations, step)
 	const stateWithDependencies = addDependenciesToState(state, mode, actions, inputActionsData, valueOperations, spec.updateInputDependency !== undefined)
 	const allGaveUp = actions.every(userAction => userAction.action.type === 'giveUp')
@@ -224,8 +224,8 @@ async function reduceStepWithSubsteps<
 		const substep = index + 1
 		if (stepState[`${substep}`]) continue
 
-		// Run the checkInput function for all input actions for this substep, and also update the reports.
-		const checkResults = await Promise.all(inputActionsData.map(async inputActionData => inputActionData === undefined ? { correct: false } : normalizeCheckInputResult(await checkInput({ metadata, parameters, ...inputActionData, context, areValuesEqual: valueOperations.areValuesEqual }, step, substep))))
+		// Run the gradeInput function for all input actions for this substep, and also update the reports.
+		const checkResults = await Promise.all(inputActionsData.map(async inputActionData => inputActionData === undefined ? { correct: false, report: undefined } : normalizeGradeInputResult(await gradeInput({ metadata, parameters, ...inputActionData, context, areValuesEqual: valueOperations.areValuesEqual }, step, substep))))
 		checkResults.forEach(({ report }, resultIndex) => {
 			if (report === undefined) return
 			const previousReport = reports[resultIndex]

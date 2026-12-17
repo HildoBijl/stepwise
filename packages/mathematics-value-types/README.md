@@ -40,7 +40,7 @@ export default buildMonoExercise({
 	metadata: {},
 	valueTypes: mathematicsValueTypes,
 	generateParameters: () => ({ /* ... */ }),
-	checkInput: data => { /* ... */ },
+	gradeInput: data => { /* ... */ },
 })
 ```
 

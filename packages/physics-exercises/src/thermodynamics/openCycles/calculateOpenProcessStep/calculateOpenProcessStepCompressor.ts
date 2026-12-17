@@ -35,7 +35,7 @@ export default buildStepExercise({
 		return { Rs, n, p1, p2, v1, v2, T1, T2 }
 	},
 
-	checkInput(data, step) {
+	gradeInput(data, step) {
 		switch (step) {
 			case 1: return unavailableGrading(['p1', 'v1', 'T1'])
 			case 2: return unavailableGrading(getInput('choice', data, 'number') === 1 ? 'T2' : 'v2')

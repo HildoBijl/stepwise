@@ -62,7 +62,7 @@ export default buildStepExercise({
 	updateInputDependency: ({ previousInputDependency, staticSolution, input }): boolean[] | undefined =>
 		input.loads === undefined ? previousInputDependency : getLoadDirectionDependency(input, staticSolution),
 	getSolution: ({ inputDependency, staticSolution }) => getLoadAdjustedSolution(inputDependency, staticSolution),
-	checkInput(data, step) {
+	gradeInput(data, step) {
 		switch (step) {
 			case 1: return unavailableGrading('loads')
 			case 2: return unavailableGrading('FAx')

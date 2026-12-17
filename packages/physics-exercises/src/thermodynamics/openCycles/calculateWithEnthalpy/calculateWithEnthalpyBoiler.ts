@@ -23,7 +23,7 @@ export default buildStepExercise({
 		return { Qs, q, c, dT, wt, dh }
 	},
 
-	checkInput(data, step) {
+	gradeInput(data, step) {
 		switch (step) {
 			case 1: return unavailableGrading('q')
 			case 2: return unavailableGrading('wt')

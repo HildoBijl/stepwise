@@ -43,7 +43,7 @@ export default buildStepExercise({
 		return { ...parameters, variables, rule, equationRaw, equation, equationInStandardForm, numSolutions, b1Raw, b1, b2Raw, b2 }
 	},
 
-	checkInput(data, step) {
+	gradeInput(data, step) {
 		switch (step) {
 			case 1: return unavailableGrading('rule')
 			case 2: return unavailableGrading('equation')

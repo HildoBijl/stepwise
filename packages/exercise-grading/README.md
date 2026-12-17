@@ -5,12 +5,12 @@ Grade interpreted exercise inputs and record verdicts for feedback. Graders rece
 
 ## Independent fields
 
-Use `gradeFields` in an exercise's `checkInput` function. Each key picks the submitted and solution values for its grader.
+Use `gradeFields` in an exercise's `gradeInput` function. Each key picks the submitted and solution values for its grader.
 
 ```ts
 import { gradeFields, gradeInteger } from '@step-wise/exercise-grading'
 
-function checkInput(data: CallbackData['checkInput']) {
+function gradeInput(data: CallbackData['gradeInput']) {
 	return gradeFields(data, {
 		count: gradeInteger,
 		total: (answer, expected) => gradeInteger(answer, expected, { absoluteTolerance: 1 }),
@@ -38,7 +38,7 @@ The report types and `readFieldGradeReport(report, fieldId)` are exported by `@s
 Use `gradeUnorderedFields` for answers such as two roots that can be entered in either order.
 
 ```ts
-checkInput: data => gradeUnorderedFields(data, ['firstRoot', 'secondRoot'], gradeInteger)
+gradeInput: data => gradeUnorderedFields(data, ['firstRoot', 'secondRoot'], gradeInteger)
 ```
 
 The helper finds the maximum number of one-to-one matches. If the expected roots are 2 and 6 and the learner enters 6 and 8, the report marks `firstRoot` correct and `secondRoot` incorrect. Each expected value can be used once. An unmatched field receives an incorrect verdict without a diagnosis tied to an arbitrary expected value.

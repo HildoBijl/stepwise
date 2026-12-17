@@ -32,7 +32,7 @@ function getSolution({ parameters: { x } }: CallbackData['getSolution']) {
 }
 
 // Grading.
-function checkInput(data: CallbackData['checkInput']) {
+function gradeInput(data: CallbackData['gradeInput']) {
 	return gradeFields(data, {
 		ans: (answer, expected) => {
 			if (!(answer instanceof PrecisionNumber)) throw new TypeError('Expected a precision number for ans.')
@@ -46,5 +46,5 @@ export default buildMonoExercise<ExerciseParameters, ExerciseSolution>({
 	metadata,
 	generateParameters,
 	getSolution,
-	checkInput,
+	gradeInput,
 })

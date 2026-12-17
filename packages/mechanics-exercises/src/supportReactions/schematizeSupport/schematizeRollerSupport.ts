@@ -37,7 +37,7 @@ export default buildStepExercise({
 		}
 	},
 
-	checkInput(data, step) {
+	gradeInput(data, step) {
 		switch (step) {
 			case 1: return unavailableGrading('forcePerpendicular')
 			case 2: return unavailableGrading('forceParallel')

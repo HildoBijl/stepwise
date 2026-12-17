@@ -2,7 +2,7 @@ import type { Awaitable } from '@step-wise/js-utils'
 import type { SkillSetupLike } from '@step-wise/skill-setup'
 import type { ExerciseMode, GroupExerciseHistory, SoloExerciseHistory } from '@step-wise/exercise-definition'
 
-import type { CheckInputData, CheckInputResult, InputDependency, InputExerciseAction, InputExerciseMetadata, InputExerciseParameters, InputExercise, InputExerciseSpec, InputExerciseSolution } from '../InputExercise/index.ts'
+import type { GradeInputData, GradeInputResult, InputDependency, InputExerciseAction, InputExerciseMetadata, InputExerciseParameters, InputExercise, InputExerciseSpec, InputExerciseSolution } from '../InputExercise/index.ts'
 import type { GroupInputExerciseReport, InputExerciseReport } from '../report/index.ts'
 import type { InputExerciseAttemptState, InputExerciseDependencyState } from '../support/reducer.ts'
 
@@ -25,11 +25,11 @@ export type StepExerciseHistoryByMode = {
 }
 export type StepExerciseHistory = StepExerciseHistoryByMode[ExerciseMode]
 
-// Extend the CheckInput function to include steps and substeps.
-export type StepExerciseCheckInput<TParameters extends InputExerciseParameters = InputExerciseParameters, TInputDependency = InputDependency, TSolution extends InputExerciseSolution = InputExerciseSolution, TContext = undefined> = (data: CheckInputData<StepExerciseMetadata, TParameters, TInputDependency, TSolution, TContext>, step: number, substep?: number) => Awaitable<CheckInputResult>
+// Extend the GradeInput function to include steps and substeps.
+export type StepExerciseGradeInput<TParameters extends InputExerciseParameters = InputExerciseParameters, TInputDependency = InputDependency, TSolution extends InputExerciseSolution = InputExerciseSolution, TContext = undefined> = (data: GradeInputData<StepExerciseMetadata, TParameters, TInputDependency, TSolution, TContext>, step: number, substep?: number) => Awaitable<GradeInputResult>
 
 // Author-facing definition before the mode-specific reducers are added.
-export type StepExerciseSpec<TParameters extends InputExerciseParameters = InputExerciseParameters, TSolution extends InputExerciseSolution = InputExerciseSolution, TInputDependency = InputDependency, TContext = undefined> = InputExerciseSpec<StepExerciseMetadata, TParameters, TSolution, TInputDependency, TContext> & { checkInput: StepExerciseCheckInput<TParameters, TInputDependency, TSolution, TContext> }
+export type StepExerciseSpec<TParameters extends InputExerciseParameters = InputExerciseParameters, TSolution extends InputExerciseSolution = InputExerciseSolution, TInputDependency = InputDependency, TContext = undefined> = InputExerciseSpec<StepExerciseMetadata, TParameters, TSolution, TInputDependency, TContext> & { gradeInput: StepExerciseGradeInput<TParameters, TInputDependency, TSolution, TContext> }
 
 // Runtime exercise after the mode-specific reducers are added.
 export type StepExercise<TParameters extends InputExerciseParameters = InputExerciseParameters, TSolution extends InputExerciseSolution = InputExerciseSolution, TInputDependency = InputDependency, TContext = undefined> = InputExercise<StepExerciseMetadata, InputExerciseAction, StepExerciseState, TParameters, TSolution, TInputDependency, TContext> & Omit<StepExerciseSpec<TParameters, TSolution, TInputDependency, TContext>, 'generateParameters' | 'valueTypes'> & { type: 'step' }

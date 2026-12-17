@@ -21,7 +21,7 @@ export default buildMonoExercise({
 		return { ans: type }
 	},
 
-	checkInput(data) {
+	gradeInput(data) {
 		return unavailableGrading('ans')
 	},
 })

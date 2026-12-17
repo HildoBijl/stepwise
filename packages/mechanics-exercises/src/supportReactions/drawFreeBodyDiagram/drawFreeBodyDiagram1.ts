@@ -58,7 +58,7 @@ export default buildStepExercise({
 		return { ...parameters, left, A, B, right, points, isAEnd, isBEnd, loadPositionIndex, loadPoint, externalLoad, loadsLeft, loadsRight, loads }
 	},
 
-	checkInput(data, step) {
+	gradeInput(data, step) {
 		switch (step) {
 			case 1: return unavailableGrading('loadsLeft')
 			case 2: return unavailableGrading('loadsRight')

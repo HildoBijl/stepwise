@@ -23,7 +23,7 @@ export default buildMonoExercise({
 		return { mdots, Ps, wt }
 	},
 
-	checkInput(data) {
+	gradeInput(data) {
 		return unavailableGrading('wt')
 	},
 })

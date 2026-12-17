@@ -35,7 +35,7 @@ export default buildStepExercise({
 		return { ...energyParameters, ...cycleParameters, mdot, qin, qout, epsilon, COP, Ph }
 	},
 
-	checkInput(data, step, substep) {
+	gradeInput(data, step, substep) {
 		switch (step) {
 			case 1: return unavailableGrading(['p1', 'v1', 'T1', 'p2', 'v2', 'T2', 'p3', 'v3', 'T3', 'p4', 'v4', 'T4'])
 			case 2: return unavailableGrading(['q12', 'wt12', 'q23', 'wt23', 'q34', 'wt34', 'q41', 'wt41'])

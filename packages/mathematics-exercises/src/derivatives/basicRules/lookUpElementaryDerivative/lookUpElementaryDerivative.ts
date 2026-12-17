@@ -25,7 +25,7 @@ export default buildMonoExercise({
 		return { ...parameters, derivative: parameters.func.differentiate().combine() }
 	},
 
-	checkInput(data) {
+	gradeInput(data) {
 		return unavailableGrading('derivative')
 	},
 })

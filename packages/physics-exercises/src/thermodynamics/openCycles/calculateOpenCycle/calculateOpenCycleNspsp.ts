@@ -43,7 +43,7 @@ export default buildStepExercise({
 	metadata,
 	generateParameters: () => generateParameters(),
 	getSolution: ({ parameters }) => getSolution(parameters),
-	checkInput(data, step) {
+	gradeInput(data, step) {
 		switch (step) {
 			case 1: return unavailableGrading(['p1', 'v1', 'T1', 'p2', 'v2', 'T2'])
 			case 2: return unavailableGrading(['p4', 'v4', 'T4'])

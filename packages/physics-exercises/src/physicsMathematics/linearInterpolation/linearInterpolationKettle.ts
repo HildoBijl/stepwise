@@ -42,7 +42,7 @@ export default buildStepExercise({
 		return { type, T1, T2, t1, t2, x, T, t }
 	},
 
-	checkInput(data, step) {
+	gradeInput(data, step) {
 		switch (step) {
 			case 1: return unavailableGrading('x')
 			default: return unavailableGrading(data.parameters.type === 1 ? 't' : 'T')

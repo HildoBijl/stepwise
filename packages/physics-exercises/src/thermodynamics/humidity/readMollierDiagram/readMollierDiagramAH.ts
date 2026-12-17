@@ -25,7 +25,7 @@ export default buildMonoExercise({
 		return { AHmax, AH }
 	},
 
-	checkInput(data) {
+	gradeInput(data) {
 		return unavailableGrading('AH')
 	},
 })

@@ -42,7 +42,7 @@ export default buildMonoExercise({
 		return { ...parameters, ans: parameters.type === 0 ? T.setUnit('degC') : T }
 	},
 
-	checkInput(data) {
+	gradeInput(data) {
 		return unavailableGrading('ans')
 	},
 })

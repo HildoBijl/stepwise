@@ -45,7 +45,7 @@ export default buildStepExercise({
 		return { ...parameters, variables, expression, bracketsExpanded, numbersSimplified, powersMerged, ans }
 	},
 
-	checkInput(data, step) {
+	gradeInput(data, step) {
 		switch (step) {
 			case 1: return unavailableGrading('bracketsExpanded')
 			case 2: return unavailableGrading('numbersSimplified')

@@ -64,7 +64,7 @@ export default buildStepExercise({
 		return { ...parameters, variables, part1, part2, part1WithoutNegativeExponents, part2WithoutNegativeExponents, expression, withoutNegativeExponents, singleFraction, inBetween, ans }
 	},
 
-	checkInput(data, step) {
+	gradeInput(data, step) {
 		switch (step) {
 			case 1: return unavailableGrading('withoutNegativeExponents')
 			case 2: return unavailableGrading('singleFraction')

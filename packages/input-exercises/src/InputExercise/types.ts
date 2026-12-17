@@ -21,7 +21,7 @@ export type InputExerciseActionType = InputExerciseAction['type']
 export type InputExerciseParameters = Record<string, unknown>
 export type InputExerciseInput = Record<string, unknown>
 
-export type CheckInputResult = boolean | { correct: boolean, report?: InputExerciseReport }
+export type GradeInputResult = boolean | { correct: boolean, report?: InputExerciseReport }
 
 /*
  * Solution generation
@@ -85,10 +85,10 @@ export type InputExercise<TMetadata extends InputExerciseMetadata, TAction exten
 }
 
 /*
- * Input for the CheckInput function to be implemented by child components
+ * Input for the GradeInput function to be implemented by child components
  */
 
-export type CheckInputData<TMetadata extends InputExerciseMetadata = InputExerciseMetadata, TParameters extends InputExerciseParameters = InputExerciseParameters, TInputDependency = InputDependency, TSolution extends InputExerciseSolution = InputExerciseSolution, TContext = undefined> = {
+export type GradeInputData<TMetadata extends InputExerciseMetadata = InputExerciseMetadata, TParameters extends InputExerciseParameters = InputExerciseParameters, TInputDependency = InputDependency, TSolution extends InputExerciseSolution = InputExerciseSolution, TContext = undefined> = {
 	metadata: TMetadata
 	parameters: TParameters
 	rawInput: InputValueMap

@@ -52,7 +52,7 @@ export default buildStepExercise({
 		return { ...parameters, variables, factor, expression, multiplication, firstExpanded, allExpanded, jointFactor, ans, xFactors, xFactorsMerged }
 	},
 
-	checkInput(data, step) {
+	gradeInput(data, step) {
 		switch (step) {
 			case 1: return unavailableGrading('multiplication')
 			case 2: return unavailableGrading('firstExpanded')

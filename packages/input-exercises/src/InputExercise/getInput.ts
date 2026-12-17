@@ -1,4 +1,4 @@
-import type { CheckInputData } from './types.ts'
+import type { GradeInputData } from './types.ts'
 
 type PrimitiveInputType = 'number' | 'string' | 'boolean'
 type PrimitiveInputTypeMap = { number: number, string: string, boolean: boolean }
@@ -18,7 +18,7 @@ function isInputTypeArray(inputTypes: InputType | readonly InputType[]): inputTy
 	return Array.isArray(inputTypes)
 }
 
-function getInputValue(key: string, data: CheckInputData, inputType: InputType): unknown {
+function getInputValue(key: string, data: GradeInputData, inputType: InputType): unknown {
 	const input = data.input[key]
 	const matches = isInputConstructor(inputType) ? input instanceof inputType : typeof input === inputType
 	if (!matches) throw new TypeError(`Invalid getInput call: input "${key}" has an unexpected type.`)
@@ -26,16 +26,16 @@ function getInputValue(key: string, data: CheckInputData, inputType: InputType):
 }
 
 // Retrieve an interpreted input value and verify its domain type. Use constructors for object types "getInput('p', data, Quantity)" and use strings for basic types "getInput('n', data, 'number')".
-export function getInput<Type extends PrimitiveInputType>(key: string, data: CheckInputData, inputType: Type): PrimitiveInputTypeMap[Type]
-export function getInput<Constructor extends InputConstructor>(key: string, data: CheckInputData, inputType: Constructor): InstanceType<Constructor>
-export function getInput(key: string, data: CheckInputData, inputType: InputType): unknown {
+export function getInput<Type extends PrimitiveInputType>(key: string, data: GradeInputData, inputType: Type): PrimitiveInputTypeMap[Type]
+export function getInput<Constructor extends InputConstructor>(key: string, data: GradeInputData, inputType: Constructor): InstanceType<Constructor>
+export function getInput(key: string, data: GradeInputData, inputType: InputType): unknown {
 	return getInputValue(key, data, inputType)
 }
 
 // Retrieve multiple interpreted input values, for either one shared type or an array of possibly different types.
-export function getInputs<const Keys extends readonly string[], Type extends InputType>(keys: Keys, data: CheckInputData, inputType: Type): { [Index in keyof Keys]: InputInstance<Type> }
-export function getInputs<const Keys extends readonly string[], const Types extends InputTypesForKeys<Keys>>(keys: Keys, data: CheckInputData, inputTypes: Types): InputInstances<Types>
-export function getInputs(keys: readonly string[], data: CheckInputData, inputTypes: InputType | readonly InputType[]): unknown[] {
+export function getInputs<const Keys extends readonly string[], Type extends InputType>(keys: Keys, data: GradeInputData, inputType: Type): { [Index in keyof Keys]: InputInstance<Type> }
+export function getInputs<const Keys extends readonly string[], const Types extends InputTypesForKeys<Keys>>(keys: Keys, data: GradeInputData, inputTypes: Types): InputInstances<Types>
+export function getInputs(keys: readonly string[], data: GradeInputData, inputTypes: InputType | readonly InputType[]): unknown[] {
 	if (!isInputTypeArray(inputTypes)) return keys.map(key => getInputValue(key, data, inputTypes))
 	if (keys.length !== inputTypes.length) throw new RangeError(`Invalid getInputs call: received ${keys.length} keys and ${inputTypes.length} input types.`)
 	return keys.map((key, index) => getInputValue(key, data, inputTypes[index]))

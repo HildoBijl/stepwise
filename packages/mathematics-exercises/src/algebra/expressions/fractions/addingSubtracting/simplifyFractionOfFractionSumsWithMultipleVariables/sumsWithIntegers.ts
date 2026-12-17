@@ -52,7 +52,7 @@ export default buildStepExercise({
 		return { ...parameters, variables, term1, fraction1, numerator, fraction2, term2, denominator, expression, term1Intermediate, numeratorSplit, numeratorIntermediate, term2Intermediate, denominatorSplit, denominatorIntermediate, intermediate, ans }
 	},
 
-	checkInput(data, step) {
+	gradeInput(data, step) {
 		switch (step) {
 			case 1: return unavailableGrading('numeratorIntermediate')
 			case 2: return unavailableGrading('denominatorIntermediate')

@@ -154,7 +154,7 @@ it('waits for the solution and keeps report feedback if solution loading fails',
 })
 
 it('passes undefined to feedback for an exercise defined without a solution', async () => {
-	const exercise = buildMonoExercise<{ x: number }>({ metadata: {}, checkInput: () => false })
+	const exercise = buildMonoExercise<{ x: number }>({ metadata: {}, gradeInput: () => false })
 	const onFeedback = vi.fn<(solution: undefined) => void>()
 	const component = createMonoExerciseComponent(exercise, {
 		Problem: () => <IntegerInput fieldId="ans" label="Answer" />,

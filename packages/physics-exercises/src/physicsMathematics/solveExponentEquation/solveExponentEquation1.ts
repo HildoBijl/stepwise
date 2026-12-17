@@ -28,7 +28,7 @@ export default buildMonoExercise({
 		return { aDivB, aDivBTimesCToP, ans }
 	},
 
-	checkInput(data) {
+	gradeInput(data) {
 		return unavailableGrading('ans')
 	},
 })

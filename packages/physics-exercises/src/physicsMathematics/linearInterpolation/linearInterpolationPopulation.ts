@@ -45,7 +45,7 @@ export default buildStepExercise({
 		return { type, year1, year2, pop1, pop2, x, year, pop, yearUnrounded, popUnrounded }
 	},
 
-	checkInput(data, step) {
+	gradeInput(data, step) {
 		switch (step) {
 			case 1: return unavailableGrading('x')
 			default: return unavailableGrading(data.parameters.type === 1 ? 'pop' : 'year')

@@ -22,7 +22,7 @@ export default buildMonoExercise({
 		return { wts, ms, Wt }
 	},
 
-	checkInput(data) {
+	gradeInput(data) {
 		return unavailableGrading('Wt')
 	},
 })

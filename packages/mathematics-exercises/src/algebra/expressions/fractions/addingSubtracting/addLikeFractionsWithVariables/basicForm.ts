@@ -51,7 +51,7 @@ export default buildStepExercise({
 		return { ...parameters, variables, expression, singleFraction, bracketsExpanded, ans, ansCleaned, isFurtherSimplificationPossible }
 	},
 
-	checkInput(data, step) {
+	gradeInput(data, step) {
 		switch (step) {
 			case 1: return unavailableGrading('singleFraction')
 			case 2: return unavailableGrading('bracketsExpanded')

@@ -9,7 +9,7 @@ const inputExerciseProperties = {
 	getInitialState: () => ({}),
 	processSoloAction: () => ({ state: {} }),
 	processGroupActions: () => ({ state: {} }),
-	checkInput: () => true,
+	gradeInput: () => true,
 	valueOperations: { serialize: (value: unknown) => value, deserialize: (value: unknown) => value, interpretInput: () => ({}), toInputValue: () => ({ type: 'Integer', value: '0' }), areValuesEqual: () => true },
 }
 
@@ -23,7 +23,7 @@ describe('hasInputExerciseProperties', () => {
 	it.each([
 		undefined,
 		{},
-		{ ...inputExerciseProperties, checkInput: undefined },
+		{ ...inputExerciseProperties, gradeInput: undefined },
 		{ ...inputExerciseProperties, processSoloAction: undefined },
 		{ ...inputExerciseProperties, processGroupActions: undefined },
 		{ ...inputExerciseProperties, updateInputDependency: true },
