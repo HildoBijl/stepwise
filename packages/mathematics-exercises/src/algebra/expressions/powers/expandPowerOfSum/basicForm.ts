@@ -2,7 +2,7 @@ import { sample, randomInteger, repeat, fromKeysAndValues } from '@step-wise/js-
 import { binomialCoefficient } from '@step-wise/math-tools'
 import { repeat as skillRepeat } from '@step-wise/skill-setup'
 import { asExpression, expressionComparisons } from '@step-wise/cas'
-import { compareInputs } from '@step-wise/exercise-grading'
+import { unavailableGrading } from '@step-wise/exercise-grading'
 
 import { buildStepExercise, createStepExerciseMetadata } from '#mathematicsExerciseBuilding'
 import { selectExpressionParameters } from '#generationTools'
@@ -54,9 +54,9 @@ export default buildStepExercise({
 
 	checkInput(data, step) {
 		switch (step) {
-			case 1: return compareInputs(data.solution!.termsNames as string[], data)
-			case 2: return compareInputs(data.solution!.coefficientsNames as string[], data)
-			default: return compareInputs('ans', data)
+			case 1: return unavailableGrading(data.solution!.termsNames as string[])
+			case 2: return unavailableGrading(data.solution!.coefficientsNames as string[])
+			default: return unavailableGrading('ans')
 		}
 	},
 })

@@ -2,6 +2,7 @@ import { hasOnlyKeys, isPlainDataObject, isPlainObject } from '@step-wise/js-uti
 
 import { hasInputExerciseProperties, isInputExerciseAction } from '../InputExercise/guards.ts'
 import type { MonoExercise } from '../MonoExercise/types.ts'
+import { isGradingReport } from '../report/index.ts'
 import type { StepExercise } from '../StepExercise/types.ts'
 
 import type { InputExerciseInstance } from './history.ts'
@@ -31,13 +32,13 @@ function isSoloHistoryEvent(value: unknown, isState: (value: unknown) => boolean
 		&& hasOnlyKeys(value, ['action', 'state', 'report'])
 		&& isInputExerciseAction(value.action)
 		&& isState(value.state)
-		&& (value.report === undefined || isPlainDataObject(value.report))
+		&& (value.report === undefined || isGradingReport(value.report))
 }
 
 function isGroupHistoryEvent(value: unknown, isState: (value: unknown) => boolean): boolean {
 	if (!isPlainObject(value) || !hasOnlyKeys(value, ['actions', 'state', 'report']) || !Array.isArray(value.actions) || !value.actions.every(isUserAction)) return false
 	if (!Object.prototype.hasOwnProperty.call(value, 'state')) return !Object.prototype.hasOwnProperty.call(value, 'report')
-	return isState(value.state) && (value.report === undefined || (isPlainObject(value.report) && Object.values(value.report).every(isPlainDataObject)))
+	return isState(value.state) && (value.report === undefined || (isPlainObject(value.report) && Object.values(value.report).every(isGradingReport)))
 }
 
 function isUserAction(value: unknown): boolean {
@@ -48,11 +49,11 @@ function isInputExerciseSoloEvent(value: unknown): boolean {
 	return isPlainObject(value)
 		&& isInputExerciseAction(value.action)
 		&& isPlainDataObject(value.state)
-		&& (value.report === undefined || isPlainDataObject(value.report))
+		&& (value.report === undefined || isGradingReport(value.report))
 }
 
 function isInputExerciseGroupEvent(value: unknown): boolean {
 	if (!isPlainObject(value) || !Array.isArray(value.actions) || !value.actions.every(userAction => isPlainObject(userAction) && typeof userAction.userId === 'string' && isInputExerciseAction(userAction.action))) return false
 	if (!Object.prototype.hasOwnProperty.call(value, 'state')) return !Object.prototype.hasOwnProperty.call(value, 'report')
-	return isPlainDataObject(value.state) && (value.report === undefined || (isPlainObject(value.report) && Object.values(value.report).every(isPlainDataObject)))
+	return isPlainDataObject(value.state) && (value.report === undefined || (isPlainObject(value.report) && Object.values(value.report).every(isGradingReport)))
 }

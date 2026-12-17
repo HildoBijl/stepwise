@@ -1,6 +1,6 @@
 import { sample } from '@step-wise/js-utils'
 import { c, g, R, e, k, G } from '@step-wise/physics-data'
-import { compareInputs } from '@step-wise/exercise-grading'
+import { unavailableGrading } from '@step-wise/exercise-grading'
 
 import { buildMonoExercise } from '#physicsExerciseBuilding'
 
@@ -28,6 +28,6 @@ export default buildMonoExercise({
 	},
 
 	checkInput(data) {
-		return compareInputs('ans', data)
+		return unavailableGrading('ans')
 	},
 })

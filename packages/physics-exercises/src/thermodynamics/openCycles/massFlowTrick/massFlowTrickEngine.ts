@@ -1,5 +1,5 @@
 import { and } from '@step-wise/skill-setup'
-import { compareInputs } from '@step-wise/exercise-grading'
+import { unavailableGrading } from '@step-wise/exercise-grading'
 import { getRandomQuantity } from '@step-wise/physics-core'
 
 import { buildMonoExercise } from '#physicsExerciseBuilding'
@@ -23,6 +23,6 @@ export default buildMonoExercise({
 	},
 
 	checkInput(data) {
-		return compareInputs('Vdot', data)
+		return unavailableGrading('Vdot')
 	},
 })

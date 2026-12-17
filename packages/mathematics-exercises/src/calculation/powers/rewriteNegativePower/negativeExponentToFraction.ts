@@ -1,6 +1,6 @@
 import { randomInteger } from '@step-wise/js-utils'
 import { type Expression, asExpression, expressionChecks, expressionComparisons } from '@step-wise/cas'
-import { compareInputs } from '@step-wise/exercise-grading'
+import { unavailableGrading } from '@step-wise/exercise-grading'
 
 import { buildMonoExercise } from '#mathematicsExerciseBuilding'
 
@@ -26,6 +26,6 @@ export default buildMonoExercise({
 	},
 
 	checkInput(data) {
-		return compareInputs('ans', data)
+		return unavailableGrading('ans')
 	},
 })

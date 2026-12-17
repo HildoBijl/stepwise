@@ -1,7 +1,7 @@
 import { randomInteger } from '@step-wise/js-utils'
 import type { GenerateExerciseParametersInput } from '@step-wise/exercise-definition'
 import { type MonoExerciseCallbackData, type MonoExerciseMetadata, buildMonoExercise } from '@step-wise/input-exercises'
-import { compareInputs } from '@step-wise/exercise-grading'
+import { gradeFields, gradeInteger } from '@step-wise/exercise-grading'
 
 // Metadata.
 const metadata = {
@@ -24,18 +24,7 @@ function getSolution({ parameters: { x } }: CallbackData['getSolution']) {
 
 // Grading.
 function checkInput(data: CallbackData['checkInput']) {
-	const given = data.input.ans as number
-	const expected = data.solution!.ans
-	const correct = compareInputs('ans', data)
-	return {
-		correct,
-		report: {
-			ans: {
-				correct,
-				compare: given < expected ? -1 : given > expected ? 1 : 0,
-			},
-		},
-	}
+	return gradeFields(data, { ans: gradeInteger })
 }
 
 // Build.

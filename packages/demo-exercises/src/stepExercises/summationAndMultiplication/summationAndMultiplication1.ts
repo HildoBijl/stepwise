@@ -1,8 +1,8 @@
 import { randomInteger } from '@step-wise/js-utils'
 import { buildStepExercise, createStepExerciseMetadata } from '@step-wise/input-exercises'
-import { compareInputs } from '@step-wise/exercise-grading'
+import { gradeFields, gradeInteger } from '@step-wise/exercise-grading'
 
-export default buildStepExercise({
+export default buildStepExercise<{ a: number, b: number, c: number }, { order: number, ab: number, ans: number }>({
 	metadata: {
 		skill: 'summationAndMultiplication',
 		...createStepExerciseMetadata([undefined, 'multiplication', 'summation']),
@@ -26,9 +26,9 @@ export default buildStepExercise({
 
 	checkInput(data, step) {
 		switch (step) {
-			case 1: return compareInputs('order', data)
-			case 2: return compareInputs('ab', data)
-			default: return compareInputs('ans', data)
+			case 1: return gradeFields(data, { order: (answer, expected) => ({ correct: answer === expected }) })
+			case 2: return gradeFields(data, { ab: gradeInteger })
+			default: return gradeFields(data, { ans: gradeInteger })
 		}
 	},
 })

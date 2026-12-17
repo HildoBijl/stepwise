@@ -1,3 +1,4 @@
+export * from './report/index.ts'
 export * from './InputExercise/index.ts'
 export * from './MonoExercise/index.ts'
 export * from './StepExercise/index.ts'

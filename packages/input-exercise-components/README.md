@@ -9,7 +9,7 @@ Pair the existing definition with the problem, optional worked solution, and opt
 
 ```tsx
 import { IntegerInput } from '@step-wise/basic-inputs'
-import { createMonoExerciseComponent, getIntegerFeedback } from '@step-wise/input-exercise-components'
+import { createMonoExerciseComponent } from '@step-wise/input-exercise-components'
 
 import enterInteger from './enterIntegerDefinition.ts'
 
@@ -19,11 +19,6 @@ const component = createMonoExerciseComponent(enterInteger, {
 		<IntegerInput fieldId="ans" label="Answer" />
 	</>,
 	Solution: ({ parameters: { x } }) => <p>Type {x} in the field.</p>,
-	getFeedback: ({ input, solution, report, correct }) => {
-		if (!correct && input.ans === -solution.ans)
-			return { ans: { message: 'Check the sign.' } }
-		return { ans: getIntegerFeedback(input.ans, report?.ans) }
-	},
 })
 
 const exercises = [{ exerciseId: 'enterInteger', definition: enterInteger, component }]
@@ -48,9 +43,9 @@ Problem fields inherit display-only mode during inspection and after completion.
 
 ## Feedback and solutions
 
-The component reads the current participant's latest graded submission and its report from the attempt. A field report of the form `{ correct: boolean }` supplies default feedback beneath the field. `getCorrectnessFeedback(correct)` picks a translated phrase for that result.
+The component reads the current participant's latest graded submission and its report from the attempt. Store each field's verdict under `report[fieldId]` to enable automatic field feedback. An integer report from `gradeInteger` supplies the default sign or direction hint. `getCorrectnessFeedback(correct)` picks a translated phrase when there is a known verdict and no more specific message.
 
-Use the exercise's `getFeedback` callback for type-specific feedback and hints. For an integer field, `getIntegerFeedback(answer, report)` can use a field report with `correct: false` and a `compare` value of `-1` or `1` to provide a directional hint. When the callback leaves a field's message unspecified, the field uses the general phrase. Feedback stays tied to the submitted values.
+Use `getFeedback` for exercise-specific hints. The optional `createFeedback<Content['getFeedback']>({ ans: [check] })` helper runs the checks for each reported field in order and uses the first message returned. Custom messages take priority over the input type's default hint and the shared correctness phrases. Feedback stays tied to the submitted values.
 
 When the definition supplies `getSolution`, the exercise calls `getFeedback` after the solution resolves and passes the resolved value. If loading fails, feedback can still come from the grading report. For a definition without `getSolution`, the callback receives `solution: undefined`.
 
@@ -67,4 +62,4 @@ Wrap localized exercises in the application's `TranslationCatalog` and exercise 
 
 Use `<FeedbackTranslation id="checkSign">Check the sign.</FeedbackTranslation>` for an authored hint. The helper resolves the message under the exercise's `feedback` group, including when a field renders the hint inside the problem. Add `shared` for hints used across exercises in a skill. The host can pass `sharedFeedbackGroup` as an absolute group path within the current catalog. Shared hints default to the catalog's top-level `feedback` group. An optional `group` adds a subgroup to either path.
 
-Package labels and reusable feedback use the `packages/inputExerciseComponents` catalog. They and `FeedbackTranslation` render in their source language without an `I18nProvider`. For authored problem and solution messages that also need to work standalone, add `allowMissingProvider` to their `<Translation>` tags.
+Package labels and shared correctness feedback use the `packages/inputExerciseComponents` catalog. Integer hints use the `packages/inputs/basic` catalog. These messages and `FeedbackTranslation` render in their source language without an `I18nProvider`. For authored problem and solution messages that also need to work standalone, add `allowMissingProvider` to their `<Translation>` tags.

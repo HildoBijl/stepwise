@@ -3,10 +3,11 @@ import type { InputValueMap } from '@step-wise/input-interpretation'
 import type { SkillSetupLike } from '@step-wise/skill-setup'
 import type { GroupExerciseReducer, SoloExerciseReducer } from '@step-wise/exercise-definition'
 
-import { type GroupInputExerciseReport, type InputDependency, type InputExerciseAction, type InputExerciseInput, type InputExerciseParameters, type InputExerciseReport, type InputExerciseSolution, type InputExerciseValueOperations, type SoloInputExerciseReport, resolveSolution, resolveStaticSolution, resolveUpdatedInputDependency } from '../InputExercise/index.ts'
-import { getGroupInputExerciseReport, mergeInputExerciseReports, normalizeCheckInputResult } from '../InputExercise/checkInput.ts'
+import { type InputDependency, type InputExerciseAction, type InputExerciseInput, type InputExerciseParameters, type InputExerciseSolution, type InputExerciseValueOperations, resolveSolution, resolveStaticSolution, resolveUpdatedInputDependency } from '../InputExercise/index.ts'
+import { getGroupInputExerciseReport, normalizeCheckInputResult } from '../InputExercise/checkInput.ts'
 import { deserializeInputExerciseParameters, resolveInputExerciseParameters, serializeInputExerciseParameters } from '../InputExercise/parameterSerialization.ts'
 import { createInputExerciseValueOperations } from '../InputExercise/valueOperations.ts'
+import { type GroupInputExerciseReport, type InputExerciseReport, mergeInputExerciseReports } from '../report/index.ts'
 import { type InputExerciseActionsReduction, type InputExerciseReducerInput, addAttemptsToState, getInputDependency, hasAttempted, setInputDependencies } from '../support/reducer.ts'
 
 import type { StepExerciseState, StepExerciseStepState, StepExerciseSplitState, StepExercise, StepExerciseSpec } from './types.ts'
@@ -45,7 +46,7 @@ function buildStepExerciseSoloReducer<
 >(
 	spec: StepExerciseSpec<TParameters, TSolution, TInputDependency, TContext>,
 	valueOperations: InputExerciseValueOperations
-): SoloExerciseReducer<InputExerciseAction, StepExerciseState, PlainDataObject, SoloInputExerciseReport, TContext> {
+): SoloExerciseReducer<InputExerciseAction, StepExerciseState, PlainDataObject, InputExerciseReport, TContext> {
 	return async input => {
 		const runtimeInput = { ...input, parameters: deserializeInputExerciseParameters<TParameters>(input.parameters, valueOperations.deserialize) }
 		if ('done' in runtimeInput.state && runtimeInput.state.done) return { state: runtimeInput.state }
@@ -225,7 +226,11 @@ async function reduceStepWithSubsteps<
 
 		// Run the checkInput function for all input actions for this substep, and also update the reports.
 		const checkResults = await Promise.all(inputActionsData.map(async inputActionData => inputActionData === undefined ? { correct: false } : normalizeCheckInputResult(await checkInput({ metadata, parameters, ...inputActionData, context, areValuesEqual: valueOperations.areValuesEqual }, step, substep))))
-		checkResults.forEach((result, resultIndex) => reports[resultIndex] = mergeInputExerciseReports(reports[resultIndex], result.report))
+		checkResults.forEach(({ report }, resultIndex) => {
+			if (report === undefined) return
+			const previousReport = reports[resultIndex]
+			reports[resultIndex] = previousReport === undefined ? report : mergeInputExerciseReports(previousReport, report)
+		})
 
 		// Determine if the exercise is solved or given up, and update skills if applicable.
 		const correct = checkResults.map(result => result.correct)

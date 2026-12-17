@@ -1,8 +1,8 @@
 import { randomInteger } from '@step-wise/js-utils'
 import type { GenerateExerciseParametersInput } from '@step-wise/exercise-definition'
-import { type PrecisionNumber, getRandomExponentialPrecisionNumber } from '@step-wise/physics-core'
+import { PrecisionNumber, getRandomExponentialPrecisionNumber } from '@step-wise/physics-core'
 import type { MonoExerciseCallbackData, MonoExerciseMetadata } from '@step-wise/input-exercises'
-import { compareInputs } from '@step-wise/exercise-grading'
+import { gradeFields } from '@step-wise/exercise-grading'
 
 import { buildMonoExercise } from '#physicsExerciseBuilding'
 
@@ -33,8 +33,12 @@ function getSolution({ parameters: { x } }: CallbackData['getSolution']) {
 
 // Grading.
 function checkInput(data: CallbackData['checkInput']) {
-	const correct = compareInputs('ans', data)
-	return { correct, report: { ans: { correct } } }
+	return gradeFields(data, {
+		ans: (answer, expected) => {
+			if (!(answer instanceof PrecisionNumber)) throw new TypeError('Expected a precision number for ans.')
+			return { correct: expected.equals(answer, metadata.comparisons.ans) }
+		},
+	})
 }
 
 // Build.

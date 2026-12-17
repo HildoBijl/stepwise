@@ -1,4 +1,4 @@
-import { compareInputs } from '@step-wise/exercise-grading'
+import { unavailableGrading } from '@step-wise/exercise-grading'
 
 import { buildStepExercise, createStepExerciseMetadata } from '#physicsExerciseBuilding'
 
@@ -25,12 +25,12 @@ export default buildStepExercise({
 
 	checkInput(data, step) {
 		switch (step) {
-			case 1: return compareInputs('T2', data)
-			case 2: return compareInputs('dsIn', data)
-			case 3: return compareInputs('q', data)
-			case 4: return compareInputs('dsOut', data)
-			case 5: return compareInputs('ds', data)
-			default: return compareInputs('wm', data)
+			case 1: return unavailableGrading('T2')
+			case 2: return unavailableGrading('dsIn')
+			case 3: return unavailableGrading('q')
+			case 4: return unavailableGrading('dsOut')
+			case 5: return unavailableGrading('ds')
+			default: return unavailableGrading('wm')
 		}
 	},
 })

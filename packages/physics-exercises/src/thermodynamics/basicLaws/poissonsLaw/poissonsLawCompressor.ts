@@ -1,5 +1,5 @@
 import { sample } from '@step-wise/js-utils'
-import { compareInputs } from '@step-wise/exercise-grading'
+import { unavailableGrading } from '@step-wise/exercise-grading'
 import { Quantity, getRandomQuantity } from '@step-wise/physics-core'
 import { gasProperties } from '@step-wise/physics-data'
 
@@ -42,13 +42,13 @@ export default buildStepExercise({
 		switch (step) {
 			case 1:
 				switch (substep) {
-					case 1: return compareInputs('p1s', data) && getInput('p1s', data, Quantity).unit.equals(getInput('p2s', data, Quantity).unit, { target: 'unchanged' })
-					case 2: return compareInputs('p2s', data) && getInput('p1s', data, Quantity).unit.equals(getInput('p2s', data, Quantity).unit, { target: 'unchanged' })
-					case 3: return compareInputs('V2s', data)
+					case 1: return unavailableGrading('p1s') && getInput('p1s', data, Quantity).unit.equals(getInput('p2s', data, Quantity).unit, { target: 'unchanged' })
+					case 2: return unavailableGrading('p2s') && getInput('p1s', data, Quantity).unit.equals(getInput('p2s', data, Quantity).unit, { target: 'unchanged' })
+					case 3: return unavailableGrading('V2s')
 				}
-			case 2: return compareInputs('k', data)
-			case 3: return compareInputs('eq', data)
-			default: return compareInputs('V1', data)
+			case 2: return unavailableGrading('k')
+			case 3: return unavailableGrading('eq')
+			default: return unavailableGrading('V1')
 		}
 	},
 })

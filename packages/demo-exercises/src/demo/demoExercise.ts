@@ -1,8 +1,8 @@
 import { randomInteger } from '@step-wise/js-utils'
 import { buildMonoExercise } from '@step-wise/input-exercises'
-import { compareInputs } from '@step-wise/exercise-grading'
+import { gradeFields, gradeInteger } from '@step-wise/exercise-grading'
 
-export default buildMonoExercise({
+export default buildMonoExercise<{ x: number }, { ans: number }>({
 	metadata: {
 		skill: 'demo',
 	},
@@ -16,6 +16,6 @@ export default buildMonoExercise({
 	},
 
 	checkInput(data) {
-		return compareInputs('ans', data)
+		return gradeFields(data, { ans: gradeInteger })
 	},
 })

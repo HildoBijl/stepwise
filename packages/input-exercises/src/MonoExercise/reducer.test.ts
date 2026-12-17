@@ -130,14 +130,17 @@ describe('buildMonoExercise', () => {
 	})
 
 	it('returns structured check reports for solo and group reducers', async () => {
-		const exercise = buildExercise({ checkInput: ({ input, parameters }) => ({ correct: input.answer === parameters.answer, report: { answer: Number(input.answer) } }) })
+		const exercise = buildExercise({ checkInput: ({ input, parameters }) => {
+			const correct = input.answer === parameters.answer
+			return { correct, report: { answer: { correct } } }
+		} })
 		const parameters = await exercise.generateParameters({ example: false, context: undefined })
 
-		await expect(exercise.processSoloAction({ parameters, context: undefined, state: {}, action: { type: 'input', input: rawInput(1) } })).resolves.toMatchObject({ report: { answer: 1 } })
+		await expect(exercise.processSoloAction({ parameters, context: undefined, state: {}, action: { type: 'input', input: rawInput(1) } })).resolves.toMatchObject({ report: { answer: { correct: false } } })
 		await expect(exercise.processGroupActions({ parameters, context: undefined, state: {}, actions: [
 			{ userId: 'one', action: { type: 'input', input: rawInput(1) } },
 			{ userId: 'two', action: { type: 'input', input: rawInput(2) } },
-		] })).resolves.toMatchObject({ report: { one: { answer: 1 }, two: { answer: 2 } } })
+		] })).resolves.toMatchObject({ report: { one: { answer: { correct: false } }, two: { answer: { correct: true } } } })
 	})
 
 	it('distinguishes an omitted report from an explicit empty report', async () => {
@@ -152,7 +155,7 @@ describe('buildMonoExercise', () => {
 	it('rejects invalid structured check results and reports', async () => {
 		const parameters = await buildExercise().generateParameters({ example: false, context: undefined })
 		const invalidResult = buildExercise({ checkInput: () => ({ correct: 'yes' }) as never })
-		const invalidReport = buildExercise({ checkInput: () => ({ correct: false, report: new Date() }) as never })
+		const invalidReport = buildExercise({ checkInput: () => ({ correct: false, report: { answer: true } }) as never })
 
 		await expect(invalidResult.processSoloAction({ parameters, context: undefined, state: {}, action: { type: 'input', input: rawInput(1) } })).rejects.toThrow(/checkInput result/)
 		await expect(invalidReport.processSoloAction({ parameters, context: undefined, state: {}, action: { type: 'input', input: rawInput(1) } })).rejects.toThrow(/checkInput report/)

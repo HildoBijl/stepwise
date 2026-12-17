@@ -52,16 +52,16 @@
 					</segment>
 				</unit>
 				<group id="feedback">
-					<unit id="noMinusSign">
+					<unit id="expectedEven">
 						<segment>
-							<source>You forgot the minus sign.</source>
-							<target swi18n:sourceContentFingerprint="729f679607b1d648" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Du hast das Minuszeichen vergessen.</target>
+							<source>The answer should be even.</source>
+							<target swi18n:sourceContentFingerprint="54bdce0c79c5217f" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Die Antwort muss gerade sein.</target>
 						</segment>
 					</unit>
-					<unit id="unnecessaryMinusSign">
+					<unit id="expectedOdd">
 						<segment>
-							<source>Try removing the minus sign.</source>
-							<target swi18n:sourceContentFingerprint="4d018f30ae4cd3ee" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Versuche, das Minuszeichen zu entfernen.</target>
+							<source>The answer should be odd.</source>
+							<target swi18n:sourceContentFingerprint="26b593d79eb3670c" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Die Antwort muss ungerade sein.</target>
 						</segment>
 					</unit>
 				</group>

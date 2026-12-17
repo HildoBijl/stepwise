@@ -54,7 +54,7 @@ const attempt = {
 }
 const answer = { type: 'input', input: { ans: { type: 'Integer', value: '7' } } }
 const feedbackEvent = {
-	action: answer, state: { attempted: true }, report: { ans: { correct: false, compare: 1 } },
+	action: answer, state: { attempted: true }, report: { ans: { correct: false, issue: { code: 'missingMinusSign' } } },
 }
 
 function Providers({ children }) {
@@ -89,6 +89,26 @@ it('renders guest practice and examples through the authored exercise', async ()
 	fireEvent.click(screen.getByRole('button', { name: 'Refresh example' }))
 	await waitFor(() => expect(screen.getByRole('textbox').value).toBe(''))
 	expect(screen.getByRole('button', { name: 'Solution' }).getAttribute('aria-expanded')).toBe('false')
+})
+
+it('uses the exercise parity check before the default integer hint', async () => {
+	const definition = exercises.demo.inputs.enterInteger.exercises.enterInteger
+	const generateParameters = vi.spyOn(definition, 'generateParameters').mockResolvedValueOnce({ x: -7 })
+	try {
+		render(<ExercisePage skillId={skillId} />, { wrapper: Providers })
+		const input = await screen.findByRole('textbox')
+		const check = screen.getByRole('button', { name: 'Submit and check' })
+		fireEvent.change(input, { target: { value: '6' } })
+		fireEvent.click(check)
+		const hint = await screen.findByText('The answer should be odd.')
+		expect(input.getAttribute('aria-describedby')).toBe(hint.id)
+
+		fireEvent.change(input, { target: { value: '7' } })
+		fireEvent.click(check)
+		await screen.findByText('You forgot the minus sign.')
+	} finally {
+		generateParameters.mockRestore()
+	}
 })
 
 it('grades scientific notation in the migrated enterFloat exercise', async () => {

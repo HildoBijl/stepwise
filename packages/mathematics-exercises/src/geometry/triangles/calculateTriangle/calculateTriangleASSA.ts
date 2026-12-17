@@ -1,6 +1,6 @@
 import { epsilon, degreesToRadians, randomNumber, randomBoolean, randomInteger } from '@step-wise/js-utils'
 import { type Equation, asExpression, asEquation, equationComparisons } from '@step-wise/cas'
-import { compareInputs, compareInputList } from '@step-wise/exercise-grading'
+import { unavailableGrading } from '@step-wise/exercise-grading'
 
 import { buildStepExercise, createStepExerciseMetadata } from '#mathematicsExerciseBuilding'
 import { selectRandomVariables } from '#generationTools'
@@ -49,9 +49,9 @@ export default buildStepExercise({
 
 	checkInput(data, step) {
 		switch (step) {
-			case 1: return compareInputs('numSolutions', data) && compareInputList(['γ1', 'γ2'], data)
-			case 2: return compareInputList(['β1', 'β2'], data)
-			default: return compareInputs('numSolutions', data) && compareInputList(['β1', 'β2'], data)
+			case 1: return unavailableGrading('numSolutions') && unavailableGrading(['γ1', 'γ2'])
+			case 2: return unavailableGrading(['β1', 'β2'])
+			default: return unavailableGrading('numSolutions') && unavailableGrading(['β1', 'β2'])
 		}
 	},
 })

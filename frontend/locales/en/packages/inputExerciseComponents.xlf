@@ -207,28 +207,6 @@
 						</segment>
 					</unit>
 				</group>
-				<group id="numeric">
-					<unit id="positiveTooLarge">
-						<segment>
-							<source>Your answer is too large.</source>
-						</segment>
-					</unit>
-					<unit id="positiveTooSmall">
-						<segment>
-							<source>Your answer is too small.</source>
-						</segment>
-					</unit>
-					<unit id="negativeTooLarge">
-						<segment>
-							<source>Your answer is (magnitude-based) too small. We expected something even more negative.</source>
-						</segment>
-					</unit>
-					<unit id="negativeTooSmall">
-						<segment>
-							<source>Your answer is (magnitude-based) too large. We expected something closer to zero.</source>
-						</segment>
-					</unit>
-				</group>
 			</group>
 		</group>
 		<group id="attemptMode">

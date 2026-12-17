@@ -1,6 +1,6 @@
 import { Condition, Translation } from '@step-wise/i18n'
 import { IntegerInput } from '@step-wise/basic-inputs'
-import { type MonoExerciseComponentData, FeedbackTranslation, createMonoExerciseComponent, getIntegerFeedback } from '@step-wise/input-exercise-components'
+import { type MonoExerciseComponentData, FeedbackTranslation, createFeedback, createMonoExerciseComponent } from '@step-wise/input-exercise-components'
 import { M } from '@step-wise/math-display'
 import { exercises as demoExercises } from '@step-wise/demo-exercises'
 
@@ -24,16 +24,17 @@ function Solution({ parameters: { x } }: Content['Solution']) {
 }
 
 // Feedback.
-function getFeedback({ input, solution, report, correct }: Content['getFeedback']) {
-	const answer = input.ans
-	const expected = solution.ans
-	if (!correct && expected !== 0 && answer === -expected) {
-		return { ans: { correct: false, message: answer > 0
-			? <FeedbackTranslation id="noMinusSign">You forgot the minus sign.</FeedbackTranslation>
-			: <FeedbackTranslation id="unnecessaryMinusSign">Try removing the minus sign.</FeedbackTranslation> } }
-	}
-	return { ans: getIntegerFeedback(answer, report?.ans) }
-}
+// Temporary example of an exercise-specific feedback check taking precedence over the default hint.
+const getFeedback = createFeedback<Content['getFeedback']>({
+	ans: [({ input, solution, fieldReport }) => {
+		const answer = input.ans
+		const expectedEven = solution.ans % 2 === 0
+		if (fieldReport.correct || typeof answer !== 'number' || (answer % 2 === 0) === expectedEven) return
+		return expectedEven
+			? <FeedbackTranslation id="expectedEven">The answer should be even.</FeedbackTranslation>
+			: <FeedbackTranslation id="expectedOdd">The answer should be odd.</FeedbackTranslation>
+	}],
+})
 
 // Build.
 export const exerciseComponent = createMonoExerciseComponent(enterInteger, { Problem, Solution, getFeedback })

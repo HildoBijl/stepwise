@@ -1,4 +1,4 @@
-import { compareInputs } from '@step-wise/exercise-grading'
+import { unavailableGrading } from '@step-wise/exercise-grading'
 import { Quantity } from '@step-wise/physics-core'
 import { gasProperties } from '@step-wise/physics-data'
 
@@ -56,15 +56,15 @@ export default buildStepExercise({
 
 	checkInput(data, step, substep) {
 		switch (step) {
-			case 1: return compareInputs(['p1', 'T1', 'p2', 'T2p', 'p3', 'T3', 'p4', 'T4p'], data)
-			case 2: return compareInputs(['T2', 'T4'], data)
-			case 3: return compareInputs(['q12', 'wt12', 'q23', 'wt23', 'q34', 'wt34', 'q41', 'wt41'], data)
+			case 1: return unavailableGrading(['p1', 'T1', 'p2', 'T2p', 'p3', 'T3', 'p4', 'T4p'])
+			case 2: return unavailableGrading(['T2', 'T4'])
+			case 3: return unavailableGrading(['q12', 'wt12', 'q23', 'wt23', 'q34', 'wt34', 'q41', 'wt41'])
 			case 4:
 				switch (substep) {
-					case 1: return compareInputs('eta', data)
-					case 2: return compareInputs('mdot', data)
+					case 1: return unavailableGrading('eta')
+					case 2: return unavailableGrading('mdot')
 				}
-			default: return compareInputs(['eta', 'mdot'], data)
+			default: return unavailableGrading(['eta', 'mdot'])
 		}
 	},
 })

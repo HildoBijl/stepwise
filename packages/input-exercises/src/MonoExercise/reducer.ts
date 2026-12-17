@@ -1,10 +1,11 @@
 import type { PlainDataObject } from '@step-wise/js-utils'
 import type { GroupExerciseReducer, SoloExerciseReducer } from '@step-wise/exercise-definition'
 
-import { type GroupInputExerciseReport, type InputDependency, type InputExerciseAction, type InputExerciseParameters, type InputExerciseSolution, type InputExerciseValueOperations, type SoloInputExerciseReport, resolveSolution, resolveStaticSolution, resolveUpdatedInputDependency } from '../InputExercise/index.ts'
+import { type InputDependency, type InputExerciseAction, type InputExerciseParameters, type InputExerciseSolution, type InputExerciseValueOperations, resolveSolution, resolveStaticSolution, resolveUpdatedInputDependency } from '../InputExercise/index.ts'
 import { getGroupInputExerciseReport, normalizeCheckInputResult } from '../InputExercise/checkInput.ts'
 import { deserializeInputExerciseParameters, resolveInputExerciseParameters, serializeInputExerciseParameters } from '../InputExercise/parameterSerialization.ts'
 import { createInputExerciseValueOperations } from '../InputExercise/valueOperations.ts'
+import type { GroupInputExerciseReport, InputExerciseReport } from '../report/index.ts'
 import { type InputExerciseActionsReduction, type InputExerciseReducerInput, addAttemptsToState, getInputDependency, hasAttempted, setInputDependencies } from '../support/reducer.ts'
 
 import type { MonoExerciseState, MonoExercise, MonoExerciseSpec, WithMonoExerciseSolution, WithoutMonoExerciseSolution } from './types.ts'
@@ -28,7 +29,7 @@ export function buildMonoExercise<TParameters extends InputExerciseParameters = 
 }
 
 // Build the solo reducer for a MonoExercise, which processes actions for a single user.
-function buildMonoExerciseSoloReducer<TParameters extends InputExerciseParameters, TSolution extends InputExerciseSolution, TInputDependency, TContext>(spec: MonoExerciseSpec<TParameters, TSolution, TInputDependency, TContext>, valueOperations: InputExerciseValueOperations): SoloExerciseReducer<InputExerciseAction, MonoExerciseState, PlainDataObject, SoloInputExerciseReport, TContext> {
+function buildMonoExerciseSoloReducer<TParameters extends InputExerciseParameters, TSolution extends InputExerciseSolution, TInputDependency, TContext>(spec: MonoExerciseSpec<TParameters, TSolution, TInputDependency, TContext>, valueOperations: InputExerciseValueOperations): SoloExerciseReducer<InputExerciseAction, MonoExerciseState, PlainDataObject, InputExerciseReport, TContext> {
 	return async reducerInput => {
 		const runtimeInput = { ...reducerInput, parameters: deserializeInputExerciseParameters<TParameters>(reducerInput.parameters, valueOperations.deserialize) }
 		if ('done' in runtimeInput.state && runtimeInput.state.done) return { state: runtimeInput.state }

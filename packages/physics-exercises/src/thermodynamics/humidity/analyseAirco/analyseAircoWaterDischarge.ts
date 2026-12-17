@@ -1,5 +1,5 @@
 import { interpolateTable, interpolateTableInput } from '@step-wise/interpolation'
-import { compareInputs } from '@step-wise/exercise-grading'
+import { unavailableGrading } from '@step-wise/exercise-grading'
 import { maximumHumidityByTemperature } from '@step-wise/physics-data'
 
 import { buildStepExercise, createStepExerciseMetadata } from '#physicsExerciseBuilding'
@@ -40,11 +40,11 @@ export default buildStepExercise({
 
 	checkInput(data, step) {
 		switch (step) {
-			case 1: return compareInputs('startAH', data)
-			case 2: return compareInputs('endAH', data)
-			case 3: return compareInputs('T3', data)
-			case 4: return compareInputs('dAH', data)
-			default: return compareInputs(['T3', 'dAH'], data)
+			case 1: return unavailableGrading('startAH')
+			case 2: return unavailableGrading('endAH')
+			case 3: return unavailableGrading('T3')
+			case 4: return unavailableGrading('dAH')
+			default: return unavailableGrading(['T3', 'dAH'])
 		}
 	},
 })

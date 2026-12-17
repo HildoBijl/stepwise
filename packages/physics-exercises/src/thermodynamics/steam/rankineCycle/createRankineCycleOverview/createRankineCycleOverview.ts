@@ -1,5 +1,5 @@
 import { interpolateTableOutputs } from '@step-wise/interpolation'
-import { compareInputs } from '@step-wise/exercise-grading'
+import { unavailableGrading } from '@step-wise/exercise-grading'
 import { saturatedSteamPropertiesByPressure, superheatedSteamProperties } from '@step-wise/physics-data'
 
 import { buildStepExercise, createStepExerciseMetadata } from '#physicsExerciseBuilding'
@@ -44,12 +44,12 @@ export default buildStepExercise({
 
 	checkInput(data, step) {
 		switch (step) {
-			case 1: return compareInputs('h4', data)
-			case 2: return compareInputs('h1', data)
-			case 3: return compareInputs(['h2', 's2'], data)
-			case 4: return compareInputs('s3', data)
-			case 5: return compareInputs('h3', data)
-			default: return compareInputs(['h1', 'h2', 'h3', 'h4'], data)
+			case 1: return unavailableGrading('h4')
+			case 2: return unavailableGrading('h1')
+			case 3: return unavailableGrading(['h2', 's2'])
+			case 4: return unavailableGrading('s3')
+			case 5: return unavailableGrading('h3')
+			default: return unavailableGrading(['h1', 'h2', 'h3', 'h4'])
 		}
 	},
 })

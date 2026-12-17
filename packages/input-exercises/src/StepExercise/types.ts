@@ -2,7 +2,8 @@ import type { Awaitable } from '@step-wise/js-utils'
 import type { SkillSetupLike } from '@step-wise/skill-setup'
 import type { ExerciseMode, GroupExerciseHistory, SoloExerciseHistory } from '@step-wise/exercise-definition'
 
-import type { CheckInputData, CheckInputResult, GroupInputExerciseReport, InputDependency, InputExerciseAction, InputExerciseMetadata, InputExerciseParameters, InputExercise, InputExerciseSpec, InputExerciseSolution, SoloInputExerciseReport } from '../InputExercise/index.ts'
+import type { CheckInputData, CheckInputResult, InputDependency, InputExerciseAction, InputExerciseMetadata, InputExerciseParameters, InputExercise, InputExerciseSpec, InputExerciseSolution } from '../InputExercise/index.ts'
+import type { GroupInputExerciseReport, InputExerciseReport } from '../report/index.ts'
 import type { InputExerciseAttemptState, InputExerciseDependencyState } from '../support/reducer.ts'
 
 // Add exercise steps and substeps to meta data.
@@ -19,7 +20,7 @@ export type StepExerciseStepState = InputExerciseAttemptState & { [subStepId: Su
 export type StepExerciseSplitState = InputExerciseAttemptState & InputExerciseDependencyState & { split: true, step: number, done?: true } & { [stepId: StepId]: StepExerciseStepState }
 export type StepExerciseState = (InputExerciseAttemptState & InputExerciseDependencyState & Partial<{ solved: true, done: true }>) | StepExerciseSplitState
 export type StepExerciseHistoryByMode = {
-	solo: SoloExerciseHistory<InputExerciseAction, StepExerciseState, SoloInputExerciseReport>
+	solo: SoloExerciseHistory<InputExerciseAction, StepExerciseState, InputExerciseReport>
 	group: GroupExerciseHistory<InputExerciseAction, StepExerciseState, GroupInputExerciseReport>
 }
 export type StepExerciseHistory = StepExerciseHistoryByMode[ExerciseMode]

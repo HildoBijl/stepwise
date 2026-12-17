@@ -1,6 +1,6 @@
 import { randomInteger } from '@step-wise/js-utils'
 import { interpolateTableOutputs } from '@step-wise/interpolation'
-import { compareInputs } from '@step-wise/exercise-grading'
+import { unavailableGrading } from '@step-wise/exercise-grading'
 import { saturatedSteamPropertiesByPressure, superheatedSteamProperties } from '@step-wise/physics-data'
 
 import { buildStepExercise, createStepExerciseMetadata } from '#physicsExerciseBuilding'
@@ -59,14 +59,14 @@ export default buildStepExercise({
 	checkInput(data, step, substep) {
 		const toCheck = data.parameters.type === 1 ? 'P' : 'mdot'
 		switch (step) {
-			case 1: return compareInputs(['h1', 'h2', 'h3p', 'h4'], data)
-			case 2: return compareInputs('h3', data)
+			case 1: return unavailableGrading(['h1', 'h2', 'h3p', 'h4'])
+			case 2: return unavailableGrading('h3')
 			case 3:
 				switch (substep) {
-					case 1: return compareInputs('eta', data)
-					case 2: return compareInputs(toCheck, data)
+					case 1: return unavailableGrading('eta')
+					case 2: return unavailableGrading(toCheck)
 				}
-			default: return compareInputs(['eta', toCheck], data)
+			default: return unavailableGrading(['eta', toCheck])
 		}
 	},
 })

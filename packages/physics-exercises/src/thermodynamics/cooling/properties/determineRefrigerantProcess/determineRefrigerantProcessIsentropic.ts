@@ -1,5 +1,5 @@
 import { sample, randomBoolean } from '@step-wise/js-utils'
-import { compareInputs } from '@step-wise/exercise-grading'
+import { unavailableGrading } from '@step-wise/exercise-grading'
 import { type Quantity, getRandomQuantity, getRandomExponentialQuantity } from '@step-wise/physics-core'
 import { type RefrigerantPhase, refrigerantDatasets, getRefrigerantPropertiesFromPressureAndTemperature, getRefrigerantPropertiesFromPressureAndEnthalpy, getRefrigerantPropertiesFromPressureAndEntropy, getSaturatedMixturePropertiesFromTemperature } from '@step-wise/physics-data'
 
@@ -74,6 +74,6 @@ export default buildMonoExercise({
 	},
 
 	checkInput(data) {
-		return compareInputs(['h1', 'h2'], data)
+		return unavailableGrading(['h1', 'h2'])
 	},
 })

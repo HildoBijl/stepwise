@@ -30,6 +30,7 @@
 		"test:watch": "vitest"
 	},
 	"dependencies": {
+		"@step-wise/basic-inputs": "^0.1.0",
 		"@step-wise/exercise-definition": "^0.3.0",
 		"@step-wise/exercise-manager": "^0.1.0",
 		"@step-wise/form": "^0.1.0",
@@ -48,7 +49,6 @@
 	"devDependencies": {
 		"@mui/icons-material": "^9.4.0",
 		"@mui/material": "^9.4.0",
-		"@step-wise/basic-inputs": "^0.1.0",
 		"@step-wise/demo-exercises": "^0.1.0",
 		"@testing-library/react": "^16.3.3",
 		"@types/react": "19.2.18",

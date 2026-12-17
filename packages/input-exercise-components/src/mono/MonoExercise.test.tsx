@@ -11,7 +11,7 @@ import { I18nProvider, Translation, TranslationCatalog, TranslationGroup } from 
 import { VirtualKeyboardProvider } from '@step-wise/input-components'
 import { type InputExerciseAction, type InputExerciseReport, type MonoExerciseState, buildMonoExercise } from '@step-wise/input-exercises'
 
-import { FeedbackTranslation, getIntegerFeedback } from '../feedback/index.ts'
+import { FeedbackTranslation } from '../feedback/index.ts'
 
 import { createMonoExerciseComponent } from './createMonoExerciseComponent.tsx'
 
@@ -30,7 +30,7 @@ function register(exercise = definition, allowInsertSolution = false): ExerciseC
 			? { ans: { correct: false, message: <>
 				<span><FeedbackTranslation id="minusSign">{minusHint}</FeedbackTranslation></span>
 				<span><FeedbackTranslation shared group="signs" id="checkSign">Check the sign.</FeedbackTranslation></span>
-			</> } } : { ans: getIntegerFeedback(input.ans, report?.ans) },
+			</> } } : {},
 	})
 	return [{ exerciseId: 'enterInteger', definition: exercise, component: props => <Exercise {...props} allowInsertSolution={allowInsertSolution} sharedFeedbackGroup={['practice', 'shared', 'feedback']} /> }]
 }
@@ -127,7 +127,7 @@ type Attempt = ExerciseAttempt<InputExerciseAction, MonoExerciseState, { x: numb
 const emptyAttempt: Attempt = { id: 'integer', exerciseId: 'enterInteger', mode: 'solo', parameters: { x: -7 }, initialState: {}, history: [] }
 const wrongAction = { type: 'input', input: { ans: { type: 'Integer', value: '7' } } } as const
 const gradedAttempt: Attempt = {
-	...emptyAttempt, history: [{ action: wrongAction, state: { attempted: true }, report: { ans: { correct: false, compare: 1 } } }],
+	...emptyAttempt, history: [{ action: wrongAction, state: { attempted: true }, report: { ans: { correct: false, issue: { code: 'missingMinusSign' } } } }],
 }
 
 it('waits for the solution and keeps report feedback if solution loading fails', async () => {

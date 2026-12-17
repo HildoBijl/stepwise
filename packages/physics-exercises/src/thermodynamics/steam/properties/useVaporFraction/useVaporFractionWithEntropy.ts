@@ -1,7 +1,7 @@
 import { randomInteger } from '@step-wise/js-utils'
 import { interpolateTable } from '@step-wise/interpolation'
 import { and } from '@step-wise/skill-setup'
-import { compareInputs } from '@step-wise/exercise-grading'
+import { unavailableGrading } from '@step-wise/exercise-grading'
 import { getRandomQuantity } from '@step-wise/physics-core'
 import { saturatedSteamPropertiesByTemperature, saturatedSteamPropertiesByPressure } from '@step-wise/physics-data'
 
@@ -52,9 +52,9 @@ export default buildStepExercise({
 
 	checkInput(data, step) {
 		switch (step) {
-			case 1: return compareInputs(['hx0', 'hx1', 'sx0', 'sx1'], data)
-			case 2: return compareInputs('x', data)
-			default: return compareInputs('h', data)
+			case 1: return unavailableGrading(['hx0', 'hx1', 'sx0', 'sx1'])
+			case 2: return unavailableGrading('x')
+			default: return unavailableGrading('h')
 		}
 	},
 })

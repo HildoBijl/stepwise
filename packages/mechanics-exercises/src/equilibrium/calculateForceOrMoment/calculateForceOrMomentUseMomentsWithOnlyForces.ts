@@ -1,5 +1,5 @@
 import { degreesToRadians, randomBoolean, randomInteger, integerRange, isMultipleOf } from '@step-wise/js-utils'
-import { compareInputs } from '@step-wise/exercise-grading'
+import { unavailableGrading } from '@step-wise/exercise-grading'
 import { Quantity, getRandomQuantity } from '@step-wise/physics-core'
 import { Vector } from '@step-wise/geometry'
 import { type Load, createForce, deriveLoadNames, decomposeForceIntoAxisComponents, isForce } from '@step-wise/engineering-mechanics'
@@ -67,9 +67,9 @@ export default buildStepExercise({
 
 	checkInput(data, step) {
 		switch (step) {
-			case 1: return compareInputs('method', data)
-			case 2: return compareInputs(['FDx', 'FDy'], data)
-			default: return compareInputs('FA', data)
+			case 1: return unavailableGrading('method')
+			case 2: return unavailableGrading(['FDx', 'FDy'])
+			default: return unavailableGrading('FA')
 		}
 	},
 })

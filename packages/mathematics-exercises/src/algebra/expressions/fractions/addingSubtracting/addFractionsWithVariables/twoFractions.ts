@@ -1,6 +1,6 @@
 import { sample, randomInteger, randomBoolean, repeat, randomIndices } from '@step-wise/js-utils'
 import { type Expression, asExpression, expressionComparisons, expressionChecks, expressionOperations } from '@step-wise/cas'
-import { compareInputs } from '@step-wise/exercise-grading'
+import { unavailableGrading } from '@step-wise/exercise-grading'
 
 import { buildStepExercise, createStepExerciseMetadata } from '#mathematicsExerciseBuilding'
 import { selectExpressionParameters } from '#generationTools'
@@ -66,9 +66,9 @@ export default buildStepExercise({
 
 	checkInput(data, step) {
 		switch (step) {
-			case 1: return compareInputs('sameDenominator', data)
-			case 2: return compareInputs('bracketsExpanded', data)
-			default: return compareInputs('ans', data)
+			case 1: return unavailableGrading('sameDenominator')
+			case 2: return unavailableGrading('bracketsExpanded')
+			default: return unavailableGrading('ans')
 		}
 	},
 })

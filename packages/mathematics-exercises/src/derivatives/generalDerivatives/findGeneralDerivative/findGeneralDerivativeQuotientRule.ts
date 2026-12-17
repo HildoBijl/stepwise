@@ -1,6 +1,6 @@
 import { pickKeys, sample, randomInteger } from '@step-wise/js-utils'
 import { type Expression, expressionComparisons } from '@step-wise/cas'
-import { compareInputs } from '@step-wise/exercise-grading'
+import { unavailableGrading } from '@step-wise/exercise-grading'
 
 import { buildStepExercise, createStepExerciseMetadata } from '#mathematicsExerciseBuilding'
 
@@ -65,9 +65,9 @@ export default buildStepExercise({
 
 	checkInput(data, step) {
 		switch (step) {
-			case 1: return compareInputs('method', data)
+			case 1: return unavailableGrading('method')
 			case 2: return checkFAndG(data.input, data.solution!)
-			default: return compareInputs('derivative', data)
+			default: return unavailableGrading('derivative')
 		}
 	},
 })

@@ -1,7 +1,7 @@
 import { sample, randomInteger, randomBoolean } from '@step-wise/js-utils'
 import { gcd } from '@step-wise/math-tools'
 import { asExpression, expressionComparisons, expressionOperations } from '@step-wise/cas'
-import { compareInputs } from '@step-wise/exercise-grading'
+import { unavailableGrading } from '@step-wise/exercise-grading'
 
 import { buildStepExercise, createStepExerciseMetadata } from '#mathematicsExerciseBuilding'
 import { selectRandomVariables, selectExpressionParameters } from '#generationTools'
@@ -50,8 +50,8 @@ export default buildStepExercise({
 
 	checkInput(data, step) {
 		switch (step) {
-			case 1: return compareInputs('intermediate', data)
-			default: return compareInputs('ans', data)
+			case 1: return unavailableGrading('intermediate')
+			default: return unavailableGrading('ans')
 		}
 	},
 })

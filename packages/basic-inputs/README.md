@@ -14,6 +14,8 @@ This workspace package depends on the private `@step-wise/i18n` package. Run the
 
 The entered number uses `KaTeX_Main` when the application loads the KaTeX stylesheet, with a serif fallback. The placeholder uses the theme's regular font. The editor displays a mathematical minus sign and stores it as an ASCII hyphen.
 
+Exercise presenters can import `getIntegerFeedbackMessage` from `@step-wise/basic-inputs/feedback` to translate the issue codes produced by `gradeInteger`.
+
 ```tsx
 import { Form } from '@step-wise/form'
 import { VirtualKeyboardProvider, useVirtualKeyboard } from '@step-wise/input-components'

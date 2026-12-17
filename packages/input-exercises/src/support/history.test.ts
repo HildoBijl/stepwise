@@ -64,13 +64,14 @@ describe('input-exercise history', () => {
 	it('combines reports from resolved solo input events while skipping other actions', () => {
 		const soloInstance = {
 			mode: 'solo', initialState: {}, history: [
-				{ action: { type: 'input', input: resolvedInput }, state: {}, report: { answer: { correct: false }, retained: true } },
+				{ action: { type: 'input', input: resolvedInput }, state: {}, report: { answer: { correct: false }, retained: { correct: true } } },
 				{ action: { type: 'giveUp' }, state: {} },
 				{ action: { type: 'input', input: pendingInput }, state: {}, report: { answer: { correct: true } } },
 			],
 		} as const
 
-		expect(getAccumulatedReport(soloInstance)).toEqual({ answer: { correct: true }, retained: true })
+		expect(getAccumulatedReport(soloInstance)).toEqual({ answer: { correct: true }, retained: { correct: true } })
+		expect(getAccumulatedReport(soloInstance, undefined, { throughEventIndex: 0 })).toEqual({ answer: { correct: false }, retained: { correct: true } })
 	})
 
 	it('combines reports along an adopted group history branch', () => {
@@ -79,17 +80,17 @@ describe('input-exercise history', () => {
 				{
 					state: {},
 					actions: [{ userId: 'source', action: { type: 'input', input: resolvedInput } }],
-					report: { source: { first: true, shared: 'source' } },
+					report: { source: { first: { correct: true }, shared: { correct: false } } },
 				},
 				{
 					state: {},
 					actions: [{ userId, action: { type: 'input', input: pendingInput, adoptUserHistory: 'source' } }],
-					report: { [userId]: { second: true, shared: 'current' } },
+					report: { [userId]: { second: { correct: true }, shared: { correct: true } } },
 				},
 			],
 		} as const
 
-		expect(getAccumulatedReport(groupInstance, userId)).toEqual({ first: true, second: true, shared: 'current' })
+		expect(getAccumulatedReport(groupInstance, userId)).toEqual({ first: { correct: true }, second: { correct: true }, shared: { correct: true } })
 		expect(getLastInputEvent(groupInstance, userId, { resolvedOnly: true })?.userId).toBe(userId)
 		expect(() => getAccumulatedReport(groupInstance)).toThrow(TypeError)
 	})

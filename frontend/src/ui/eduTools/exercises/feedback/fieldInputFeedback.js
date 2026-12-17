@@ -3,7 +3,7 @@ import { isValidElement } from 'react'
 import { isPlainObject, mergeDefaults, deepEqual, mapValues, numbersEqual, checkNumberEquality } from '@step-wise/js-utils'
 import { Expression, Equation } from '@step-wise/cas'
 import { PrecisionNumber, Unit, Quantity, adjustPrecisionNumberTolerances, adjustQuantityTolerances } from '@step-wise/physics-core'
-import { compareInputs as gradingCompare } from '@step-wise/exercise-grading'
+import { readFieldGradeReport } from '@step-wise/input-exercises'
 import { Translation } from '@step-wise/i18n'
 
 import { selectRandomCorrect, selectRandomIncorrect, selectRandomIncorrectUnit, selectRandomNonNumeric } from 'ui/inputs'
@@ -88,8 +88,9 @@ function getIndividualFieldInputFeedback(exerciseData, currParameter, currInput,
 	const { comparison, feedbackChecks, feedbackFunction } = mergeDefaults(currOptions, defaultOptions)
 	const { solution } = exerciseData
 
-	// Determine if the field is correct. Do this in the same way as the comparison function from the shared directory.
-	const correct = gradingCompare(currParameter, exerciseData)
+	const fieldReport = readFieldGradeReport(exerciseData.report, currParameter)
+	if (!fieldReport) return
+	const { correct } = fieldReport
 
 	// Walk through the feedback checks and see if one fires.
 	const checkResult = getFeedbackCheckResult(exerciseData, feedbackChecks, currInput, currSolution, correct)

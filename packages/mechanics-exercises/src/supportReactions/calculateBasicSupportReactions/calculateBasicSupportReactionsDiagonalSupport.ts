@@ -1,7 +1,7 @@
 import { degreesToRadians, fromKeysAndValues, randomInteger } from '@step-wise/js-utils'
 import { Vector } from '@step-wise/geometry'
 import { getRandomQuantity } from '@step-wise/physics-core'
-import { compareInputs } from '@step-wise/exercise-grading'
+import { unavailableGrading } from '@step-wise/exercise-grading'
 import { createForce, freeBodyDiagramComparisonOptions, reverseLoad } from '@step-wise/engineering-mechanics'
 
 import { mechanicsExerciseBuilders, createStepExerciseMetadata } from '#mechanicsExerciseBuilding'
@@ -72,11 +72,11 @@ export default buildStepExercise({
 	getSolution: ({ inputDependency, staticSolution }) => getLoadAdjustedSolution(inputDependency, staticSolution),
 	checkInput(data, step) {
 		switch (step) {
-			case 1: return compareInputs('loads', data)
-			case 2: return compareInputs('FC', data)
-			case 3: return compareInputs('FAy', data)
-			case 4: return compareInputs('FAx', data)
-			default: return compareInputs('loads', data) && compareInputs(['FAx', 'FAy', 'FC'], data)
+			case 1: return unavailableGrading('loads')
+			case 2: return unavailableGrading('FC')
+			case 3: return unavailableGrading('FAy')
+			case 4: return unavailableGrading('FAx')
+			default: return unavailableGrading('loads') && unavailableGrading(['FAx', 'FAy', 'FC'])
 		}
 	},
 })

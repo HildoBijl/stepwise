@@ -1,4 +1,4 @@
-import { compareInputs } from '@step-wise/exercise-grading'
+import { unavailableGrading } from '@step-wise/exercise-grading'
 import { getRandomQuantity } from '@step-wise/physics-core'
 
 import { buildStepExercise, createStepExerciseMetadata } from '#physicsExerciseBuilding'
@@ -37,14 +37,14 @@ export default buildStepExercise({
 
 	checkInput(data, step, substep) {
 		switch (step) {
-			case 1: return compareInputs(['p1', 'v1', 'T1', 'p2', 'v2', 'T2', 'p3', 'v3', 'T3', 'p4', 'v4', 'T4'], data)
-			case 2: return compareInputs(['q12', 'wt12', 'q23', 'wt23', 'q34', 'wt34', 'q41', 'wt41'], data)
+			case 1: return unavailableGrading(['p1', 'v1', 'T1', 'p2', 'v2', 'T2', 'p3', 'v3', 'T3', 'p4', 'v4', 'T4'])
+			case 2: return unavailableGrading(['q12', 'wt12', 'q23', 'wt23', 'q34', 'wt34', 'q41', 'wt41'])
 			case 3:
 				switch (substep) {
-					case 1: return compareInputs(['epsilon', 'COP'], data)
-					case 2: return compareInputs('Ph', data)
+					case 1: return unavailableGrading(['epsilon', 'COP'])
+					case 2: return unavailableGrading('Ph')
 				}
-			default: return compareInputs(['epsilon', 'COP', 'Ph'], data)
+			default: return unavailableGrading(['epsilon', 'COP', 'Ph'])
 		}
 	},
 })

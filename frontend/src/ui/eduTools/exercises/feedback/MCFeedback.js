@@ -1,5 +1,4 @@
 import { mapValues } from '@step-wise/js-utils'
-import { compareInputs } from '@step-wise/exercise-grading'
 
 import { selectRandomCorrect, selectRandomIncorrect } from 'ui/form'
 
@@ -8,7 +7,6 @@ import { selectRandomCorrect, selectRandomIncorrect } from 'ui/form'
  * - exerciseData: all the data for the exercise in the standard format.
  * - options: an object with options.
  * The options object can contain the following.
- * - correct: the correct answer. It is used to determine if the given input is correct or not. If it is not given, it is attempted to be pulled out of the getSolution function.
  * - done: whether the question is done. If so, the correct answer will be displayed.
  * - step: if provided, the state object is used to determine whether this question is done. Only used if "done" is not given.
  * - substep: if provided, the corresponding substep is checked.
@@ -29,13 +27,11 @@ function getIndividualMCFeedback(exerciseData, currParameter, currOptions) {
 
 	// Extract given parameters.
 	const { input, state, solution, example } = exerciseData
-	let { correct, done, step, substep, text, correctText, incorrectText } = currOptions
+	let { done, step, substep, text, correctText, incorrectText } = currOptions
 
 	// Attempt to get correct answer if not given.
 	let currInput = input[currParameter]
 	let currSolution = solution[currParameter]
-	if (currInput !== undefined && correct === undefined)
-		correct = compareInputs(currParameter, exerciseData)
 
 	// Attempt to determine "done". (Except for examples. Because they can be retried, they're never done.)
 	if (!example && done === undefined) {

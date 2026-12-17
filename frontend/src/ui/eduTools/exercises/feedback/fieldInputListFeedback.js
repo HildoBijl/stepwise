@@ -1,41 +1,21 @@
-import { compareInputEntry } from '@step-wise/exercise-grading'
+import { readFieldGradeReport } from '@step-wise/input-exercises'
 
-import { selectRandomCorrect, selectRandomIncorrect, selectRandomDuplicate } from 'ui/inputs'
+import { selectRandomCorrect, selectRandomIncorrect } from 'ui/inputs'
 
 import { processParameterOptions } from './util'
 
-/* getFieldInputListFeedback gets an array of parameters and attempts to give feedback for the respective input fields. The main difference is that the fields may not have to be in the same order as the fields in the solution field.
-The extra options given can be an array with options for each parameter, or it can be single object that holds for every parameter. It may contain specific text to give on a "correct", a "wrongValue" case or a "usedValue" case. */
+// Display the verdicts recorded against the submitted fields by the unordered grader.
 export function getFieldInputListFeedback(exerciseData, parameterOptions, generalOptions = {}) {
-	parameterOptions = processParameterOptions(parameterOptions)
-
-	// Define the way in which the answers are compared.
-	const doValuesMatch = (inputParameter, solutionParameter) => compareInputEntry(inputParameter, solutionParameter, exerciseData)
-
-	// Walk through the parameters and try to find each one a matching partner. Incorporate feedback based on what is found.
+	const options = processParameterOptions(parameterOptions)
 	const feedback = {}
-	const matched = Object.keys(parameterOptions).map(() => false)
-	const parameters = Object.keys(parameterOptions)
-	parameters.forEach(inputParameter => {
-		// Extract input and options. Ignore parameters with no input.
-		const currParameterOptions = parameterOptions[inputParameter]
-		const currInput = exerciseData.input[inputParameter]
-		if (currInput === undefined)
-			return
-
-		// Is there an unmatched corresponding partner?
-		const solutionIndex = parameters.findIndex((solutionParameter, index) => (!matched[index] && doValuesMatch(inputParameter, solutionParameter)))
-		if (solutionIndex !== -1) {
-			// There is a corresponding partner. Register match and give correct feedback.
-			matched[solutionIndex] = true
-			feedback[inputParameter] = { correct: true, text: currParameterOptions.correct || generalOptions.correct || selectRandomCorrect() }
-		} else {
-			// If there is no unmatched corresponding partner, check if there potentially is an earlier matched corresponding partner. If so, note the duplicate. Otherwise it's just plain wrong.
-			if (parameters.find((solutionParameter, solutionIndex) => (matched[solutionIndex] && doValuesMatch(inputParameter, solutionParameter))))
-				feedback[inputParameter] = { correct: false, text: currParameterOptions.usedValue || generalOptions.usedValue || selectRandomDuplicate() }
-			else
-				feedback[inputParameter] = { correct: false, text: currParameterOptions.wrongValue || generalOptions.wrongValue || selectRandomIncorrect() }
-		}
-	})
+	for (const [fieldId, fieldOptions] of Object.entries(options)) {
+		const fieldReport = readFieldGradeReport(exerciseData.report, fieldId)
+		if (!fieldReport) continue
+		const { correct } = fieldReport
+		const text = correct
+			? fieldOptions.correct || generalOptions.correct || selectRandomCorrect()
+			: fieldOptions.wrongValue || generalOptions.wrongValue || selectRandomIncorrect()
+		feedback[fieldId] = { correct, text }
+	}
 	return feedback
 }

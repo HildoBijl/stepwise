@@ -90,8 +90,8 @@ describe('resolve group exercise:', () => {
 		expect(resolvedExercise1.history.map(event => event.state === null)).toStrictEqual([false, true])
 		expect(resolvedExercise1.history.map(event => event.report)).toStrictEqual([
 			{
-				[ALEX_ID]: { ans: { correct: false, compare: 1 } },
-				[BOB_ID]: { ans: { correct: false, compare: -1 } },
+				[ALEX_ID]: { ans: { correct: false, issue: { code: parameters.x + 1 < 0 ? 'negativeTooHigh' : 'tooHigh' } } },
+				[BOB_ID]: { ans: { correct: false, issue: { code: parameters.x - 1 < 0 ? 'negativeTooLow' : 'tooLow' } } },
 			},
 			null,
 		])

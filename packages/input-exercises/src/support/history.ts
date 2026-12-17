@@ -2,14 +2,15 @@ import type { PlainDataObject } from '@step-wise/js-utils'
 import { type BaseExerciseInstanceByMode, type ExerciseMode, type ExerciseState, type GroupExerciseEvent, type SoloExerciseEvent, throwUnsupportedExerciseMode } from '@step-wise/exercise-definition'
 import type { InputValueMap } from '@step-wise/input-interpretation'
 
-import type { GroupInputExerciseReport, InputExerciseAction, InputExerciseInput, InputExerciseReport, InputExerciseValueOperations, SoloInputExerciseReport } from '../InputExercise/types.ts'
+import type { InputExerciseAction, InputExerciseInput, InputExerciseValueOperations } from '../InputExercise/types.ts'
+import type { GroupInputExerciseReport, InputExerciseReport } from '../report/index.ts'
 
 export type InputExerciseInstanceByMode<TState extends ExerciseState = ExerciseState> = {
 	[Mode in ExerciseMode]: BaseExerciseInstanceByMode<
 		InputExerciseAction,
 		TState,
 		PlainDataObject,
-		Mode extends 'solo' ? SoloInputExerciseReport : GroupInputExerciseReport
+		Mode extends 'solo' ? InputExerciseReport : GroupInputExerciseReport
 	>[Mode]
 }
 export type InputExerciseInstance<TState extends ExerciseState = ExerciseState> = InputExerciseInstanceByMode<TState>[ExerciseMode]
@@ -24,7 +25,7 @@ type InputAction = Extract<InputExerciseAction, { type: 'input' }>
 export type LastInputEventMatch<TState extends ExerciseState = ExerciseState> = {
 	mode: 'solo'
 	eventIndex: number
-	event: SoloExerciseEvent<InputExerciseAction, TState, SoloInputExerciseReport>
+	event: SoloExerciseEvent<InputExerciseAction, TState, InputExerciseReport>
 	action: InputAction
 } | {
 	mode: 'group'

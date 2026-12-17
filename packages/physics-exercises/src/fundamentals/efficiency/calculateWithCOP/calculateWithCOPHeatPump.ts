@@ -1,5 +1,5 @@
 import { randomNumber } from '@step-wise/js-utils'
-import { compareInputs } from '@step-wise/exercise-grading'
+import { unavailableGrading } from '@step-wise/exercise-grading'
 import { getRandomQuantity } from '@step-wise/physics-core'
 
 import { buildMonoExercise } from '#physicsExerciseBuilding'
@@ -31,6 +31,6 @@ export default buildMonoExercise({
 	},
 
 	checkInput(data) {
-		return compareInputs('COP', data)
+		return unavailableGrading('COP')
 	},
 })

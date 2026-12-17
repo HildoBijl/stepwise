@@ -247,32 +247,6 @@
 						</segment>
 					</unit>
 				</group>
-				<group id="numeric">
-					<unit id="positiveTooLarge">
-						<segment>
-							<source>Your answer is too large.</source>
-							<target swi18n:sourceContentFingerprint="a56a6253573f944e" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Je antwoord is te groot.</target>
-						</segment>
-					</unit>
-					<unit id="positiveTooSmall">
-						<segment>
-							<source>Your answer is too small.</source>
-							<target swi18n:sourceContentFingerprint="904af50dc79a7c06" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Je antwoord is te klein.</target>
-						</segment>
-					</unit>
-					<unit id="negativeTooLarge">
-						<segment>
-							<source>Your answer is (magnitude-based) too small. We expected something even more negative.</source>
-							<target swi18n:sourceContentFingerprint="f6602905108bbd3b" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Je antwoord is (qua absolute waarde) te klein. We verwachten iets nog negatievers.</target>
-						</segment>
-					</unit>
-					<unit id="negativeTooSmall">
-						<segment>
-							<source>Your answer is (magnitude-based) too large. We expected something closer to zero.</source>
-							<target swi18n:sourceContentFingerprint="d0d740a2ab6de808" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Je antwoord is (qua absolute waarde) te groot. We verwachten iets dichter bij de nul.</target>
-						</segment>
-					</unit>
-				</group>
 			</group>
 		</group>
 		<group id="attemptMode">

@@ -1,6 +1,6 @@
 import React from 'react'
 
-import { compareInputs } from '@step-wise/exercise-grading'
+import { readFieldGradeReport } from '@step-wise/input-exercises'
 import { ensureVector } from '@step-wise/geometry'
 import { M } from '@step-wise/math-display'
 import { Circle } from '@step-wise/drawing'
@@ -29,7 +29,7 @@ function Solution({ x }) {
 }
 
 function getFeedback(data) {
-	const correct = compareInputs('ans', data)
+	const correct = readFieldGradeReport(data.report, 'ans')?.correct
 	return {
 		...getFieldInputFeedback(data, {
 			ans: [

@@ -1,7 +1,7 @@
 import { sample, randomInteger, randomBoolean } from '@step-wise/js-utils'
 import { gcd } from '@step-wise/math-tools'
 import { Expression, asExpression, asEquation, expressionComparisons } from '@step-wise/cas'
-import { compareInputs, compareInputList } from '@step-wise/exercise-grading'
+import { unavailableGrading } from '@step-wise/exercise-grading'
 
 import { buildStepExercise, createStepExerciseMetadata } from '#mathematicsExerciseBuilding'
 import { selectExpressionParameters } from '#generationTools'
@@ -115,8 +115,8 @@ export default buildStepExercise({
 	checkInput(data, step) {
 		const { numSolutions } = data.solution!
 		switch (step) {
-			case 1: return compareInputs('standardForm', data)
-			default: return compareInputs('numSolutions', data) && (numSolutions !== 1 || compareInputs('ans1', data)) && (numSolutions !== 2 || compareInputList(['ans1', 'ans2'], data))
+			case 1: return unavailableGrading('standardForm')
+			default: return unavailableGrading('numSolutions') && (numSolutions !== 1 || unavailableGrading('ans1')) && (numSolutions !== 2 || unavailableGrading(['ans1', 'ans2']))
 		}
 	},
 })

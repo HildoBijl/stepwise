@@ -1,4 +1,4 @@
-import { compareInputs } from '@step-wise/exercise-grading'
+import { unavailableGrading } from '@step-wise/exercise-grading'
 import { refrigerantDatasets, getSaturationTemperature, getRefrigerantPropertiesFromPressureAndTemperature, getRefrigerantPropertiesFromPressureAndEntropy } from '@step-wise/physics-data'
 
 import { buildStepExercise, createStepExerciseMetadata } from '#physicsExerciseBuilding'
@@ -77,14 +77,14 @@ export default buildStepExercise({
 
 	checkInput(data, step, substep) {
 		switch (step) {
-			case 1: return compareInputs(['h1', 'h2p', 'h2', 'h3', 'h4'], data)
+			case 1: return unavailableGrading(['h1', 'h2p', 'h2', 'h3', 'h4'])
 			case 2:
 				switch (substep) {
-					case 1: return compareInputs(['epsilon', 'COP'], data)
-					case 2: return compareInputs('etai', data)
-					case 3: return compareInputs('P', data)
+					case 1: return unavailableGrading(['epsilon', 'COP'])
+					case 2: return unavailableGrading('etai')
+					case 3: return unavailableGrading('P')
 				}
-			default: return compareInputs(['epsilon', 'COP', 'etai', 'P'], data)
+			default: return unavailableGrading(['epsilon', 'COP', 'etai', 'P'])
 		}
 	},
 })

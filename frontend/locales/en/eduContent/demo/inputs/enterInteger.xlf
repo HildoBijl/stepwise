@@ -45,14 +45,14 @@
 					</segment>
 				</unit>
 				<group id="feedback">
-					<unit id="noMinusSign">
+					<unit id="expectedEven">
 						<segment>
-							<source>You forgot the minus sign.</source>
+							<source>The answer should be even.</source>
 						</segment>
 					</unit>
-					<unit id="unnecessaryMinusSign">
+					<unit id="expectedOdd">
 						<segment>
-							<source>Try removing the minus sign.</source>
+							<source>The answer should be odd.</source>
 						</segment>
 					</unit>
 				</group>

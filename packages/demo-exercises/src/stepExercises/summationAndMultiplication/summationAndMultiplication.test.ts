@@ -31,10 +31,10 @@ describe('summation and multiplication exercises', () => {
 			step,
 		)
 
-		expect(check('ans', 10, 0)).toBe(true)
-		expect(check('order', 1, 1)).toBe(true)
-		expect(check('ab', 6, 2)).toBe(true)
-		expect(check('ans', 10, 3)).toBe(true)
+		expect(check('ans', 10, 0)).toEqual({ correct: true, report: { ans: { correct: true } } })
+		expect(check('order', 1, 1)).toEqual({ correct: true, report: { order: { correct: true } } })
+		expect(check('ab', 6, 2)).toEqual({ correct: true, report: { ab: { correct: true } } })
+		expect(check('ans', 10, 3)).toEqual({ correct: true, report: { ans: { correct: true } } })
 	})
 
 	it('checks both multiplication substeps independently', () => {
@@ -46,9 +46,9 @@ describe('summation and multiplication exercises', () => {
 			substep,
 		)
 
-		expect(check('order', 1, 1)).toBe(true)
-		expect(check('ab', 6, 2, 1)).toBe(true)
-		expect(check('cd', 20, 2, 2)).toBe(true)
-		expect(check('ans', 26, 3)).toBe(true)
+		expect(check('order', 1, 1)).toEqual({ correct: true, report: { order: { correct: true } } })
+		expect(check('ab', 6, 2, 1)).toEqual({ correct: true, report: { ab: { correct: true } } })
+		expect(check('cd', 20, 2, 2)).toEqual({ correct: true, report: { cd: { correct: true } } })
+		expect(check('ans', 26, 3)).toEqual({ correct: true, report: { ans: { correct: true } } })
 	})
 })

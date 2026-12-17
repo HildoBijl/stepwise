@@ -27,15 +27,14 @@ function Solution({ parameters: { x } }: Content['Solution']) {
 }
 
 // Feedback.
-function getFeedback({ input, solution, report }: Content['getFeedback']) {
+function getFeedback({ input, solution }: Content['getFeedback']) {
 	const answer = input.ans
 	if (!(answer instanceof PrecisionNumber)) return {}
 
 	const options = enterFloat.metadata.comparisons?.ans
 	const comparison = isPrecisionNumberEqualityOptionsInput(options) ? options : undefined
 	const message = getNumberComparisonFeedback(answer, solution.ans, { comparison }, true, (value: PrecisionNumber) => value.number)
-	
-	return { ans: report?.ans ? { message } : { message, correct: solution.ans.equals(answer, comparison) } }
+	return { ans: { message } }
 }
 
 // Build.

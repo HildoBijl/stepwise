@@ -1,11 +1,13 @@
-import { hasOnlyKeys, isBoolean, isPlainDataObject, isPlainObject } from '@step-wise/js-utils'
+import { hasOnlyKeys, isBoolean, isPlainObject } from '@step-wise/js-utils'
 
-import type { CheckInputResult, GroupInputExerciseReport, InputExerciseReport } from './types.ts'
+import { type GroupInputExerciseReport, type InputExerciseReport, isGradingReport } from '../report/index.ts'
+
+import type { CheckInputResult } from './types.ts'
 
 export function normalizeCheckInputResult(result: CheckInputResult): { correct: boolean, report?: InputExerciseReport } {
 	if (isBoolean(result)) return { correct: result }
 	if (!isPlainObject(result) || !hasOnlyKeys(result, ['correct', 'report']) || !isBoolean(result.correct)) throw new TypeError(`Invalid checkInput result: expected a boolean or an object with a boolean "correct" property and an optional report.`)
-	if (result.report !== undefined && !isPlainDataObject(result.report)) throw new TypeError(`Invalid checkInput report: expected a plain data object.`)
+	if (result.report !== undefined && !isGradingReport(result.report)) throw new TypeError(`Invalid checkInput report: expected field grading verdicts.`)
 	return result
 }
 
@@ -17,9 +19,4 @@ export function getGroupInputExerciseReport(userIds: readonly (string | undefine
 		return [[userId, userReport]]
 	}))
 	return Object.keys(report).length === 0 ? undefined : report
-}
-
-export function mergeInputExerciseReports(previousReport: InputExerciseReport | undefined, report: InputExerciseReport | undefined): InputExerciseReport | undefined {
-	if (report === undefined) return previousReport
-	return { ...previousReport, ...report }
 }

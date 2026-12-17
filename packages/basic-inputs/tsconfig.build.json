@@ -10,9 +10,11 @@
 		"jsx": "react-jsx"
 	},
 	"references": [
+		{ "path": "../exercise-grading/tsconfig.build.json" },
 		{ "path": "../form/tsconfig.build.json" },
 		{ "path": "../i18n/tsconfig.build.json" },
 		{ "path": "../input-components/tsconfig.build.json" },
+		{ "path": "../input-exercises/tsconfig.build.json" },
 		{ "path": "../value-types/tsconfig.build.json" }
 	],
 	"include": ["src/**/*.ts", "src/**/*.tsx"]

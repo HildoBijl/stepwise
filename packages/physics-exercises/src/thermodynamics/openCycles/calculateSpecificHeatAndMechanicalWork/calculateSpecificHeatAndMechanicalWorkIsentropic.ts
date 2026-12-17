@@ -1,5 +1,5 @@
 import { randomNumber } from '@step-wise/js-utils'
-import { compareInputs } from '@step-wise/exercise-grading'
+import { unavailableGrading } from '@step-wise/exercise-grading'
 import { Quantity, getRandomQuantity } from '@step-wise/physics-core'
 import { gasProperties } from '@step-wise/physics-data'
 
@@ -43,15 +43,15 @@ export default buildStepExercise({
 
 	checkInput(data, step, substep) {
 		switch (step) {
-			case 1: return compareInputs('process', data)
-			case 2: return compareInputs('eq', data)
-			case 3: return compareInputs('k', data)
+			case 1: return unavailableGrading('process')
+			case 2: return unavailableGrading('eq')
+			case 3: return unavailableGrading('k')
 			case 4:
 				switch (substep) {
-					case 1: return compareInputs(['v1', 'v2'], data)
-					case 2: return compareInputs(['p1', 'p2'], data)
+					case 1: return unavailableGrading(['v1', 'v2'])
+					case 2: return unavailableGrading(['p1', 'p2'])
 				}
-			default: return compareInputs(['q', 'wt'], data)
+			default: return unavailableGrading(['q', 'wt'])
 		}
 	},
 })

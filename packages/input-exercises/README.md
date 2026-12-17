@@ -51,13 +51,13 @@ function getSolution({ parameters }: CallbackData['getSolution']) {
 }
 ```
 
-Returning a structured result lets grading retain plain-data details about the transition without putting them in the exercise state:
+Returning a structured result lets grading retain each checked field's verdict without putting it in the exercise state. `InputExerciseReport` is a flat map of field IDs to `FieldGradeReport` entries. An incorrect entry can include an issue, and a correct one can include an advisory. Use `readFieldGradeReport(report, fieldId)` to read an entry from stored data.
 
 ```ts
-checkInput: data => ({
-	correct: getInput('answer', data, 'number') === data.solution?.answer,
-	report: { unitCorrect: true },
-})
+checkInput: data => {
+	const correct = getInput('answer', data, 'number') === data.solution?.answer
+	return { correct, report: { answer: { correct } } }
+}
 ```
 
 Existing boolean checks are normalized to `{ correct }` and therefore produce no report. A solo reducer exposes the report directly in its result. A group reducer collects reports by user ID. If `checkInput` omits its report, the reducer result omits it too; an explicit empty object remains an explicit report.
@@ -116,17 +116,24 @@ checkInput: (data, step, substep) => {
 
 One input may solve one or more substeps if `checkInput` accepts that same input for them. Attempts are stored per step, not separately for every substep.
 
+A submission report contains only the entries produced by its checks. The reducer combines reports from substeps using `mergeInputExerciseReports`, which throws on duplicate keys within a submission. Across submissions, `getAccumulatedReport` keeps the latest entry for each field.
+
 
 ## Custom value types
 
 An exercise can opt into domain-specific behavior through its optional `valueTypes` registry. Each value type may provide input interpretation, parameter serialization, equality, or any combination of those capabilities.
 
 ```ts
-const exercise = buildMonoExercise({
+import { gradeFields } from '@step-wise/exercise-grading'
+
+const exercise = buildMonoExercise<{ expression: Expression }, { answer: Expression }>({
 	metadata: { skill: 'algebra' },
 	valueTypes: mathematicsValueTypes,
 	generateParameters: () => ({ expression: createExpression() }),
-	checkInput: data => compareInputs('answer', data),
+	getSolution: ({ parameters }) => ({ answer: parameters.expression }),
+	checkInput: data => gradeFields(data, {
+		answer: (input, expected) => ({ correct: data.areValuesEqual('Expression', input, expected) }),
+	}),
 })
 ```
 

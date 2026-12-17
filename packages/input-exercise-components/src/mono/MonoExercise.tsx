@@ -2,13 +2,13 @@ import { type ComponentType, useLayoutEffect, useMemo, useRef, useState } from '
 
 import { type ExerciseParameters, getLastAction } from '@step-wise/exercise-definition'
 import { useExercise } from '@step-wise/exercise-manager'
-import type { FieldGradingFeedback, GradingFeedbackSnapshot } from '@step-wise/input-components'
+import type { GradingFeedbackSnapshot } from '@step-wise/input-components'
 import { type InputExerciseAction, type InputExerciseHistoryData, type InputExerciseInput, type InputExerciseParameters, type InputExerciseReport, type InputExerciseSolution, type InputExerciseValueOperations, type MonoExercise as MonoExerciseDefinition, type MonoExerciseState, getLastInputEvent } from '@step-wise/input-exercises'
 import type { InputValueMap } from '@step-wise/input-interpretation'
 import { useReferencePreservingValue } from '@step-wise/react-utils'
 
 import { ExerciseForm, GroupExerciseActions, SoloExerciseActions } from '../exerciseForm/index.ts'
-import { getCorrectnessFeedback } from '../feedback/index.ts'
+import { resolveGradingFeedback } from '../feedback/resolveGradingFeedback.ts'
 import { type InputExerciseOptions, ExerciseTranslationArea, InputExerciseProvider, useExerciseSolution, useInputExerciseData } from '../inputExercise/index.ts'
 import { ExercisePanel, NextExerciseButton, messages } from '../presentation/index.ts'
 
@@ -149,21 +149,11 @@ function MonoExerciseBody<TParameters, TSolution extends InputExerciseSolution, 
 	const gradedValues = gradedInput?.action.input
 	const feedback = useMemo((): GradingFeedbackSnapshot | undefined => {
 		if (!gradedValues) return undefined
-		const fieldFeedback = getReportedFields(report, gradedValues, correct)
 		// Feedback for a definition with a solution runs only after that solution resolves.
 		const customFieldFeedback = getFeedback && (!hasSolution || solutionValue !== undefined)
 			? getFeedback({ parameters, inputValues: gradedValues, input: valueOperations.interpretInput(gradedValues), solution: solutionValue as TFeedbackSolution, report, correct })
 			: undefined
-		if (customFieldFeedback) {
-			for (const [fieldId, feedback] of Object.entries(customFieldFeedback)) {
-				if (feedback) fieldFeedback[fieldId] = { ...fieldFeedback[fieldId], ...feedback }
-			}
-		}
-		for (const [fieldId, feedback] of Object.entries(fieldFeedback)) {
-			if (!Object.hasOwn(gradedValues, fieldId) || typeof feedback.correct !== 'boolean' || Object.hasOwn(feedback, 'message')) continue
-			fieldFeedback[fieldId] = { ...feedback, message: getCorrectnessFeedback(feedback.correct) }
-		}
-		return { inputValues: gradedValues, feedback: fieldFeedback }
+		return resolveGradingFeedback(gradedValues, report, customFieldFeedback)
 	}, [gradedValues, getFeedback, hasSolution, parameters, valueOperations, solutionValue, report, correct])
 
 	// Render the MonoExercise.
@@ -205,14 +195,4 @@ function MonoExerciseBody<TParameters, TSolution extends InputExerciseSolution, 
 		{!inspection && controls.startNewExercise && state.done &&
 			<NextExerciseButton buttonRef={nextButton} start={controls.startNewExercise} pending={pending} starting={pendingOperation === 'startNewExercise'} />}
 	</>
-}
-
-// Get the reported fields from the given report and input values, returning a mapping of field IDs to their grading feedback.
-function getReportedFields(report: InputExerciseReport | undefined, inputValues: InputValueMap, correct: boolean | undefined): Record<string, FieldGradingFeedback> {
-	const fieldIds = Object.keys(inputValues)
-	return Object.fromEntries(fieldIds.flatMap(fieldId => {
-		const field = report?.[fieldId]
-		if (field && typeof field === 'object' && 'correct' in field && typeof field.correct === 'boolean') return [[fieldId, { correct: field.correct }]]
-		return fieldIds.length === 1 && correct !== undefined ? [[fieldId, { correct }]] : []
-	}))
 }

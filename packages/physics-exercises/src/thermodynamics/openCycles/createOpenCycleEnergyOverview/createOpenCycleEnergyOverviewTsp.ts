@@ -1,5 +1,5 @@
 import { or } from '@step-wise/skill-setup'
-import { compareInputs } from '@step-wise/exercise-grading'
+import { unavailableGrading } from '@step-wise/exercise-grading'
 import { Quantity } from '@step-wise/physics-core'
 import { gasProperties } from '@step-wise/physics-data'
 
@@ -43,10 +43,10 @@ export default buildStepExercise({
 	getSolution: ({ parameters }) => getSolution(parameters),
 	checkInput(data, step) {
 		switch (step) {
-			case 1: return compareInputs(['q12', 'wt12'], data)
-			case 2: return compareInputs(['q23', 'wt23'], data)
-			case 3: return compareInputs(['q31', 'wt31'], data)
-			default: return compareInputs(['q12', 'wt12', 'q23', 'wt23', 'q31', 'wt31'], data)
+			case 1: return unavailableGrading(['q12', 'wt12'])
+			case 2: return unavailableGrading(['q23', 'wt23'])
+			case 3: return unavailableGrading(['q31', 'wt31'])
+			default: return unavailableGrading(['q12', 'wt12', 'q23', 'wt23', 'q31', 'wt31'])
 		}
 	},
 })

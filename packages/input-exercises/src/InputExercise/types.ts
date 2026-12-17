@@ -4,6 +4,8 @@ import type { SerializedData } from '@step-wise/serialization'
 import type { InputValue, InputValueMap } from '@step-wise/input-interpretation'
 import type { ValueTypes } from '@step-wise/value-types'
 
+import type { GroupInputExerciseReport, InputExerciseReport } from '../report/index.ts'
+
 /*
  * Fundamentals
  */
@@ -19,10 +21,6 @@ export type InputExerciseActionType = InputExerciseAction['type']
 export type InputExerciseParameters = Record<string, unknown>
 export type InputExerciseInput = Record<string, unknown>
 
-// Reports: solo exercises have one report per transition; group exercises may have one per user.
-export type InputExerciseReport = PlainDataObject
-export type SoloInputExerciseReport = InputExerciseReport
-export type GroupInputExerciseReport = Record<string, InputExerciseReport>
 export type CheckInputResult = boolean | { correct: boolean, report?: InputExerciseReport }
 
 /*
@@ -78,11 +76,11 @@ export type InputExerciseValueOperations = {
 }
 
 // Input exercise: its public generator and reducer use stored data; author-facing callbacks use deserialized parameters.
-export type InputExercise<TMetadata extends InputExerciseMetadata, TAction extends InputExerciseAction, TState extends ExerciseState, TParameters extends InputExerciseParameters = InputExerciseParameters, TSolution extends InputExerciseSolution = InputExerciseSolution, TInputDependency = InputDependency, TContext = undefined> = Exercise<TMetadata, TAction, TState, PlainDataObject, SoloInputExerciseReport, GroupInputExerciseReport, TContext> & Omit<InputExerciseSpec<TMetadata, TParameters, TSolution, TInputDependency, TContext>, 'generateParameters' | 'valueTypes'> & {
+export type InputExercise<TMetadata extends InputExerciseMetadata, TAction extends InputExerciseAction, TState extends ExerciseState, TParameters extends InputExerciseParameters = InputExerciseParameters, TSolution extends InputExerciseSolution = InputExerciseSolution, TInputDependency = InputDependency, TContext = undefined> = Exercise<TMetadata, TAction, TState, PlainDataObject, InputExerciseReport, GroupInputExerciseReport, TContext> & Omit<InputExerciseSpec<TMetadata, TParameters, TSolution, TInputDependency, TContext>, 'generateParameters' | 'valueTypes'> & {
 	valueOperations: InputExerciseValueOperations
 	generateParameters: GenerateExerciseParameters<PlainDataObject, TContext>
 	getInitialState: GetInitialState<PlainDataObject, TState, TContext>
-	processSoloAction: SoloExerciseReducer<TAction, TState, PlainDataObject, SoloInputExerciseReport, TContext>
+	processSoloAction: SoloExerciseReducer<TAction, TState, PlainDataObject, InputExerciseReport, TContext>
 	processGroupActions: GroupExerciseReducer<TAction, TState, PlainDataObject, GroupInputExerciseReport, TContext>
 }
 

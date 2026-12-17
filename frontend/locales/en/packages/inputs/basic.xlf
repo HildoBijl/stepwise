@@ -12,6 +12,38 @@
 					<source>Enter a valid integer.</source>
 				</segment>
 			</unit>
+			<group id="feedback">
+				<unit id="missingMinusSign">
+					<segment>
+						<source>You forgot the minus sign.</source>
+					</segment>
+				</unit>
+				<unit id="unnecessaryMinusSign">
+					<segment>
+						<source>Try removing the minus sign.</source>
+					</segment>
+				</unit>
+				<unit id="tooHigh">
+					<segment>
+						<source>Your answer is too large.</source>
+					</segment>
+				</unit>
+				<unit id="tooLow">
+					<segment>
+						<source>Your answer is too small.</source>
+					</segment>
+				</unit>
+				<unit id="negativeTooHigh">
+					<segment>
+						<source>Your answer is (magnitude-based) too small. We expected something even more negative.</source>
+					</segment>
+				</unit>
+				<unit id="negativeTooLow">
+					<segment>
+						<source>Your answer is (magnitude-based) too large. We expected something closer to zero.</source>
+					</segment>
+				</unit>
+			</group>
 		</group>
 		<group id="multipleChoice">
 			<unit id="groupLabel">

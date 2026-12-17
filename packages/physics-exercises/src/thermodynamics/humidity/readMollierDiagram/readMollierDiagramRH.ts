@@ -1,6 +1,6 @@
 import { first, last } from '@step-wise/js-utils'
 import { interpolateTable } from '@step-wise/interpolation'
-import { compareInputs } from '@step-wise/exercise-grading'
+import { unavailableGrading } from '@step-wise/exercise-grading'
 import { getRandomQuantity } from '@step-wise/physics-core'
 import { maximumHumidityByTemperature } from '@step-wise/physics-data'
 
@@ -28,6 +28,6 @@ export default buildMonoExercise({
 	},
 
 	checkInput(data) {
-		return compareInputs('RH', data)
+		return unavailableGrading('RH')
 	},
 })

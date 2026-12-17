@@ -43,10 +43,10 @@ describe('isMonoExerciseHistory', () => {
 	const inputAction = { type: 'input', input: { answer: { type: 'Integer', value: '4' } } }
 
 	it('recognizes solo and group histories and narrows their type', () => {
-		const soloHistory: unknown = [{ action: inputAction, state: { attempted: true }, report: { correct: true } }]
+		const soloHistory: unknown = [{ action: inputAction, state: { attempted: true }, report: { answer: { correct: true } } }]
 		const groupHistory: unknown = [
 			{ actions: [{ userId: 'user-1', action: inputAction }] },
-			{ actions: [{ userId: 'user-1', action: { type: 'giveUp' } }], state: { done: true }, report: { 'user-1': { correct: false } } },
+			{ actions: [{ userId: 'user-1', action: { type: 'giveUp' } }], state: { done: true }, report: { 'user-1': { answer: { correct: false } } } },
 		]
 
 		expect(isMonoExerciseHistory(soloHistory)).toBe(true)

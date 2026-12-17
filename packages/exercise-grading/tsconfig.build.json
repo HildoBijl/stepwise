@@ -9,10 +9,8 @@
     "tsBuildInfoFile": "tsconfig.tsbuildinfo"
   },
   "references": [
-    { "path": "../input-exercises/tsconfig.build.json" },
-    { "path": "../input-interpretation/tsconfig.build.json" },
-	{ "path": "../js-utils/tsconfig.build.json" },
-	{ "path": "../value-equality/tsconfig.build.json" }
+    { "path": "../js-utils/tsconfig.build.json" },
+    { "path": "../input-exercises/tsconfig.build.json" }
   ],
   "include": ["src"]
 }

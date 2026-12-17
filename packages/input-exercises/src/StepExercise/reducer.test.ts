@@ -55,17 +55,21 @@ describe('buildStepExercise', () => {
 		expect(state).toMatchObject({ done: true, 1: { attempted: true, 1: true, 2: true, solved: true, done: true } })
 	})
 
-	it('combines reports from substep checks for each action', async () => {
+	it('reports only the substeps checked for each action', async () => {
 		const exercise = buildStepExercise({
 			metadata: createStepExerciseMetadata([['sub-one', 'sub-two']]),
-			checkInput: (_, _step, substep) => ({ correct: true, report: { [`substep${substep}`]: true } }),
+			checkInput: ({ input }, _step, substep) => {
+				const correct = substep === 2 || input.answer === 1
+				return { correct, report: { [`substep${substep}`]: { correct } } }
+			},
 		})
 		const parameters = await exercise.generateParameters({ example: false, context: undefined })
 		const splitState = (await exercise.processSoloAction({ parameters, context: undefined, state: {}, action: { type: 'giveUp' } })).state
 
-		await expect(exercise.processSoloAction({ parameters, context: undefined, state: splitState, action: { type: 'input', input: {} } })).resolves.toMatchObject({
-			report: { substep1: true, substep2: true },
-		})
+		const first = await exercise.processSoloAction({ parameters, context: undefined, state: splitState, action: { type: 'input', input: rawInput(0) } })
+		expect(first.report).toEqual({ substep1: { correct: false }, substep2: { correct: true } })
+		const second = await exercise.processSoloAction({ parameters, context: undefined, state: first.state, action: { type: 'input', input: rawInput(1) } })
+		expect(second.report).toEqual({ substep1: { correct: true } })
 	})
 
 	it('does not penalize giving up at a step after an attempt', async () => {

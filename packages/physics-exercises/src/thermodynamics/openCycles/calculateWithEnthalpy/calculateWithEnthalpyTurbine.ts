@@ -1,4 +1,4 @@
-import { compareInputs } from '@step-wise/exercise-grading'
+import { unavailableGrading } from '@step-wise/exercise-grading'
 import { Quantity, getRandomQuantity } from '@step-wise/physics-core'
 
 import { buildStepExercise, createStepExerciseMetadata } from '#physicsExerciseBuilding'
@@ -27,9 +27,9 @@ export default buildStepExercise({
 
 	checkInput(data, step) {
 		switch (step) {
-			case 1: return compareInputs('wt', data)
-			case 2: return compareInputs('q', data)
-			default: return compareInputs('dh', data)
+			case 1: return unavailableGrading('wt')
+			case 2: return unavailableGrading('q')
+			default: return unavailableGrading('dh')
 		}
 	},
 })

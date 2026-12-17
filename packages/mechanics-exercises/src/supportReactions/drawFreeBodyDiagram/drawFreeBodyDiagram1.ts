@@ -1,6 +1,6 @@
 import { randomBoolean, randomInteger } from '@step-wise/js-utils'
 import { Vector } from '@step-wise/geometry'
-import { compareInputs } from '@step-wise/exercise-grading'
+import { unavailableGrading } from '@step-wise/exercise-grading'
 import { type Load, freeBodyDiagramComparisonOptions, compareLoadLists, createForce, createMoment, loadsEqual, isLoad } from '@step-wise/engineering-mechanics'
 
 import { mechanicsExerciseBuilders, createStepExerciseMetadata } from '#mechanicsExerciseBuilding'
@@ -60,9 +60,9 @@ export default buildStepExercise({
 
 	checkInput(data, step) {
 		switch (step) {
-			case 1: return compareInputs('loadsLeft', data)
-			case 2: return compareInputs('loadsRight', data)
-			default: return compareInputs('loads', data)
+			case 1: return unavailableGrading('loadsLeft')
+			case 2: return unavailableGrading('loadsRight')
+			default: return unavailableGrading('loads')
 		}
 	},
 })

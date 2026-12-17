@@ -1,6 +1,6 @@
 import { sample, randomNumber, randomBoolean, randomInteger } from '@step-wise/js-utils'
 import { type Equation, asExpression, asEquation, equationComparisons } from '@step-wise/cas'
-import { compareInputs } from '@step-wise/exercise-grading'
+import { unavailableGrading } from '@step-wise/exercise-grading'
 
 import { buildStepExercise, createStepExerciseMetadata } from '#mathematicsExerciseBuilding'
 
@@ -42,11 +42,11 @@ export default buildStepExercise({
 
 	checkInput(data, step) {
 		switch (step) {
-			case 1: return compareInputs('rule', data)
-			case 2: return compareInputs('equation', data)
-			case 3: return compareInputs('numSolutions', data)
-			case 4: return compareInputs('a', data)
-			default: return compareInputs(['numSolutions', 'a'], data)
+			case 1: return unavailableGrading('rule')
+			case 2: return unavailableGrading('equation')
+			case 3: return unavailableGrading('numSolutions')
+			case 4: return unavailableGrading('a')
+			default: return unavailableGrading(['numSolutions', 'a'])
 		}
 	},
 })

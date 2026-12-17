@@ -10,6 +10,7 @@
 		"jsx": "react-jsx"
 	},
 	"references": [
+		{ "path": "../basic-inputs/tsconfig.build.json" },
 		{ "path": "../exercise-definition/tsconfig.build.json" },
 		{ "path": "../exercise-manager/tsconfig.build.json" },
 		{ "path": "../form/tsconfig.build.json" },

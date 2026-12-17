@@ -1,4 +1,4 @@
-import { compareInputs } from '@step-wise/exercise-grading'
+import { unavailableGrading } from '@step-wise/exercise-grading'
 import { getRandomQuantity } from '@step-wise/physics-core'
 
 import { buildMonoExercise } from '#physicsExerciseBuilding'
@@ -24,6 +24,6 @@ export default buildMonoExercise({
 	},
 
 	checkInput(data) {
-		return compareInputs('wt', data)
+		return unavailableGrading('wt')
 	},
 })
