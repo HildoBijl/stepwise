@@ -5,7 +5,7 @@ Render input exercises built with `@step-wise/input-exercises` in an `@step-wise
 
 ## Authoring a mono exercise
 
-Pair the existing definition with the problem, optional worked solution, and optional feedback callback. The factory infers the problem parameters and the solution type from the definition.
+Pair the existing definition with the problem, optional worked solution, and optional feedback settings. The factory infers the problem parameters and the solution type from the definition.
 
 ```tsx
 import { IntegerInput } from '@step-wise/basic-inputs'
@@ -43,11 +43,27 @@ Problem fields inherit display-only mode during inspection and after completion.
 
 ## Feedback and solutions
 
-The component reads the current participant's latest graded submission and its report from the attempt. Store each field's verdict under `report[fieldId]` to enable automatic field feedback. An integer report from `gradeInteger` supplies the default sign or direction hint. `getCorrectnessFeedback(correct)` picks a translated phrase when there is a known verdict and no more specific message.
+The component reads the current participant's latest graded submission and its report from the attempt. Store each field's verdict under `report[fieldId]` to enable automatic field feedback. Basic feedback types are included automatically, and an integer report from `gradeInteger` supplies the default sign or direction hint.
 
-Use `getFeedback` for exercise-specific hints. The optional `createFeedback<Content['getFeedback']>({ ans: [check] })` helper runs the checks for each reported field in order and uses the first message returned. Custom messages take priority over the input type's default hint and the shared correctness phrases. Feedback stays tied to the submitted values.
+Use the optional `feedback` property to configure feedback. The resolver runs `checks` for a field in order, then its type-specific feedback function, then `fallbackChecks`, and finally `getCorrectnessFeedback(correct)`. Each stage supplies feedback only when the earlier stages have supplied no message or presentation. The report always supplies the field verdict, and feedback stays tied to the submitted values.
 
-When the definition supplies `getSolution`, the exercise calls `getFeedback` after the solution resolves and passes the resolved value. If loading fails, feedback can still come from the grading report. For a definition without `getSolution`, the callback receives `solution: undefined`.
+```tsx
+function checkAdvisory({ fieldReport }: Content['feedbackCheck']) {
+	if (fieldReport.correct && fieldReport.advisory?.code === 'alternativeAnswer') return <FeedbackTranslation id="alternativeAnswer">This alternative answer is also accepted.</FeedbackTranslation>
+}
+
+const component = createMonoExerciseComponent(enterInteger, {
+	Problem,
+	Solution,
+	feedback: {
+		fields: { ans: { fallbackChecks: [checkAdvisory] } },
+	},
+})
+```
+
+An array of checks such as `fields: { ans: [checkAdvisory] }` is shorthand for `fields: { ans: { checks: [checkAdvisory] } }`. Supply `feedback.types` for additional input types. Each type's function receives a `FieldGradeReport` and may return a message, subfield feedback, or `undefined` to continue to the next stage. Feedback types supplied by the exercise override the defaults for those input types.
+
+When the definition supplies `getSolution`, the exercise runs its custom feedback checks after the solution resolves. Type feedback can use the grading report while the solution loads or if loading fails. For a definition without `getSolution`, checks receive `solution: undefined`.
 
 Solution resolution is shared within the attempt. It caches the static part separately from the result for the current input dependency. The worked solution, feedback, and solution insertion can use the same result. A problem can render while that data is loading. Descendants that need solution data directly can use `useExerciseSolution()`.
 

@@ -26,11 +26,13 @@ function register(exercise = definition, allowInsertSolution = false): ExerciseC
 			<IntegerInput fieldId="ans" label={<Translation id="label" allowMissingProvider>Answer</Translation>} />
 		</>,
 		Solution: ({ solution }) => <p><Translation allowMissingProvider>Type {String(solution?.ans)} in the field.</Translation></p>,
-		getFeedback: ({ input, solution, report, correct }) => !correct && typeof solution?.ans === 'number' && input.ans === -solution.ans
-			? { ans: { correct: false, message: <>
+		feedback: {
+			fields: { ans: [({ input, solution, fieldReport }) => !fieldReport.correct && typeof solution?.ans === 'number' && input.ans === -solution.ans
+				? <>
 				<span><FeedbackTranslation id="minusSign">{minusHint}</FeedbackTranslation></span>
 				<span><FeedbackTranslation shared group="signs" id="checkSign">Check the sign.</FeedbackTranslation></span>
-			</> } } : {},
+				</> : undefined] },
+		},
 	})
 	return [{ exerciseId: 'enterInteger', definition: exercise, component: props => <Exercise {...props} allowInsertSolution={allowInsertSolution} sharedFeedbackGroup={['practice', 'shared', 'feedback']} /> }]
 }
@@ -137,10 +139,10 @@ it('waits for the solution and keeps report feedback if solution loading fails',
 	const onFeedback = vi.fn()
 	const component = createMonoExerciseComponent(exercise, {
 		Problem: () => <IntegerInput fieldId="ans" label="Answer" />,
-		getFeedback: ({ solution }) => {
+		feedback: { fields: { ans: [({ solution }) => {
 			onFeedback(solution.ans)
-			return {}
-		},
+			return undefined
+		}] } },
 	})
 	const exercises = [{ exerciseId: gradedAttempt.exerciseId, definition: exercise, component }]
 	render(<VirtualKeyboardProvider><ConnectedExerciseSession context={undefined} exercises={exercises} attempt={gradedAttempt} /></VirtualKeyboardProvider>)
@@ -158,10 +160,10 @@ it('passes undefined to feedback for an exercise defined without a solution', as
 	const onFeedback = vi.fn<(solution: undefined) => void>()
 	const component = createMonoExerciseComponent(exercise, {
 		Problem: () => <IntegerInput fieldId="ans" label="Answer" />,
-		getFeedback: ({ solution }) => {
+		feedback: { fields: { ans: [({ solution }) => {
 			onFeedback(solution)
-			return { ans: { message: 'Check the answer format.' } }
-		},
+			return 'Check the answer format.'
+		}] } },
 	})
 	const exercises = [{ exerciseId: gradedAttempt.exerciseId, definition: exercise, component }]
 	render(<VirtualKeyboardProvider><ConnectedExerciseSession context={undefined} exercises={exercises} attempt={gradedAttempt} /></VirtualKeyboardProvider>)

@@ -8,6 +8,7 @@ import type { InputValueMap } from '@step-wise/input-interpretation'
 import { useReferencePreservingValue } from '@step-wise/react-utils'
 
 import { ExerciseForm, GroupExerciseActions, SoloExerciseActions } from '../exerciseForm/index.ts'
+import type { FeedbackCheckData, FeedbackOptions } from '../feedback/types.ts'
 import { resolveGradingFeedback } from '../feedback/resolveGradingFeedback.ts'
 import { type InputExerciseOptions, ExerciseTranslationArea, InputExerciseProvider, useExerciseSolution, useInputExerciseData } from '../inputExercise/index.ts'
 import { ExercisePanel, NextExerciseButton, messages } from '../presentation/index.ts'
@@ -16,7 +17,7 @@ import { ExercisePanel, NextExerciseButton, messages } from '../presentation/ind
 export type MonoProblemProps<TParameters> = { parameters: TParameters }
 export type MonoSolutionProps<TParameters, TSolution> = { parameters: TParameters, solution: TSolution | undefined }
 
-// The type of the feedback data that is passed to the getFeedback function, if provided.
+// The type of the feedback data that is passed to exercise-specific feedback checks.
 export type MonoFeedbackData<TParameters, TSolution> = {
 	parameters: TParameters
 	inputValues: InputValueMap
@@ -36,14 +37,14 @@ export type MonoFeedbackSolution<TDefinition, TSolution> =
 export type MonoExerciseComponentData<TDefinition> = TDefinition extends MonoExerciseDefinition<infer TParameters, infer TSolution, infer _TDependency, infer _TContext> ? {
 	Problem: MonoProblemProps<TParameters>
 	Solution: MonoSolutionProps<TParameters, TSolution>
-	getFeedback: MonoFeedbackData<TParameters, MonoFeedbackSolution<TDefinition, TSolution>>
+	feedbackCheck: FeedbackCheckData<MonoFeedbackData<TParameters, MonoFeedbackSolution<TDefinition, TSolution>>>
 } : never
 
 // The parameters that are needed to render a Mono exercise.
 export type MonoExerciseContent<TParameters, TSolution, TFeedbackSolution = TSolution | undefined> = {
 	Problem: ComponentType<MonoProblemProps<TParameters>>
 	Solution?: ComponentType<MonoSolutionProps<TParameters, TSolution>>
-	getFeedback?: (data: MonoFeedbackData<TParameters, TFeedbackSolution>) => GradingFeedbackSnapshot['feedback']
+	feedback?: FeedbackOptions<MonoFeedbackData<TParameters, TFeedbackSolution>>
 }
 
 // The props passed to the MonoExercise component.
@@ -98,7 +99,7 @@ type MonoBodyProps<TParameters, TSolution, TFeedbackSolution> = MonoExerciseCont
 }
 
 // The inner part of the MonoExercise, where the actual components are rendered.
-function MonoExerciseBody<TParameters, TSolution extends InputExerciseSolution, TFeedbackSolution>({ Problem, Solution, getFeedback, hasSolution, parameters, valueOperations, adoptedUserId, onAdopt }: MonoBodyProps<TParameters, TSolution, TFeedbackSolution>) {
+function MonoExerciseBody<TParameters, TSolution extends InputExerciseSolution, TFeedbackSolution>({ Problem, Solution, feedback: feedbackOptions, hasSolution, parameters, valueOperations, adoptedUserId, onAdopt }: MonoBodyProps<TParameters, TSolution, TFeedbackSolution>) {
 	// Load in the exercise data.
 	const { attempt, state, mode, participantId, group, controls, pendingOperation, operationError } = useExercise<InputExerciseAction, MonoExerciseState>()
 	const { submitAction } = controls
@@ -137,7 +138,8 @@ function MonoExerciseBody<TParameters, TSolution extends InputExerciseSolution, 
 
 	// Extract the solution object when it's needed.
 	const solutionRequested = showSolution || solutionOpen !== undefined
-	const solution = useExerciseSolution<TSolution>(solutionRequested || canInsertSolution || Boolean(getFeedback && gradedInput))
+	const hasFeedbackChecks = Boolean(feedbackOptions?.fields)
+	const solution = useExerciseSolution<TSolution>(solutionRequested || canInsertSolution || (hasFeedbackChecks && Boolean(gradedInput)))
 	const solutionValue = solution.status === 'ready' ? solution.solution : undefined
 
 	// Determine the most recent group event if we're in group mode.
@@ -149,12 +151,9 @@ function MonoExerciseBody<TParameters, TSolution extends InputExerciseSolution, 
 	const gradedValues = gradedInput?.action.input
 	const feedback = useMemo((): GradingFeedbackSnapshot | undefined => {
 		if (!gradedValues) return undefined
-		// Feedback for a definition with a solution runs only after that solution resolves.
-		const customFieldFeedback = getFeedback && (!hasSolution || solutionValue !== undefined)
-			? getFeedback({ parameters, inputValues: gradedValues, input: valueOperations.interpretInput(gradedValues), solution: solutionValue as TFeedbackSolution, report, correct })
-			: undefined
-		return resolveGradingFeedback(gradedValues, report, customFieldFeedback)
-	}, [gradedValues, getFeedback, hasSolution, parameters, valueOperations, solutionValue, report, correct])
+		const checkData = hasFeedbackChecks && (!hasSolution || solutionValue !== undefined) ? { parameters, inputValues: gradedValues, input: valueOperations.interpretInput(gradedValues), solution: solutionValue as TFeedbackSolution, report, correct } : undefined
+		return resolveGradingFeedback(gradedValues, report, feedbackOptions, checkData)
+	}, [gradedValues, feedbackOptions, hasFeedbackChecks, hasSolution, parameters, valueOperations, solutionValue, report, correct])
 
 	// Render the MonoExercise.
 	return <>

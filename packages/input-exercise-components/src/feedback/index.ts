@@ -1,3 +1,3 @@
 export * from './correctnessFeedback.tsx'
-export * from './createFeedback.ts'
+export * from './types.ts'
 export * from './FeedbackTranslation.tsx'

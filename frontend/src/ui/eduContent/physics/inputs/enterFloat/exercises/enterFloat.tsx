@@ -27,15 +27,14 @@ function Solution({ parameters: { x } }: Content['Solution']) {
 }
 
 // Feedback.
-function getFeedback({ input, solution }: Content['getFeedback']) {
+function checkNumber({ input, solution }: Content['feedbackCheck']) {
 	const answer = input.ans
-	if (!(answer instanceof PrecisionNumber)) return {}
+	if (!(answer instanceof PrecisionNumber)) return
 
 	const options = enterFloat.metadata.comparisons?.ans
 	const comparison = isPrecisionNumberEqualityOptionsInput(options) ? options : undefined
-	const message = getNumberComparisonFeedback(answer, solution.ans, { comparison }, true, (value: PrecisionNumber) => value.number)
-	return { ans: { message } }
+	return getNumberComparisonFeedback(answer, solution.ans, { comparison }, true, (value: PrecisionNumber) => value.number)
 }
 
 // Build.
-export const exerciseComponent = createMonoExerciseComponent(enterFloat, { Problem, Solution, getFeedback })
+export const exerciseComponent = createMonoExerciseComponent(enterFloat, { Problem, Solution, feedback: { fields: { ans: [checkNumber] } } })

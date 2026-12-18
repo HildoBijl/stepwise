@@ -111,6 +111,25 @@ it('uses the exercise parity check before the default integer hint', async () =>
 	}
 })
 
+it('rejects double the requested integer and accepts the requested value', async () => {
+	const definition = exercises.demo.inputs.enterInteger.exercises.enterInteger
+	const generateParameters = vi.spyOn(definition, 'generateParameters').mockResolvedValueOnce({ x: 8 })
+	try {
+		render(<ExercisePage skillId={skillId} />, { wrapper: Providers })
+		const input = await screen.findByRole('textbox')
+		const check = screen.getByRole('button', { name: 'Submit and check' })
+		fireEvent.change(input, { target: { value: '16' } })
+		fireEvent.click(check)
+		await screen.findByText('Your answer is too large.')
+		expect(screen.queryByRole('button', { name: 'Next exercise' })).toBeNull()
+		fireEvent.change(input, { target: { value: '8' } })
+		fireEvent.click(check)
+		await screen.findByRole('button', { name: 'Next exercise' })
+	} finally {
+		generateParameters.mockRestore()
+	}
+})
+
 it('grades scientific notation in the migrated enterFloat exercise', async () => {
 	const definition = exercises.physics.inputs.enterFloat.exercises.enterFloat
 	const generateParameters = vi.spyOn(definition, 'generateParameters')

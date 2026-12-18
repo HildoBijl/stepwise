@@ -1,32 +1,44 @@
-import { getIntegerFeedbackMessage } from '@step-wise/basic-inputs/feedback'
-import type { GradingFeedbackSnapshot } from '@step-wise/input-components'
+import { basicFeedbackTypes } from '@step-wise/basic-inputs/feedback'
+import type { FieldGradingFeedback, GradingFeedbackSnapshot } from '@step-wise/input-components'
 import { type InputExerciseReport, readFieldGradeReport } from '@step-wise/input-exercises'
 import type { InputValueMap } from '@step-wise/input-interpretation'
 
 import { getCorrectnessFeedback } from './correctnessFeedback.tsx'
+import { runFeedbackChecks } from './runFeedbackChecks.ts'
+import type { FeedbackChecks, FeedbackOptions, FeedbackTypes, FieldFeedbackOptions } from './types.ts'
 
 // For all fields, try to determine feedback based on the given grading report.
-export function resolveGradingFeedback(
+export function resolveGradingFeedback<TData>(
 	inputValues: InputValueMap,
 	report: InputExerciseReport | undefined,
-	customFeedback?: GradingFeedbackSnapshot['feedback'],
+	options?: FeedbackOptions<TData>,
+	checkData?: TData,
 ): GradingFeedbackSnapshot {
-	const feedback = { ...customFeedback }
+	const feedback = new Map<string, FieldGradingFeedback>()
+	const types: FeedbackTypes = { ...basicFeedbackTypes, ...options?.types }
+	const fields = options?.fields
 
 	// Iterate over all input fields.
 	for (const [fieldId, inputValue] of Object.entries(inputValues)) {
-		// Get the field's report, either from the report or from custom feedback that's given.
+		// Get the recorded grading verdict for the field.
 		const fieldReport = readFieldGradeReport(report, fieldId)
-		const custom = feedback[fieldId]
-		const verdict = fieldReport?.correct ?? custom?.correct
-		if (verdict === undefined) continue
+		if (!fieldReport) continue
 
-		// Based on the field's report, set up a message.
-		const defaultMessage = fieldReport && inputValue.type === 'Integer' ? getIntegerFeedbackMessage(fieldReport) : undefined
-		const message = custom && Object.hasOwn(custom, 'message') ? custom.message : defaultMessage ?? getCorrectnessFeedback(verdict)
-		feedback[fieldId] = { ...custom, correct: verdict, message }
+		// Try to determine a feedback message, first through feedback checks, type feedback, fallback checks, and finally general correctness checks.
+		const field = fields && Object.hasOwn(fields, fieldId) ? fields[fieldId] : undefined
+		const fieldOptions: FieldFeedbackOptions<TData> | undefined = isFeedbackCheckList(field) ? { checks: field } : field
+		const typeFeedback = Object.hasOwn(types, inputValue.type) ? types[inputValue.type] : undefined
+		const presentation = runFeedbackChecks(fieldOptions?.checks, checkData, fieldReport)
+			?? typeFeedback?.(fieldReport)
+			?? runFeedbackChecks(fieldOptions?.fallbackChecks, checkData, fieldReport)
+			?? { message: getCorrectnessFeedback(fieldReport.correct) }
+		feedback.set(fieldId, { ...presentation, correct: fieldReport.correct })
 	}
-	
+
 	// Return the full result.
-	return { inputValues, feedback }
+	return { inputValues, feedback: Object.fromEntries(feedback) }
+}
+
+function isFeedbackCheckList<TData>(field: FeedbackChecks<TData> | FieldFeedbackOptions<TData> | undefined): field is FeedbackChecks<TData> {
+	return Array.isArray(field)
 }
