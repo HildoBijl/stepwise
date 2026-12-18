@@ -8,6 +8,7 @@ import type { FeedbackOptions } from './types.ts'
 const values = { ans: { type: 'Integer', value: '12' } }
 const incorrect: InputExerciseReport = { ans: { correct: false, issue: { code: 'tooLow' } } }
 const advisory: InputExerciseReport = { ans: { correct: true, advisory: { code: 'exampleAdvisory' } } }
+const unknownIssue: InputExerciseReport = { ans: { correct: false, issue: { code: 'exampleIssue' } } }
 
 it('runs custom checks before type feedback and stops at the first message', () => {
 	const typeFeedback = vi.fn(() => ({ message: 'Standard' }))
@@ -17,7 +18,7 @@ it('runs custom checks before type feedback and stops at the first message', () 
 		types: { Integer: typeFeedback },
 		fields: { ans: { checks: [() => undefined, () => 'Custom', unused], fallbackChecks: [fallback] } },
 	}
-	expect(resolveGradingFeedback(values, incorrect, options, {}).feedback.ans).toEqual({ correct: false, message: 'Custom' })
+	expect(resolveGradingFeedback(values, incorrect, options, {}, true).feedback.ans).toEqual({ correct: false, message: 'Custom' })
 	expect(typeFeedback).not.toHaveBeenCalled()
 	expect(fallback).not.toHaveBeenCalled()
 	expect(unused).not.toHaveBeenCalled()
@@ -26,12 +27,39 @@ it('runs custom checks before type feedback and stops at the first message', () 
 it('tries fallback checks after type feedback and preserves the advisory verdict', () => {
 	const fallback = vi.fn(({ fieldReport }: { fieldReport: FieldGradeReport }) => fieldReport.correct && fieldReport.advisory?.code === 'exampleAdvisory' ? 'Additional hint' : undefined)
 	const options = { fields: { ans: { fallbackChecks: [fallback] } } }
-	const standard = resolveGradingFeedback<object>(values, incorrect, options, {}).feedback.ans
+	const standard = resolveGradingFeedback<object>(values, incorrect, options, {}, true).feedback.ans
 	expect(standard?.correct).toBe(false)
 	expect(standard?.message).toBeTruthy()
 	expect(fallback).not.toHaveBeenCalled()
-	expect(resolveGradingFeedback<object>(values, advisory, options, {}).feedback.ans).toEqual({ correct: true, message: 'Additional hint' })
+	expect(resolveGradingFeedback<object>(values, advisory, options, {}, true).feedback.ans).toEqual({ correct: true, message: 'Additional hint' })
 	expect(fallback).toHaveBeenCalledOnce()
+})
+
+it('throws for unhandled issue and advisory codes in strict mode', () => {
+	expect(() => resolveGradingFeedback(values, unknownIssue, undefined, undefined, true)).toThrow('Unhandled grading issue "exampleIssue" for field "ans" (input type "Integer").')
+	expect(() => resolveGradingFeedback(values, advisory, undefined, undefined, true)).toThrow('Unhandled grading advisory "exampleAdvisory" for field "ans" (input type "Integer").')
+})
+
+it('uses standard correctness feedback for unknown codes by default and bare verdicts in strict mode', () => {
+	for (const report of [unknownIssue, advisory]) {
+		const result = resolveGradingFeedback(values, report).feedback.ans
+		expect(result?.correct).toBe(report.ans?.correct)
+		expect(result?.message).toBeTruthy()
+	}
+	for (const correct of [true, false]) {
+		const result = resolveGradingFeedback(values, { ans: { correct } }, undefined, undefined, true).feedback.ans
+		expect(result?.correct).toBe(correct)
+		expect(result?.message).toBeTruthy()
+	}
+})
+
+it.each(['checks', 'fallbackChecks'] as const)('defers strict validation while %s cannot run', stage => {
+	const check = vi.fn(() => undefined)
+	const options = { fields: { ans: { [stage]: [check] } } }
+	expect(resolveGradingFeedback(values, unknownIssue, options, undefined, true).feedback.ans?.message).toBeTruthy()
+	expect(check).not.toHaveBeenCalled()
+	expect(() => resolveGradingFeedback(values, unknownIssue, options, {}, true)).toThrow(/exampleIssue/)
+	expect(check).toHaveBeenCalledOnce()
 })
 
 it('supports additional types with subfield feedback without check data', () => {
@@ -67,7 +95,7 @@ it('overrides messages for graded options by index and uses a default callback',
 })
 
 it('does not add an overall correctness message when option feedback suffices', () => {
-	const result = resolveGradingFeedback({ ans: { type: 'MultipleChoice', value: 1 } }, { ans: { correct: false, subfields: { 1: { correct: false } } } }).feedback.ans
+	const result = resolveGradingFeedback({ ans: { type: 'MultipleChoice', value: [1] } }, { ans: { correct: false, issue: { code: 'missingOptions' }, subfields: { 1: { correct: false } } } }, undefined, undefined, true).feedback.ans
 	expect(result?.message).toBeUndefined()
 	expect(result?.subfields?.[1]?.message).toBeTruthy()
 	expect(result?.subfields?.[0]).toBeUndefined()

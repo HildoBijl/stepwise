@@ -1,9 +1,8 @@
-import type { ComponentProps, ComponentType } from 'react'
+import type { ComponentProps } from 'react'
 
-import type { ExerciseCollection } from '@step-wise/exercise-manager'
+import { type ExerciseCollection, ExerciseOptionsProvider } from '@step-wise/exercise-manager'
 import { getAllExercises, getExamples, getExercises } from '@step-wise/exercises'
 import { TranslationGroup } from '@step-wise/i18n'
-import type { InputExerciseOptions } from '@step-wise/input-exercise-components'
 import { getSkill } from '@step-wise/module-tree'
 import type { SkillId } from '@step-wise/module-tree-definition'
 
@@ -15,12 +14,11 @@ import { useIsCourseTeacher } from '../../course/components/CourseProvider.js'
 type ExerciseRegistration = ExerciseCollection<undefined>[number]
 type ExerciseProps = ComponentProps<ExerciseRegistration['component']>
 type ExerciseModule = {
-	exerciseComponent?: ComponentType<ExerciseProps & InputExerciseOptions>
+	exerciseComponent?: ExerciseRegistration['component']
 	default?: ExerciseRegistration['component']
 }
 
 const exerciseModules = import.meta.glob<ExerciseModule>('/src/ui/eduContent/**/exercises/*.{js,tsx}')
-const sharedFeedbackGroup = ['practice', 'shared', 'feedback'] as const
 
 export function loadExerciseModule(skillId: SkillId, exerciseId: string) {
 	const skill = getSkill(skillId)
@@ -42,9 +40,11 @@ export async function loadExerciseRegistrations(skillId: SkillId, kind: Exercise
 			const isAdmin = useIsAdmin()
 			const isCourseTeacher = useIsCourseTeacher()
 			const testMode = useTestContext()
-			return <TranslationGroup path={exerciseId}>
-				<Exercise {...props} allowInsertSolution={isAdmin || isCourseTeacher || testMode} sharedFeedbackGroup={sharedFeedbackGroup} />
-			</TranslationGroup>
+			return <ExerciseOptionsProvider teacherMode={isAdmin || isCourseTeacher || testMode} strictChecks={import.meta.env.DEV}>
+				<TranslationGroup path={exerciseId}>
+					<Exercise {...props} />
+				</TranslationGroup>
+			</ExerciseOptionsProvider>
 		}
 
 		return { exerciseId, definition, component }

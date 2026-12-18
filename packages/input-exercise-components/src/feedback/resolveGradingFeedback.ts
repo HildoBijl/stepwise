@@ -13,6 +13,7 @@ export function resolveGradingFeedback<TData>(
 	report: InputExerciseReport | undefined,
 	options?: FeedbackOptions<TData>,
 	checkData?: TData,
+	strictFeedback = false,
 ): GradingFeedbackSnapshot {
 	const feedback = new Map<string, FieldGradingFeedback>()
 	const types: FeedbackTypes = { ...basicFeedbackTypes, ...options?.types }
@@ -24,15 +25,22 @@ export function resolveGradingFeedback<TData>(
 		const fieldReport = readFieldGradeReport(report, fieldId)
 		if (!fieldReport) continue
 
-		// Try to determine a feedback message, first through feedback checks, type feedback, fallback checks, and finally general correctness checks.
+		// Try to determine a feedback message, first through feedback checks, then type feedback, then fallback checks.
 		const field = fields && Object.hasOwn(fields, fieldId) ? fields[fieldId] : undefined
 		const fieldOptions: FieldFeedbackOptions<TData> | undefined = isFeedbackCheckList(field) ? { checks: field } : field
 		const typeFeedback = Object.hasOwn(types, inputValue.type) ? types[inputValue.type] : undefined
 		const presentation = runFeedbackChecks(fieldOptions?.checks, checkData, fieldReport)
 			?? typeFeedback?.(fieldReport)
 			?? runFeedbackChecks(fieldOptions?.fallbackChecks, checkData, fieldReport)
-			?? { message: getCorrectnessFeedback(fieldReport.correct) }
-		feedback.set(fieldId, { ...resolveSubfieldMessages(presentation, fieldOptions, checkData, fieldReport), correct: fieldReport.correct })
+
+		// If there is a note (issue or advisory) that hasn't been handled, then there's an error. Throw on strict mode, save it on non-strict mode.
+		const note = fieldReport.correct ? fieldReport.advisory : fieldReport.issue
+		const checksUnavailable = checkData === undefined && Boolean(fieldOptions?.checks?.length || fieldOptions?.fallbackChecks?.length)
+		if (strictFeedback && !presentation && note && !checksUnavailable) throw new Error(`Unhandled grading ${fieldReport.correct ? 'advisory' : 'issue'} "${note.code}" for field "${fieldId}" (input type "${inputValue.type}").`)
+
+		// No feedback determined. Go for standard correct/incorrect feedback.
+		const resolved = presentation ?? { message: getCorrectnessFeedback(fieldReport.correct) }
+		feedback.set(fieldId, { ...resolveSubfieldMessages(resolved, fieldOptions, checkData, fieldReport), correct: fieldReport.correct })
 	}
 
 	// Return the full result.

@@ -6,7 +6,7 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { IntegerInput } from '@step-wise/basic-inputs'
 import { exercises as demoExercises } from '@step-wise/demo-exercises'
 import type { UserExerciseAction } from '@step-wise/exercise-definition'
-import { type ExerciseAttempt, type ExerciseCollection, ConnectedExerciseSession, ExerciseInspection, LocalExerciseSession } from '@step-wise/exercise-manager'
+import { type ExerciseAttempt, type ExerciseCollection, ConnectedExerciseSession, ExerciseInspection, ExerciseOptionsProvider, LocalExerciseSession } from '@step-wise/exercise-manager'
 import { I18nProvider, Translation, TranslationCatalog, TranslationGroup } from '@step-wise/i18n'
 import { VirtualKeyboardProvider } from '@step-wise/input-components'
 import { type InputExerciseAction, type InputExerciseReport, type MonoExerciseState, buildMonoExercise } from '@step-wise/input-exercises'
@@ -19,7 +19,7 @@ const original = demoExercises.inputs.enterInteger.exercises.enterInteger
 const definition = { ...original, generateParameters: () => ({ x: -7 }) }
 const minusHint = 'You forgot the minus sign.'
 
-function register(exercise = definition, allowInsertSolution = false): ExerciseCollection<undefined> {
+function register(exercise = definition, teacherMode = false): ExerciseCollection<undefined> {
 	const Exercise = createMonoExerciseComponent(exercise, {
 		Problem: ({ parameters: { x } }) => <>
 			<p>Enter the number {x}.</p>
@@ -34,7 +34,7 @@ function register(exercise = definition, allowInsertSolution = false): ExerciseC
 				</> : undefined] },
 		},
 	})
-	return [{ exerciseId: 'enterInteger', definition: exercise, component: props => <Exercise {...props} allowInsertSolution={allowInsertSolution} sharedFeedbackGroup={['practice', 'shared', 'feedback']} /> }]
+	return [{ exerciseId: 'enterInteger', definition: exercise, component: props => <ExerciseOptionsProvider teacherMode={teacherMode}><Exercise {...props} /></ExerciseOptionsProvider> }]
 }
 
 afterEach(cleanup)
@@ -131,6 +131,13 @@ const wrongAction = { type: 'input', input: { ans: { type: 'Integer', value: '7'
 const gradedAttempt: Attempt = {
 	...emptyAttempt, history: [{ action: wrongAction, state: { attempted: true }, report: { ans: { correct: false, issue: { code: 'missingMinusSign' } } } }],
 }
+
+it('passes strict feedback from the host to the exercise resolver', () => {
+	const Exercise = createMonoExerciseComponent(definition, { Problem: () => <IntegerInput fieldId="ans" label="Answer" /> })
+	const exercises: ExerciseCollection<undefined> = [{ exerciseId: gradedAttempt.exerciseId, definition, component: props => <ExerciseOptionsProvider strictChecks><Exercise {...props} /></ExerciseOptionsProvider> }]
+	const attempt: Attempt = { ...gradedAttempt, history: [{ action: wrongAction, state: { attempted: true }, report: { ans: { correct: false, issue: { code: 'unhandled' } } } }] }
+	expect(() => render(<ExerciseInspection context={undefined} exercises={exercises} attempt={attempt} />, { wrapper: VirtualKeyboardProvider })).toThrow(/Unhandled grading issue "unhandled"/)
+})
 
 it('waits for the solution and keeps report feedback if solution loading fails', async () => {
 	let rejectSolution!: (error: Error) => void

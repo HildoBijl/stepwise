@@ -12,12 +12,12 @@ type FeedbackTranslationProps = {
 // Component that puts the translations of exercise feedback in the right place.
 export function FeedbackTranslation({ id, children, shared = false, group = [] }: FeedbackTranslationProps) {
 	// Determine the translation scope.
-	const { translationScope, sharedFeedbackGroup } = useInputExerciseData()
+	const { translationScope } = useInputExerciseData()
 	const currentScope = useTranslationScope()
 	const scope = translationScope ?? currentScope
 
 	// Determine the exact group to place it in.
-	const baseGroup = shared ? sharedFeedbackGroup ?? ['feedback'] : [...scope.group, 'feedback']
+	const baseGroup = shared ? [...scope.group.slice(0, -1), 'shared', 'feedback'] : [...scope.group, 'feedback']
 	const feedbackGroup = [...baseGroup, ...(typeof group === 'string' ? [group] : group)]
 
 	// If the scope is properly defined, use it. If not, render a settingless Translation component, which may be ignored (if no i18nProvider is present) or throw a configuration error (if one is present).

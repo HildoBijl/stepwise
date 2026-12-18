@@ -11,6 +11,14 @@ const exercises = [
 
 Give each registration a unique ID within the collection. A renderer receives the typed `ExerciseView` as props. Its descendants can read the same view through `useExercise()`. Provide matching type arguments when reading exercise-specific data through the hook.
 
+Use `ExerciseOptionsProvider` to configure general rendering options such as teacher tools and strict development checks. Its descendants read the options through `useExerciseOptions()`, independently of the exercise view. Both options default to `false`.
+
+```tsx
+<ExerciseOptionsProvider teacherMode={isTeacher} strictChecks={isDevelopment}>
+	<LocalExerciseSession exercises={exercises} context={undefined} mode="practice" />
+</ExerciseOptionsProvider>
+```
+
 
 ## Local practice, demos, and examples
 

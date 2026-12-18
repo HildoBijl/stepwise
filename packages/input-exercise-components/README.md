@@ -63,6 +63,8 @@ const component = createMonoExerciseComponent(enterInteger, {
 
 An array of checks such as `fields: { ans: [checkAdvisory] }` is shorthand for `fields: { ans: { checks: [checkAdvisory] } }`. Supply `feedback.types` for additional input types. Each type's function receives a `FieldGradeReport` and may return a message, subfield feedback, or `undefined` to continue to the next stage. Feedback types supplied by the exercise override the defaults for those input types.
 
+The host can enable `strictChecks` on `ExerciseOptionsProvider` from `@step-wise/exercise-manager` to report unhandled issue or advisory codes as errors during development. The option defaults to `false`, allowing general correctness feedback, and checks for missing feedback are deferred while required custom check data is unavailable. For Vite applications, enable it centrally with `strictChecks={import.meta.env.DEV}`.
+
 For multiple choice, the basic feedback types supply messages for selected options and a general message when needed. Customize the wording by original option index, or provide a `defaultMessage` for graded options without a specific message.
 
 ```tsx
@@ -84,13 +86,13 @@ Solution resolution is shared within the attempt. It caches the static part sepa
 
 The worked solution is available in examples, inspection, and finished attempts. The panel opens by default after giving up and in inspection.
 
-To offer **Insert solution**, pass `allowInsertSolution` to the rendered component from the application’s registration wrapper, for example `component: props => <Exercise {...props} allowInsertSolution />`. The option defaults to `false` and applies to editable solo attempts. Insertion fills the matching fields without submitting them.
+To offer **Insert solution**, wrap the rendered exercise or its session in `ExerciseOptionsProvider` with `teacherMode` enabled. The option defaults to `false` and applies to editable solo attempts. Insertion fills the matching fields without submitting them.
 
 
 ## Translations
 
 Wrap localized exercises in the application's `TranslationCatalog` and exercise `TranslationGroup`. `MonoExercise` adds the `problem` and `solution` areas. Omit the ID for a single `<Translation>` covering a complete section, or give each independently translated message an ID to group those messages under the section name.
 
-Use `<FeedbackTranslation id="checkSign">Check the sign.</FeedbackTranslation>` for an authored hint. The helper resolves the message under the exercise's `feedback` group, including when a field renders the hint inside the problem. Add `shared` for hints used across exercises in a skill. The host can pass `sharedFeedbackGroup` as an absolute group path within the current catalog. Shared hints default to the catalog's top-level `feedback` group. An optional `group` adds a subgroup to either path.
+Use `<FeedbackTranslation id="checkSign">Check the sign.</FeedbackTranslation>` for an authored hint. The helper resolves the message under the exercise's `feedback` group, including when a field renders the hint inside the problem. Add `shared` for hints used across exercises in a skill. Shared hints are resolved in a sibling `shared/feedback` group, so an exercise at `practice/enterInteger` uses `practice/shared/feedback`. An optional `group` adds a subgroup to either path.
 
 Package labels use the `packages/inputExerciseComponents` catalog, and shared correctness feedback uses the `packages/inputComponents` catalog through `@step-wise/input-components`. Integer hints use the `packages/inputs/basic` catalog. These messages and `FeedbackTranslation` render in their source language without an `I18nProvider`. For authored problem and solution messages that also need to work standalone, add `allowMissingProvider` to their `<Translation>` tags.

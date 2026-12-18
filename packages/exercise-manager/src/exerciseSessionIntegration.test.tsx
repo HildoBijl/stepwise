@@ -6,7 +6,7 @@ import { afterEach, expect, it, vi } from 'vitest'
 
 import type { Exercise } from '@step-wise/exercise-definition'
 
-import { type ExerciseAttempt, type ExerciseCollection, type ExerciseView, ConnectedExerciseSession, ExerciseInspection, LocalExerciseSession, useExercise } from './index.ts'
+import { type ExerciseAttempt, type ExerciseCollection, type ExerciseView, ConnectedExerciseSession, ExerciseInspection, ExerciseOptionsProvider, LocalExerciseSession, useExercise, useExerciseOptions } from './index.ts'
 
 type Action = { type: 'add' }
 type State = { count: number }
@@ -74,6 +74,21 @@ function createPendingRequest() {
 }
 
 afterEach(cleanup)
+
+it('provides host options independently of the exercise view', () => {
+	function OptionsCounter(view: View) {
+		const { teacherMode, strictChecks } = useExerciseOptions()
+		expect(view).not.toHaveProperty('teacherMode')
+		expect(view).not.toHaveProperty('strictChecks')
+		return <div>Teacher mode: {String(teacherMode)}, strict checks: {String(strictChecks)}</div>
+	}
+	const collection = [{ exerciseId: first.exerciseId, definition, component: OptionsCounter }]
+	const inspection = <ExerciseInspection context={undefined} exercises={collection} attempt={first} />
+	const { rerender } = render(inspection)
+	expect(screen.getByText('Teacher mode: false, strict checks: false')).toBeTruthy()
+	rerender(<ExerciseOptionsProvider teacherMode strictChecks>{inspection}</ExerciseOptionsProvider>)
+	expect(screen.getByText('Teacher mode: true, strict checks: true')).toBeTruthy()
+})
 
 it('generates the pinned example, records a local report, and starts a fresh attempt through the exercise controls', async () => {
 	render(<LocalExerciseSession exercises={exercises} context={undefined} exerciseId="second-counter" mode="example" />)

@@ -3,7 +3,7 @@ import { Button, Stack } from '@mui/material'
 
 import { exercises as demoExercises } from '@step-wise/demo-exercises'
 import { type GroupExerciseInstance, getCurrentState } from '@step-wise/exercise-definition'
-import { type ExerciseCollection, type ExerciseGroup, ConnectedExerciseSession, LocalExerciseSession } from '@step-wise/exercise-manager'
+import { type ExerciseCollection, type ExerciseGroup, ConnectedExerciseSession, ExerciseOptionsProvider, LocalExerciseSession } from '@step-wise/exercise-manager'
 import { TranslationGroup } from '@step-wise/i18n'
 import type { GroupInputExerciseReport, InputExerciseAction, MonoExerciseState } from '@step-wise/input-exercises'
 
@@ -15,7 +15,9 @@ const enterInteger = demoExercises.inputs.enterInteger.exercises.enterInteger
 const exercises: ExerciseCollection<undefined> = [{
 	exerciseId: 'enterInteger', definition: enterInteger, component: props => <ModuleTranslationScope moduleId="enterInteger">
 		<TranslationGroup path={['practice', 'enterInteger']}>
-			<EnterInteger {...props} allowInsertSolution />
+			<ExerciseOptionsProvider teacherMode strictChecks={import.meta.env.DEV}>
+				<EnterInteger {...props} />
+			</ExerciseOptionsProvider>
 		</TranslationGroup>
 	</ModuleTranslationScope>,
 }]
