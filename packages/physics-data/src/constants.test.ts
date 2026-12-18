@@ -15,4 +15,11 @@ describe('physical constants', () => {
 		for (const constant of [c, h, k, NA, e]) expect(constant.value.significantDigits).toBe(Infinity)
 		for (const constant of [g, G, R, electronMass, protonMass, neutronMass]) expect(constant.value.significantDigits).not.toBe(Infinity)
 	})
+
+	it('displays the complete defining values without floating-point tails', () => {
+		expect(k.value.toString()).toBe('1.380649 * 10^(-23)')
+		expect(h.value.toString()).toBe('6.62607015 * 10^(-34)')
+		expect(e.value.toString()).toBe('1.602176634 * 10^(-19)')
+		expect(NA.value.toString()).toBe('6.02214076 * 10^23')
+	})
 })

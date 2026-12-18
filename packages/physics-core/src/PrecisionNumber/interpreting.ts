@@ -45,9 +45,9 @@ export function stringToPrecisionNumberStorageValue(str: string): PrecisionNumbe
 
 	// Interpret the format.
 	const numberStr = (match[2] || match[17] || '').replace(',', '.')
-	const power = parseInt(match[10] || match[11] || match[15] || match[16] || '0')
-	if (numberStr === '') return { number: Math.pow(10, power), significantDigits: Infinity, power }
-	return { number: parseFloat(numberStr) * Math.pow(10, power), significantDigits: countSignificantDigits(numberStr), power }
+	const powerStr = match[10] || match[11] || match[15] || match[16] || '0'
+	const number = Number(`${numberStr || '1'}e${powerStr}`)
+	return { number, significantDigits: numberStr === '' ? Infinity : countSignificantDigits(numberStr), power: parseInt(powerStr) }
 }
 
 // Check for a string how many significant digits there are.

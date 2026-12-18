@@ -47,6 +47,24 @@ describe('PrecisionNumber', () => {
 			expect(new PrecisionNumber('3.14 * 10^2').toTex()).toBe('3{,}14 \\cdot 10^{2}')
 			expect(new PrecisionNumber('10^(-3)').toTex()).toBe('10^{-3}')
 		})
+		test.each([
+			['1.380649 * 10^-23', 1.380649e-23, '1.380649', '1{,}380649 \\cdot 10^{-23}'],
+			['1.602176634 * 10^-19', 1.602176634e-19, '1.602176634', '1{,}602176634 \\cdot 10^{-19}'],
+			['6.02214076 * 10^23', 6.02214076e23, '6.02214076', '6{,}02214076 \\cdot 10^{23}'],
+		])('displays the exact value of %s without shifting artefacts', (text, number, coefficient, tex) => {
+			const value = new PrecisionNumber(text).makeExact()
+			expect(value.number).toBe(number)
+			expect(value.getDisplayNumber()).toBe(coefficient)
+			expect(value.toTex()).toBe(tex)
+			expect(precisionNumberToInputValue(value).number).toBe(coefficient)
+		})
+		test('shifts decimal points for other display powers without rounding exact values', () => {
+			const value = new PrecisionNumber(-1.380649e-23)
+			expect(value.getDisplayNumber(-25)).toBe('-138.0649')
+			expect(value.getDisplayNumber(-21)).toBe('-0.01380649')
+			expect(new PrecisionNumber(1234.5).getDisplayNumber(2)).toBe('12.345')
+			expect(new PrecisionNumber(1234.5).getDisplayNumber(-2)).toBe('123450')
+		})
 		test.each(['0.00000010', '-0.0000001200', '1200000000000000000000'])('formats %s as plain decimal text at display power zero', number => {
 			const value = interpretPrecisionNumberInputValue({ number })
 			expect(value.toString()).toBe(number)
@@ -194,6 +212,15 @@ describe('PrecisionNumber', () => {
 		test('interprets input values', () => {
 			const x = interpretPrecisionNumberInputValue({ number: '3.140', power: '2' })
 			expect(x.toStorageValue()).toEqual({ number: 314, significantDigits: 4, power: 2 })
+		})
+		test('interprets coefficient and exponent together without multiplication artefacts', () => {
+			expect(interpretPrecisionNumberInputValue({ number: '1.602176634', power: '-19' }).number).toBe(1.602176634e-19)
+			expect(interpretPrecisionNumberInputValue({ number: '6.02214076', power: '23' }).number).toBe(6.02214076e23)
+			expect(interpretPrecisionNumberInputValue({ number: '1.380649', power: '-23' }).number).toBe(1.380649e-23)
+		})
+		test('requires a period separator in input values while accepting commas in constructor strings', () => {
+			expect(() => interpretPrecisionNumberInputValue({ number: '1,380649', power: '-23' })).toThrow(/Could not interpret the number/)
+			expect(new PrecisionNumber('1,380649 * 10^-23').number).toBe(1.380649e-23)
 		})
 		test('turns PrecisionNumber instances back into input values', () => {
 			expect(precisionNumberToInputValue(new PrecisionNumber('3.14'))).toEqual({ number: '3.14' })

@@ -91,6 +91,7 @@ export class PrecisionNumber {
 
 	getDisplayNumber(power = this.getDisplayPower()): string {
 		if (this.number === 0) return this.significantDigits === Infinity || this.significantDigits <= 1 ? '0' : `0.${'0'.repeat(this.significantDigits - 1)}`
+		if (this.significantDigits === Infinity) return toPlainDecimal(this.number, -power)
 		const number = roundToDigits(this.number / Math.pow(10, power), this.significantDigits)
 		let str = toPlainDecimal(number)
 		const digitsToAdd = this.significantDigits - countSignificantDigits(str)
@@ -283,15 +284,13 @@ export class PrecisionNumber {
 	}
 }
 
-// Expand the scientific notation emitted by Number.toString() before counting digits.
-function toPlainDecimal(number: number): string {
-	const text = number.toString()
-	const [coefficient, exponent] = text.split('e')
-	if (exponent === undefined) return text
-
+// Shift the shortest decimal representation without introducing floating-point arithmetic errors.
+function toPlainDecimal(number: number, shift = 0): string {
+	if (!Number.isFinite(number)) return number.toString()
+	const [coefficient, exponent] = number.toExponential().split('e')
 	const sign = coefficient.startsWith('-') ? '-' : ''
 	const digits = coefficient.slice(sign.length).replace('.', '')
-	const decimalPoint = Number(exponent) + 1
+	const decimalPoint = Number(exponent) + 1 + shift
 	if (decimalPoint <= 0) return `${sign}0.${'0'.repeat(-decimalPoint)}${digits}`
 	if (decimalPoint >= digits.length) return sign + digits.padEnd(decimalPoint, '0')
 	return `${sign}${digits.slice(0, decimalPoint)}.${digits.slice(decimalPoint)}`
