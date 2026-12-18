@@ -28,9 +28,4 @@ function gradeInput(data: CallbackData['gradeInput']) {
 }
 
 // Build.
-export default buildMonoExercise<ExerciseParameters, ExerciseSolution>({
-	metadata,
-	generateParameters,
-	getSolution,
-	gradeInput,
-})
+export default buildMonoExercise<ExerciseParameters, ExerciseSolution>({ metadata, generateParameters, getSolution, gradeInput })

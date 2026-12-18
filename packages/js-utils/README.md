@@ -353,6 +353,7 @@ An empty `setByPath` path replaces the root value. Existing values traversed alo
 | `identity(value)` | Returns the value unchanged, preserving its type and reference. |
 | `ensureFunction(value)` | Validates and returns the same function reference. |
 | `repeat(times, callback)` | Returns callback results for indices from `0` through `times - 1`. |
+| `repeatUntilDefined(callback, maxAttempts?, errorMessage?)` | Returns the first result other than `undefined`, or throws a `RangeError` after the allowed attempts (100 by default). The callback receives the zero-based attempt index. |
 | `repeatFromTo(min, max, callbackOrValue)` | Repeats over both inclusive integer bounds. A non-function value is repeated as-is. |
 | `repeatMultidimensional(times, callback)` | Repeats over a zero-based multidimensional index space and returns a nested array. |
 | `repeatMultidimensionalFromTo(min, max, callback)` | Repeats over inclusive multidimensional minimum and maximum indices. |

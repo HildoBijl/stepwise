@@ -38,6 +38,86 @@
 					<target swi18n:sourceContentFingerprint="7bcae3f8fb60c95c" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Gib eine Zahl ohne Zehnerpotenz ein.</target>
 				</segment>
 			</unit>
+			<group id="feedback">
+				<unit id="wrongSign">
+					<segment>
+						<source>You haven't used the right sign. Check your pluses and minuses.</source>
+						<target swi18n:sourceContentFingerprint="573d28dbc22ad85b" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Deine Antwort hat nicht das richtige Vorzeichen. Prüfe Plus- und Minuszeichen.</target>
+					</segment>
+				</unit>
+				<unit id="nearby">
+					<segment>
+						<source>You're very close! Check for accuracy and rounding errors.</source>
+						<target swi18n:sourceContentFingerprint="caa68c2d6854ca2a" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Du bist sehr nah dran! Mach deine Antwort ein bisschen genauer.</target>
+					</segment>
+				</unit>
+				<unit id="notZeroNegative">
+					<segment>
+						<source>Zero is sadly wrong. We do expect a (possibly negative) number here.</source>
+						<target swi18n:sourceContentFingerprint="4eeeb62c92a034f1" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Null ist leider nicht richtig. Wir erwarten hier eine (möglicherweise negative) Zahl.</target>
+					</segment>
+				</unit>
+				<unit id="notZeroPositive">
+					<segment>
+						<source>Zero is sadly wrong. We do expect a number here.</source>
+						<target swi18n:sourceContentFingerprint="f6534fe81aa812b8" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Null ist leider nicht richtig. Wir erwarten hier eine Zahl.</target>
+					</segment>
+				</unit>
+				<unit id="tooHigh">
+					<segment>
+						<source>Your answer is too large.</source>
+						<target swi18n:sourceContentFingerprint="a56a6253573f944e" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Deine Antwort ist zu groß.</target>
+					</segment>
+				</unit>
+				<unit id="tooLow">
+					<segment>
+						<source>Your answer is too small.</source>
+						<target swi18n:sourceContentFingerprint="904af50dc79a7c06" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Deine Antwort ist zu klein.</target>
+					</segment>
+				</unit>
+				<unit id="negativeTooHigh">
+					<segment>
+						<source>Your answer is (magnitude-based) too small. We expected something even more negative.</source>
+						<target swi18n:sourceContentFingerprint="f6602905108bbd3b" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Deine Antwort (den absoluten Wert) ist zu gering. Wir erwarten etwas, das noch negativer ist.</target>
+					</segment>
+				</unit>
+				<unit id="negativeTooLow">
+					<segment>
+						<source>Your answer is (magnitude-based) too large. We expected something closer to zero.</source>
+						<target swi18n:sourceContentFingerprint="d0d740a2ab6de808" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Deine Antwort (den absoluten Wert) ist zu groß. Wir erwarten etwas, das näher bei Null liegt.</target>
+					</segment>
+				</unit>
+				<unit id="tooManySignificantDigits">
+					<segment>
+						<source>You used too many significant digits.</source>
+						<target swi18n:sourceContentFingerprint="891b51f0587120ca" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Du hast zu viele signifikante Zahlen.</target>
+					</segment>
+				</unit>
+				<unit id="tooFewSignificantDigits">
+					<segment>
+						<source>You used too few significant digits.</source>
+						<target swi18n:sourceContentFingerprint="3cb88f89da2b7979" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Du hast zu wenig signifikante Zahlen.</target>
+					</segment>
+				</unit>
+				<unit id="tooLargePower">
+					<segment>
+						<source>The exponent you used is too large.</source>
+						<target swi18n:sourceContentFingerprint="5e409d949ba6b4e9" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Die verwendete Zehnerpotenz ist zu groß.</target>
+					</segment>
+				</unit>
+				<unit id="tooSmallPower">
+					<segment>
+						<source>The exponent you used is too small.</source>
+						<target swi18n:sourceContentFingerprint="9ea8b2c5eaeafab1" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Die verwendete Zehnerpotenz ist zu klein.</target>
+					</segment>
+				</unit>
+				<unit id="accuracyWarning">
+					<segment>
+						<source>You're still within the margin, but this could be more accurate.</source>
+						<target swi18n:sourceContentFingerprint="074b66f68c293695" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Deine Antwort liegt noch innerhalb des Bereichs, könnte aber genauer sein.</target>
+					</segment>
+				</unit>
+			</group>
 		</group>
 		<group id="unit">
 			<unit id="placeholder">
@@ -124,6 +204,32 @@
 					<target swi18n:sourceContentFingerprint="94abf981eb4e4b80" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">SI-Pr?fix</target>
 				</segment>
 			</unit>
+			<group id="feedback">
+				<unit id="wrongDimension">
+					<segment>
+						<source>This unit has the wrong physical dimension. Check which unit you need.</source>
+						<target swi18n:sourceContentFingerprint="820b3ce66ff22859" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Diese Einheit hat die falsche physikalische Dimension. Prüfe, welche Einheit du benötigst.</target>
+					</segment>
+				</unit>
+				<unit id="wrongUnitSize">
+					<segment>
+						<source>The unit has the right dimension, but its size is different. Check the prefixes and units you used.</source>
+						<target swi18n:sourceContentFingerprint="5ab458aad87ed56a" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Die Einheit hat die richtige Dimension, aber eine andere Größe. Prüfe die verwendeten Vorsätze und Einheiten.</target>
+					</segment>
+				</unit>
+				<unit id="reorderedUnit">
+					<segment>
+						<source>The unit is equivalent, but the order of its factors is different from what is required.</source>
+						<target swi18n:sourceContentFingerprint="d461312b0ec04b10" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Die Einheit ist äquivalent, aber die Reihenfolge ihrer Faktoren weicht von der geforderten Reihenfolge ab.</target>
+					</segment>
+				</unit>
+				<unit id="equivalentUnit">
+					<segment>
+						<source>The unit is equivalent, but it is written in a different form from what is required.</source>
+						<target swi18n:sourceContentFingerprint="cc78267c673934ba" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Die Einheit ist äquivalent, aber in einer anderen Form geschrieben als gefordert.</target>
+					</segment>
+				</unit>
+			</group>
 		</group>
 		<group id="quantity">
 			<unit id="placeholder">

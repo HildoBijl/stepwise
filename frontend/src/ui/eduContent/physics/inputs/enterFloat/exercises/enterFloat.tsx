@@ -1,11 +1,10 @@
 import { exercises } from '@step-wise/exercises'
 import { Translation } from '@step-wise/i18n'
-import { type MonoExerciseComponentData, createMonoExerciseComponent } from '@step-wise/input-exercise-components'
+import type { MonoExerciseComponentData } from '@step-wise/input-exercise-components'
 import { M } from '@step-wise/math-display'
-import { PrecisionNumber, isPrecisionNumberEqualityOptionsInput } from '@step-wise/physics-core'
 import { PrecisionNumberInput } from '@step-wise/physics-inputs'
 
-import { getNumberComparisonFeedback } from 'ui/eduTools/exercises/feedback/fieldInputFeedback'
+import { createPhysicsMonoExerciseComponent } from 'ui/eduTools/exercises/createPhysicsMonoExerciseComponent'
 
 // Definition.
 const enterFloat = exercises.physics.inputs.enterFloat.exercises.enterFloat
@@ -26,15 +25,5 @@ function Solution({ parameters: { x } }: Content['Solution']) {
 	</p>
 }
 
-// Feedback.
-function checkNumber({ input, solution }: Content['feedbackCheck']) {
-	const answer = input.ans
-	if (!(answer instanceof PrecisionNumber)) return
-
-	const options = enterFloat.metadata.comparisons?.ans
-	const comparison = isPrecisionNumberEqualityOptionsInput(options) ? options : undefined
-	return getNumberComparisonFeedback(answer, solution.ans, { comparison }, true, (value: PrecisionNumber) => value.number)
-}
-
 // Build.
-export const exerciseComponent = createMonoExerciseComponent(enterFloat, { Problem, Solution, feedback: { fields: { ans: [checkNumber] } } })
+export const exerciseComponent = createPhysicsMonoExerciseComponent(enterFloat, { Problem, Solution })

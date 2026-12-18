@@ -32,6 +32,73 @@
 					<source>Enter a number without a power of ten.</source>
 				</segment>
 			</unit>
+			<group id="feedback">
+				<unit id="wrongSign">
+					<segment>
+						<source>You haven't used the right sign. Check your pluses and minuses.</source>
+					</segment>
+				</unit>
+				<unit id="nearby">
+					<segment>
+						<source>You're very close! Check for accuracy and rounding errors.</source>
+					</segment>
+				</unit>
+				<unit id="notZeroNegative">
+					<segment>
+						<source>Zero is sadly wrong. We do expect a (possibly negative) number here.</source>
+					</segment>
+				</unit>
+				<unit id="notZeroPositive">
+					<segment>
+						<source>Zero is sadly wrong. We do expect a number here.</source>
+					</segment>
+				</unit>
+				<unit id="tooHigh">
+					<segment>
+						<source>Your answer is too large.</source>
+					</segment>
+				</unit>
+				<unit id="tooLow">
+					<segment>
+						<source>Your answer is too small.</source>
+					</segment>
+				</unit>
+				<unit id="negativeTooHigh">
+					<segment>
+						<source>Your answer is (magnitude-based) too small. We expected something even more negative.</source>
+					</segment>
+				</unit>
+				<unit id="negativeTooLow">
+					<segment>
+						<source>Your answer is (magnitude-based) too large. We expected something closer to zero.</source>
+					</segment>
+				</unit>
+				<unit id="tooManySignificantDigits">
+					<segment>
+						<source>You used too many significant digits.</source>
+					</segment>
+				</unit>
+				<unit id="tooFewSignificantDigits">
+					<segment>
+						<source>You used too few significant digits.</source>
+					</segment>
+				</unit>
+				<unit id="tooLargePower">
+					<segment>
+						<source>The exponent you used is too large.</source>
+					</segment>
+				</unit>
+				<unit id="tooSmallPower">
+					<segment>
+						<source>The exponent you used is too small.</source>
+					</segment>
+				</unit>
+				<unit id="accuracyWarning">
+					<segment>
+						<source>You're still within the margin, but this could be more accurate.</source>
+					</segment>
+				</unit>
+			</group>
 		</group>
 		<group id="unit">
 			<unit id="placeholder">
@@ -104,6 +171,28 @@
 					<source>SI prefix</source>
 				</segment>
 			</unit>
+			<group id="feedback">
+				<unit id="wrongDimension">
+					<segment>
+						<source>This unit has the wrong physical dimension. Check which unit you need.</source>
+					</segment>
+				</unit>
+				<unit id="wrongUnitSize">
+					<segment>
+						<source>The unit has the right dimension, but its size is different. Check the prefixes and units you used.</source>
+					</segment>
+				</unit>
+				<unit id="reorderedUnit">
+					<segment>
+						<source>The unit is equivalent, but the order of its factors is different from what is required.</source>
+					</segment>
+				</unit>
+				<unit id="equivalentUnit">
+					<segment>
+						<source>The unit is equivalent, but it is written in a different form from what is required.</source>
+					</segment>
+				</unit>
+			</group>
 		</group>
 		<group id="quantity">
 			<unit id="placeholder">

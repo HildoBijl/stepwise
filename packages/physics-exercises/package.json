@@ -40,6 +40,7 @@
 		"@step-wise/interpolation": "^0.1.0",
 		"@step-wise/physics-core": "^0.1.0",
 		"@step-wise/physics-data": "^0.1.0",
+		"@step-wise/physics-grading": "^0.1.0",
 		"@step-wise/skill-setup": "^0.1.0",
 		"@step-wise/js-utils": "^0.1.3",
 		"@step-wise/value-types": "^0.1.0",

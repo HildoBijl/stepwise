@@ -1,4 +1,4 @@
-import { ensureBoolean, ensureInteger, ensureNumber, ensureObject, mergeDefaults, randomNumber, roundTo } from '@step-wise/js-utils'
+import { ensureBoolean, ensureInteger, ensureNumber, ensureObject, mergeDefaults, randomNumber, repeatUntilDefined, roundTo } from '@step-wise/js-utils'
 
 import { PrecisionNumber } from './PrecisionNumber.ts'
 
@@ -91,9 +91,8 @@ function processPrecisionNumber(number: number, options: Pick<RandomPrecisionNum
 const maxSamplingAttempts = 1000
 
 function samplePrecisionNumber(getNumber: () => number, options: RandomPrecisionNumberOptions): PrecisionNumber {
-	for (let attempt = 0; attempt < maxSamplingAttempts; attempt++) {
+	return repeatUntilDefined(() => {
 		const result = processPrecisionNumber(getNumber(), options)
 		if (!options.prevent.includes(result.number)) return result
-	}
-	throw new RangeError(`Invalid random precisionNumber options: could not generate an allowed value after ${maxSamplingAttempts} attempts.`)
+	}, maxSamplingAttempts, `Invalid random precisionNumber options: could not generate an allowed value after ${maxSamplingAttempts} attempts.`)
 }

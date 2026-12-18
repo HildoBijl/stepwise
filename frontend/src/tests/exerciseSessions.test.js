@@ -5,7 +5,7 @@ import { beforeEach, expect, it, vi } from 'vitest'
 
 import { exercises } from '@step-wise/exercises'
 import { I18nProvider } from '@step-wise/i18n'
-import { PrecisionNumber, serializePrecisionNumber } from '@step-wise/physics-core'
+import { PrecisionNumber, Unit, serializePrecisionNumber, serializeUnit } from '@step-wise/physics-core'
 
 import { loadCatalog } from 'i18n/loadCatalog'
 import { CurrentExercise } from 'ui/eduTools/course/CourseStudentSkillPage/CurrentExercise'
@@ -151,6 +151,50 @@ it('grades scientific notation in the migrated enterFloat exercise', async () =>
 		expect(editor.getAttribute('aria-readonly')).toBe('true')
 		expect(editor.tabIndex).toBe(-1)
 		expect(screen.getByText('3', { selector: 'sup[data-part="power"]' })).toBeTruthy()
+	} finally {
+		generateParameters.mockRestore()
+	}
+})
+
+it('grades the exact unit representation and accepts a corrected order', async () => {
+	const definition = exercises.physics.inputs.enterUnit.exercises.enterUnit
+	const generateParameters = vi.spyOn(definition, 'generateParameters')
+		.mockResolvedValueOnce({ unit: serializeUnit(new Unit('kg * m / s^2')) })
+	try {
+		render(<ExercisePage skillId="enterUnit" />, { wrapper: Providers })
+		const editor = await screen.findByRole('textbox')
+		act(() => editor.focus())
+		fireEvent.paste(editor, { clipboardData: { getData: () => 'm * kg / s^2' } })
+		const check = screen.getByRole('button', { name: 'Submit and check' })
+		fireEvent.click(check)
+		await screen.findByText('The unit is equivalent, but the order of its factors is different from what is required.')
+
+		fireEvent.keyDown(editor, { key: 'a', ctrlKey: true })
+		fireEvent.paste(editor, { clipboardData: { getData: () => 'kg * m / s^2' } })
+		fireEvent.click(check)
+		await screen.findByRole('button', { name: 'Next exercise' })
+	} finally {
+		generateParameters.mockRestore()
+	}
+})
+
+it('grades the constant with a unit hint and a correct accuracy advisory', async () => {
+	const definition = exercises.physics.inputs.lookUpConstant.exercises.lookUpConstant
+	const generateParameters = vi.spyOn(definition, 'generateParameters').mockResolvedValueOnce({ constant: 'c' })
+	try {
+		render(<ExercisePage skillId="lookUpConstant" />, { wrapper: Providers })
+		const editor = await screen.findByRole('textbox')
+		act(() => editor.focus())
+		fireEvent.paste(editor, { clipboardData: { getData: () => '299780000 kg' } })
+		const check = screen.getByRole('button', { name: 'Submit and check' })
+		fireEvent.click(check)
+		await screen.findByText('This unit has the wrong physical dimension. Check which unit you need.')
+
+		fireEvent.keyDown(editor, { key: 'a', ctrlKey: true })
+		fireEvent.paste(editor, { clipboardData: { getData: () => '299780000 m/s' } })
+		fireEvent.click(check)
+		await screen.findByText("You're still within the margin, but this could be more accurate.")
+		await screen.findByRole('button', { name: 'Next exercise' })
 	} finally {
 		generateParameters.mockRestore()
 	}

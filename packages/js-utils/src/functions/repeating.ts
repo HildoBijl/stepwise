@@ -7,6 +7,16 @@ export function repeat<T>(times: number, fn: (index: number) => T): T[] {
 	return repeatFromTo(0, times - 1, fn)
 }
 
+// Repeat a function until it produces a defined result, with a bounded number of attempts.
+export function repeatUntilDefined<T>(fn: (index: number) => T | undefined, maxAttempts = 100, errorMessage = `Failed to obtain a defined result after ${maxAttempts} attempts.`): T {
+	maxAttempts = ensureInteger(maxAttempts, { nonNegative: true, nonZero: true, safe: true })
+	for (let index = 0; index < maxAttempts; index++) {
+		const result = fn(index)
+		if (result !== undefined) return result
+	}
+	throw new RangeError(errorMessage)
+}
+
 // Repeat a function for indices from min to max (both inclusive) and return the outcomes. If a non-function value is given, that value is repeated as-is.
 export function repeatFromTo<T>(min: number, max: number, fn: (index: number) => T): T[]
 export function repeatFromTo<T>(min: number, max: number, value: T): T[]

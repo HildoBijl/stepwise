@@ -16,6 +16,7 @@
     { "path": "../interpolation/tsconfig.build.json" },
     { "path": "../physics-core/tsconfig.build.json" },
     { "path": "../physics-data/tsconfig.build.json" },
+    { "path": "../physics-grading/tsconfig.build.json" },
     { "path": "../skill-setup/tsconfig.build.json" },
     { "path": "../js-utils/tsconfig.build.json" },
     { "path": "../value-types/tsconfig.build.json" },

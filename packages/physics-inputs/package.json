@@ -38,6 +38,7 @@
 		"@step-wise/i18n": "^0.1.0",
 		"@step-wise/input-components": "^0.1.0",
 		"@step-wise/physics-core": "^0.1.0",
+		"@step-wise/physics-grading": "^0.1.0",
 		"@step-wise/physics-value-types": "^0.1.0"
 	},
 	"peerDependencies": {

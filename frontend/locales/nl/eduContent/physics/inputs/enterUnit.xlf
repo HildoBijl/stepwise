@@ -71,20 +71,6 @@
 						</segment>
 					</unit>
 				</group>
-				<group id="feedback">
-					<unit id="reorderedUnit">
-						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Technically correct, but you must enter the unit <pc id="c2" type="ui" subType="swi18n:strong" swi18n:slot="children">as shown</pc>, including its order.</pc></source>
-							<target swi18n:sourceContentFingerprint="3a0aa8e567886c96" swi18n:sourceStructureFingerprint="01706d2c9df487ac"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Technisch correct, maar je moet de eenheid <pc id="c2" type="ui" subType="swi18n:strong" swi18n:slot="children">letterlijk</pc> overnemen, inclusief volgorde.</pc></target>
-						</segment>
-					</unit>
-					<unit id="equivalentUnit">
-						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Technically correct, but this is a whole different notation. Enter the unit <pc id="c2" type="ui" subType="swi18n:strong" swi18n:slot="children">as shown</pc>.</pc></source>
-							<target swi18n:sourceContentFingerprint="272c3075dc355c20" swi18n:sourceStructureFingerprint="01706d2c9df487ac"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Technisch correct, maar dit is een heel andere schrijfwijze. Neem de eenheid <pc id="c2" type="ui" subType="swi18n:strong" swi18n:slot="children">letterlijk</pc> over.</pc></target>
-						</segment>
-					</unit>
-				</group>
 			</group>
 		</group>
 	</file>

@@ -14,6 +14,7 @@
 		{ "path": "../i18n/tsconfig.build.json" },
 		{ "path": "../input-components/tsconfig.build.json" },
 		{ "path": "../physics-core/tsconfig.build.json" },
+		{ "path": "../physics-grading/tsconfig.build.json" },
 		{ "path": "../physics-value-types/tsconfig.build.json" }
 	],
 	"include": ["src/**/*.ts", "src/**/*.tsx"]

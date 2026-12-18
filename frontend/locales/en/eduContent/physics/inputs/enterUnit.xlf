@@ -61,18 +61,6 @@
 						</segment>
 					</unit>
 				</group>
-				<group id="feedback">
-					<unit id="reorderedUnit">
-						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Technically correct, but you must enter the unit <pc id="c2" type="ui" subType="swi18n:strong" swi18n:slot="children">as shown</pc>, including its order.</pc></source>
-						</segment>
-					</unit>
-					<unit id="equivalentUnit">
-						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Technically correct, but this is a whole different notation. Enter the unit <pc id="c2" type="ui" subType="swi18n:strong" swi18n:slot="children">as shown</pc>.</pc></source>
-						</segment>
-					</unit>
-				</group>
 			</group>
 		</group>
 	</file>
