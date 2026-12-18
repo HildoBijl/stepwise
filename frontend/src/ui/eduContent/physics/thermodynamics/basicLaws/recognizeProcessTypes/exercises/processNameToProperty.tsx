@@ -1,18 +1,16 @@
-import React from 'react'
-
+import { MultipleChoiceInput } from '@step-wise/basic-inputs'
+import { type MonoExerciseComponentData, createMonoExerciseComponent } from '@step-wise/input-exercise-components'
 import { M } from '@step-wise/math-display'
+import { exercises } from '@step-wise/exercises'
 
 import { Par } from 'ui/components'
-import { InputSpace } from 'ui/form'
-import { MultipleChoice } from 'ui/inputs'
-import { MonoExercise, getMCFeedback } from 'ui/eduTools'
 
-export default function Exercise() {
-	return <MonoExercise Problem={Problem} Solution={Solution} getFeedback={getFeedback} />
-}
+// Definition.
+const processNameToProperty = exercises.physics.thermodynamics.basicLaws.recognizeProcessTypes.exercises.processNameToProperty
+type Content = MonoExerciseComponentData<typeof processNameToProperty>
 
+// Problem.
 const types = ['Isobaar', 'Isochoor', 'Isotherm', 'Adiabatisch', 'Isentroop', 'Polytroop']
-
 const choices = [
 	<span>De druk blijft constant.</span>,
 	<span>Het volume blijft constant.</span>,
@@ -21,17 +19,15 @@ const choices = [
 	<span>Er is geen warmte-uitwisseling met de omgeving: <M>Q = 0.</M> Verder is er ook geen interne warmte-ontwikkeling, waardoor het proces omkeerbaar is.</span>,
 	<span>Je kan nog weinig zeggen: dit is slechts een verzamelnaam van meerdere soorten processen.</span>,
 ]
-
-function Problem({ type, mapping }) {
+function Problem({ parameters: { type, mapping } }: Content['Problem']) {
 	return <>
-		<Par>Wat geldt bij een {types[type].toLowerCase()} proces?</Par>
-		<InputSpace>
-			<MultipleChoice id="ans" choices={choices} mapping={mapping} />
-		</InputSpace>
+		<Par>Wat geldt bij een {types[type]?.toLowerCase()} proces?</Par>
+		<MultipleChoiceInput fieldId="ans" choices={choices} mapping={mapping} />
 	</>
 }
 
-function Solution({ type }) {
+// Solution.
+function Solution({ parameters: { type } }: Content['Solution']) {
 	return [
 		<Par>Bij een isobaar proces blijft de <strong>druk</strong> constant. De naam komt van het Griekse "isos" (gelijk) en "baros" (gewicht). Denk ook aan de barometer, die de druk meet.</Par>,
 		<Par>Bij een isochoor proces blijft het <strong>volume</strong> constant. De naam komt van het Griekse "isos" (gelijk) en "khora" (ruimte).</Par>,
@@ -42,10 +38,14 @@ function Solution({ type }) {
 	][type]
 }
 
-function getFeedback(exerciseData) {
-	return getMCFeedback(exerciseData, {
-		ans: {
-			incorrectText: index => <span>Dit geldt voor een <strong>{types[index].toLowerCase()}</strong> proces.</span>,
-		}
-	})
+// Feedback.
+function getOptionMessage({ index, optionCorrect }: Content['subfieldFeedback']) {
+	if (!optionCorrect) return <span>Dit geldt voor een <strong>{types[index]?.toLowerCase()}</strong> proces.</span>
 }
+
+// Build.
+export const exerciseComponent = createMonoExerciseComponent(processNameToProperty, {
+	Problem,
+	Solution,
+	feedback: { fields: { ans: { defaultMessage: getOptionMessage } } },
+})

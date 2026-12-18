@@ -10,6 +10,7 @@
 		"jsx": "react-jsx"
 	},
 	"references": [
+		{ "path": "../js-utils/tsconfig.build.json" },
 		{ "path": "../react-utils/tsconfig.build.json" },
 		{ "path": "../form/tsconfig.build.json" },
 		{ "path": "../i18n/tsconfig.build.json" }

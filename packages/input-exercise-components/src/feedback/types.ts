@@ -13,10 +13,16 @@ export type FeedbackCheckData<TData> = TData & { fieldReport: FieldGradeReport }
 export type FeedbackCheck<TData> = (data: FeedbackCheckData<TData>) => ReactNode
 export type FeedbackChecks<TData> = readonly FeedbackCheck<TData>[]
 
+// An option-specific message can use the exercise data, original option index and its own verdict.
+export type SubfieldFeedbackData<TData> = FeedbackCheckData<TData> & { index: number, optionCorrect: boolean }
+export type SubfieldFeedbackMessage<TData> = ReactNode | ((data: SubfieldFeedbackData<TData>) => ReactNode)
+
 // Feedback checks for an individual field. An array is shorthand for checks that run before type feedback.
 export type FieldFeedbackOptions<TData> = {
 	checks?: FeedbackChecks<TData>
 	fallbackChecks?: FeedbackChecks<TData>
+	readonly [index: number]: SubfieldFeedbackMessage<TData> | undefined
+	defaultMessage?: SubfieldFeedbackMessage<TData>
 }
 
 // Full options given to input exercises to define feedback.

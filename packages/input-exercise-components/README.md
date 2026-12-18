@@ -63,6 +63,21 @@ const component = createMonoExerciseComponent(enterInteger, {
 
 An array of checks such as `fields: { ans: [checkAdvisory] }` is shorthand for `fields: { ans: { checks: [checkAdvisory] } }`. Supply `feedback.types` for additional input types. Each type's function receives a `FieldGradeReport` and may return a message, subfield feedback, or `undefined` to continue to the next stage. Feedback types supplied by the exercise override the defaults for those input types.
 
+For multiple choice, the basic feedback types supply messages for selected options and a general message when needed. Customize the wording by original option index, or provide a `defaultMessage` for graded options without a specific message.
+
+```tsx
+feedback: {
+	fields: {
+		ans: {
+			0: <FeedbackTranslation id="firstOption">Check the pressure.</FeedbackTranslation>,
+			defaultMessage: ({ index, optionCorrect }) => !optionCorrect ? `Check option ${index + 1}.` : undefined,
+		},
+	},
+}
+```
+
+An indexed message can also be a function. These functions receive the usual feedback check data, plus the original option `index` and its `optionCorrect` verdict. On completion, the exercise supplies its revealed solution to the shared feedback provider, and multiple-choice fields highlight the remaining correct options.
+
 When the definition supplies `getSolution`, the exercise runs its custom feedback checks after the solution resolves. Type feedback can use the grading report while the solution loads or if loading fails. For a definition without `getSolution`, checks receive `solution: undefined`.
 
 Solution resolution is shared within the attempt. It caches the static part separately from the result for the current input dependency. The worked solution, feedback, and solution insertion can use the same result. A problem can render while that data is loading. Descendants that need solution data directly can use `useExerciseSolution()`.
@@ -78,4 +93,4 @@ Wrap localized exercises in the application's `TranslationCatalog` and exercise 
 
 Use `<FeedbackTranslation id="checkSign">Check the sign.</FeedbackTranslation>` for an authored hint. The helper resolves the message under the exercise's `feedback` group, including when a field renders the hint inside the problem. Add `shared` for hints used across exercises in a skill. The host can pass `sharedFeedbackGroup` as an absolute group path within the current catalog. Shared hints default to the catalog's top-level `feedback` group. An optional `group` adds a subgroup to either path.
 
-Package labels and shared correctness feedback use the `packages/inputExerciseComponents` catalog. Integer hints use the `packages/inputs/basic` catalog. These messages and `FeedbackTranslation` render in their source language without an `I18nProvider`. For authored problem and solution messages that also need to work standalone, add `allowMissingProvider` to their `<Translation>` tags.
+Package labels use the `packages/inputExerciseComponents` catalog, and shared correctness feedback uses the `packages/inputComponents` catalog through `@step-wise/input-components`. Integer hints use the `packages/inputs/basic` catalog. These messages and `FeedbackTranslation` render in their source language without an `I18nProvider`. For authored problem and solution messages that also need to work standalone, add `allowMissingProvider` to their `<Translation>` tags.

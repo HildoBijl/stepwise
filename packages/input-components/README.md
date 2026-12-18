@@ -79,7 +79,11 @@ The submit handler or exercise integration generates the feedback and publishes 
 
 An input can declare `feedbackDependencies` with the IDs of other fields its grading uses. The feedback appears while its own input and all dependencies match the submitted values, using Form's equality rules. For dependencies that are currently unmounted, an integration can supply their current values through `dependencyInputValues`. A mounted field's value takes precedence over a supplied value.
 
+A provider can also supply `revealedSolution`, a map of domain values for fields whose answers may be revealed. Input components can read a field's value through `useRevealedSolution(fieldId)`. This works independently of whether a submission has been graded or still matches the current input.
+
 Use `getFeedbackPresentation(field.feedback)` to read the message, tone, invalid and stale flags, and grading subfields when rendering feedback.
+
+Use `getCorrectnessFeedback(correct)` to select a translated standard correct or incorrect message when no more specific hint is available. The phrases are shared by exercise feedback and multiple-choice option feedback.
 
 
 ## FeedbackIcon

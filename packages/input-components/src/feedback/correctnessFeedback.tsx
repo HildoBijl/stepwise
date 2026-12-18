@@ -1,10 +1,10 @@
-import { Translation } from '@step-wise/i18n'
 import { sample } from '@step-wise/js-utils'
+import { Translation } from '@step-wise/i18n'
 
-import { sharedAddress } from '../presentation/index.ts'
+const address = { folder: ['packages'], catalog: 'inputComponents', allowMissingProvider: true } as const
 
 // Define messages for correct feedback.
-const correctAddress = { ...sharedAddress, group: ['shared', 'feedback', 'correct'] } as const
+const correctAddress = { ...address, group: ['feedback', 'correct'] } as const
 const correctMessages = [
 	<Translation {...correctAddress} id="0">That is correct!</Translation>,
 	<Translation {...correctAddress} id="1">Nicely done.</Translation>,
@@ -25,7 +25,7 @@ const correctMessages = [
 ]
 
 // Define messages for standard incorrect feedback.
-const incorrectAddress = { ...sharedAddress, group: ['shared', 'feedback', 'incorrect'] } as const
+const incorrectAddress = { ...address, group: ['feedback', 'incorrect'] } as const
 const incorrectMessages = [
 	<Translation {...incorrectAddress} id="0">That is not the right solution.</Translation>,
 	<Translation {...incorrectAddress} id="1">Sadly, that doesn't add up.</Translation>,

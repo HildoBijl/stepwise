@@ -112,6 +112,25 @@ describe('submitExerciseAction', () => {
 		expect(client.countEvents('SKILLS_UPDATED')).toStrictEqual(2)
 	})
 
+	it('stores individual option verdicts for recognizeProcessTypes', async () => {
+		const client = await createClient(seed)
+		await client.signInWithSurfConext(ALEX_SURFSUB)
+		const { data: { startExercise: exercise }, errors: startErrors } = await client.graphql({ query: 'mutation{startExercise(skillId: "recognizeProcessTypes") {id parameters}}' })
+		expect(startErrors).toBeUndefined()
+		const { type, mapping } = deserializeData(exercise.parameters) as { type: number, mapping: number[] }
+		const wrong = mapping.find(index => index !== type)!
+		const action = (value: number) => ({ type: 'input', input: { ans: { type: 'MultipleChoice', value } } })
+		const { data: { submitExerciseAction: { updatedExercise } }, errors } = await client.graphql({ query: `mutation{submitExerciseAction(exerciseId: "${exercise.id}", eventIndex: 0, action: ${stringifyGraphQLInput(action(wrong))}) {updatedExercise {active history {report}}}}` })
+		expect(errors).toBeUndefined()
+		expect(updatedExercise.active).toBe(true)
+		expect(updatedExercise.history[0].report).toEqual({ ans: { correct: false, subfields: { [wrong]: { correct: false } } } })
+
+		const { data: { submitExerciseAction: { updatedExercise: solvedExercise } }, errors: solvedErrors } = await client.graphql({ query: `mutation{submitExerciseAction(exerciseId: "${exercise.id}", eventIndex: 1, action: ${stringifyGraphQLInput(action(type))}) {updatedExercise {active history {report}}}}` })
+		expect(solvedErrors).toBeUndefined()
+		expect(solvedExercise.active).toBe(false)
+		expect(solvedExercise.history[1].report).toEqual({ ans: { correct: true, subfields: { [type]: { correct: true } } } })
+	})
+
 	it('processes a correct solution so a new exercise can be started', async () => {
 		const client = await createClient(seed)
 		await client.signInWithSurfConext(ALEX_SURFSUB)

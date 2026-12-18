@@ -156,6 +156,34 @@ it('grades scientific notation in the migrated enterFloat exercise', async () =>
 	}
 })
 
+it.each([
+	['processNameToProperty', 'Dit geldt voor een isochoor proces.'],
+	['propertyToProcessName', 'Een isochoor proces is een proces waarbij de lucht een constant volume houdt.'],
+	['findProcessCoefficient', 'Dit geldt voor een isochoor proces (constant volume).'],
+])('grades and reveals the solution for recognizeProcessTypes/%s', async (exerciseId, wrongHint) => {
+	const definition = exercises.physics.thermodynamics.basicLaws.recognizeProcessTypes.exercises[exerciseId]
+	const generateParameters = vi.spyOn(definition, 'generateParameters').mockResolvedValueOnce({ type: 0, mapping: [1, 0, 2, 3] })
+	try {
+		render(<MemoryRouter initialEntries={[`/recognizeProcessTypes/${exerciseId}`]}>
+			<Routes><Route path="/:skillId/:exerciseName" element={<BlankExercise />} /></Routes>
+		</MemoryRouter>, { wrapper: Providers })
+		const [wrong] = await screen.findAllByRole('radio')
+		fireEvent.click(wrong)
+		fireEvent.click(screen.getByRole('button', { name: 'Submit and check' }))
+		await waitFor(() => expect(wrong.closest('li').textContent).toContain(wrongHint))
+		expect(screen.queryByRole('img', { name: 'Correct option' })).toBeNull()
+		expect(screen.getByRole('img', { name: 'Incorrect option' })).toBeTruthy()
+		fireEvent.click(screen.getByRole('button', { name: 'I give up' }))
+		await screen.findByRole('img', { name: 'Correct option' })
+		const [wrongAfter, expectedAfter] = screen.getAllByRole('radio')
+		expect(wrongAfter.closest('li').textContent).toContain(wrongHint)
+		expect(expectedAfter.closest('li').contains(screen.getByRole('img', { name: 'Correct option' }))).toBe(true)
+		expect(expectedAfter.hasAttribute('aria-describedby')).toBe(false)
+	} finally {
+		generateParameters.mockRestore()
+	}
+})
+
 it('runs the named developer playground exercise locally', async () => {
 	render(<MemoryRouter initialEntries={['/enterInteger/enterInteger']}>
 		<Routes><Route path="/:skillId/:exerciseName" element={<BlankExercise />} /></Routes>

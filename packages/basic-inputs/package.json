@@ -24,11 +24,6 @@
 			"types": "./dist/index.d.ts",
 			"development": "./src/index.ts",
 			"import": "./dist/index.js"
-		},
-		"./feedback": {
-			"types": "./dist/feedback/index.d.ts",
-			"development": "./src/feedback/index.ts",
-			"import": "./dist/feedback/index.js"
 		}
 	},
 	"files": [

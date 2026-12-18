@@ -1,27 +1,42 @@
 import { randomInteger } from '@step-wise/js-utils'
-import { unavailableGrading } from '@step-wise/exercise-grading'
+import { generateMultipleChoiceMapping } from '@step-wise/value-types'
+import type { MonoExerciseCallbackData, MonoExerciseMetadata } from '@step-wise/input-exercises'
+import { gradeFields, gradeMultipleChoice } from '@step-wise/exercise-grading'
 
-import { buildMonoExercise, generateMultipleChoiceMapping } from '#physicsExerciseBuilding'
+import { buildMonoExercise } from '#physicsExerciseBuilding'
 
-export default buildMonoExercise({
-	metadata: {
-		skill: 'recognizeProcessTypes',
-	},
+// Metadata.
+const metadata = {
+	skill: 'recognizeProcessTypes',
+} satisfies MonoExerciseMetadata
 
-	generateParameters() {
-		const numChoices = 6
-		const type = randomInteger(0, numChoices - 1)
-		return {
-			type,
-			mapping: generateMultipleChoiceMapping({ numChoices, pick: 4, include: type, randomOrder: true }),
-		}
-	},
+// Parameters.
+type ExerciseParameters = { type: number, mapping: number[] }
+function generateParameters(): ExerciseParameters {
+	const numChoices = 6
+	const type = randomInteger(0, numChoices - 1)
+	return {
+		type,
+		mapping: generateMultipleChoiceMapping({ numChoices, pick: 4, include: type, randomOrder: true }),
+	}
+}
 
-	getSolution({ parameters: { type } }) {
-		return { ans: type }
-	},
+// Solution.
+type ExerciseSolution = { ans: number }
+type CallbackData = MonoExerciseCallbackData<ExerciseParameters, ExerciseSolution>
+function getSolution({ parameters: { type } }: CallbackData['getSolution']) {
+	return { ans: type }
+}
 
-	gradeInput(data) {
-		return unavailableGrading('ans')
-	},
+// Grading.
+function gradeInput(data: CallbackData['gradeInput']) {
+	return gradeFields(data, { ans: gradeMultipleChoice })
+}
+
+// Build.
+export default buildMonoExercise<ExerciseParameters, ExerciseSolution>({
+	metadata,
+	generateParameters,
+	getSolution,
+	gradeInput,
 })

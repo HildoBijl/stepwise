@@ -3,9 +3,10 @@ import { type SxProps, type Theme, Alert, Box } from '@mui/material'
 
 import type { FormFieldId, FormSectionId } from '@step-wise/form'
 import { withTranslation } from '@step-wise/i18n'
-import { type InputFieldFeedbackOptions, getFeedbackPresentation, useInputField } from '@step-wise/input-components'
+import { type InputFieldFeedbackOptions, getFeedbackPresentation, useInputField, useRevealedSolution } from '@step-wise/input-components'
+import { multipleChoiceEqualityAdapter } from '@step-wise/value-types'
 
-import { useMultipleChoiceGroupLabel } from './messages.tsx'
+import { revealedEmptySelection, useMultipleChoiceGroupLabel } from './messages.tsx'
 import { createMultipleChoiceFieldDefinition, resolveMultipleChoiceMapping } from './fieldDefinition.ts'
 import { ChoiceOption } from './ChoiceOption.tsx'
 
@@ -39,6 +40,10 @@ function MultipleChoiceInputBase({ fieldId, sectionId, 'aria-label': ariaLabel, 
 	const definition = useMemo(() => createMultipleChoiceFieldDefinition(multiple, required, availableIndicesKey === '' ? [] : availableIndicesKey.split(',').map(Number)), [multiple, required, availableIndicesKey])
 	const { inputState, readOnly, displayOnly, setInputState, feedback } = useInputField({ fieldId, sectionId, definition, readOnly: fieldReadOnly, displayOnly: fieldDisplayOnly, disabled, feedbackDependencies })
 	const { message, tone, invalid, subfields } = getFeedbackPresentation(feedback)
+	const revealedSolution = useRevealedSolution(fieldId)
+	const correctOptions = multipleChoiceEqualityAdapter.isValue(revealedSolution) ? (Array.isArray(revealedSolution) ? revealedSolution : [revealedSolution]) : undefined
+	const showEmptySolution = !message && correctOptions?.length === 0
+	const feedbackMessage = showEmptySolution ? revealedEmptySelection : message
 
 	// Handler to update the choice value of a given option index.
 	const changeChoice = (index: number, checked: boolean) => {
@@ -55,13 +60,23 @@ function MultipleChoiceInputBase({ fieldId, sectionId, 'aria-label': ariaLabel, 
 	}
 
 	// Render the input field by showing its options.
-	return <Box role={multiple ? 'group' : 'radiogroup'} aria-label={ariaLabel ?? defaultLabel} aria-invalid={invalid || undefined} aria-describedby={message ? messageId : undefined} sx={[{ width: '100%' }, ...(Array.isArray(sx) ? sx : [sx ?? {}])]}>
+	return <Box role={multiple ? 'group' : 'radiogroup'} aria-label={ariaLabel ?? defaultLabel} aria-invalid={invalid || undefined} aria-describedby={feedbackMessage ? messageId : undefined} sx={[{ width: '100%' }, ...(Array.isArray(sx) ? sx : [sx ?? {}])]}>
 		<Box component="ul" sx={{ display: 'grid', gap: '0.6rem', listStyleType: 'none', m: '2px 3px 4px', p: 0 }}>
-			{indices.map(index => <ChoiceOption key={index} name={groupId} index={index} multiple={multiple} checked={multiple ? Array.isArray(inputState) && inputState.includes(index) : inputState === index} disabled={disabled} readOnly={readOnly} displayOnly={displayOnly} feedback={subfields?.[index]} onChange={checked => changeChoice(index, checked)}>
+			{indices.map(index => <ChoiceOption
+				key={index}
+				name={groupId}
+				index={index}
+				multiple={multiple}
+				checked={multiple ? Array.isArray(inputState) && inputState.includes(index) : inputState === index}
+				disabled={disabled}
+				readOnly={readOnly}
+				displayOnly={displayOnly}
+				feedback={subfields?.[index] ?? (correctOptions?.includes(index) ? { correct: true } : undefined)}
+				onChange={checked => changeChoice(index, checked)}>
 				{choices[index]}
 			</ChoiceOption>)}
 		</Box>
-		{message && <Alert id={messageId} severity={tone ?? 'info'} sx={{ mx: '3px', mt: '0.6rem', borderRadius: '0.5rem' }}>{message}</Alert>}
+		{feedbackMessage && <Alert id={messageId} severity={showEmptySolution ? 'success' : tone ?? 'info'} sx={{ mx: '3px', mt: '0.6rem', borderRadius: '0.5rem' }}>{feedbackMessage}</Alert>}
 	</Box>
 }
 

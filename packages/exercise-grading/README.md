@@ -44,6 +44,15 @@ gradeInput: data => gradeUnorderedFields(data, ['firstRoot', 'secondRoot'], grad
 The helper finds the maximum number of one-to-one matches. If the expected roots are 2 and 6 and the learner enters 6 and 8, the report marks `firstRoot` correct and `secondRoot` incorrect. Each expected value can be used once. An unmatched field receives an incorrect verdict without a diagnosis tied to an arbitrary expected value.
 
 
+## Multiple choice
+
+Use `gradeMultipleChoice` with `gradeFields` for either a single option or an unordered array of selected options. The grader records the verdict for each selected option in `subfields`, keyed by its original index. A `missingOptions` issue records when a multiple or empty selection omits required options. Unselected options have no subfield verdict.
+
+```ts
+gradeInput: data => gradeFields(data, { answer: gradeMultipleChoice })
+```
+
+
 ## Combining results
 
 Use `combineGrades` to merge results from independent fields and unordered fields. It uses `mergeInputExerciseReports` from `@step-wise/input-exercises` to reject duplicate keys and derives the overall verdict from the merged entries.

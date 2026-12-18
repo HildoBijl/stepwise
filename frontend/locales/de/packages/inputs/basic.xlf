@@ -62,8 +62,14 @@
 			</unit>
 			<unit id="required">
 				<segment>
-					<source>Select an option.</source>
-					<target swi18n:sourceContentFingerprint="6fea53c5cf7341d2" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Wähle eine Option aus.</target>
+					<source>Please select an answer.</source>
+					<target swi18n:sourceContentFingerprint="60741611fc9fbc1b" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Bitte wähle eine Antwort aus.</target>
+				</segment>
+			</unit>
+			<unit id="requiredMultiple">
+				<segment>
+					<source>Please select at least one answer.</source>
+					<target swi18n:sourceContentFingerprint="9c99863c4c0ec6fa" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Bitte wähle mindestens eine Antwort aus.</target>
 				</segment>
 			</unit>
 			<unit id="invalid">
@@ -84,6 +90,26 @@
 					<target swi18n:sourceContentFingerprint="ab05c41b3bd1923c" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Falsche Option</target>
 				</segment>
 			</unit>
+			<unit id="revealedEmptySelection">
+				<segment>
+					<source>None of the options apply.</source>
+					<target swi18n:sourceContentFingerprint="e7e583084292fd74" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Keine der Optionen trifft zu.</target>
+				</segment>
+			</unit>
+			<group id="feedback">
+				<unit id="missingOptions">
+					<segment>
+						<source>Some correct options are still missing.</source>
+						<target swi18n:sourceContentFingerprint="45ab4ff6457ba57a" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Einige richtige Optionen fehlen noch.</target>
+					</segment>
+				</unit>
+				<unit id="noOptions">
+					<segment>
+						<source>Correct, none of the options apply.</source>
+						<target swi18n:sourceContentFingerprint="3912ae19438b3f2e" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Richtig, keine der Optionen trifft zu.</target>
+					</segment>
+				</unit>
+			</group>
 		</group>
 	</file>
 </xliff>

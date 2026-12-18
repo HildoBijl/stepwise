@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" xmlns:swi18n="https://step-wise.com/ns/i18n" version="2.1" srcLang="en">
+	<file id="catalog">
+		<group id="feedback">
+			<group id="correct">
+				<unit id="0">
+					<segment>
+						<source>That is correct!</source>
+					</segment>
+				</unit>
+				<unit id="1">
+					<segment>
+						<source>Nicely done.</source>
+					</segment>
+				</unit>
+				<unit id="2">
+					<segment>
+						<source>Amazing, you did it!</source>
+					</segment>
+				</unit>
+				<unit id="3">
+					<segment>
+						<source>That is the correct solution.</source>
+					</segment>
+				</unit>
+				<unit id="4">
+					<segment>
+						<source>All in order.</source>
+					</segment>
+				</unit>
+				<unit id="5">
+					<segment>
+						<source>Wonderful! Keep it up.</source>
+					</segment>
+				</unit>
+				<unit id="6">
+					<segment>
+						<source>Well on your way.</source>
+					</segment>
+				</unit>
+				<unit id="7">
+					<segment>
+						<source>Correct! Very well done.</source>
+					</segment>
+				</unit>
+				<unit id="8">
+					<segment>
+						<source>You solved it!</source>
+					</segment>
+				</unit>
+				<unit id="9">
+					<segment>
+						<source>Splendid!</source>
+					</segment>
+				</unit>
+				<unit id="10">
+					<segment>
+						<source>All perfect.</source>
+					</segment>
+				</unit>
+				<unit id="11">
+					<segment>
+						<source>Looking good.</source>
+					</segment>
+				</unit>
+				<unit id="12">
+					<segment>
+						<source>Awesome! All correct.</source>
+					</segment>
+				</unit>
+				<unit id="13">
+					<segment>
+						<source>Yes, that's it.</source>
+					</segment>
+				</unit>
+				<unit id="14">
+					<segment>
+						<source>That is the right answer.</source>
+					</segment>
+				</unit>
+				<unit id="15">
+					<segment>
+						<source>That is completely correct.</source>
+					</segment>
+				</unit>
+			</group>
+			<group id="incorrect">
+				<unit id="0">
+					<segment>
+						<source>That is not the right solution.</source>
+					</segment>
+				</unit>
+				<unit id="1">
+					<segment>
+						<source>Sadly, that doesn't add up.</source>
+					</segment>
+				</unit>
+				<unit id="2">
+					<segment>
+						<source>That is not correct.</source>
+					</segment>
+				</unit>
+				<unit id="3">
+					<segment>
+						<source>Try again?</source>
+					</segment>
+				</unit>
+				<unit id="4">
+					<segment>
+						<source>This one's off.</source>
+					</segment>
+				</unit>
+				<unit id="5">
+					<segment>
+						<source>Unfortunately it's wrong.</source>
+					</segment>
+				</unit>
+				<unit id="6">
+					<segment>
+						<source>No, not the right solution.</source>
+					</segment>
+				</unit>
+				<unit id="7">
+					<segment>
+						<source>Well ... not exactly.</source>
+					</segment>
+				</unit>
+				<unit id="8">
+					<segment>
+						<source>Sorry, that's wrong.</source>
+					</segment>
+				</unit>
+				<unit id="9">
+					<segment>
+						<source>No, that's not it.</source>
+					</segment>
+				</unit>
+				<unit id="10">
+					<segment>
+						<source>Oops, that's a wrong answer.</source>
+					</segment>
+				</unit>
+			</group>
+		</group>
+	</file>
+</xliff>

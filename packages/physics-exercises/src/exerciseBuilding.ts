@@ -1,6 +1,5 @@
-import type { ValueTypes } from '@step-wise/value-types'
+import { type ValueTypes, combineValueTypes } from '@step-wise/value-types'
 import type { InputDependency, InputExerciseParameters, InputExerciseSolution, MonoExercise, MonoExerciseSpec, StepExercise, StepExerciseSpec, WithMonoExerciseSolution } from '@step-wise/input-exercises'
-import { combineValueTypes, generateMultipleChoiceMapping } from '@step-wise/value-types'
 import { physicsValueTypes } from '@step-wise/physics-value-types'
 import { buildMonoExercise as buildBaseMonoExercise, buildStepExercise as buildBaseStepExercise, createStepExerciseMetadata, getInput } from '@step-wise/input-exercises'
 
@@ -18,4 +17,4 @@ function addPhysicsValueTypes(valueTypes?: ValueTypes): ValueTypes {
 	return valueTypes === undefined ? physicsValueTypes : combineValueTypes(physicsValueTypes, valueTypes)
 }
 
-export { createStepExerciseMetadata, generateMultipleChoiceMapping, getInput }
+export { createStepExerciseMetadata, getInput }

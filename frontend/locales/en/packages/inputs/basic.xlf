@@ -53,7 +53,12 @@
 			</unit>
 			<unit id="required">
 				<segment>
-					<source>Select an option.</source>
+					<source>Please select an answer.</source>
+				</segment>
+			</unit>
+			<unit id="requiredMultiple">
+				<segment>
+					<source>Please select at least one answer.</source>
 				</segment>
 			</unit>
 			<unit id="invalid">
@@ -71,6 +76,23 @@
 					<source>Incorrect option</source>
 				</segment>
 			</unit>
+			<unit id="revealedEmptySelection">
+				<segment>
+					<source>None of the options apply.</source>
+				</segment>
+			</unit>
+			<group id="feedback">
+				<unit id="missingOptions">
+					<segment>
+						<source>Some correct options are still missing.</source>
+					</segment>
+				</unit>
+				<unit id="noOptions">
+					<segment>
+						<source>Correct, none of the options apply.</source>
+					</segment>
+				</unit>
+			</group>
 		</group>
 	</file>
 </xliff>

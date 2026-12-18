@@ -10,7 +10,8 @@
   },
   "references": [
     { "path": "../js-utils/tsconfig.build.json" },
-    { "path": "../input-exercises/tsconfig.build.json" }
+    { "path": "../input-exercises/tsconfig.build.json" },
+    { "path": "../value-types/tsconfig.build.json" }
   ],
   "include": ["src"]
 }

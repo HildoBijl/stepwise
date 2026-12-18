@@ -3,6 +3,7 @@ import { expect, it, vi } from 'vitest'
 import type { FieldGradeReport, InputExerciseReport } from '@step-wise/input-exercises'
 
 import { resolveGradingFeedback } from './resolveGradingFeedback.ts'
+import type { FeedbackOptions } from './types.ts'
 
 const values = { ans: { type: 'Integer', value: '12' } }
 const incorrect: InputExerciseReport = { ans: { correct: false, issue: { code: 'tooLow' } } }
@@ -51,4 +52,23 @@ it('accepts a check array as shorthand and keeps checks separate for each field'
 		ans: { correct: false, message: 'First field' },
 		other: { correct: false, message: 'Second field' },
 	})
+})
+
+it('overrides messages for graded options by index and uses a default callback', () => {
+	const defaultMessage = vi.fn(({ index, optionCorrect }: { index: number, optionCorrect: boolean }) => optionCorrect ? `Correct ${index}` : undefined)
+	const options: FeedbackOptions<object> = { fields: { ans: { 2: 'Wrong option', defaultMessage } } }
+	const inputValues = { ans: { type: 'MultipleChoice', value: [1, 2] } }
+	const report: InputExerciseReport = { ans: { correct: false, issue: { code: 'missingOptions' }, subfields: { 1: { correct: true }, 2: { correct: false } } } }
+	const result = resolveGradingFeedback(inputValues, report, options, {}).feedback.ans
+	expect(result?.subfields).toEqual({ 1: { correct: true, message: 'Correct 1' }, 2: { correct: false, message: 'Wrong option' } })
+	expect(result?.message).toBeTruthy()
+	expect(result?.correct).toBe(false)
+	expect(defaultMessage).toHaveBeenCalledOnce()
+})
+
+it('does not add an overall correctness message when option feedback suffices', () => {
+	const result = resolveGradingFeedback({ ans: { type: 'MultipleChoice', value: 1 } }, { ans: { correct: false, subfields: { 1: { correct: false } } } }).feedback.ans
+	expect(result?.message).toBeUndefined()
+	expect(result?.subfields?.[1]?.message).toBeTruthy()
+	expect(result?.subfields?.[0]).toBeUndefined()
 })

@@ -1,11 +1,11 @@
-import { basicFeedbackTypes } from '@step-wise/basic-inputs/feedback'
-import type { FieldGradingFeedback, GradingFeedbackSnapshot } from '@step-wise/input-components'
-import { type InputExerciseReport, readFieldGradeReport } from '@step-wise/input-exercises'
 import type { InputValueMap } from '@step-wise/input-interpretation'
+import { type FieldGradingFeedback, type GradingFeedbackSnapshot, getCorrectnessFeedback } from '@step-wise/input-components'
+import { basicFeedbackTypes } from '@step-wise/basic-inputs'
+import { type InputExerciseReport, readFieldGradeReport } from '@step-wise/input-exercises'
 
-import { getCorrectnessFeedback } from './correctnessFeedback.tsx'
-import { runFeedbackChecks } from './runFeedbackChecks.ts'
 import type { FeedbackChecks, FeedbackOptions, FeedbackTypes, FieldFeedbackOptions } from './types.ts'
+import { resolveSubfieldMessages } from './resolveSubfieldMessages.ts'
+import { runFeedbackChecks } from './runFeedbackChecks.ts'
 
 // For all fields, try to determine feedback based on the given grading report.
 export function resolveGradingFeedback<TData>(
@@ -32,7 +32,7 @@ export function resolveGradingFeedback<TData>(
 			?? typeFeedback?.(fieldReport)
 			?? runFeedbackChecks(fieldOptions?.fallbackChecks, checkData, fieldReport)
 			?? { message: getCorrectnessFeedback(fieldReport.correct) }
-		feedback.set(fieldId, { ...presentation, correct: fieldReport.correct })
+		feedback.set(fieldId, { ...resolveSubfieldMessages(presentation, fieldOptions, checkData, fieldReport), correct: fieldReport.correct })
 	}
 
 	// Return the full result.

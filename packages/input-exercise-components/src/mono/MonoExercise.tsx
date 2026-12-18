@@ -8,7 +8,7 @@ import type { InputValueMap } from '@step-wise/input-interpretation'
 import { useReferencePreservingValue } from '@step-wise/react-utils'
 
 import { ExerciseForm, GroupExerciseActions, SoloExerciseActions } from '../exerciseForm/index.ts'
-import type { FeedbackCheckData, FeedbackOptions } from '../feedback/types.ts'
+import type { FeedbackCheckData, FeedbackOptions, SubfieldFeedbackData } from '../feedback/types.ts'
 import { resolveGradingFeedback } from '../feedback/resolveGradingFeedback.ts'
 import { type InputExerciseOptions, ExerciseTranslationArea, InputExerciseProvider, useExerciseSolution, useInputExerciseData } from '../inputExercise/index.ts'
 import { ExercisePanel, NextExerciseButton, messages } from '../presentation/index.ts'
@@ -38,6 +38,7 @@ export type MonoExerciseComponentData<TDefinition> = TDefinition extends MonoExe
 	Problem: MonoProblemProps<TParameters>
 	Solution: MonoSolutionProps<TParameters, TSolution>
 	feedbackCheck: FeedbackCheckData<MonoFeedbackData<TParameters, MonoFeedbackSolution<TDefinition, TSolution>>>
+	subfieldFeedback: SubfieldFeedbackData<MonoFeedbackData<TParameters, MonoFeedbackSolution<TDefinition, TSolution>>>
 } : never
 
 // The parameters that are needed to render a Mono exercise.
@@ -137,7 +138,7 @@ function MonoExerciseBody<TParameters, TSolution extends InputExerciseSolution, 
 	const correct = gradedInput?.mode === 'solo' ? Boolean(gradedInput.event.state.solved) : undefined
 
 	// Extract the solution object when it's needed.
-	const solutionRequested = showSolution || solutionOpen !== undefined
+	const solutionRequested = Boolean(state.done) || showSolution || solutionOpen !== undefined
 	const hasFeedbackChecks = Boolean(feedbackOptions?.fields)
 	const solution = useExerciseSolution<TSolution>(solutionRequested || canInsertSolution || (hasFeedbackChecks && Boolean(gradedInput)))
 	const solutionValue = solution.status === 'ready' ? solution.solution : undefined
@@ -158,7 +159,7 @@ function MonoExerciseBody<TParameters, TSolution extends InputExerciseSolution, 
 	// Render the MonoExercise.
 	return <>
 		<ExercisePanel title={example ? messages.example : messages.practice} refresh={example ? controls.startNewExercise : undefined} refreshing={pending}>
-			<ExerciseForm valueOperations={valueOperations} initialInputValues={lastInput?.action.input} feedback={feedback}
+			<ExerciseForm valueOperations={valueOperations} initialInputValues={lastInput?.action.input} feedback={feedback} revealedSolution={state.done ? solutionValue : undefined}
 				readOnly={readOnly} displayOnly={displayOnly} restoreInput={inspection}
 				onFocusCapture={event => {
 					focusedEditor.current = event.target.matches('input, textarea, select, [role="textbox"], [role="group"][tabindex]') ? event.target : null
