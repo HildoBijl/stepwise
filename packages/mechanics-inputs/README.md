@@ -22,6 +22,8 @@ Use the field inside a Form that interprets `FreeBodyDiagram` input values. The 
 
 The field uses Material UI theme colors for validation and grading. Reusable messages use the frontend's `packages/inputs/mechanics` catalog and fall back to English without a translation provider.
 
+For report-based exercise feedback, pass `mechanicsFeedbackTypes` to the exercise component's `feedback.types` option. The FreeBodyDiagram feedback type translates notes from `gradeFreeBodyDiagram` in `@step-wise/mechanics-grading`. The exercise feedback system uses the report's subfield verdicts to highlight individual loads.
+
 
 ## Verification
 

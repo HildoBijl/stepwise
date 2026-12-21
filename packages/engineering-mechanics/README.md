@@ -155,6 +155,8 @@ Use `resolveForceComparisonOptions`, `resolveMomentComparisonOptions` or `resolv
 
 `compareLoadLists(input, solution, options)` compares two unordered lists using one-to-one matching. Duplicate loads remain significant, so these are lists rather than mathematical sets.
 
+The options may also be a function `(solutionLoad, index) => comparisonOptions` to supply different comparisons per expected load. The matcher finds the largest possible matching across these load-specific rules.
+
 ```ts
 import { compareLoadLists, loadListsEqual } from '@step-wise/engineering-mechanics'
 

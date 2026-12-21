@@ -72,6 +72,12 @@ it('supports additional types with subfield feedback without check data', () => 
 	expect(options.fields.ans[0]).not.toHaveBeenCalled()
 })
 
+it('preserves reported subfield verdicts when a custom check provides the message', () => {
+	const report: InputExerciseReport = { ans: { correct: false, note: { code: 'customIssue' }, subfields: { 0: { correct: true }, 1: { correct: false } } } }
+	const options = { fields: { ans: [() => 'Custom message'] } }
+	expect(resolveGradingFeedback(values, report, options, {}, true).feedback.ans).toEqual({ correct: false, message: 'Custom message', subfields: { 0: { correct: true }, 1: { correct: false } } })
+})
+
 it('accepts a check array as shorthand and keeps checks separate for each field', () => {
 	const data = { ans: values.ans, other: values.ans }
 	const report = { ans: incorrect.ans, other: incorrect.ans }

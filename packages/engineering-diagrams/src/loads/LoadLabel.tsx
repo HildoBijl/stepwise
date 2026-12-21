@@ -20,7 +20,7 @@ export interface LoadLabelProps extends Omit<LabelProps, 'position' | 'distance'
 }
 
 export function LoadLabel(props: LoadLabelProps) {
-	const { children, forceGap = 6, forceLength = defaultForceLength, load: loadInput, momentAngleDeviation = Math.PI / 12, momentGap = 6, momentRadius = defaultMomentRadius, position, ref, ...labelProps } = props
+	const { children, forceGap = 2, forceLength = defaultForceLength, load: loadInput, momentAngleDeviation = Math.PI / 12, momentGap = 4, momentRadius = defaultMomentRadius, position, ref, ...labelProps } = props
 	const coordinateSystem = useDrawingCoordinateSystem()
 
 	// Resolve all lengths and abort on missing data.

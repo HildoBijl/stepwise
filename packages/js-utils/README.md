@@ -240,6 +240,7 @@ The `rangeByStep` step must be non-zero and point toward the endpoint.
 | `shallowEqualArrays(a, b)` | Checks equal length and strict equality at every position. |
 | `compareNumberArrays(a, b)` | Approximately compares equally shaped nested number arrays. |
 | `getOneToOneMatching(a, b, matcher?)` | Maps each item in `a` to an unused matching index in `b`, using deep equality by default. |
+| `getMaximumOneToOneMatching(candidates)` | Finds a maximum one-to-one matching in a boolean matrix of admissible pairs. |
 | `hasOneToOneMatching(a, b, matcher?)` | Checks for a complete one-to-one matching. |
 | `invertOneToOneMatching(matching, invertedLength?)` | Inverts a complete or partial matching. |
 

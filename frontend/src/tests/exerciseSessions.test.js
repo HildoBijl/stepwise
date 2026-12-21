@@ -5,6 +5,7 @@ import { beforeEach, expect, it, vi } from 'vitest'
 
 import { exercises } from '@step-wise/exercises'
 import { asEquation, asExpression, equationToInputValue, expressionToInputValue, serializeEquation, serializeExpression } from '@step-wise/cas'
+import { createForce, createMoment, serializeLoad } from '@step-wise/engineering-mechanics'
 import { I18nProvider } from '@step-wise/i18n'
 import { PrecisionNumber, Unit, serializePrecisionNumber, serializeUnit } from '@step-wise/physics-core'
 
@@ -13,6 +14,7 @@ import { CurrentExercise } from 'ui/eduTools/course/CourseStudentSkillPage/Curre
 import { ExamplePage } from 'ui/eduTools/exercises/ExamplePage'
 import { ExercisePage } from 'ui/eduTools/exercises/ExercisePage'
 import { BlankExercise } from 'ui/eduTools/exercises/containers/BlankExercise'
+import { MechanicsExerciseTest } from 'ui/pages/MechanicsExerciseTest'
 import theme from 'ui/theme'
 
 const api = vi.hoisted(() => ({
@@ -73,6 +75,34 @@ beforeEach(() => {
 	api.latest = undefined
 	api.stored = undefined
 	window.sessionStorage.clear()
+})
+
+it('grades a free-body diagram in a local exercise and colors the submitted loads', async () => {
+	render(<MechanicsExerciseTest />, { wrapper: Providers })
+	const field = await screen.findByRole('group', { name: 'Free-body diagram' })
+	const check = screen.getByRole('button', { name: 'Submit and check' })
+	const paste = loads => fireEvent.paste(field, { clipboardData: { getData: () => JSON.stringify(loads.map(serializeLoad)) } })
+	const moment = createMoment({ position: [365, 150], clockwise: true })
+	const wrongForce = createForce({ position: [115, 150], angle: Math.PI / 2, applicationPointAt: 'start' })
+	const getColor = index => screen.getByRole('group', { name: 'Free-body diagram' }).querySelector(`[data-load-index="${index}"] path`).getAttribute('stroke')
+	paste([moment])
+	fireEvent.click(check)
+	await screen.findByText(/There is still a load missing\. Take another look at point A\./)
+	expect(getColor(0)).toBe(theme.palette.success.main)
+
+	paste([wrongForce])
+	fireEvent.click(check)
+	await screen.findByText('Check the direction of the highlighted force.')
+	expect(getColor(0)).toBe(theme.palette.success.main)
+	expect(getColor(1)).toBe(theme.palette.error.main)
+
+	fireEvent.keyDown(field, { key: 'a', ctrlKey: true })
+	fireEvent.keyDown(field, { key: 'Delete' })
+	paste([moment, createForce({ position: [115, 150], angle: -Math.PI / 2, applicationPointAt: 'start' })])
+	fireEvent.click(check)
+	await screen.findByRole('button', { name: 'Next exercise' })
+	expect(getColor(0)).toBe(theme.palette.success.main)
+	expect(getColor(1)).toBe(theme.palette.success.main)
 })
 
 it('renders guest practice and examples through the authored exercise', async () => {

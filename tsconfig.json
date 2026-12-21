@@ -34,6 +34,7 @@
 		{ "path": "./packages/mathematics-exercises/tsconfig.build.json" },
 		{ "path": "./packages/mathematics-grading/tsconfig.build.json" },
 		{ "path": "./packages/mechanics-exercises/tsconfig.build.json" },
+		{ "path": "./packages/mechanics-grading/tsconfig.build.json" },
 		{ "path": "./packages/mechanics-inputs/tsconfig.build.json" },
 		{ "path": "./packages/mechanics-value-types/tsconfig.build.json" },
 		{ "path": "./packages/physics-core/tsconfig.build.json" },

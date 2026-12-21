@@ -13,5 +13,5 @@ export type { ForceApplicationComparison, ForceComparisonOptions, ForceCompariso
 export { defaultLoadComparisonOptions, freeBodyDiagramComparisonOptions, isForceComparisonOptionsInput, isLoadComparisonOptionsInput, isMomentComparisonOptionsInput, resolveForceComparisonOptions, resolveLoadComparisonOptions, resolveMomentComparisonOptions } from './comparisonOptions.ts'
 export type { LoadComparisonDifference, LoadComparisonReport } from './comparison.ts'
 export { compareForces, compareLoads, compareMoments, loadsEqual } from './comparison.ts'
-export type { LoadListComparisonReport } from './matching.ts'
+export type { LoadListComparisonOptions, LoadListComparisonReport } from './matching.ts'
 export { compareLoadLists, loadListsEqual } from './matching.ts'

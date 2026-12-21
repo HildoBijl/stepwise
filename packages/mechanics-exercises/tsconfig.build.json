@@ -18,6 +18,7 @@
     { "path": "../physics-core/tsconfig.build.json" },
     { "path": "../js-utils/tsconfig.build.json" },
     { "path": "../mathematics-value-types/tsconfig.build.json" },
+    { "path": "../mechanics-grading/tsconfig.build.json" },
     { "path": "../mechanics-value-types/tsconfig.build.json" },
     { "path": "../physics-value-types/tsconfig.build.json" },
     { "path": "../serialization/tsconfig.build.json" },

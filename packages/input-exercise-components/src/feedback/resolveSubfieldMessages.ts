@@ -9,10 +9,14 @@ import type { FieldFeedbackOptions, SubfieldFeedbackData, SubfieldFeedbackMessag
 export function resolveSubfieldMessages<TData>(presentation: FeedbackPresentation, options: FieldFeedbackOptions<TData> | undefined, data: TData | undefined, fieldReport: FieldGradeReport): FeedbackPresentation {
 	// Ignore this when no subfields are given.
 	const reportedSubfields = fieldReport.subfields
-	if (!presentation.subfields || !options || !reportedSubfields) return presentation
+	if (!reportedSubfields) return presentation
+
+	// Retain the report's subfield verdicts when a custom check provides the overall message.
+	const presentedSubfields: NonNullable<FeedbackPresentation['subfields']> = presentation.subfields ?? Object.fromEntries(Object.entries(reportedSubfields).map(([key, { correct }]) => [key, { correct }]))
+	if (!options) return { ...presentation, subfields: presentedSubfields }
 
 	// Iterate over the subfields to process their messages: pick a given message if one is provided for the field, and otherwise use the default one. Resolve any messages that are functions.
-	const subfields = Object.fromEntries(Object.entries(presentation.subfields).map(([key, feedback]) => {
+	const subfields = Object.fromEntries(Object.entries(presentedSubfields).map(([key, feedback]) => {
 		const index = Number(key)
 		if (!feedback || !Object.hasOwn(reportedSubfields, key) || !Number.isSafeInteger(index) || index < 0 || String(index) !== key) return [key, feedback]
 		const checkData = data === undefined ? undefined : { ...data, fieldReport, index, optionCorrect: reportedSubfields[key].correct }

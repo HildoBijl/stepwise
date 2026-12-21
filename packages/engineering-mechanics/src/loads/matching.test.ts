@@ -27,4 +27,10 @@ describe('load-list comparison', () => {
 		const reverse = createForce({ position: [3, 0], angle: Math.PI })
 		expect(loadListsEqual([reverse], [force], { force: { position: 'sameLine', direction: 'parallel' } })).toBe(true)
 	})
+
+	it('reassigns flexible matches to satisfy each solution load’s comparison settings', () => {
+		const reverse = createForce({ position: [0, 0], angle: Math.PI })
+		const report = compareLoadLists([force, reverse], [force, force], (_, index) => ({ force: { direction: index === 0 ? 'parallel' : 'equal' } }))
+		expect(report).toEqual({ equal: true, inputMatching: [1, 0], solutionMatching: [1, 0] })
+	})
 })

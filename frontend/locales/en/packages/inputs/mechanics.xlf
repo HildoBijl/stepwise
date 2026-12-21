@@ -37,6 +37,83 @@
 					<source>Enter a valid free-body diagram.</source>
 				</segment>
 			</unit>
+			<group id="feedback">
+				<unit id="missingLoad">
+					<segment>
+						<source>There is still a load missing.</source>
+					</segment>
+				</unit>
+				<unit id="missingLoads">
+					<segment>
+						<source>There are still loads missing.</source>
+					</segment>
+				</unit>
+				<unit id="missingLoadAtPoint">
+					<segment>
+						<source>Take another look at point <ph id="x1" type="ui" subType="xlf:var" swi18n:name="pointName"/>.</source>
+					</segment>
+				</unit>
+				<unit id="unexpectedLoad">
+					<segment>
+						<source>One of the drawn loads is unnecessary. Take another look at the highlighted arrow.</source>
+					</segment>
+				</unit>
+				<unit id="unexpectedLoads">
+					<segment>
+						<source>Some drawn loads are unnecessary. Take another look at the highlighted arrows.</source>
+					</segment>
+				</unit>
+				<unit id="incorrectLoad">
+					<segment>
+						<source>Check the type, position and direction of the highlighted load.</source>
+					</segment>
+				</unit>
+				<unit id="incorrectLoads">
+					<segment>
+						<source>Check the type, position and direction of the highlighted loads.</source>
+					</segment>
+				</unit>
+				<unit id="incorrectLoadType">
+					<segment>
+						<source>Check whether the highlighted load should be a force or a moment.</source>
+					</segment>
+				</unit>
+				<unit id="incorrectLoadPosition">
+					<segment>
+						<source>Check the application point of the highlighted load.</source>
+					</segment>
+				</unit>
+				<unit id="incorrectForceLine">
+					<segment>
+						<source>The highlighted force is not on the expected line of action.</source>
+					</segment>
+				</unit>
+				<unit id="incorrectForceDirection">
+					<segment>
+						<source>Check the direction of the highlighted force.</source>
+					</segment>
+				</unit>
+				<unit id="incorrectMomentDirection">
+					<segment>
+						<source>Check the sense of rotation of the highlighted moment.</source>
+					</segment>
+				</unit>
+				<unit id="incorrectApplicationPoint">
+					<segment>
+						<source>Check which end of the arrow is attached to the application point.</source>
+					</segment>
+				</unit>
+				<unit id="incorrectOpeningDirection">
+					<segment>
+						<source>Check the orientation of the gap in the highlighted moment arrow.</source>
+					</segment>
+				</unit>
+				<unit id="parallelForces">
+					<segment>
+						<source>The highlighted forces are parallel. Draw forces with independent directions.</source>
+					</segment>
+				</unit>
+			</group>
 		</group>
 	</file>
 </xliff>

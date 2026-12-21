@@ -54,14 +54,20 @@ function MechanicsFormFields() {
 			readOnly={isSubmitting}
 			getLoadNames={loads => deriveLoadNames(loads, namedPoints)}
 		>
-			<HingeSupport position={points[0]} opacity={0.25} />
-			<RollerHingeSupport position={points[1]} opacity={0.25} />
-			<Beam positions={points} />
-			{points.map((position, index) => <Circle key={index} center={position} radius={{ pixelDistance: 4 }} fill="currentColor" />)}
-			<Label position={points[0]} angle={-3 * Math.PI / 4} distance={{ pixelDistance: 14 }}><M>A</M></Label>
-			<Label position={points[1]} angle={-Math.PI / 4} distance={{ pixelDistance: 14 }}><M>B</M></Label>
+			<MechanicsTestSchematic points={points} />
 		</FreeBodyDiagramInput>
 		<Typography component="output" variant="body2" sx={{ overflowWrap: 'anywhere' }}><code>InputValue = {JSON.stringify(value)}</code></Typography>
 		<Button type="submit" variant="contained" disabled={isSubmitting}>Check loads</Button>
 	</Stack>
+}
+
+export function MechanicsTestSchematic({ points }: { points: [[number, number], [number, number]] }) {
+	return <>
+		<HingeSupport position={points[0]} opacity={0.25} />
+		<RollerHingeSupport position={points[1]} opacity={0.25} />
+		<Beam positions={points} />
+		{points.map((position, index) => <Circle key={index} center={position} radius={{ pixelDistance: 4 }} fill="currentColor" />)}
+		<Label behind position={points[0]} angle={-3 * Math.PI / 4} distance={{ pixelDistance: 14 }}><M>A</M></Label>
+		<Label behind position={points[1]} angle={-Math.PI / 4} distance={{ pixelDistance: 14 }}><M>B</M></Label>
+	</>
 }

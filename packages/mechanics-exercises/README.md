@@ -48,6 +48,8 @@ Mechanics exercise definitions select their adapters through the private `#mecha
 
 Each builder set exposes the usual builder names and applies its registry before the exercise reducers capture their adapters. The module also exports `createExerciseBuilders` for future combinations.
 
+`freeBodyDiagramDemo` is a local MonoExercise definition used on the frontend test page to demonstrate report-based grading with `@step-wise/mechanics-grading`. It is separate from the skill registry.
+
 The free-body diagram registry comes from `@step-wise/mechanics-value-types`. The private `#mechanicsValueTypes` module provides `Vector` serialization and combines the mechanics, physics, and mathematics registries for exercises that use several types.
 
 Use `combineValueTypes` to assemble an unusual combination; duplicate discriminators are rejected.

@@ -1,0 +1,38 @@
+{
+	"name": "@step-wise/mechanics-grading",
+	"version": "0.1.0",
+	"description": "Grade free-body diagrams and engineering mechanics exercises.",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/HildoBijl/stepwise.git",
+		"directory": "packages/mechanics-grading"
+	},
+	"bugs": { "url": "https://github.com/HildoBijl/stepwise/issues" },
+	"homepage": "https://github.com/HildoBijl/stepwise/tree/main/packages/mechanics-grading#readme",
+	"publishConfig": { "access": "public" },
+	"engines": { "node": ">=24.15.0" },
+	"type": "module",
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"development": "./src/index.ts",
+			"import": "./dist/index.js"
+		}
+	},
+	"files": ["dist", "README.md"],
+	"scripts": {
+		"build": "tsc -b tsconfig.build.json",
+		"watch": "tsc -b tsconfig.build.json --watch",
+		"test": "vitest run",
+		"test:watch": "vitest"
+	},
+	"dependencies": {
+		"@step-wise/engineering-mechanics": "^0.1.0",
+		"@step-wise/input-exercises": "^0.3.1",
+		"@step-wise/js-utils": "^0.1.3"
+	},
+	"devDependencies": { "vitest": "^5.0.0" }
+}

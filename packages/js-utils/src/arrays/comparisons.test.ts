@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { compareNumberArrays, getOneToOneMatching, hasOneToOneMatching, invertOneToOneMatching, shallowEqualArrays } from './comparisons.ts'
+import { compareNumberArrays, getMaximumOneToOneMatching, getOneToOneMatching, hasOneToOneMatching, invertOneToOneMatching, shallowEqualArrays } from './comparisons.ts'
 
 describe('array comparisons', () => {
 	it('compares shallow and nested numeric arrays', () => {
@@ -20,5 +20,11 @@ describe('array comparisons', () => {
 
 	it('inverts partial matchings', () => {
 		expect(invertOneToOneMatching([2, undefined, 0], 4)).toEqual([2, undefined, 0, undefined])
+	})
+
+	it('finds maximum matchings for non-transitive candidate relations', () => {
+		expect(getMaximumOneToOneMatching([[true, true], [true, false], [false, false]])).toEqual([1, 0, undefined])
+		expect(getMaximumOneToOneMatching([[], []])).toEqual([undefined, undefined])
+		expect(getMaximumOneToOneMatching([])).toEqual([])
 	})
 })

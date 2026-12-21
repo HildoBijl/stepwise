@@ -17,7 +17,9 @@
 		{ "path": "../form/tsconfig.build.json" },
 		{ "path": "../geometry/tsconfig.build.json" },
 		{ "path": "../i18n/tsconfig.build.json" },
+		{ "path": "../input-components/tsconfig.build.json" },
 		{ "path": "../math-display/tsconfig.build.json" },
+		{ "path": "../mechanics-grading/tsconfig.build.json" },
 		{ "path": "../mechanics-value-types/tsconfig.build.json" }
 	],
 	"include": ["src/**/*.ts", "src/**/*.tsx"]

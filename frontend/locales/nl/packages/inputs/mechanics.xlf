@@ -44,6 +44,98 @@
 					<target swi18n:sourceContentFingerprint="ab1ebab3d53f8939" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Voer een geldig vrijlichaamsschema in.</target>
 				</segment>
 			</unit>
+			<group id="feedback">
+				<unit id="missingLoad">
+					<segment>
+						<source>There is still a load missing.</source>
+						<target swi18n:sourceContentFingerprint="5f6116fffbbaa4c3" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Er ontbreekt nog een belasting.</target>
+					</segment>
+				</unit>
+				<unit id="missingLoads">
+					<segment>
+						<source>There are still loads missing.</source>
+						<target swi18n:sourceContentFingerprint="5253053dc26f0fed" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Er ontbreken nog belastingen.</target>
+					</segment>
+				</unit>
+				<unit id="missingLoadAtPoint">
+					<segment>
+						<source>Take another look at point <ph id="x1" type="ui" subType="xlf:var" swi18n:name="pointName"/>.</source>
+						<target swi18n:sourceContentFingerprint="def2627b9616f510" swi18n:sourceStructureFingerprint="2f32de0df9824914">Bekijk punt <ph id="x1" type="ui" subType="xlf:var" swi18n:name="pointName"/> nog eens.</target>
+					</segment>
+				</unit>
+				<unit id="unexpectedLoad">
+					<segment>
+						<source>One of the drawn loads is unnecessary. Take another look at the highlighted arrow.</source>
+						<target swi18n:sourceContentFingerprint="edc9b1ec97943b78" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Een van de getekende belastingen is overbodig. Bekijk de gemarkeerde pijl nog eens.</target>
+					</segment>
+				</unit>
+				<unit id="unexpectedLoads">
+					<segment>
+						<source>Some drawn loads are unnecessary. Take another look at the highlighted arrows.</source>
+						<target swi18n:sourceContentFingerprint="8a926ce17624320f" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Sommige getekende belastingen zijn overbodig. Bekijk de gemarkeerde pijlen nog eens.</target>
+					</segment>
+				</unit>
+				<unit id="incorrectLoad">
+					<segment>
+						<source>Check the type, position and direction of the highlighted load.</source>
+						<target swi18n:sourceContentFingerprint="72b889dba1b40e05" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Controleer het type, het aangrijpingspunt en de richting van de gemarkeerde belasting.</target>
+					</segment>
+				</unit>
+				<unit id="incorrectLoads">
+					<segment>
+						<source>Check the type, position and direction of the highlighted loads.</source>
+						<target swi18n:sourceContentFingerprint="954ada3a67e4a072" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Controleer het type, het aangrijpingspunt en de richting van de gemarkeerde belastingen.</target>
+					</segment>
+				</unit>
+				<unit id="incorrectLoadType">
+					<segment>
+						<source>Check whether the highlighted load should be a force or a moment.</source>
+						<target swi18n:sourceContentFingerprint="6198b5e823166df1" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Controleer of de gemarkeerde belasting een kracht of een moment moet zijn.</target>
+					</segment>
+				</unit>
+				<unit id="incorrectLoadPosition">
+					<segment>
+						<source>Check the application point of the highlighted load.</source>
+						<target swi18n:sourceContentFingerprint="3b2359b159378b28" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Controleer het aangrijpingspunt van de gemarkeerde belasting.</target>
+					</segment>
+				</unit>
+				<unit id="incorrectForceLine">
+					<segment>
+						<source>The highlighted force is not on the expected line of action.</source>
+						<target swi18n:sourceContentFingerprint="b9303340eba7dcfd" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">De gemarkeerde kracht ligt niet op de verwachte werklijn.</target>
+					</segment>
+				</unit>
+				<unit id="incorrectForceDirection">
+					<segment>
+						<source>Check the direction of the highlighted force.</source>
+						<target swi18n:sourceContentFingerprint="dcae3c80e897333c" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Controleer de richting van de gemarkeerde kracht.</target>
+					</segment>
+				</unit>
+				<unit id="incorrectMomentDirection">
+					<segment>
+						<source>Check the sense of rotation of the highlighted moment.</source>
+						<target swi18n:sourceContentFingerprint="9843e81c8334a9c7" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Controleer de draairichting van het gemarkeerde moment.</target>
+					</segment>
+				</unit>
+				<unit id="incorrectApplicationPoint">
+					<segment>
+						<source>Check which end of the arrow is attached to the application point.</source>
+						<target swi18n:sourceContentFingerprint="c16949bbd68a6f91" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Controleer welk uiteinde van de pijl aan het aangrijpingspunt zit.</target>
+					</segment>
+				</unit>
+				<unit id="incorrectOpeningDirection">
+					<segment>
+						<source>Check the orientation of the gap in the highlighted moment arrow.</source>
+						<target swi18n:sourceContentFingerprint="dea31107474e19c9" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Controleer de richting van de opening in de gemarkeerde momentpijl.</target>
+					</segment>
+				</unit>
+				<unit id="parallelForces">
+					<segment>
+						<source>The highlighted forces are parallel. Draw forces with independent directions.</source>
+						<target swi18n:sourceContentFingerprint="00dd6ec3391d143f" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">De gemarkeerde krachten zijn parallel. Teken krachten met onafhankelijke richtingen.</target>
+					</segment>
+				</unit>
+			</group>
 		</group>
 	</file>
 </xliff>

@@ -30,6 +30,26 @@ export function getOneToOneMatching<T>(a: readonly T[], b: readonly T[], matcher
 	})
 }
 
+// Match as many entries as possible in a matrix of admissible pairs, even if the relation is not transitive.
+export function getMaximumOneToOneMatching(candidates: readonly (readonly boolean[])[]): OneToOneMatching {
+	const assigned = new Map<number, number>()
+	const assign = (input: number, visited: Set<number>): boolean => {
+		for (const [target, matches] of candidates[input].entries()) {
+			if (!matches || visited.has(target)) continue
+			visited.add(target)
+			const previous = assigned.get(target)
+			if (previous !== undefined && !assign(previous, visited)) continue
+			assigned.set(target, input)
+			return true
+		}
+		return false
+	}
+	for (const input of candidates.keys()) assign(input, new Set())
+	const matching: (number | undefined)[] = candidates.map(() => undefined)
+	for (const [target, input] of assigned) matching[input] = target
+	return matching
+}
+
 // Check if arrays have a one-to-one matching under a matcher (multiset equality under an equivalence relation). This assumes the matcher is transitive.
 export function hasOneToOneMatching<T>(a: readonly T[], b: readonly T[], matcher: (x: T, y: T) => boolean = deepEqual): boolean {
 	return a.length === b.length && getOneToOneMatching(a, b, matcher).every(matchedIndex => matchedIndex !== undefined)
