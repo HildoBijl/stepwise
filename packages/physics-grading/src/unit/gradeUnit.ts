@@ -7,7 +7,7 @@ export type UnitGradeReport = FieldGradeReport<GradingNote<UnitIssueCode>>
 
 // Grade the unit according to the required representation and size.
 export function gradeUnit(answer: Unit, expected: Unit, options?: UnitEqualityOptionsInput): UnitGradeReport {
-	return expected.equals(answer, options) ? { correct: true } : { correct: false, issue: { code: getUnitIssue(answer, expected, options) } }
+	return expected.equals(answer, options) ? { correct: true } : { correct: false, note: { code: getUnitIssue(answer, expected, options) } }
 }
 
 // Diagnose a unit mismatch by relaxing the representation requirements.

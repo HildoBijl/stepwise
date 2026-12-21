@@ -15,22 +15,22 @@ function getFailedRequirement<TValue>(answer: TValue, expected: TValue, requirem
 export function gradeMathematicsValue<TValue>(answer: TValue, expected: TValue, options: MathematicsGradingOptions<TValue>): FieldGradeReport {
 	// Check the prerequisites.
 	const prerequisiteIssue = getFailedRequirement(answer, expected, options.prerequisites)
-	if (prerequisiteIssue) return { correct: false, issue: prerequisiteIssue }
+	if (prerequisiteIssue) return { correct: false, note: prerequisiteIssue }
 
 	// Run the comparison.
 	if (!options.comparison(answer, expected)) {
 		for (const diagnose of options.diagnostics || []) {
 			const issue = diagnose(answer, expected)
-			if (issue) return { correct: false, issue }
+			if (issue) return { correct: false, note: issue }
 		}
 		return { correct: false }
 	}
 
 	// Check the requirements.
 	const issue = getFailedRequirement(answer, expected, options.requirements)
-	if (issue) return { correct: false, issue }
+	if (issue) return { correct: false, note: issue }
 
 	// The answer is correct. Check for advisories.
 	const advisory = getFailedRequirement(answer, expected, options.advisories)
-	return advisory ? { correct: true, advisory } : { correct: true }
+	return advisory ? { correct: true, note: advisory } : { correct: true }
 }

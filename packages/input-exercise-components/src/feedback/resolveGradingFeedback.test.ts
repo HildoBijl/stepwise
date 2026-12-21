@@ -6,9 +6,9 @@ import { resolveGradingFeedback } from './resolveGradingFeedback.ts'
 import type { FeedbackOptions } from './types.ts'
 
 const values = { ans: { type: 'Integer', value: '12' } }
-const incorrect: InputExerciseReport = { ans: { correct: false, issue: { code: 'tooLow' } } }
-const advisory: InputExerciseReport = { ans: { correct: true, advisory: { code: 'exampleAdvisory' } } }
-const unknownIssue: InputExerciseReport = { ans: { correct: false, issue: { code: 'exampleIssue' } } }
+const incorrect: InputExerciseReport = { ans: { correct: false, note: { code: 'tooLow' } } }
+const advisory: InputExerciseReport = { ans: { correct: true, note: { code: 'exampleAdvisory' } } }
+const unknownIssue: InputExerciseReport = { ans: { correct: false, note: { code: 'exampleIssue' } } }
 
 it('runs custom checks before type feedback and stops at the first message', () => {
 	const typeFeedback = vi.fn(() => ({ message: 'Standard' }))
@@ -25,7 +25,7 @@ it('runs custom checks before type feedback and stops at the first message', () 
 })
 
 it('tries fallback checks after type feedback and preserves the advisory verdict', () => {
-	const fallback = vi.fn(({ fieldReport }: { fieldReport: FieldGradeReport }) => fieldReport.correct && fieldReport.advisory?.code === 'exampleAdvisory' ? 'Additional hint' : undefined)
+	const fallback = vi.fn(({ fieldReport }: { fieldReport: FieldGradeReport }) => fieldReport.correct && fieldReport.note?.code === 'exampleAdvisory' ? 'Additional hint' : undefined)
 	const options = { fields: { ans: { fallbackChecks: [fallback] } } }
 	const standard = resolveGradingFeedback<object>(values, incorrect, options, {}, true).feedback.ans
 	expect(standard?.correct).toBe(false)
@@ -86,7 +86,7 @@ it('overrides messages for graded options by index and uses a default callback',
 	const defaultMessage = vi.fn(({ index, optionCorrect }: { index: number, optionCorrect: boolean }) => optionCorrect ? `Correct ${index}` : undefined)
 	const options: FeedbackOptions<object> = { fields: { ans: { 2: 'Wrong option', defaultMessage } } }
 	const inputValues = { ans: { type: 'MultipleChoice', value: [1, 2] } }
-	const report: InputExerciseReport = { ans: { correct: false, issue: { code: 'missingOptions' }, subfields: { 1: { correct: true }, 2: { correct: false } } } }
+	const report: InputExerciseReport = { ans: { correct: false, note: { code: 'missingOptions' }, subfields: { 1: { correct: true }, 2: { correct: false } } } }
 	const result = resolveGradingFeedback(inputValues, report, options, {}).feedback.ans
 	expect(result?.subfields).toEqual({ 1: { correct: true, message: 'Correct 1' }, 2: { correct: false, message: 'Wrong option' } })
 	expect(result?.message).toBeTruthy()
@@ -95,7 +95,7 @@ it('overrides messages for graded options by index and uses a default callback',
 })
 
 it('does not add an overall correctness message when option feedback suffices', () => {
-	const result = resolveGradingFeedback({ ans: { type: 'MultipleChoice', value: [1] } }, { ans: { correct: false, issue: { code: 'missingOptions' }, subfields: { 1: { correct: false } } } }, undefined, undefined, true).feedback.ans
+	const result = resolveGradingFeedback({ ans: { type: 'MultipleChoice', value: [1] } }, { ans: { correct: false, note: { code: 'missingOptions' }, subfields: { 1: { correct: false } } } }, undefined, undefined, true).feedback.ans
 	expect(result?.message).toBeUndefined()
 	expect(result?.subfields?.[1]?.message).toBeTruthy()
 	expect(result?.subfields?.[0]).toBeUndefined()

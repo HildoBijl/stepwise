@@ -15,7 +15,9 @@
 		{ "path": "../cas/tsconfig.build.json" },
 		{ "path": "../form/tsconfig.build.json" },
 		{ "path": "../i18n/tsconfig.build.json" },
-		{ "path": "../input-components/tsconfig.build.json" }
+		{ "path": "../input-components/tsconfig.build.json" },
+		{ "path": "../math-display/tsconfig.build.json" },
+		{ "path": "../mathematics-grading/tsconfig.build.json" }
 	],
 	"include": ["src/**/*.ts", "src/**/*.tsx"]
 }

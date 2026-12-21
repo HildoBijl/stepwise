@@ -19,12 +19,12 @@ export function getPrecisionNumberGradeReport(result: PrecisionNumberEqualityRes
 		const { number } = result
 		const absoluteTolerance = Math.max(minimumAbsoluteTolerance, number.absoluteTolerance / 3)
 		const accurate = number.absoluteDifference <= absoluteTolerance || number.relativeDifference <= number.relativeTolerance / 3
-		return accurate ? { correct: true } : { correct: true, advisory: { code: 'accuracyWarning' } }
+		return accurate ? { correct: true } : { correct: true, note: { code: 'accuracyWarning' } }
 	}
 
 	// For inequality, add the most pressing issue.
 	const code = getPrecisionNumberIssue(result, answer, expected)
-	return code ? { correct: false, issue: { code } } : { correct: false }
+	return code ? { correct: false, note: { code } } : { correct: false }
 }
 
 // Based on an equality report, find the most pressing issue.

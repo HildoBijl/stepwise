@@ -11,10 +11,8 @@ export function isGradingNote(value: unknown): value is GradingNote {
 export function isGradingReport(value: unknown): value is InputExerciseReport {
 	if (!isPlainDataObject(value)) return false
 	return Object.values(value).every(field => {
-		if (!isPlainObject(field)) return false
+		if (!isPlainObject(field) || typeof field.correct !== 'boolean') return false
 		if (field.subfields !== undefined && !isGradingReport(field.subfields)) return false
-		if (field.correct === true) return field.issue === undefined && (field.advisory === undefined || isGradingNote(field.advisory))
-		if (field.correct === false) return field.advisory === undefined && (field.issue === undefined || isGradingNote(field.issue))
-		return false
+		return field.note === undefined || isGradingNote(field.note)
 	})
 }

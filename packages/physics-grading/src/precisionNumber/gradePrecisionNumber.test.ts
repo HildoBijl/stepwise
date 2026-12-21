@@ -18,15 +18,15 @@ describe('gradePrecisionNumber', () => {
 		['0.12 * 10^2', '1.2 * 10^1', 'tooLargePower'],
 		['12', '1.2 * 10^1', 'tooSmallPower'],
 	])('diagnoses %s against %s', (answer, expected, code) => {
-		expect(gradePrecisionNumber(new PrecisionNumber(answer), new PrecisionNumber(expected), { significantDigitTolerance: 0, checkPower: true })).toEqual({ correct: false, issue: { code } })
+		expect(gradePrecisionNumber(new PrecisionNumber(answer), new PrecisionNumber(expected), { significantDigitTolerance: 0, checkPower: true })).toEqual({ correct: false, note: { code } })
 	})
 
 	it('distinguishes a margin advisory from a near miss', () => {
 		const expected = new PrecisionNumber('10.00')
 		const options = { absoluteTolerance: 0.3 }
 		expect(gradePrecisionNumber(new PrecisionNumber('10.02'), expected, options)).toEqual({ correct: true })
-		expect(gradePrecisionNumber(new PrecisionNumber('10.2'), expected, options)).toEqual({ correct: true, advisory: { code: 'accuracyWarning' } })
-		expect(gradePrecisionNumber(new PrecisionNumber('10.5'), expected, options)).toEqual({ correct: false, issue: { code: 'nearby' } })
+		expect(gradePrecisionNumber(new PrecisionNumber('10.2'), expected, options)).toEqual({ correct: true, note: { code: 'accuracyWarning' } })
+		expect(gradePrecisionNumber(new PrecisionNumber('10.5'), expected, options)).toEqual({ correct: false, note: { code: 'nearby' } })
 	})
 
 	it('honors the minimum tolerance without a spurious advisory', () => {
@@ -37,14 +37,14 @@ describe('gradePrecisionNumber', () => {
 		const expected = new PrecisionNumber('100.0')
 		const options = { relativeTolerance: 0.03 }
 		expect(gradePrecisionNumber(new PrecisionNumber('101.0'), expected, options)).toEqual({ correct: true })
-		expect(gradePrecisionNumber(new PrecisionNumber('102.0'), expected, options)).toEqual({ correct: true, advisory: { code: 'accuracyWarning' } })
+		expect(gradePrecisionNumber(new PrecisionNumber('102.0'), expected, options)).toEqual({ correct: true, note: { code: 'accuracyWarning' } })
 	})
 
 	it.each(['1.22 * 10^3', '1.20 * 10^3', '1.2 * 10^3', '12.0 * 10^2'])('recognizes %s as nearby regardless of significant digits or exponent', answer => {
-		expect(gradePrecisionNumber(new PrecisionNumber(answer), new PrecisionNumber('1.21 * 10^3'), { significantDigitTolerance: 0, checkPower: true })).toEqual({ correct: false, issue: { code: 'nearby' } })
+		expect(gradePrecisionNumber(new PrecisionNumber(answer), new PrecisionNumber('1.21 * 10^3'), { significantDigitTolerance: 0, checkPower: true })).toEqual({ correct: false, note: { code: 'nearby' } })
 	})
 
 	it('reports the failed formatting requirement when the value is within the allowed margin', () => {
-		expect(gradePrecisionNumber(new PrecisionNumber('-0.1'), new PrecisionNumber('0.10'), { absoluteTolerance: 0.3, significantDigitTolerance: 0 })).toEqual({ correct: false, issue: { code: 'tooFewSignificantDigits' } })
+		expect(gradePrecisionNumber(new PrecisionNumber('-0.1'), new PrecisionNumber('0.10'), { absoluteTolerance: 0.3, significantDigitTolerance: 0 })).toEqual({ correct: false, note: { code: 'tooFewSignificantDigits' } })
 	})
 })

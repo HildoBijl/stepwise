@@ -16,8 +16,10 @@ const grading = gradeFields(data, {
 })
 ```
 
-Each grader reports the verdict and, where applicable, one issue or advisory code. Precision number grading prioritizes numerical discrepancies, significant digits and exponent requirements. Quantity grading diagnoses unit problems first, then numerical problems after unit conversions. The numerical margin advisories use one third of the configured tolerance for correct but marginal answers, respecting the precision number's minimum absolute tolerance. Near misses are diagnosed using three times the effective numerical tolerance, independently of significant digit and exponent requirements.
+Each grader reports the verdict and, where applicable, a `note` with an issue or advisory code. Precision number grading prioritizes numerical discrepancies, significant digits and exponent requirements. Quantity grading diagnoses unit problems first, then numerical problems after unit conversions. The numerical margin advisories use one third of the configured tolerance for correct but marginal answers, respecting the precision number's minimum absolute tolerance. Near misses are diagnosed using three times the effective numerical tolerance, independently of significant digit and exponent requirements.
 
 For a unit that must match its original representation and order, use `{ target: 'unchanged', combine: false, sort: false }`. By default, unit grading accepts equivalent units of the same size, while quantity grading allows equivalent units of different sizes when the converted numerical values match.
 
 The React feedback messages for these codes are available through `physicsFeedbackTypes` in `@step-wise/physics-inputs`.
+
+Import `FieldGradeReport` and `GradingNote` from this package to type consumers of the grading results. These are the shared report types defined by `@step-wise/input-exercises`.

@@ -2,6 +2,8 @@
 
 Structured React expression and equation editing for `@step-wise/form`. Both fields use the shared input frame, feedback, and virtual keyboard. Import the stylesheet matching the installed version of KaTeX once in the application.
 
+`mathematicsFeedbackTypes` translates the grading issues and advisories from `@step-wise/mathematics-grading`. Pass it to an input exercise component's `feedback.types` option for standard expression and equation feedback. Equation feedback reuses expression messages and identifies the affected side when the report provides one. The graders' `diagnostics` option controls the structural hints, and exercise-specific feedback checks can override the standard messages.
+
 ```tsx
 import { Form } from '@step-wise/form'
 import { VirtualKeyboardDock, VirtualKeyboardProvider } from '@step-wise/input-components'

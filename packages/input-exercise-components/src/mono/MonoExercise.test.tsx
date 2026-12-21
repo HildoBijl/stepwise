@@ -129,13 +129,13 @@ type Attempt = ExerciseAttempt<InputExerciseAction, MonoExerciseState, { x: numb
 const emptyAttempt: Attempt = { id: 'integer', exerciseId: 'enterInteger', mode: 'solo', parameters: { x: -7 }, initialState: {}, history: [] }
 const wrongAction = { type: 'input', input: { ans: { type: 'Integer', value: '7' } } } as const
 const gradedAttempt: Attempt = {
-	...emptyAttempt, history: [{ action: wrongAction, state: { attempted: true }, report: { ans: { correct: false, issue: { code: 'missingMinusSign' } } } }],
+	...emptyAttempt, history: [{ action: wrongAction, state: { attempted: true }, report: { ans: { correct: false, note: { code: 'missingMinusSign' } } } }],
 }
 
 it('passes strict feedback from the host to the exercise resolver', () => {
 	const Exercise = createMonoExerciseComponent(definition, { Problem: () => <IntegerInput fieldId="ans" label="Answer" /> })
 	const exercises: ExerciseCollection<undefined> = [{ exerciseId: gradedAttempt.exerciseId, definition, component: props => <ExerciseOptionsProvider strictChecks><Exercise {...props} /></ExerciseOptionsProvider> }]
-	const attempt: Attempt = { ...gradedAttempt, history: [{ action: wrongAction, state: { attempted: true }, report: { ans: { correct: false, issue: { code: 'unhandled' } } } }] }
+	const attempt: Attempt = { ...gradedAttempt, history: [{ action: wrongAction, state: { attempted: true }, report: { ans: { correct: false, note: { code: 'unhandled' } } } }] }
 	expect(() => render(<ExerciseInspection context={undefined} exercises={exercises} attempt={attempt} />, { wrapper: VirtualKeyboardProvider })).toThrow(/Unhandled grading issue "unhandled"/)
 })
 

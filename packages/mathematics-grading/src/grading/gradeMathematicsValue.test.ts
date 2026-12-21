@@ -13,7 +13,7 @@ describe('grading order', () => {
 			prerequisites: [{ code: 'prerequisiteFailed', test: () => false }],
 			requirements: [{ code: 'requirementFailed', test: requirement }],
 		})
-		expect(result).toEqual({ correct: false, issue: { code: 'prerequisiteFailed' } })
+		expect(result).toEqual({ correct: false, note: { code: 'prerequisiteFailed' } })
 		expect(comparison).not.toHaveBeenCalled()
 		expect(diagnostic).not.toHaveBeenCalled()
 		expect(requirement).not.toHaveBeenCalled()
@@ -30,7 +30,7 @@ describe('grading order', () => {
 			requirements: [{ code: 'requirement', test: requirement }],
 			advisories: [{ code: 'advisory', test: advisory }],
 		})
-		expect(result).toEqual({ correct: false, issue: { code: 'wrong', data: { index: 0 } } })
+		expect(result).toEqual({ correct: false, note: { code: 'wrong', data: { index: 0 } } })
 		expect(diagnose).toHaveBeenCalledWith(1, 2)
 		expect(unused).not.toHaveBeenCalled()
 		expect(requirement).not.toHaveBeenCalled()
@@ -43,7 +43,7 @@ describe('grading order', () => {
 		for (const stage of ['prerequisites', 'requirements', 'advisories'] as const) {
 			const report = gradeMathematicsValue(1, 2, { comparison: () => true, diagnostics: [diagnostic], [stage]: [requirement] })
 			const note = { code: 'tooFewTerms', data: { actual: 1, expected: 2 } }
-			expect(report).toEqual(stage === 'advisories' ? { correct: true, advisory: note } : { correct: false, issue: note })
+		expect(report).toEqual({ correct: stage === 'advisories', note })
 		}
 		expect(diagnostic).not.toHaveBeenCalled()
 	})
@@ -51,8 +51,8 @@ describe('grading order', () => {
 	it('only records the first failed requirement or advisory', () => {
 		const later = vi.fn(() => false)
 		const checks = [{ code: 'passed', test: () => true }, { code: 'failed', test: () => ({}) }, { code: 'later', test: later }]
-		expect(gradeMathematicsValue(1, 1, { comparison: () => true, requirements: checks, advisories: checks })).toEqual({ correct: false, issue: { code: 'failed', data: {} } })
-		expect(gradeMathematicsValue(1, 1, { comparison: () => true, advisories: checks })).toEqual({ correct: true, advisory: { code: 'failed', data: {} } })
+		expect(gradeMathematicsValue(1, 1, { comparison: () => true, requirements: checks, advisories: checks })).toEqual({ correct: false, note: { code: 'failed', data: {} } })
+		expect(gradeMathematicsValue(1, 1, { comparison: () => true, advisories: checks })).toEqual({ correct: true, note: { code: 'failed', data: {} } })
 		expect(later).not.toHaveBeenCalled()
 	})
 

@@ -1,4 +1,5 @@
 export * from './types.ts'
+export * from './resolveFeedbackMessage.ts'
 export * from './getFeedbackPresentation.ts'
 export { FeedbackProvider, useRevealedSolution } from './FeedbackProvider.tsx'
 export * from './FeedbackIcon.tsx'

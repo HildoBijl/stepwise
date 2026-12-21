@@ -54,7 +54,7 @@ const attempt = {
 }
 const answer = { type: 'input', input: { ans: { type: 'Integer', value: '7' } } }
 const feedbackEvent = {
-	action: answer, state: { attempted: true }, report: { ans: { correct: false, issue: { code: 'missingMinusSign' } } },
+	action: answer, state: { attempted: true }, report: { ans: { correct: false, note: { code: 'missingMinusSign' } } },
 }
 
 function Providers({ children }) {

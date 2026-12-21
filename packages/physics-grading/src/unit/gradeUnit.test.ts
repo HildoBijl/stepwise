@@ -16,6 +16,6 @@ describe('gradeUnit', () => {
 		['kg * m / s^2', 'N', 'equivalentUnit'],
 		['m * m', 'm^2', 'equivalentUnit'],
 	])('diagnoses %s against %s in strict representation mode', (answer, expected, code) => {
-		expect(gradeUnit(new Unit(answer), new Unit(expected), { target: 'unchanged', sort: false, combine: false })).toEqual({ correct: false, issue: { code } })
+		expect(gradeUnit(new Unit(answer), new Unit(expected), { target: 'unchanged', sort: false, combine: false })).toEqual({ correct: false, note: { code } })
 	})
 })

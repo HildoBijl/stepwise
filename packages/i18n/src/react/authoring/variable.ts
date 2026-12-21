@@ -2,7 +2,7 @@ import { type ReactNode } from 'react'
 
 import { isPlainObject } from '@step-wise/js-utils'
 
-export type TranslatableReactNode = ReactNode | TranslationVariable | TranslationVariableShorthand
+export type TranslatableReactNode = ReactNode | TranslationVariable | TranslationVariableShorthand | readonly TranslatableReactNode[]
 
 /*
  * Regular translation variables through variable('name', value).

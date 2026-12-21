@@ -16,7 +16,7 @@ export function gradeQuantity(answer: Quantity, expected: Quantity, options?: Qu
 	// If the unit is faulty, set up a report for the issue there.
 	const minimumTolerance = expected.value.getMinimumAbsoluteTolerance()
 	const settings = resolveQuantityEqualityOptions(options, minimumTolerance)
-	if (!result.unit.equal) return { correct: false, issue: { code: getUnitIssue(answer.unit, expected.unit, settings.unit) } }
+	if (!result.unit.equal) return { correct: false, note: { code: getUnitIssue(answer.unit, expected.unit, settings.unit) } }
 
 	// The unit is in order. Normalize the units and then set up the report for the precision numbers.
 	const simplification = { target: settings.unit.target, combine: true, sort: true, simplifyPrecisionNumber: false }

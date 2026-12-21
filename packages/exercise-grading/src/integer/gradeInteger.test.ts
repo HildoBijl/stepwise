@@ -10,7 +10,7 @@ it.each([
 	[-2, -3, 'negativeTooHigh'],
 	[-4, -3, 'negativeTooLow'],
 ])('grades %i against %i and records %s', (input, expected, code) => {
-	expect(gradeInteger(input, expected)).toEqual({ correct: false, issue: { code } })
+	expect(gradeInteger(input, expected)).toEqual({ correct: false, note: { code } })
 })
 
 it('accepts an exact match and applies explicit tolerances before diagnosing mistakes', () => {

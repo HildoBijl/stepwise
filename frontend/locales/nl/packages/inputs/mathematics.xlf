@@ -44,6 +44,368 @@
 					<target swi18n:sourceContentFingerprint="e05050b0c830cf3b" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Voer een geldige wiskundige uitdrukking in.</target>
 				</segment>
 			</unit>
+			<group id="feedback">
+				<unit id="notNumeric">
+					<segment>
+						<source>Try giving a numerical value here.</source>
+						<target swi18n:sourceContentFingerprint="885caa59beb399d7" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Probeer hier een getalwaarde te geven.</target>
+					</segment>
+				</unit>
+				<unit id="notInteger">
+					<segment>
+						<source>Your answer should be a whole number.</source>
+						<target swi18n:sourceContentFingerprint="e3234f0e0c4ea8ce" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Je antwoord moet een geheel getal zijn.</target>
+					</segment>
+				</unit>
+				<unit id="notPolynomial">
+					<segment>
+						<source>Try writing your answer as a polynomial.</source>
+						<target swi18n:sourceContentFingerprint="66309d6eede9bf37" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Probeer je antwoord als een veelterm te schrijven.</target>
+					</segment>
+				</unit>
+				<unit id="notRational">
+					<segment>
+						<source>Try writing a rational expression, using polynomials and division.</source>
+						<target swi18n:sourceContentFingerprint="9f5e7d9861fd8845" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Probeer een rationale uitdrukking te schrijven, met veeltermen en delingen.</target>
+					</segment>
+				</unit>
+				<unit id="noSum">
+					<segment>
+						<source>An addition or subtraction of terms is expected here.</source>
+						<target swi18n:sourceContentFingerprint="7544fb6aacd52e76" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Hier wordt een optelling of aftrekking van termen verwacht.</target>
+					</segment>
+				</unit>
+				<unit id="noProduct">
+					<segment>
+						<source>Try writing your answer as a product of factors.</source>
+						<target swi18n:sourceContentFingerprint="fac31833cadb0901" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Probeer je antwoord als een product van factoren te schrijven.</target>
+					</segment>
+				</unit>
+				<unit id="noFraction">
+					<segment>
+						<source>Try writing your answer as a single fraction.</source>
+						<target swi18n:sourceContentFingerprint="81087b7c7f3c4419" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Probeer je antwoord als één breuk te schrijven.</target>
+					</segment>
+				</unit>
+				<unit id="noPower">
+					<segment>
+						<source>Try writing your answer as a power.</source>
+						<target swi18n:sourceContentFingerprint="aa8c48618216a89e" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Probeer je antwoord als een macht te schrijven.</target>
+					</segment>
+				</unit>
+				<unit id="noRoot">
+					<segment>
+						<source>Try writing your answer as a root.</source>
+						<target swi18n:sourceContentFingerprint="b7df70eb2ba62119" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Probeer je antwoord als een wortel te schrijven.</target>
+					</segment>
+				</unit>
+				<unit id="noLogarithm">
+					<segment>
+						<source>Try writing your answer as a logarithm.</source>
+						<target swi18n:sourceContentFingerprint="99443372058e311c" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Probeer je antwoord als een logaritme te schrijven.</target>
+					</segment>
+				</unit>
+				<unit id="hasFloat">
+					<segment>
+						<source>Try writing your answer without decimal numbers.</source>
+						<target swi18n:sourceContentFingerprint="857978d7da5132f1" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Probeer je antwoord zonder kommagetallen te schrijven.</target>
+					</segment>
+				</unit>
+				<unit id="hasSum">
+					<segment>
+						<source>This expression still contains a sum or difference. Try rewriting it.</source>
+						<target swi18n:sourceContentFingerprint="b02ee3167c73666e" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Deze uitdrukking bevat nog een som of verschil. Probeer die te herschrijven.</target>
+					</segment>
+				</unit>
+				<unit id="hasVariable">
+					<segment>
+						<source>Your answer still contains <ph id="x1" type="ui" subType="xlf:var" swi18n:name="variable"/>. Try eliminating this variable.</source>
+						<target swi18n:sourceContentFingerprint="c1115e6f2d712663" swi18n:sourceStructureFingerprint="1d0c5212301416f9">Je antwoord bevat nog <ph id="x1" type="ui" subType="xlf:var" swi18n:name="variable"/>. Probeer deze variabele te elimineren.</target>
+					</segment>
+				</unit>
+				<unit id="hasVariableWithoutName">
+					<segment>
+						<source>Your answer still contains a variable that should be eliminated.</source>
+						<target swi18n:sourceContentFingerprint="c08fb9a52b6bb9f6" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Je antwoord bevat nog een variabele die geëlimineerd moet worden.</target>
+					</segment>
+				</unit>
+				<unit id="hasFraction">
+					<segment>
+						<source>There is still a fraction in your answer. Try removing it.</source>
+						<target swi18n:sourceContentFingerprint="f70952be24f795a2" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Er staat nog een breuk in je antwoord. Probeer die weg te werken.</target>
+					</segment>
+				</unit>
+				<unit id="hasFractionWithinFraction">
+					<segment>
+						<source>There is a fraction within a fraction. Try simplifying this further.</source>
+						<target swi18n:sourceContentFingerprint="70501ca9684e2915" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Er zit een breuk in een breuk. Probeer dit verder te vereenvoudigen.</target>
+					</segment>
+				</unit>
+				<unit id="hasSumWithinFraction">
+					<segment>
+						<source>There is a sum in a numerator. Try separating the fraction into individual terms.</source>
+						<target swi18n:sourceContentFingerprint="bdc3aceca8676d05" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Er staat een som in een teller. Probeer de breuk in afzonderlijke termen te splitsen.</target>
+					</segment>
+				</unit>
+				<unit id="fractionNumeratorHasSumWithinProduct">
+					<segment>
+						<source>There are still brackets in a numerator that can be expanded.</source>
+						<target swi18n:sourceContentFingerprint="647a56c06563e8a1" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Er staan nog haakjes in een teller die uitgewerkt kunnen worden.</target>
+					</segment>
+				</unit>
+				<unit id="unsimplifiedFractionNumbers">
+					<segment>
+						<source>You can simplify the numbers in the fraction further. Look for a common divisor.</source>
+						<target swi18n:sourceContentFingerprint="39feac2d7be69791" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Je kunt de getallen in de breuk nog verder vereenvoudigen. Zoek naar een gemeenschappelijke deler.</target>
+					</segment>
+				</unit>
+				<unit id="unsimplifiedFractionFactors">
+					<segment>
+						<source>There are still factors you can cancel in the numerator and denominator.</source>
+						<target swi18n:sourceContentFingerprint="a44207ecbf0139cd" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Er zijn nog factoren die je in de teller en noemer kunt wegstrepen.</target>
+					</segment>
+				</unit>
+				<unit id="unsimplifiedFraction">
+					<segment>
+						<source>You can simplify the fraction further. Look for numbers or factors that can be canceled.</source>
+						<target swi18n:sourceContentFingerprint="c3046c14ccd4286f" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Je kunt de breuk nog verder vereenvoudigen. Zoek naar getallen of factoren die je kunt wegstrepen.</target>
+					</segment>
+				</unit>
+				<unit id="hasVariableInDenominator">
+					<segment>
+						<source>Your answer still has <ph id="x1" type="ui" subType="xlf:var" swi18n:name="variable"/> in a denominator. Try removing it from the denominator.</source>
+						<target swi18n:sourceContentFingerprint="869ce72487c52ece" swi18n:sourceStructureFingerprint="1d0c5212301416f9">Je antwoord heeft nog <ph id="x1" type="ui" subType="xlf:var" swi18n:name="variable"/> in een noemer. Probeer deze variabele uit de noemer weg te werken.</target>
+					</segment>
+				</unit>
+				<unit id="hasVariableInDenominatorWithoutName">
+					<segment>
+						<source>There is still a variable in a denominator that should be removed from it.</source>
+						<target swi18n:sourceContentFingerprint="9820e6652ec1421f" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Er staat nog een variabele in een noemer die daaruit weggewerkt moet worden.</target>
+					</segment>
+				</unit>
+				<unit id="hasPower">
+					<segment>
+						<source>Your answer still contains a power. Try rewriting it without powers.</source>
+						<target swi18n:sourceContentFingerprint="fb0e2e852c3cbfcf" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Je antwoord bevat nog een macht. Probeer het zonder machten te schrijven.</target>
+					</segment>
+				</unit>
+				<unit id="hasNegativeExponent">
+					<segment>
+						<source>The power <ph id="c1" type="ui" subType="swi18n:inline-math"/> has a negative exponent. Try rewriting it with a non-negative exponent.</source>
+						<target swi18n:sourceContentFingerprint="a7b50e9665f7b96d" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">De macht <ph id="c1" type="ui" subType="swi18n:inline-math"/> heeft een negatieve exponent. Probeer die met een niet-negatieve exponent te schrijven.</target>
+					</segment>
+				</unit>
+				<unit id="hasNegativeExponentWithoutPower">
+					<segment>
+						<source>There is still a negative exponent. Try rewriting the power with a non-negative exponent.</source>
+						<target swi18n:sourceContentFingerprint="fdd390230032894e" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Er staat nog een negatieve exponent. Probeer de macht met een niet-negatieve exponent te schrijven.</target>
+					</segment>
+				</unit>
+				<unit id="hasProductWithinPowerBase">
+					<segment>
+						<source>The base of a power is still a product. Try applying the power to its factors.</source>
+						<target swi18n:sourceContentFingerprint="c684519c5d9c7b25" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Het grondtal van een macht is nog een product. Probeer de macht op de afzonderlijke factoren toe te passen.</target>
+					</segment>
+				</unit>
+				<unit id="hasPowerWithinPowerBase">
+					<segment>
+						<source>There is a power within a power. Try combining the exponents.</source>
+						<target swi18n:sourceContentFingerprint="2bf66e055acaa78f" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Er zit een macht in een macht. Probeer de exponenten samen te voegen.</target>
+					</segment>
+				</unit>
+				<unit id="hasUnexpandedPowerBase">
+					<segment>
+						<source>There are still brackets at a power that can be worked out using the power rules.</source>
+						<target swi18n:sourceContentFingerprint="1ed7834d7b9554e1" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Er staan nog haakjes bij een macht die je met de machtsregels kunt uitwerken.</target>
+					</segment>
+				</unit>
+				<unit id="hasSumWithinPowerBase">
+					<segment>
+						<source>The base of a power contains a sum. Try expanding this power.</source>
+						<target swi18n:sourceContentFingerprint="767fd43222cdbe96" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Het grondtal van een macht bevat een som. Probeer deze macht uit te werken.</target>
+					</segment>
+				</unit>
+				<unit id="unsimplifiedPowerMerging">
+					<segment>
+						<source>There are still factors that can be combined into a single power.</source>
+						<target swi18n:sourceContentFingerprint="6d921e50f0636cf1" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Er zijn nog factoren die je tot één macht kunt samenvoegen.</target>
+					</segment>
+				</unit>
+				<unit id="originalExpression">
+					<segment>
+						<source>This is still the original expression. Try rewriting it.</source>
+						<target swi18n:sourceContentFingerprint="c8139db3b2be5009" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Dit is nog de oorspronkelijke uitdrukking. Probeer die te herschrijven.</target>
+					</segment>
+				</unit>
+				<unit id="hasSumWithinProduct">
+					<segment>
+						<source>There are still brackets that can be expanded.</source>
+						<target swi18n:sourceContentFingerprint="457adb6beaf08ef6" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Er staan nog haakjes die je kunt uitwerken.</target>
+					</segment>
+				</unit>
+				<unit id="hasSumWithinMinus">
+					<segment>
+						<source>There is still a sum or difference preceded by a minus sign. Try removing the brackets.</source>
+						<target swi18n:sourceContentFingerprint="623f2a65938d6d87" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Er staat nog een som of verschil met een minteken ervoor. Probeer de haakjes weg te werken.</target>
+					</segment>
+				</unit>
+				<unit id="hasSimilarTerms">
+					<segment>
+						<source>There are still like terms you can combine.</source>
+						<target swi18n:sourceContentFingerprint="19e0b4824ada0e90" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Er zijn nog gelijksoortige termen die je kunt samenvoegen.</target>
+					</segment>
+				</unit>
+				<unit id="hasUnmergedProductNumbers">
+					<segment>
+						<source>There are still numerical factors in a product that you can multiply together.</source>
+						<target swi18n:sourceContentFingerprint="35a1487e0e2124a5" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Er zijn nog getallen in een product die je met elkaar kunt vermenigvuldigen.</target>
+					</segment>
+				</unit>
+				<unit id="hasNumberSimplifications">
+					<segment>
+						<source>You can still simplify the numbers in your answer.</source>
+						<target swi18n:sourceContentFingerprint="726166aef5e1e1bf" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Je kunt de getallen in je antwoord nog vereenvoudigen.</target>
+					</segment>
+				</unit>
+				<unit id="unsimplifiedExpression">
+					<segment>
+						<source>Your expression can be simplified further.</source>
+						<target swi18n:sourceContentFingerprint="9799022aab4bc8ac" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Je uitdrukking kan nog verder vereenvoudigd worden.</target>
+					</segment>
+				</unit>
+				<unit id="wrongNumberOfSumTerms">
+					<segment>
+						<source>Your sum has <ph id="x1" type="ui" subType="xlf:var" swi18n:name="actual"/> terms. We expected <ph id="x2" type="ui" subType="xlf:var" swi18n:name="expected"/>. Check how you grouped the terms.</source>
+						<target swi18n:sourceContentFingerprint="9d427b2cceca43ea" swi18n:sourceStructureFingerprint="07101e1c9cd99dd8">Je som heeft <ph id="x1" type="ui" subType="xlf:var" swi18n:name="actual"/> termen. We verwachtten er <ph id="x2" type="ui" subType="xlf:var" swi18n:name="expected"/>. Controleer hoe je de termen hebt gegroepeerd.</target>
+					</segment>
+				</unit>
+				<unit id="wrongNumberOfSumTermsWithoutCount">
+					<segment>
+						<source>Check the number of terms in your sum.</source>
+						<target swi18n:sourceContentFingerprint="2984b7e109cdcfc1" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Controleer het aantal termen in je som.</target>
+					</segment>
+				</unit>
+				<unit id="incorrectSumTerm">
+					<segment>
+						<source>There seems to be an error in term <ph id="x1" type="ui" subType="xlf:var" swi18n:name="index"/> of your sum.</source>
+						<target swi18n:sourceContentFingerprint="44f64b338531c427" swi18n:sourceStructureFingerprint="19a5ddf8d08d4a69">Er lijkt een fout te zitten in term <ph id="x1" type="ui" subType="xlf:var" swi18n:name="index"/> van je som.</target>
+					</segment>
+				</unit>
+				<unit id="incorrectSumTermWithoutIndex">
+					<segment>
+						<source>One of the terms in your sum seems to be incorrect.</source>
+						<target swi18n:sourceContentFingerprint="9e170d8c64671b8c" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Een van de termen in je som lijkt niet te kloppen.</target>
+					</segment>
+				</unit>
+				<unit id="unsimplifiedSumTerm">
+					<segment>
+						<source>You can still simplify term <ph id="x1" type="ui" subType="xlf:var" swi18n:name="index"/> of your sum.</source>
+						<target swi18n:sourceContentFingerprint="7bae58e1f132b7b8" swi18n:sourceStructureFingerprint="19a5ddf8d08d4a69">Je kunt term <ph id="x1" type="ui" subType="xlf:var" swi18n:name="index"/> van je som nog verder vereenvoudigen.</target>
+					</segment>
+				</unit>
+				<unit id="unsimplifiedSumTermWithoutIndex">
+					<segment>
+						<source>One of the terms in your sum can be simplified further.</source>
+						<target swi18n:sourceContentFingerprint="046f63692e818a47" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Een van de termen in je som kan nog verder vereenvoudigd worden.</target>
+					</segment>
+				</unit>
+				<unit id="wrongNumberOfProductFactors">
+					<segment>
+						<source>Your product has <ph id="x1" type="ui" subType="xlf:var" swi18n:name="actual"/> factors. We expected <ph id="x2" type="ui" subType="xlf:var" swi18n:name="expected"/>. Check how you grouped the factors.</source>
+						<target swi18n:sourceContentFingerprint="3ef7a559c37474cc" swi18n:sourceStructureFingerprint="07101e1c9cd99dd8">Je product heeft <ph id="x1" type="ui" subType="xlf:var" swi18n:name="actual"/> factoren. We verwachtten er <ph id="x2" type="ui" subType="xlf:var" swi18n:name="expected"/>. Controleer hoe je de factoren hebt gegroepeerd.</target>
+					</segment>
+				</unit>
+				<unit id="wrongNumberOfProductFactorsWithoutCount">
+					<segment>
+						<source>Check the number of factors in your product.</source>
+						<target swi18n:sourceContentFingerprint="7bab5023c2b0c08e" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Controleer het aantal factoren in je product.</target>
+					</segment>
+				</unit>
+				<unit id="incorrectProductFactor">
+					<segment>
+						<source>There seems to be an error in factor <ph id="x1" type="ui" subType="xlf:var" swi18n:name="index"/> of your product.</source>
+						<target swi18n:sourceContentFingerprint="7f215dcb0553b7c2" swi18n:sourceStructureFingerprint="19a5ddf8d08d4a69">Er lijkt een fout te zitten in factor <ph id="x1" type="ui" subType="xlf:var" swi18n:name="index"/> van je product.</target>
+					</segment>
+				</unit>
+				<unit id="incorrectProductFactorWithoutIndex">
+					<segment>
+						<source>One of the factors in your product seems to be incorrect.</source>
+						<target swi18n:sourceContentFingerprint="05ed4c4a5581cd53" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Een van de factoren in je product lijkt niet te kloppen.</target>
+					</segment>
+				</unit>
+				<unit id="unsimplifiedProductFactor">
+					<segment>
+						<source>You can still simplify factor <ph id="x1" type="ui" subType="xlf:var" swi18n:name="index"/> of your product.</source>
+						<target swi18n:sourceContentFingerprint="d8b580f246042e29" swi18n:sourceStructureFingerprint="19a5ddf8d08d4a69">Je kunt factor <ph id="x1" type="ui" subType="xlf:var" swi18n:name="index"/> van je product nog verder vereenvoudigen.</target>
+					</segment>
+				</unit>
+				<unit id="unsimplifiedProductFactorWithoutIndex">
+					<segment>
+						<source>One of the factors in your product can be simplified further.</source>
+						<target swi18n:sourceContentFingerprint="f98998abb2ebb168" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Een van de factoren in je product kan nog verder vereenvoudigd worden.</target>
+					</segment>
+				</unit>
+				<unit id="invertedFraction">
+					<segment>
+						<source>It looks like you have turned the fraction upside down. Check what you are dividing by.</source>
+						<target swi18n:sourceContentFingerprint="f616a149c4017070" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Het lijkt erop dat je de breuk hebt omgedraaid. Controleer waardoor je deelt.</target>
+					</segment>
+				</unit>
+				<unit id="incorrectNumerator">
+					<segment>
+						<source>There seems to be an error in the numerator of your fraction.</source>
+						<target swi18n:sourceContentFingerprint="f33d33ce964583f9" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Er lijkt een fout te zitten in de teller van je breuk.</target>
+					</segment>
+				</unit>
+				<unit id="incorrectDenominator">
+					<segment>
+						<source>There seems to be an error in the denominator of your fraction.</source>
+						<target swi18n:sourceContentFingerprint="56851daddd982e0c" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Er lijkt een fout te zitten in de noemer van je breuk.</target>
+					</segment>
+				</unit>
+				<unit id="incorrectFraction">
+					<segment>
+						<source>Check both the numerator and denominator of your fraction.</source>
+						<target swi18n:sourceContentFingerprint="0b24cf319e137ae6" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Controleer zowel de teller als de noemer van je breuk.</target>
+					</segment>
+				</unit>
+				<unit id="constantMultiple">
+					<segment>
+						<source>Your answer differs from the expected answer by a constant factor. Check your multiplications and divisions.</source>
+						<target swi18n:sourceContentFingerprint="aa88615dd608e2cd" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Je antwoord verschilt een constante factor van het verwachte antwoord. Controleer je vermenigvuldigingen en delingen.</target>
+					</segment>
+				</unit>
+				<unit id="wrongSign">
+					<segment>
+						<source>It looks like your answer has the wrong sign. Check your pluses and minuses.</source>
+						<target swi18n:sourceContentFingerprint="84e3913d422a13de" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Het lijkt erop dat je antwoord het verkeerde teken heeft. Controleer je plus- en mintekens.</target>
+					</segment>
+				</unit>
+				<unit id="equivalentExpression">
+					<segment>
+						<source>Your expression is mathematically equivalent to the expected answer. Try writing it in the required form.</source>
+						<target swi18n:sourceContentFingerprint="e6f9c5f8486ebb2f" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Je uitdrukking is wiskundig equivalent aan het verwachte antwoord. Probeer die in de gevraagde vorm te schrijven.</target>
+					</segment>
+				</unit>
+				<unit id="nonEquivalentExpression">
+					<segment>
+						<source>Your expression is not equivalent to the expected answer. Take another look at your steps.</source>
+						<target swi18n:sourceContentFingerprint="920cc3f73575bb34" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Je uitdrukking is niet equivalent aan het verwachte antwoord. Bekijk je stappen nog eens.</target>
+					</segment>
+				</unit>
+				<unit id="tooHigh">
+					<segment>
+						<source>The value of your expression is too large.</source>
+						<target swi18n:sourceContentFingerprint="6ba6e513724f1327" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">De waarde van je uitdrukking is te groot.</target>
+					</segment>
+				</unit>
+				<unit id="tooLow">
+					<segment>
+						<source>The value of your expression is too small.</source>
+						<target swi18n:sourceContentFingerprint="8577065e3316be03" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">De waarde van je uitdrukking is te klein.</target>
+					</segment>
+				</unit>
+			</group>
 		</group>
 		<group id="equation">
 			<unit id="placeholder">
@@ -94,6 +456,128 @@
 					<target swi18n:sourceContentFingerprint="c6f83f1f6ee8eca9" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Voer een geldige vergelijking in.</target>
 				</segment>
 			</unit>
+			<group id="feedback">
+				<unit id="originalEquation">
+					<segment>
+						<source>This is still the original equation. Try rewriting it.</source>
+						<target swi18n:sourceContentFingerprint="0b357b7eb5a04b55" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Dit is nog de oorspronkelijke vergelijking. Probeer die te herschrijven.</target>
+					</segment>
+				</unit>
+				<unit id="equivalentEquation">
+					<segment>
+						<source>Your equation is mathematically equivalent to the expected equation. Try writing it in the required form.</source>
+						<target swi18n:sourceContentFingerprint="9248a1efde76d113" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Je vergelijking is wiskundig equivalent aan de verwachte vergelijking. Probeer die in de gevraagde vorm te schrijven.</target>
+					</segment>
+				</unit>
+				<unit id="nonEquivalentEquation">
+					<segment>
+						<source>Your equation is not equivalent to the expected equation. Take another look at your steps.</source>
+						<target swi18n:sourceContentFingerprint="551d1560db366c98" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Je vergelijking is niet equivalent aan de verwachte vergelijking. Bekijk je stappen nog eens.</target>
+					</segment>
+				</unit>
+				<unit id="sidesSwitched">
+					<segment>
+						<source>The two sides of the equation are switched. Try swapping them.</source>
+						<target swi18n:sourceContentFingerprint="d88355ea706f811a" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">De twee kanten van de vergelijking zijn omgewisseld. Probeer ze om te draaien.</target>
+					</segment>
+				</unit>
+				<unit id="oneSideCorrectLeft">
+					<segment>
+						<source>The left side of your equation is correct.</source>
+						<target swi18n:sourceContentFingerprint="b1a44068b3f9c461" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">De linkerkant van je vergelijking klopt.</target>
+					</segment>
+				</unit>
+				<unit id="oneSideCorrectRight">
+					<segment>
+						<source>The right side of your equation is correct.</source>
+						<target swi18n:sourceContentFingerprint="f60c5d53e00ffbde" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">De rechterkant van je vergelijking klopt.</target>
+					</segment>
+				</unit>
+				<unit id="oneSideCorrect">
+					<segment>
+						<source>One side of your equation is correct.</source>
+						<target swi18n:sourceContentFingerprint="af203e98243eb479" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Eén kant van je vergelijking klopt.</target>
+					</segment>
+				</unit>
+				<unit id="otherSideIncorrect">
+					<segment>
+						<source>Take another look at the other side.</source>
+						<target swi18n:sourceContentFingerprint="e4c4e9f8beb16e72" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Bekijk de andere kant nog eens.</target>
+					</segment>
+				</unit>
+				<unit id="otherSideEquivalent">
+					<segment>
+						<source>The other side is equivalent to what was expected, but still needs to be written in the required form.</source>
+						<target swi18n:sourceContentFingerprint="a5ad55debc995628" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">De andere kant is equivalent aan wat er verwacht werd, maar moet nog in de gevraagde vorm geschreven worden.</target>
+					</segment>
+				</unit>
+				<unit id="oneSideSwitchedLeft">
+					<segment>
+						<source>The expression on the left is correct, but it belongs on the right.</source>
+						<target swi18n:sourceContentFingerprint="0ea6ad7c4709e4d4" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">De uitdrukking aan de linkerkant klopt, maar hoort aan de rechterkant.</target>
+					</segment>
+				</unit>
+				<unit id="oneSideSwitchedRight">
+					<segment>
+						<source>The expression on the right is correct, but it belongs on the left.</source>
+						<target swi18n:sourceContentFingerprint="84890b076e24a3cc" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">De uitdrukking aan de rechterkant klopt, maar hoort aan de linkerkant.</target>
+					</segment>
+				</unit>
+				<unit id="oneSideSwitched">
+					<segment>
+						<source>One of your expressions is correct, but it is on the wrong side of the equation.</source>
+						<target swi18n:sourceContentFingerprint="877bd480b0e0f0a9" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Een van je uitdrukkingen klopt, maar staat aan de verkeerde kant van de vergelijking.</target>
+					</segment>
+				</unit>
+				<unit id="incorrectEquationSideLeft">
+					<segment>
+						<source>There seems to be an error on the left side of your equation.</source>
+						<target swi18n:sourceContentFingerprint="cae52cca366ea1f6" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Er lijkt een fout te zitten aan de linkerkant van je vergelijking.</target>
+					</segment>
+				</unit>
+				<unit id="incorrectEquationSideRight">
+					<segment>
+						<source>There seems to be an error on the right side of your equation.</source>
+						<target swi18n:sourceContentFingerprint="a490547867f53b99" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Er lijkt een fout te zitten aan de rechterkant van je vergelijking.</target>
+					</segment>
+				</unit>
+				<unit id="incorrectEquationSide">
+					<segment>
+						<source>Check the sides of your equation again.</source>
+						<target swi18n:sourceContentFingerprint="29c55c98b11a79c9" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Controleer de kanten van je vergelijking nog eens.</target>
+					</segment>
+				</unit>
+				<unit id="unsimplifiedSideLeft">
+					<segment>
+						<source>You can still simplify the left side of your equation.</source>
+						<target swi18n:sourceContentFingerprint="9c5d421cc885e00b" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Je kunt de linkerkant van je vergelijking nog verder vereenvoudigen.</target>
+					</segment>
+				</unit>
+				<unit id="unsimplifiedSideRight">
+					<segment>
+						<source>You can still simplify the right side of your equation.</source>
+						<target swi18n:sourceContentFingerprint="f52e3ca9c4ce488a" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Je kunt de rechterkant van je vergelijking nog verder vereenvoudigen.</target>
+					</segment>
+				</unit>
+				<unit id="unsimplifiedSide">
+					<segment>
+						<source>One side of your equation can be simplified further.</source>
+						<target swi18n:sourceContentFingerprint="3dc2f551c9fd7fa4" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Een kant van je vergelijking kan nog verder vereenvoudigd worden.</target>
+					</segment>
+				</unit>
+				<unit id="checkLeftSide">
+					<segment>
+						<source>Focus on the left side of the equation.</source>
+						<target swi18n:sourceContentFingerprint="2d726c528f09f6fc" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Kijk vooral naar de linkerkant van de vergelijking.</target>
+					</segment>
+				</unit>
+				<unit id="checkRightSide">
+					<segment>
+						<source>Focus on the right side of the equation.</source>
+						<target swi18n:sourceContentFingerprint="6010ce28efc54fb1" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Kijk vooral naar de rechterkant van de vergelijking.</target>
+					</segment>
+				</unit>
+			</group>
 		</group>
 	</file>
 </xliff>

@@ -13,7 +13,7 @@ it('retains the verdict for every independent field', () => {
 		name: (answer, expected) => ({ correct: answer.toLowerCase() === expected }),
 	})
 	expect(result).toEqual({ correct: false, report: {
-		count: { correct: false, issue: { code: 'missingMinusSign' } },
+		count: { correct: false, note: { code: 'missingMinusSign' } },
 		name: { correct: true },
 	} })
 	expect(readFieldGradeReport(result.report, 'count')).toEqual(result.report.count)

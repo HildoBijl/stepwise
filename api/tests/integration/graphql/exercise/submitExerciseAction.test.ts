@@ -92,7 +92,7 @@ describe('submitExerciseAction', () => {
 		expect(updatedExercise.history[0].state).toEqual({ attempted: true })
 		expect(updatedExercise.history[0].action).toEqual(action)
 		const code = parameters.x + 1 < 0 ? 'negativeTooHigh' : 'tooHigh'
-		expect(updatedExercise.history[0].report).toEqual({ ans: { correct: false, issue: { code } } })
+		expect(updatedExercise.history[0].report).toEqual({ ans: { correct: false, note: { code } } })
 		expect(client.countEvents('SKILLS_UPDATED')).toStrictEqual(1)
 
 		// Reject an action submitted for the previous exercise state.

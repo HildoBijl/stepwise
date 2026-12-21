@@ -37,6 +37,308 @@
 					<source>Enter a valid mathematical expression.</source>
 				</segment>
 			</unit>
+			<group id="feedback">
+				<unit id="notNumeric">
+					<segment>
+						<source>Try giving a numerical value here.</source>
+					</segment>
+				</unit>
+				<unit id="notInteger">
+					<segment>
+						<source>Your answer should be a whole number.</source>
+					</segment>
+				</unit>
+				<unit id="notPolynomial">
+					<segment>
+						<source>Try writing your answer as a polynomial.</source>
+					</segment>
+				</unit>
+				<unit id="notRational">
+					<segment>
+						<source>Try writing a rational expression, using polynomials and division.</source>
+					</segment>
+				</unit>
+				<unit id="noSum">
+					<segment>
+						<source>An addition or subtraction of terms is expected here.</source>
+					</segment>
+				</unit>
+				<unit id="noProduct">
+					<segment>
+						<source>Try writing your answer as a product of factors.</source>
+					</segment>
+				</unit>
+				<unit id="noFraction">
+					<segment>
+						<source>Try writing your answer as a single fraction.</source>
+					</segment>
+				</unit>
+				<unit id="noPower">
+					<segment>
+						<source>Try writing your answer as a power.</source>
+					</segment>
+				</unit>
+				<unit id="noRoot">
+					<segment>
+						<source>Try writing your answer as a root.</source>
+					</segment>
+				</unit>
+				<unit id="noLogarithm">
+					<segment>
+						<source>Try writing your answer as a logarithm.</source>
+					</segment>
+				</unit>
+				<unit id="hasFloat">
+					<segment>
+						<source>Try writing your answer without decimal numbers.</source>
+					</segment>
+				</unit>
+				<unit id="hasSum">
+					<segment>
+						<source>This expression still contains a sum or difference. Try rewriting it.</source>
+					</segment>
+				</unit>
+				<unit id="hasVariable">
+					<segment>
+						<source>Your answer still contains <ph id="x1" type="ui" subType="xlf:var" swi18n:name="variable"/>. Try eliminating this variable.</source>
+					</segment>
+				</unit>
+				<unit id="hasVariableWithoutName">
+					<segment>
+						<source>Your answer still contains a variable that should be eliminated.</source>
+					</segment>
+				</unit>
+				<unit id="hasFraction">
+					<segment>
+						<source>There is still a fraction in your answer. Try removing it.</source>
+					</segment>
+				</unit>
+				<unit id="hasFractionWithinFraction">
+					<segment>
+						<source>There is a fraction within a fraction. Try simplifying this further.</source>
+					</segment>
+				</unit>
+				<unit id="hasSumWithinFraction">
+					<segment>
+						<source>There is a sum in a numerator. Try separating the fraction into individual terms.</source>
+					</segment>
+				</unit>
+				<unit id="fractionNumeratorHasSumWithinProduct">
+					<segment>
+						<source>There are still brackets in a numerator that can be expanded.</source>
+					</segment>
+				</unit>
+				<unit id="unsimplifiedFractionNumbers">
+					<segment>
+						<source>You can simplify the numbers in the fraction further. Look for a common divisor.</source>
+					</segment>
+				</unit>
+				<unit id="unsimplifiedFractionFactors">
+					<segment>
+						<source>There are still factors you can cancel in the numerator and denominator.</source>
+					</segment>
+				</unit>
+				<unit id="unsimplifiedFraction">
+					<segment>
+						<source>You can simplify the fraction further. Look for numbers or factors that can be canceled.</source>
+					</segment>
+				</unit>
+				<unit id="hasVariableInDenominator">
+					<segment>
+						<source>Your answer still has <ph id="x1" type="ui" subType="xlf:var" swi18n:name="variable"/> in a denominator. Try removing it from the denominator.</source>
+					</segment>
+				</unit>
+				<unit id="hasVariableInDenominatorWithoutName">
+					<segment>
+						<source>There is still a variable in a denominator that should be removed from it.</source>
+					</segment>
+				</unit>
+				<unit id="hasPower">
+					<segment>
+						<source>Your answer still contains a power. Try rewriting it without powers.</source>
+					</segment>
+				</unit>
+				<unit id="hasNegativeExponent">
+					<segment>
+						<source>The power <ph id="c1" type="ui" subType="swi18n:inline-math"/> has a negative exponent. Try rewriting it with a non-negative exponent.</source>
+					</segment>
+				</unit>
+				<unit id="hasNegativeExponentWithoutPower">
+					<segment>
+						<source>There is still a negative exponent. Try rewriting the power with a non-negative exponent.</source>
+					</segment>
+				</unit>
+				<unit id="hasProductWithinPowerBase">
+					<segment>
+						<source>The base of a power is still a product. Try applying the power to its factors.</source>
+					</segment>
+				</unit>
+				<unit id="hasPowerWithinPowerBase">
+					<segment>
+						<source>There is a power within a power. Try combining the exponents.</source>
+					</segment>
+				</unit>
+				<unit id="hasUnexpandedPowerBase">
+					<segment>
+						<source>There are still brackets at a power that can be worked out using the power rules.</source>
+					</segment>
+				</unit>
+				<unit id="hasSumWithinPowerBase">
+					<segment>
+						<source>The base of a power contains a sum. Try expanding this power.</source>
+					</segment>
+				</unit>
+				<unit id="unsimplifiedPowerMerging">
+					<segment>
+						<source>There are still factors that can be combined into a single power.</source>
+					</segment>
+				</unit>
+				<unit id="originalExpression">
+					<segment>
+						<source>This is still the original expression. Try rewriting it.</source>
+					</segment>
+				</unit>
+				<unit id="hasSumWithinProduct">
+					<segment>
+						<source>There are still brackets that can be expanded.</source>
+					</segment>
+				</unit>
+				<unit id="hasSumWithinMinus">
+					<segment>
+						<source>There is still a sum or difference preceded by a minus sign. Try removing the brackets.</source>
+					</segment>
+				</unit>
+				<unit id="hasSimilarTerms">
+					<segment>
+						<source>There are still like terms you can combine.</source>
+					</segment>
+				</unit>
+				<unit id="hasUnmergedProductNumbers">
+					<segment>
+						<source>There are still numerical factors in a product that you can multiply together.</source>
+					</segment>
+				</unit>
+				<unit id="hasNumberSimplifications">
+					<segment>
+						<source>You can still simplify the numbers in your answer.</source>
+					</segment>
+				</unit>
+				<unit id="unsimplifiedExpression">
+					<segment>
+						<source>Your expression can be simplified further.</source>
+					</segment>
+				</unit>
+				<unit id="wrongNumberOfSumTerms">
+					<segment>
+						<source>Your sum has <ph id="x1" type="ui" subType="xlf:var" swi18n:name="actual"/> terms. We expected <ph id="x2" type="ui" subType="xlf:var" swi18n:name="expected"/>. Check how you grouped the terms.</source>
+					</segment>
+				</unit>
+				<unit id="wrongNumberOfSumTermsWithoutCount">
+					<segment>
+						<source>Check the number of terms in your sum.</source>
+					</segment>
+				</unit>
+				<unit id="incorrectSumTerm">
+					<segment>
+						<source>There seems to be an error in term <ph id="x1" type="ui" subType="xlf:var" swi18n:name="index"/> of your sum.</source>
+					</segment>
+				</unit>
+				<unit id="incorrectSumTermWithoutIndex">
+					<segment>
+						<source>One of the terms in your sum seems to be incorrect.</source>
+					</segment>
+				</unit>
+				<unit id="unsimplifiedSumTerm">
+					<segment>
+						<source>You can still simplify term <ph id="x1" type="ui" subType="xlf:var" swi18n:name="index"/> of your sum.</source>
+					</segment>
+				</unit>
+				<unit id="unsimplifiedSumTermWithoutIndex">
+					<segment>
+						<source>One of the terms in your sum can be simplified further.</source>
+					</segment>
+				</unit>
+				<unit id="wrongNumberOfProductFactors">
+					<segment>
+						<source>Your product has <ph id="x1" type="ui" subType="xlf:var" swi18n:name="actual"/> factors. We expected <ph id="x2" type="ui" subType="xlf:var" swi18n:name="expected"/>. Check how you grouped the factors.</source>
+					</segment>
+				</unit>
+				<unit id="wrongNumberOfProductFactorsWithoutCount">
+					<segment>
+						<source>Check the number of factors in your product.</source>
+					</segment>
+				</unit>
+				<unit id="incorrectProductFactor">
+					<segment>
+						<source>There seems to be an error in factor <ph id="x1" type="ui" subType="xlf:var" swi18n:name="index"/> of your product.</source>
+					</segment>
+				</unit>
+				<unit id="incorrectProductFactorWithoutIndex">
+					<segment>
+						<source>One of the factors in your product seems to be incorrect.</source>
+					</segment>
+				</unit>
+				<unit id="unsimplifiedProductFactor">
+					<segment>
+						<source>You can still simplify factor <ph id="x1" type="ui" subType="xlf:var" swi18n:name="index"/> of your product.</source>
+					</segment>
+				</unit>
+				<unit id="unsimplifiedProductFactorWithoutIndex">
+					<segment>
+						<source>One of the factors in your product can be simplified further.</source>
+					</segment>
+				</unit>
+				<unit id="invertedFraction">
+					<segment>
+						<source>It looks like you have turned the fraction upside down. Check what you are dividing by.</source>
+					</segment>
+				</unit>
+				<unit id="incorrectNumerator">
+					<segment>
+						<source>There seems to be an error in the numerator of your fraction.</source>
+					</segment>
+				</unit>
+				<unit id="incorrectDenominator">
+					<segment>
+						<source>There seems to be an error in the denominator of your fraction.</source>
+					</segment>
+				</unit>
+				<unit id="incorrectFraction">
+					<segment>
+						<source>Check both the numerator and denominator of your fraction.</source>
+					</segment>
+				</unit>
+				<unit id="constantMultiple">
+					<segment>
+						<source>Your answer differs from the expected answer by a constant factor. Check your multiplications and divisions.</source>
+					</segment>
+				</unit>
+				<unit id="wrongSign">
+					<segment>
+						<source>It looks like your answer has the wrong sign. Check your pluses and minuses.</source>
+					</segment>
+				</unit>
+				<unit id="equivalentExpression">
+					<segment>
+						<source>Your expression is mathematically equivalent to the expected answer. Try writing it in the required form.</source>
+					</segment>
+				</unit>
+				<unit id="nonEquivalentExpression">
+					<segment>
+						<source>Your expression is not equivalent to the expected answer. Take another look at your steps.</source>
+					</segment>
+				</unit>
+				<unit id="tooHigh">
+					<segment>
+						<source>The value of your expression is too large.</source>
+					</segment>
+				</unit>
+				<unit id="tooLow">
+					<segment>
+						<source>The value of your expression is too small.</source>
+					</segment>
+				</unit>
+			</group>
 		</group>
 		<group id="equation">
 			<unit id="placeholder">
@@ -79,6 +381,108 @@
 					<source>Enter a valid equation.</source>
 				</segment>
 			</unit>
+			<group id="feedback">
+				<unit id="originalEquation">
+					<segment>
+						<source>This is still the original equation. Try rewriting it.</source>
+					</segment>
+				</unit>
+				<unit id="equivalentEquation">
+					<segment>
+						<source>Your equation is mathematically equivalent to the expected equation. Try writing it in the required form.</source>
+					</segment>
+				</unit>
+				<unit id="nonEquivalentEquation">
+					<segment>
+						<source>Your equation is not equivalent to the expected equation. Take another look at your steps.</source>
+					</segment>
+				</unit>
+				<unit id="sidesSwitched">
+					<segment>
+						<source>The two sides of the equation are switched. Try swapping them.</source>
+					</segment>
+				</unit>
+				<unit id="oneSideCorrectLeft">
+					<segment>
+						<source>The left side of your equation is correct.</source>
+					</segment>
+				</unit>
+				<unit id="oneSideCorrectRight">
+					<segment>
+						<source>The right side of your equation is correct.</source>
+					</segment>
+				</unit>
+				<unit id="oneSideCorrect">
+					<segment>
+						<source>One side of your equation is correct.</source>
+					</segment>
+				</unit>
+				<unit id="otherSideIncorrect">
+					<segment>
+						<source>Take another look at the other side.</source>
+					</segment>
+				</unit>
+				<unit id="otherSideEquivalent">
+					<segment>
+						<source>The other side is equivalent to what was expected, but still needs to be written in the required form.</source>
+					</segment>
+				</unit>
+				<unit id="oneSideSwitchedLeft">
+					<segment>
+						<source>The expression on the left is correct, but it belongs on the right.</source>
+					</segment>
+				</unit>
+				<unit id="oneSideSwitchedRight">
+					<segment>
+						<source>The expression on the right is correct, but it belongs on the left.</source>
+					</segment>
+				</unit>
+				<unit id="oneSideSwitched">
+					<segment>
+						<source>One of your expressions is correct, but it is on the wrong side of the equation.</source>
+					</segment>
+				</unit>
+				<unit id="incorrectEquationSideLeft">
+					<segment>
+						<source>There seems to be an error on the left side of your equation.</source>
+					</segment>
+				</unit>
+				<unit id="incorrectEquationSideRight">
+					<segment>
+						<source>There seems to be an error on the right side of your equation.</source>
+					</segment>
+				</unit>
+				<unit id="incorrectEquationSide">
+					<segment>
+						<source>Check the sides of your equation again.</source>
+					</segment>
+				</unit>
+				<unit id="unsimplifiedSideLeft">
+					<segment>
+						<source>You can still simplify the left side of your equation.</source>
+					</segment>
+				</unit>
+				<unit id="unsimplifiedSideRight">
+					<segment>
+						<source>You can still simplify the right side of your equation.</source>
+					</segment>
+				</unit>
+				<unit id="unsimplifiedSide">
+					<segment>
+						<source>One side of your equation can be simplified further.</source>
+					</segment>
+				</unit>
+				<unit id="checkLeftSide">
+					<segment>
+						<source>Focus on the left side of the equation.</source>
+					</segment>
+				</unit>
+				<unit id="checkRightSide">
+					<segment>
+						<source>Focus on the right side of the equation.</source>
+					</segment>
+				</unit>
+			</group>
 		</group>
 	</file>
 </xliff>

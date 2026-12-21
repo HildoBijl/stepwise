@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 
+import type { PlainDataObject } from '@step-wise/js-utils'
 import type { FormFieldId, FormInputValue, FormInputValues } from '@step-wise/form'
 
 // A single entry for grading feedback.
@@ -12,6 +13,10 @@ export type GradingFeedback = {
 export type FieldGradingFeedback = Partial<GradingFeedback> & {
 	readonly subfields?: Readonly<Partial<Record<string, GradingFeedback>>>
 }
+
+// Feedback messages can use the data accompanying a grading code.
+export type FeedbackMessage = ReactNode | ((data: Readonly<PlainDataObject>) => ReactNode)
+export type FeedbackPresentation = Pick<FieldGradingFeedback, 'message' | 'subfields'>
 
 // Grading feedback for a full form.
 export type GradingFeedbackSnapshot = {

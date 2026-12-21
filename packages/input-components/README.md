@@ -83,6 +83,8 @@ A provider can also supply `revealedSolution`, a map of domain values for fields
 
 Use `getFeedbackPresentation(field.feedback)` to read the message, tone, invalid and stale flags, and grading subfields when rendering feedback.
 
+Feedback functions can use `FeedbackPresentation` to return a message and optional subfield feedback. `FeedbackMessage` describes either a React message or a function that receives the data associated with a grading code. Use `resolveFeedbackMessage(messages, code, data)` to look up the message, receiving `undefined` if the code is unknown.
+
 Use `getCorrectnessFeedback(correct)` to select a translated standard correct or incorrect message when no more specific hint is available. The phrases are shared by exercise feedback and multiple-choice option feedback.
 
 

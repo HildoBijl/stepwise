@@ -1,0 +1,74 @@
+// @vitest-environment jsdom
+
+import { cleanup, render, screen } from '@testing-library/react'
+import { afterEach, expect, it } from 'vitest'
+
+import { asEquation, asExpression } from '@step-wise/cas'
+import { gradeEquation, gradeExpression, equationRequirements, expressionRequirements } from '@step-wise/mathematics-grading'
+
+import { mathematicsFeedbackTypes } from './index.ts'
+
+const { Expression: expressionFeedback, Equation: equationFeedback } = mathematicsFeedbackTypes
+
+afterEach(cleanup)
+
+it('uses the submitted term index and counts from an expression report', () => {
+	const expected = asExpression('x+1')
+	const report = gradeExpression(asExpression('x+2'), expected)
+	const view = render(<>{expressionFeedback(report)?.message}</>)
+	expect(screen.getByText('There seems to be an error in term 2 of your sum.')).toBeTruthy()
+	view.rerender(<>{expressionFeedback(gradeExpression(asExpression('x+2+3'), expected))?.message}</>)
+	expect(screen.getByText('Your sum has 3 terms. We expected 2. Check how you grouped the terms.')).toBeTruthy()
+})
+
+it('handles requirements and advisories using the same message', () => {
+	const answer = asExpression('4/6')
+	const expected = asExpression('2/3')
+	const checks = [expressionRequirements.simplifiedFractionNumbers]
+	const issue = gradeExpression(answer, expected, { requirements: checks })
+	const advisory = gradeExpression(answer, expected, { advisories: checks })
+	expect(issue.correct).toBe(false)
+	expect(advisory.correct).toBe(true)
+	expect(expressionFeedback(issue)).toEqual(expressionFeedback(advisory))
+	render(<>{expressionFeedback(advisory)?.message}</>)
+	expect(screen.getByText('You can simplify the numbers in the fraction further. Look for a common divisor.')).toBeTruthy()
+})
+
+it('includes the variable and renders the affected power from a report', () => {
+	const power = asExpression('x^(-2)')
+	const variableReport = gradeExpression(power, power, { requirements: [expressionRequirements.noVariable('x')] })
+	const view = render(<>{expressionFeedback(variableReport)?.message}</>)
+	expect(screen.getByText('Your answer still contains x. Try eliminating this variable.')).toBeTruthy()
+	const powerReport = gradeExpression(power, power, { requirements: [expressionRequirements.noNegativeExponents] })
+	view.rerender(<>{expressionFeedback(powerReport)?.message}</>)
+	expect(view.container.querySelector('.katex')).toBeTruthy()
+	expect(view.container.textContent).toContain('has a negative exponent')
+})
+
+it('identifies the affected equation side when using expression feedback', () => {
+	const expected = asEquation('x+1=2')
+	const issue = gradeEquation(asEquation('x+2=2'), expected)
+	const view = render(<>{equationFeedback(issue)?.message}</>)
+	expect(view.container.textContent).toBe('There seems to be an error in term 2 of your sum. Focus on the left side of the equation.')
+	const advisory = gradeEquation(asEquation('3=2*(x+1)'), asEquation('3=2x+2'), { advisories: [equationRequirements.noUnexpandedBrackets] })
+	expect(advisory.correct).toBe(true)
+	view.rerender(<>{equationFeedback(advisory)?.message}</>)
+	expect(view.container.textContent).toBe('There are still brackets that can be expanded. Focus on the right side of the equation.')
+})
+
+it('distinguishes a correct side from a side that needs rewriting', () => {
+	const expected = asEquation('x=2')
+	const incorrect = gradeEquation(asEquation('x=3'), expected)
+	const view = render(<>{equationFeedback(incorrect)?.message}</>)
+	expect(view.container.textContent).toBe('The left side of your equation is correct. Take another look at the other side.')
+	const unsimplified = gradeEquation(asEquation('x=1+1'), expected, { comparison: { allowSideSwitch: false } })
+	view.rerender(<>{equationFeedback(unsimplified)?.message}</>)
+	expect(view.container.textContent).toBe('The left side of your equation is correct. The other side is equivalent to what was expected, but still needs to be written in the required form.')
+})
+
+it.each([expressionFeedback, equationFeedback])('leaves bare verdicts and unknown codes to the exercise feedback resolver', feedback => {
+	expect(feedback({ correct: true })).toBeUndefined()
+	expect(feedback({ correct: false })).toBeUndefined()
+	expect(feedback({ correct: false, note: { code: 'customIssue' } })).toBeUndefined()
+	expect(feedback({ correct: true, note: { code: 'toString' } })).toBeUndefined()
+})

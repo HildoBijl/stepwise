@@ -18,19 +18,19 @@ function gradeInput(data: CallbackData['gradeInput']) {
 }
 ```
 
-Each grader returns a `FieldGradeReport`. An incorrect entry can include an `issue`, and a correct one can include an `advisory`. A note contains a `code` and optional serializable `data`. Every configured field is graded, and the overall verdict is true when every report entry passes.
+Each grader returns a `FieldGradeReport`. The optional `note` describes an issue for an incorrect entry or an advisory for a correct one. A note contains a `code` and optional serializable `data`. Every configured field is graded, and the overall verdict is true when every report entry passes.
 
 ```ts
 {
 	correct: false,
 	report: {
-		count: { correct: false, issue: { code: 'missingMinusSign' } },
+		count: { correct: false, note: { code: 'missingMinusSign' } },
 		total: { correct: true },
 	},
 }
 ```
 
-The report types and `readFieldGradeReport(report, fieldId)` are exported by `@step-wise/input-exercises`.
+The report types and `readFieldGradeReport(report, fieldId)` are exported by `@step-wise/input-exercises`. `FieldGradeReport` and `GradingNote` are also available from this package for consumers of the grading API.
 
 
 ## Unordered fields

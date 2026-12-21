@@ -2,6 +2,8 @@
 
 Grade interpreted expressions and equations using the computer algebra system in `@step-wise/cas`. The package produces serializable field reports for `@step-wise/exercise-grading`. It has no rendering dependency.
 
+Import `FieldGradeReport` and `GradingNote` from this package to type consumers of the grading results. These are the shared report types defined by `@step-wise/input-exercises`.
+
 
 ## Grading an answer
 
@@ -36,10 +38,10 @@ All three lists use the same `GradingRequirement<TValue>` objects. A test receiv
 For instance, an incorrectly copied sum can produce this field report:
 
 ```ts
-{ correct: false, issue: { code: 'incorrectSumTerm', data: { index: 1 } } }
+{ correct: false, note: { code: 'incorrectSumTerm', data: { index: 1 } } }
 ```
 
-The index is zero-based in the submitted expression. For an advisory, the same code and optional data format appear under `advisory` with `correct: true`.
+The index is zero-based in the submitted expression. An advisory also uses `note`, with `correct: true`.
 
 
 ## Reusable expression requirements

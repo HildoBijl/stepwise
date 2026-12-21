@@ -34,7 +34,7 @@ export function resolveGradingFeedback<TData>(
 			?? runFeedbackChecks(fieldOptions?.fallbackChecks, checkData, fieldReport)
 
 		// If there is a note (issue or advisory) that hasn't been handled, then there's an error. Throw on strict mode, save it on non-strict mode.
-		const note = fieldReport.correct ? fieldReport.advisory : fieldReport.issue
+		const { note } = fieldReport
 		const checksUnavailable = checkData === undefined && Boolean(fieldOptions?.checks?.length || fieldOptions?.fallbackChecks?.length)
 		if (strictFeedback && !presentation && note && !checksUnavailable) throw new Error(`Unhandled grading ${fieldReport.correct ? 'advisory' : 'issue'} "${note.code}" for field "${fieldId}" (input type "${inputValue.type}").`)
 

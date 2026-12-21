@@ -12,7 +12,7 @@ export function gradeInteger(answer: number, solution: number, comparison?: Numb
 
 	// Compare the numbers and report on the results.
 	const { equal, direction } = checkNumberEquality(input, expected, comparison)
-	return equal ? { correct: true } : { correct: false, issue: { code: getIntegerIssue(input, expected, direction) } }
+	return equal ? { correct: true } : { correct: false, note: { code: getIntegerIssue(input, expected, direction) } }
 }
 
 // Determine the problem that occurred causing inequality.

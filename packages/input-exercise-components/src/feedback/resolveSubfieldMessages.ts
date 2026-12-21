@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react'
 
+import type { FeedbackPresentation } from '@step-wise/input-components'
 import type { FieldGradeReport } from '@step-wise/input-exercises'
 
-import type { FeedbackPresentation, FieldFeedbackOptions, SubfieldFeedbackData, SubfieldFeedbackMessage } from './types.ts'
+import type { FieldFeedbackOptions, SubfieldFeedbackData, SubfieldFeedbackMessage } from './types.ts'
 
 // Override the wording for reported options while retaining their standard verdicts and group feedback.
 export function resolveSubfieldMessages<TData>(presentation: FeedbackPresentation, options: FieldFeedbackOptions<TData> | undefined, data: TData | undefined, fieldReport: FieldGradeReport): FeedbackPresentation {

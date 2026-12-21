@@ -4,7 +4,7 @@ import type { PlainDataObject } from '@step-wise/js-utils'
 export type GradingNote<TCode extends string = string> = { code: TCode, data?: PlainDataObject }
 
 // The report for a single field.
-export type FieldGradeReport<TIssue extends GradingNote = GradingNote, TAdvisory extends GradingNote = GradingNote> = ({ correct: true, advisory?: TAdvisory } | { correct: false, issue?: TIssue }) & {
+export type FieldGradeReport<TIssue extends GradingNote = GradingNote, TAdvisory extends GradingNote = GradingNote> = ({ correct: true, note?: TAdvisory } | { correct: false, note?: TIssue }) & {
 	subfields?: Record<string, FieldGradeReport>
 }
 

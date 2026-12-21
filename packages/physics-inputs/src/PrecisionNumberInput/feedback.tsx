@@ -1,7 +1,6 @@
-import type { ReactNode } from 'react'
-
 import { Translation } from '@step-wise/i18n'
-import type { PrecisionNumberAdvisoryCode, PrecisionNumberIssueCode } from '@step-wise/physics-grading'
+import { type FeedbackMessage, type FeedbackPresentation, resolveFeedbackMessage } from '@step-wise/input-components'
+import type { FieldGradeReport, PrecisionNumberAdvisoryCode, PrecisionNumberIssueCode } from '@step-wise/physics-grading'
 
 const address = { folder: ['packages', 'inputs'], catalog: 'physics', group: ['precisionNumber', 'feedback'], allowMissingProvider: true } as const
 
@@ -19,15 +18,14 @@ const issues = {
 	tooFewSignificantDigits: <Translation {...address} id="tooFewSignificantDigits">You used too few significant digits.</Translation>,
 	tooLargePower: <Translation {...address} id="tooLargePower">The exponent you used is too large.</Translation>,
 	tooSmallPower: <Translation {...address} id="tooSmallPower">The exponent you used is too small.</Translation>,
-} satisfies Record<PrecisionNumberIssueCode, ReactNode>
+} satisfies Record<PrecisionNumberIssueCode, FeedbackMessage>
 const advisories = {
 	accuracyWarning: <Translation {...address} id="accuracyWarning">You're still within the margin, but this could be more accurate.</Translation>,
-} satisfies Record<PrecisionNumberAdvisoryCode, ReactNode>
+} satisfies Record<PrecisionNumberAdvisoryCode, FeedbackMessage>
 
 // Set up the feedback function for this type.
-export function getPrecisionNumberFeedback(report: { correct: boolean, issue?: { code: string }, advisory?: { code: string } }) {
-	const code = report.correct ? report.advisory?.code : report.issue?.code
-	if (!code) return
-	if (report.correct && Object.hasOwn(advisories, code)) return { message: advisories[code as PrecisionNumberAdvisoryCode] }
-	if (!report.correct && Object.hasOwn(issues, code)) return { message: issues[code as PrecisionNumberIssueCode] }
+export function getPrecisionNumberFeedback(report: FieldGradeReport): FeedbackPresentation | undefined {
+	const { note } = report
+	const message = resolveFeedbackMessage(report.correct ? advisories : issues, note?.code, note?.data)
+	return message === undefined ? undefined : { message }
 }

@@ -8,10 +8,12 @@ export function readFieldGradeReport(report: unknown, fieldId: string): FieldGra
 	// Make sure the field exists.
 	if (!isPlainObject(report) || !Object.hasOwn(report, fieldId)) return
 	const field = report[fieldId]
-	if (!isPlainObject(field)) return
+	if (!isPlainObject(field) || typeof field.correct !== 'boolean') return
 
 	// Set up the field grade report with the right type.
-	const subfields = isGradingReport(field.subfields) ? { subfields: field.subfields } : {}
-	if (field.correct === true) return { correct: true, ...(isGradingNote(field.advisory) && { advisory: field.advisory }), ...subfields }
-	if (field.correct === false) return { correct: false, ...(isGradingNote(field.issue) && { issue: field.issue }), ...subfields }
+	return {
+		correct: field.correct,
+		...(isGradingNote(field.note) && { note: field.note }),
+		...(isGradingReport(field.subfields) && { subfields: field.subfields }),
+	}
 }

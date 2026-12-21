@@ -49,7 +49,7 @@ Use the optional `feedback` property to configure feedback. The resolver runs `c
 
 ```tsx
 function checkAdvisory({ fieldReport }: Content['feedbackCheck']) {
-	if (fieldReport.correct && fieldReport.advisory?.code === 'alternativeAnswer') return <FeedbackTranslation id="alternativeAnswer">This alternative answer is also accepted.</FeedbackTranslation>
+	if (fieldReport.correct && fieldReport.note?.code === 'alternativeAnswer') return <FeedbackTranslation id="alternativeAnswer">This alternative answer is also accepted.</FeedbackTranslation>
 }
 
 const component = createMonoExerciseComponent(enterInteger, {
@@ -62,6 +62,8 @@ const component = createMonoExerciseComponent(enterInteger, {
 ```
 
 An array of checks such as `fields: { ans: [checkAdvisory] }` is shorthand for `fields: { ans: { checks: [checkAdvisory] } }`. Supply `feedback.types` for additional input types. Each type's function receives a `FieldGradeReport` and may return a message, subfield feedback, or `undefined` to continue to the next stage. Feedback types supplied by the exercise override the defaults for those input types.
+
+The shared `FeedbackPresentation` return type is exported by `@step-wise/input-components`.
 
 The host can enable `strictChecks` on `ExerciseOptionsProvider` from `@step-wise/exercise-manager` to report unhandled issue or advisory codes as errors during development. The option defaults to `false`, allowing general correctness feedback, and checks for missing feedback are deferred while required custom check data is unavailable. For Vite applications, enable it centrally with `strictChecks={import.meta.env.DEV}`.
 

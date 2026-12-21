@@ -16,5 +16,5 @@ export function gradeMultipleChoice(answer: MultipleChoiceSelection, expected: M
 
 	// Check for special cases, like some options being missing.
 	const missingOptions = (Array.isArray(answer) || Array.isArray(expected)) && required.some(index => !selected.includes(index))
-	return { correct: false, subfields, ...(missingOptions && { issue: { code: 'missingOptions' } }) }
+	return { correct: false, subfields, ...(missingOptions && { note: { code: 'missingOptions' } }) }
 }

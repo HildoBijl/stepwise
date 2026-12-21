@@ -51,7 +51,7 @@ function getSolution({ parameters }: CallbackData['getSolution']) {
 }
 ```
 
-Returning a structured result lets grading retain each checked field's verdict without putting it in the exercise state. `InputExerciseReport` is a flat map of field IDs to `FieldGradeReport` entries. An incorrect entry can include an issue, and a correct one can include an advisory. Use `readFieldGradeReport(report, fieldId)` to read an entry from stored data.
+Returning a structured result lets grading retain each checked field's verdict without putting it in the exercise state. `InputExerciseReport` is a flat map of field IDs to `FieldGradeReport` entries. Each entry can include a `note` with an issue when `correct` is false or an advisory when `correct` is true. Use `readFieldGradeReport(report, fieldId)` to read an entry from stored data.
 
 `GradingNote<TCode>` represents an issue or advisory with a code and optional data. Its code type defaults to `string` and can be restricted to a specific union of codes for typed grading and feedback functions.
 
