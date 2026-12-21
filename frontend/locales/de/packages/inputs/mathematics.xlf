@@ -44,6 +44,12 @@
 					<target swi18n:sourceContentFingerprint="e05050b0c830cf3b" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Gib einen g?ltigen mathematischen Ausdruck ein.</target>
 				</segment>
 			</unit>
+			<unit id="unknownVariable">
+				<segment>
+					<source>Unknown variable <ph id="c1" type="ui" subType="swi18n:inline-math"/>.</source>
+					<target swi18n:sourceContentFingerprint="9791f3b674861916" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Unbekannte Variable <ph id="c1" type="ui" subType="swi18n:inline-math"/>.</target>
+				</segment>
+			</unit>
 			<group id="feedback">
 				<unit id="notNumeric">
 					<segment>

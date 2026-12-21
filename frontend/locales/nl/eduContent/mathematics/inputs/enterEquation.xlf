@@ -29,32 +29,26 @@
 		</group>
 		<group id="practice">
 			<group id="enterEquation">
-				<unit id="problem">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">Consider the equation <ph id="c2" type="ui" subType="swi18n:block-math"/> Make some basic modification to it, so that it's different yet still mathematically equivalent.</pc><pc id="c3" type="ui" subType="swi18n:input-space" swi18n:slot="children"><pc id="c4" type="ui" subType="swi18n:par" swi18n:slot="children"><pc id="c5" type="ui" subType="swi18n:equation-input" swi18n:slot="label">Enter the equation here</pc></pc></pc></source>
-						<target swi18n:sourceContentFingerprint="a97ff5347d08c399" swi18n:sourceStructureFingerprint="e66211937bf0a446"><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">Bekijk de vergelijking <ph id="c2" type="ui" subType="swi18n:block-math"/> Pas deze op een eenvoudige wijze aan, zodat hij anders geschreven maar nog wel wiskundig equivalent is.</pc><pc id="c3" type="ui" subType="swi18n:input-space" swi18n:slot="children"><pc id="c4" type="ui" subType="swi18n:par" swi18n:slot="children"><pc id="c5" type="ui" subType="swi18n:equation-input" swi18n:slot="label">Vul hier de vergelijking in</pc></pc></pc></target>
-					</segment>
-				</unit>
-				<unit id="solution">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">There are many ways in which the equation <ph id="c2" type="ui" subType="swi18n:inline-math"/> can be adjusted. For instance, we can switch the left and the right side, resulting in <ph id="c3" type="ui" subType="swi18n:block-math"/> Of course there are infinitely many other valid solutions too.</pc></source>
-						<target swi18n:sourceContentFingerprint="30fd67e2e0d751a3" swi18n:sourceStructureFingerprint="710be67885399a7d"><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">Er zijn een hoop manieren om de vergelijking <ph id="c2" type="ui" subType="swi18n:inline-math"/> te herschrijven. Bijvoorbeeld kunnen we de linker- en de rechterkant omwisselen, wat leidt tot <ph id="c3" type="ui" subType="swi18n:block-math"/> Natuurlijk zijn er nog oneindig veel andere mogelijke oplossingen.</pc></target>
-					</segment>
-				</unit>
-				<group id="feedback">
-					<unit id="exactlyEqual">
+				<group id="problem">
+					<unit id="text">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">You have entered the equation without making any modifications. You must rewrite the equation to something different.</pc></source>
-							<target swi18n:sourceContentFingerprint="5cf03c92ab1e7d4f" swi18n:sourceStructureFingerprint="beaa593419cd9789"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Je hebt de vergelijking zonder enige aanpassingen opgeschreven. Je moet de vergelijking juist herschrijven.</pc></target>
+							<source>Consider the equation <ph id="c1" type="ui" subType="swi18n:block-math"/> Make some basic modification to it, so that it's different yet still mathematically equivalent.</source>
+							<target swi18n:sourceContentFingerprint="6ec83ec08da50664" swi18n:sourceStructureFingerprint="918cf026eb35bd5c">Bekijk de vergelijking <ph id="c1" type="ui" subType="swi18n:block-math"/> Pas deze op een eenvoudige wijze aan, zodat hij anders geschreven maar nog wel wiskundig equivalent is.</target>
 						</segment>
 					</unit>
-					<unit id="notEquivalent">
+					<unit id="label">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">This is not equivalent to the original equation. You have done something to it that's mathematically not allowed, or that's too different for us to detect.</pc></source>
-							<target swi18n:sourceContentFingerprint="75692e63f1b86945" swi18n:sourceStructureFingerprint="beaa593419cd9789"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Dit is niet equivalent aan de oorspronkelijke vergelijking. Je hebt iets gedaan wat wiskundig niet toegestaan is, of dat te diepgaand is voor ons om na te volgen.</pc></target>
+							<source>Enter the equation here</source>
+							<target swi18n:sourceContentFingerprint="95584058db13585f" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Vul hier de vergelijking in</target>
 						</segment>
 					</unit>
 				</group>
+				<unit id="solution">
+					<segment>
+						<source>There are many ways in which the equation <ph id="c1" type="ui" subType="swi18n:inline-math"/> can be adjusted. For instance, we can switch the left and the right side, resulting in <ph id="c2" type="ui" subType="swi18n:block-math"/> Of course there are infinitely many other valid solutions too.</source>
+						<target swi18n:sourceContentFingerprint="1555a6e1f0388e08" swi18n:sourceStructureFingerprint="8c535a518616de3e">Er zijn een hoop manieren om de vergelijking <ph id="c1" type="ui" subType="swi18n:inline-math"/> te herschrijven. Bijvoorbeeld kunnen we de linker- en de rechterkant omwisselen, wat leidt tot <ph id="c2" type="ui" subType="swi18n:block-math"/> Natuurlijk zijn er nog oneindig veel andere mogelijke oplossingen.</target>
+					</segment>
+				</unit>
 			</group>
 		</group>
 	</file>

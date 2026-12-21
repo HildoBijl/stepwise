@@ -37,6 +37,11 @@
 					<source>Enter a valid mathematical expression.</source>
 				</segment>
 			</unit>
+			<unit id="unknownVariable">
+				<segment>
+					<source>Unknown variable <ph id="c1" type="ui" subType="swi18n:inline-math"/>.</source>
+				</segment>
+			</unit>
 			<group id="feedback">
 				<unit id="notNumeric">
 					<segment>

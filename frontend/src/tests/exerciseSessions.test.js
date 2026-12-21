@@ -4,6 +4,7 @@ import { ThemeProvider } from '@mui/material/styles'
 import { beforeEach, expect, it, vi } from 'vitest'
 
 import { exercises } from '@step-wise/exercises'
+import { asEquation, asExpression, equationToInputValue, expressionToInputValue, serializeEquation, serializeExpression } from '@step-wise/cas'
 import { I18nProvider } from '@step-wise/i18n'
 import { PrecisionNumber, Unit, serializePrecisionNumber, serializeUnit } from '@step-wise/physics-core'
 
@@ -151,6 +152,57 @@ it('grades scientific notation in the migrated enterFloat exercise', async () =>
 		expect(editor.getAttribute('aria-readonly')).toBe('true')
 		expect(editor.tabIndex).toBe(-1)
 		expect(screen.getByText('3', { selector: 'sup[data-part="power"]' })).toBeTruthy()
+	} finally {
+		generateParameters.mockRestore()
+	}
+})
+
+it('validates variables and grades the exact expression in enterExpression', async () => {
+	const definition = exercises.mathematics.inputs.enterExpression.exercises.enterExpression
+	const generateParameters = vi.spyOn(definition, 'generateParameters').mockResolvedValueOnce({ expression: serializeExpression(asExpression('x^2+y')) })
+	try {
+		render(<ExercisePage skillId="enterExpression" />, { wrapper: Providers })
+		const editor = await screen.findByRole('textbox', { name: 'Enter the expression here' })
+		const check = screen.getByRole('button', { name: 'Submit and check' })
+		const paste = value => {
+			act(() => editor.focus())
+			fireEvent.keyDown(editor, { key: 'a', ctrlKey: true })
+			fireEvent.paste(editor, { clipboardData: { getData: () => value } })
+			fireEvent.click(check)
+		}
+		paste('x^2+z')
+		await screen.findByText(/Unknown variable/)
+		expect(editor.getAttribute('aria-invalid')).toBe('true')
+
+		paste('y+x^2')
+		await screen.findByText('Your expression is mathematically equivalent to the expected answer. Try writing it in the required form.')
+
+		paste('x^2+y')
+		await screen.findByRole('button', { name: 'Next exercise' })
+		expect(screen.getByRole('group', { name: 'Enter the expression here' })).toBe(editor)
+		expect(editor.tabIndex).toBe(-1)
+	} finally {
+		generateParameters.mockRestore()
+	}
+})
+
+it('requires a changed equivalent equation in enterEquation', async () => {
+	const definition = exercises.mathematics.inputs.enterEquation.exercises.enterEquation
+	const generateParameters = vi.spyOn(definition, 'generateParameters').mockResolvedValueOnce({ equation: serializeEquation(asEquation('x+1=2')) })
+	try {
+		render(<ExercisePage skillId="enterEquation" />, { wrapper: Providers })
+		const editor = await screen.findByRole('textbox', { name: 'Enter the equation here' })
+		const check = screen.getByRole('button', { name: 'Submit and check' })
+		const paste = value => {
+			act(() => editor.focus())
+			fireEvent.keyDown(editor, { key: 'a', ctrlKey: true })
+			fireEvent.paste(editor, { clipboardData: { getData: () => value } })
+			fireEvent.click(check)
+		}
+		paste('x+1=2')
+		await screen.findByText('This is still the original equation. Try rewriting it.')
+		paste('2x+2=4')
+		await screen.findByRole('button', { name: 'Next exercise' })
 	} finally {
 		generateParameters.mockRestore()
 	}
@@ -329,6 +381,35 @@ it('uses the existing Dutch catalog for the exercise and its field feedback', as
 	await screen.findByRole('group', { name: /Vul hier/ })
 	await screen.findByText(/Je klikt op het invoervak/)
 	await screen.findByText('Je bent het minteken vergeten.')
+})
+
+it.each([
+	{
+		skill: 'enterExpression', locale: 'nl',
+		parameters: { expression: serializeExpression(asExpression('x^2+y')) },
+		input: expressionToInputValue(asExpression('y+x^2')), code: 'equivalentExpression',
+		label: 'Voer hier de uitdrukking in', problem: /Voer de uitdrukking/, solution: /Er is hier niet echt een oplossing/,
+		hint: 'Je uitdrukking is wiskundig equivalent aan het verwachte antwoord. Probeer die in de gevraagde vorm te schrijven.',
+	},
+	{
+		skill: 'enterEquation', locale: 'de',
+		parameters: { equation: serializeEquation(asEquation('x+1=2')) },
+		input: equationToInputValue(asEquation('x+1=2')), code: 'originalEquation',
+		label: 'Hier die Gleichung eingeben', problem: /Betrachte die Gleichung/, solution: /Es gibt viele Möglichkeiten/,
+		hint: 'Das ist noch die ursprüngliche Gleichung. Versuche, sie umzuformen.',
+	},
+])('uses the $locale translations when inspecting $skill', async ({ skill, locale, parameters, input, code, label, problem, solution, hint }) => {
+	const exercise = {
+		...attempt, exerciseId: skill, parameters,
+		history: [{ action: { type: 'input', input: { ans: input } }, state: { attempted: true }, report: { ans: { correct: false, note: { code } } } }],
+	}
+	render(<I18nProvider locale={locale} sourceLocale="en" loadCatalog={loadCatalog}>
+		<CurrentExercise skillId={skill} exercise={exercise} submissionIndex={0} participantId="alice" />
+	</I18nProvider>)
+	await screen.findByRole('group', { name: label })
+	await screen.findByText(problem)
+	await screen.findByText(solution)
+	await screen.findByText(hint)
 })
 
 it('shows an unavailable state for a skill with a legacy renderer', async () => {
