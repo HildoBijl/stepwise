@@ -26,6 +26,12 @@ export const expressionChecks = {
 
 	// Semantic checks.
 	hasFractionSatisfying(input: ExpressionLike, check: ExpressionCheck): boolean { return asExpression(input).some((expression, ancestors) => expression.isFraction() && check(expression, ancestors)) },
+	hasUnsimplifiedFractionNumbers(input: ExpressionLike): boolean {
+		return expressionChecks.hasFractionSatisfying(input, fraction => !fraction.flatten(['combineNumbersInProducts', 'combineNumbersInFractions']).equalStructure(fraction.flatten()))
+	},
+	hasUnsimplifiedFractionFactors(input: ExpressionLike): boolean {
+		return expressionChecks.hasFractionSatisfying(input, fraction => !fraction.flatten(['combineLikeFactors', 'cancelFractionFactors', 'combineMinusSignsInProducts', 'removeDoubleNegatives']).equalStructure(fraction.flatten()))
+	},
 	hasSimilarTerms(input: ExpressionLike): boolean {
 		const expression = asExpression(input).removeTrivial()
 		return !expression.removeTrivial(['combineLikeTerms', 'combineNumbersInSums', 'combineLikeFactors']).equalStructure(expression)

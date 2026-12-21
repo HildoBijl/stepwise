@@ -4,8 +4,14 @@ import { asExpression } from '../expressions/index.ts'
 import { expectEquationToEqual } from '../tests/support/wrapperAssertions.ts'
 
 import { Equation, asEquation } from './Equation.ts'
+import { getOtherEquationSide } from './types.ts'
 
 describe('Equation', () => {
+	test('returns the other equation side name', () => {
+		expect(getOtherEquationSide('left')).toBe('right')
+		expect(getOtherEquationSide('right')).toBe('left')
+	})
+
 	test('coerces strings and constructs equations from expressions', () => {
 		expectEquationToEqual(asEquation('2x=6'), new Equation(asExpression('2x'), asExpression(6)))
 		expectEquationToEqual(asEquation({ left: 'x+1', right: 2 }), 'x+1=2')

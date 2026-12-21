@@ -31,4 +31,22 @@ describe('expressionChecks', () => {
 		expect(expressionChecks.hasSimilarTerms('x+2*x')).toBe(true)
 		expect(expressionChecks.hasSimilarTerms('x+y')).toBe(false)
 	})
+
+	test('detects unsimplified numbers in fractions', () => {
+		expect(expressionChecks.hasUnsimplifiedFractionNumbers('4/6')).toBe(true)
+		expect(expressionChecks.hasUnsimplifiedFractionNumbers('x+4/6')).toBe(true)
+		expect(expressionChecks.hasUnsimplifiedFractionNumbers('-(4/6)')).toBe(true)
+		expect(expressionChecks.hasUnsimplifiedFractionNumbers('2/3')).toBe(false)
+		expect(expressionChecks.hasUnsimplifiedFractionNumbers('(xy)/(xz)')).toBe(false)
+		expect(expressionChecks.hasUnsimplifiedFractionNumbers('2*3*x')).toBe(false)
+	})
+
+	test('detects unsimplified factors in fractions', () => {
+		expect(expressionChecks.hasUnsimplifiedFractionFactors('(xy)/(xz)')).toBe(true)
+		expect(expressionChecks.hasUnsimplifiedFractionFactors('1+(xy)/(xz)')).toBe(true)
+		expect(expressionChecks.hasUnsimplifiedFractionFactors('-(xy)/(xz)')).toBe(true)
+		expect(expressionChecks.hasUnsimplifiedFractionFactors('y/z')).toBe(false)
+		expect(expressionChecks.hasUnsimplifiedFractionFactors('2x/(3y)')).toBe(false)
+		expect(expressionChecks.hasUnsimplifiedFractionFactors('x*x')).toBe(false)
+	})
 })

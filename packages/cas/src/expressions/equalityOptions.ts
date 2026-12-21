@@ -21,6 +21,7 @@ export function isExpressionEqualityOptionsInput(value: unknown): value is Expre
 	return (value.allowOrderChanges === undefined || typeof value.allowOrderChanges === 'boolean')
 		&& (value.preprocess === undefined || typeof value.preprocess === 'function')
 }
+
 export function asExpressionEqualityOptions(options: ExpressionEqualityOptionsInput): ExpressionEqualityOptions {
 	return mergeDefaults(options, defaultExpressionEqualityOptions)
 }

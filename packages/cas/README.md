@@ -55,6 +55,8 @@ const cubedPowers = polynomial.mapExpressions(part =>
 
 Use `forEachExpression`, `some`, `every`, `find` and `findAll` for recursive inspection. `mapExpressions` recursively transforms expressions and applies each mapping only once to the original tree.
 
+Use `expressionChecks.hasUnsimplifiedFractionNumbers` and `expressionChecks.hasUnsimplifiedFractionFactors` to detect fractions anywhere in an expression that still have reducible numerical values or cancellable factors.
+
 Substitution is simultaneous, so one replacement does not trigger another replacement from the same call.
 
 ```ts
@@ -80,6 +82,8 @@ equation.left
 equation.right
 equation.settings
 ```
+
+Use `equationSideNames` to iterate over the side names and `getOtherEquationSide(side)` to obtain the opposite side name.
 
 Arithmetic methods apply the same operation to both sides. You can also switch the sides, normalize the equation to zero or map its expressions.
 

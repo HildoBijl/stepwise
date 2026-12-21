@@ -1,10 +1,10 @@
-import type { FieldGradeReport } from '@step-wise/input-exercises'
+import type { FieldGradeReport, GradingNote } from '@step-wise/input-exercises'
 import { type MultipleChoiceSelection, areMultipleChoiceSelectionsEqual } from '@step-wise/value-types'
 
 export type MultipleChoiceIssueCode = 'missingOptions'
 
 // Grade selected options independently and record when a multiple or empty selection misses required options.
-export function gradeMultipleChoice(answer: MultipleChoiceSelection, expected: MultipleChoiceSelection): FieldGradeReport<{ code: MultipleChoiceIssueCode }> {
+export function gradeMultipleChoice(answer: MultipleChoiceSelection, expected: MultipleChoiceSelection): FieldGradeReport<GradingNote<MultipleChoiceIssueCode>> {
 	// Grade the full exercise.
 	const correct = areMultipleChoiceSelectionsEqual(answer, expected)
 

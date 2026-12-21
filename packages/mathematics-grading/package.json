@@ -1,0 +1,38 @@
+{
+	"name": "@step-wise/mathematics-grading",
+	"version": "0.1.0",
+	"description": "Grade algebraic expressions and equations with reusable requirements and diagnostics.",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/HildoBijl/stepwise.git",
+		"directory": "packages/mathematics-grading"
+	},
+	"bugs": { "url": "https://github.com/HildoBijl/stepwise/issues" },
+	"homepage": "https://github.com/HildoBijl/stepwise/tree/main/packages/mathematics-grading#readme",
+	"publishConfig": { "access": "public" },
+	"engines": { "node": ">=24.15.0" },
+	"type": "module",
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"development": "./src/index.ts",
+			"import": "./dist/index.js"
+		}
+	},
+	"files": ["dist", "README.md"],
+	"scripts": {
+		"build": "tsc -b tsconfig.build.json",
+		"watch": "tsc -b tsconfig.build.json --watch",
+		"test": "vitest run",
+		"test:watch": "vitest"
+	},
+	"dependencies": {
+		"@step-wise/cas": "^0.1.0",
+		"@step-wise/input-exercises": "^0.3.1",
+		"@step-wise/js-utils": "^0.1.3"
+	},
+	"devDependencies": { "vitest": "^5.0.0" }
+}

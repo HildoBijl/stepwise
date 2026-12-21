@@ -1,10 +1,10 @@
-import type { FieldGradeReport } from '@step-wise/input-exercises'
+import type { FieldGradeReport, GradingNote } from '@step-wise/input-exercises'
 import type { PrecisionNumber, PrecisionNumberEqualityOptionsInput, PrecisionNumberEqualityResult } from '@step-wise/physics-core'
 
 // Set up types for the grading reports.
 export type PrecisionNumberIssueCode = 'wrongSign' | 'nearby' | 'notZeroNegative' | 'notZeroPositive' | 'tooHigh' | 'tooLow' | 'negativeTooHigh' | 'negativeTooLow' | 'tooManySignificantDigits' | 'tooFewSignificantDigits' | 'tooLargePower' | 'tooSmallPower'
 export type PrecisionNumberAdvisoryCode = 'accuracyWarning'
-export type PrecisionNumberGradeReport = FieldGradeReport<{ code: PrecisionNumberIssueCode }, { code: PrecisionNumberAdvisoryCode }>
+export type PrecisionNumberGradeReport = FieldGradeReport<GradingNote<PrecisionNumberIssueCode>, GradingNote<PrecisionNumberAdvisoryCode>>
 
 // Grade a precision number with the comparison requirements specified by the exercise.
 export function gradePrecisionNumber(answer: PrecisionNumber, expected: PrecisionNumber, options?: PrecisionNumberEqualityOptionsInput): PrecisionNumberGradeReport {

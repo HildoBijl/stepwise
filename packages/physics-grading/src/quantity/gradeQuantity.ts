@@ -1,4 +1,4 @@
-import type { FieldGradeReport } from '@step-wise/input-exercises'
+import type { FieldGradeReport, GradingNote } from '@step-wise/input-exercises'
 import { type Quantity, type QuantityEqualityOptionsInput, resolveQuantityEqualityOptions } from '@step-wise/physics-core'
 
 import { type PrecisionNumberIssueCode, type PrecisionNumberAdvisoryCode, getPrecisionNumberGradeReport } from '../precisionNumber/index.ts'
@@ -6,7 +6,7 @@ import { type UnitIssueCode, getUnitIssue } from '../unit/index.ts'
 
 // Set up types for the grading reports.
 export type QuantityIssueCode = PrecisionNumberIssueCode | UnitIssueCode
-export type QuantityGradeReport = FieldGradeReport<{ code: QuantityIssueCode }, { code: PrecisionNumberAdvisoryCode }>
+export type QuantityGradeReport = FieldGradeReport<GradingNote<QuantityIssueCode>, GradingNote<PrecisionNumberAdvisoryCode>>
 
 // Use the quantity comparison so numerical feedback accounts for unit conversions.
 export function gradeQuantity(answer: Quantity, expected: Quantity, options?: QuantityEqualityOptionsInput): QuantityGradeReport {

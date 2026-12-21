@@ -6,6 +6,11 @@ import type { ExpressionLike, Expression, ExpressionAncestors, ExpressionStorage
 export const equationSideNames = ['left', 'right'] as const
 export type EquationSideName = typeof equationSideNames[number]
 
+// Helper function to flip an equation's side to the opposite side.
+export function getOtherEquationSide(side: EquationSideName): EquationSideName {
+	return side === 'left' ? 'right' : 'left'
+}
+
 // Method argument types
 export type EquationSideCheck = (side: Expression, sideName: EquationSideName) => boolean
 export type EquationSideTransform = (side: Expression, sideName: EquationSideName) => Expression

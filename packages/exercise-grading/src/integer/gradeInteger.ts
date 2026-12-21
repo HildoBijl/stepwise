@@ -1,8 +1,8 @@
 import { type NumberEqualityOptionsInput, checkNumberEquality, ensureInteger } from '@step-wise/js-utils'
-import type { FieldGradeReport } from '@step-wise/input-exercises'
+import type { FieldGradeReport, GradingNote } from '@step-wise/input-exercises'
 
 export type IntegerIssueCode = 'missingMinusSign' | 'unnecessaryMinusSign' | 'tooHigh' | 'tooLow' | 'negativeTooHigh' | 'negativeTooLow'
-type IntegerGradeReport = FieldGradeReport<{ code: IntegerIssueCode }>
+type IntegerGradeReport = FieldGradeReport<GradingNote<IntegerIssueCode>>
 
 // Grade an integer against the expected value.
 export function gradeInteger(answer: number, solution: number, comparison?: NumberEqualityOptionsInput): IntegerGradeReport {
