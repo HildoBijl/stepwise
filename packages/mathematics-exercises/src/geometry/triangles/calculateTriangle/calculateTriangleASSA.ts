@@ -1,6 +1,6 @@
 import { epsilon, degreesToRadians, randomNumber, randomBoolean, randomInteger } from '@step-wise/js-utils'
 import { type Equation, asExpression, asEquation, equationComparisons } from '@step-wise/cas'
-import { unavailableGrading } from '@step-wise/exercise-grading'
+import { unavailableGrading } from '@step-wise/input-exercises'
 
 import { buildStepExercise, createStepExerciseMetadata } from '#mathematicsExerciseBuilding'
 import { selectRandomVariables } from '#generationTools'

@@ -1,5 +1,5 @@
 import type { PlainDataObject } from '@step-wise/js-utils'
-import type { GradingNote } from '@step-wise/input-exercises'
+import type { GradingNote } from '@step-wise/grading'
 
 // A grading requirement is a check on the given answer, possibly comparing it with (the structure of) the expected answer.
 export type RequirementResult = boolean | PlainDataObject
@@ -14,12 +14,12 @@ export type GradingComparison<TValue> = (answer: TValue, expected: TValue) => bo
 // A diagnostic looks at an answer, as compared to the expected answer, and tries to figure out why they are equal. Is a small thing wrong that can be given feedback on? Diagnostics determine their own code.
 export type GradingDiagnostic<TValue, TCode extends string = string> = (answer: TValue, expected: TValue) => GradingNote<TCode> | undefined
 
-// When comparing quantities, we can add prerequisites, requirements, advisories and diagnostics.
+// When grading mathematics values, we can add prerequisites, requirements, note checks and diagnostics.
 export type MathematicsGradingOptions<TValue> = {
 	comparison: GradingComparison<TValue>
 	prerequisites?: readonly GradingRequirement<TValue>[]
 	requirements?: readonly GradingRequirement<TValue>[]
-	advisories?: readonly GradingRequirement<TValue>[]
+	noteChecks?: readonly GradingRequirement<TValue>[]
 	diagnostics?: false | readonly GradingDiagnostic<TValue>[]
 }
 

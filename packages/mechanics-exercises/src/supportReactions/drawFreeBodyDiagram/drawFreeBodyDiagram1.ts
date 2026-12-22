@@ -1,6 +1,6 @@
 import { randomBoolean, randomInteger } from '@step-wise/js-utils'
 import { Vector } from '@step-wise/geometry'
-import { unavailableGrading } from '@step-wise/exercise-grading'
+import { unavailableGrading } from '@step-wise/input-exercises'
 import { type Load, freeBodyDiagramComparisonOptions, compareLoadLists, createForce, createMoment, loadsEqual, isLoad } from '@step-wise/engineering-mechanics'
 
 import { mechanicsExerciseBuilders, createStepExerciseMetadata } from '#mechanicsExerciseBuilding'

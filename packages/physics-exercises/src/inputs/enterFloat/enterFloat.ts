@@ -2,7 +2,7 @@ import { randomInteger, repeatUntilDefined } from '@step-wise/js-utils'
 import type { GenerateExerciseParametersInput } from '@step-wise/exercise-definition'
 import { PrecisionNumber, getRandomExponentialPrecisionNumber } from '@step-wise/physics-core'
 import type { MonoExerciseCallbackData, MonoExerciseMetadata } from '@step-wise/input-exercises'
-import { gradeFields } from '@step-wise/exercise-grading'
+import { gradeFields } from '@step-wise/grading'
 import { gradePrecisionNumber } from '@step-wise/physics-grading'
 
 import { buildMonoExercise } from '#physicsExerciseBuilding'

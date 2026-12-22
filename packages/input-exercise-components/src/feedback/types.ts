@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 
 import type { FeedbackPresentation } from '@step-wise/input-components'
-import type { FieldGradeReport } from '@step-wise/input-exercises'
+import type { FieldGradeReport } from '@step-wise/grading'
 
 // Feedback types: functions that turn a report into a feedback message (or undefined if not relevant). Usually set up by input fields to check for flags raised by their grading functions.
 export type FeedbackType = (report: FieldGradeReport) => FeedbackPresentation | undefined

@@ -3,7 +3,8 @@
 import React, { useState, useEffect } from 'react'
 
 import { last } from '@step-wise/js-utils'
-import { hasPreviousInputAtStep, readFieldGradeReport } from '@step-wise/input-exercises'
+import { readFieldGradeReport } from '@step-wise/grading'
+import { hasPreviousInputAtStep } from '@step-wise/input-exercises'
 import { TranslationArea } from '@step-wise/i18n'
 
 import { useUserId } from 'api'

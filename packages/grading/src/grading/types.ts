@@ -1,4 +1,4 @@
-import type { FieldGradeReport } from '@step-wise/input-exercises'
+import type { FieldGradeReport } from '../report/index.ts'
 
 // Grading functions are given this data: an input and solution object.
 export type GradingData<TSolution extends Record<string, unknown>> = {

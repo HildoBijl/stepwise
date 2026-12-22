@@ -23,7 +23,7 @@ By default, grading uses the free-body diagram comparison settings from `@step-w
 
 For support-reaction exercises, use `reactionLoads: 'all'` or specify the indices of the reaction loads in the expected list. For example, `reactionLoads: [1, 2]` identifies the second and third loads as reactions and the remaining loads as applied loads. Grading automatically requires a single reaction force to be parallel to the expected force, accepts independent directions for pairs of reaction forces at the same point, and ignores reaction moment directions. Applied load directions must match exactly. Explicit `force`, `moment`, and `comparisonForLoad` settings override these defaults.
 
-Combine field reports using `gradeFields` from `@step-wise/exercise-grading`. The matching feedback types are provided by `@step-wise/mechanics-inputs`.
+Combine field reports using `gradeFields` from `@step-wise/grading`. The matching feedback types are provided by `@step-wise/mechanics-inputs`.
 
 
 ## Verification

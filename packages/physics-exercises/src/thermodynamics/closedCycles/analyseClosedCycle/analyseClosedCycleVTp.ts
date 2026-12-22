@@ -1,4 +1,4 @@
-import { unavailableGrading } from '@step-wise/exercise-grading'
+import { unavailableGrading } from '@step-wise/input-exercises'
 
 import { buildStepExercise, createStepExerciseMetadata } from '#physicsExerciseBuilding'
 

@@ -2,7 +2,8 @@
 
 import React, { useEffect } from 'react'
 
-import { hasPreviousInput, readFieldGradeReport } from '@step-wise/input-exercises'
+import { readFieldGradeReport } from '@step-wise/grading'
+import { hasPreviousInput } from '@step-wise/input-exercises'
 import { TranslationArea } from '@step-wise/i18n'
 
 import { useUserId } from 'api'

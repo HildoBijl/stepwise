@@ -1,5 +1,5 @@
 import { type Quantity, Unit } from '@step-wise/physics-core'
-import type { FieldGradeReport } from '@step-wise/input-exercises'
+import type { FieldGradeReport } from '@step-wise/grading'
 import { gradeQuantity } from '@step-wise/physics-grading'
 
 export function gradeEfficiency(answer: Quantity, expected: Quantity): FieldGradeReport {

@@ -11,7 +11,7 @@
 	"references": [
 		{ "path": "../js-utils/tsconfig.build.json" },
 		{ "path": "../cas/tsconfig.build.json" },
-		{ "path": "../input-exercises/tsconfig.build.json" }
+		{ "path": "../grading/tsconfig.build.json" }
 	],
 	"include": ["src"]
 }

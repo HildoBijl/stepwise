@@ -2,7 +2,7 @@ import { randomInteger } from '@step-wise/js-utils'
 import { type Expression, asExpression } from '@step-wise/cas'
 import type { GenerateExerciseParametersInput } from '@step-wise/exercise-definition'
 import type { MonoExerciseCallbackData, MonoExerciseMetadata } from '@step-wise/input-exercises'
-import { gradeFields } from '@step-wise/exercise-grading'
+import { gradeFields } from '@step-wise/grading'
 import { gradeExpression, expressionRequirements } from '@step-wise/mathematics-grading'
 
 import { buildMonoExercise } from '#mathematicsExerciseBuilding'

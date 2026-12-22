@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 
 import { Translation } from '@step-wise/i18n'
 import { type FeedbackMessage, type FeedbackPresentation, resolveFeedbackMessage } from '@step-wise/input-components'
-import type { EquationAdvisoryCode, EquationIssueCode, ExpressionAdvisoryCode, ExpressionIssueCode, FieldGradeReport } from '@step-wise/mathematics-grading'
+import type { EquationNoteCode, ExpressionNoteCode, FieldGradeReport } from '@step-wise/mathematics-grading'
 
 import { getExpressionFeedbackMessage } from '../ExpressionInput/index.ts'
 import { equationMessages } from '../translationScopes.ts'
@@ -42,7 +42,7 @@ const messages = {
 		right: <Translation {...address} id="unsimplifiedSideRight">You can still simplify the right side of your equation.</Translation>,
 		other: <Translation {...address} id="unsimplifiedSide">One side of your equation can be simplified further.</Translation>,
 	}),
-} satisfies Record<Exclude<EquationIssueCode | EquationAdvisoryCode, ExpressionIssueCode | ExpressionAdvisoryCode>, FeedbackMessage>
+} satisfies Record<Exclude<EquationNoteCode, ExpressionNoteCode>, FeedbackMessage>
 
 // Turn a grading report into a message. Try to do so first for equations in general. If this fails, focus on the expression messages.
 export function getEquationFeedback(report: FieldGradeReport): FeedbackPresentation | undefined {

@@ -136,7 +136,7 @@ it('passes strict feedback from the host to the exercise resolver', () => {
 	const Exercise = createMonoExerciseComponent(definition, { Problem: () => <IntegerInput fieldId="ans" label="Answer" />, Solution: () => <p>Enter the requested number.</p> })
 	const exercises: ExerciseCollection<undefined> = [{ exerciseId: gradedAttempt.exerciseId, definition, component: props => <ExerciseOptionsProvider strictChecks><Exercise {...props} /></ExerciseOptionsProvider> }]
 	const attempt: Attempt = { ...gradedAttempt, history: [{ action: wrongAction, state: { attempted: true }, report: { ans: { correct: false, note: { code: 'unhandled' } } } }] }
-	expect(() => render(<ExerciseInspection context={undefined} exercises={exercises} attempt={attempt} />, { wrapper: VirtualKeyboardProvider })).toThrow(/Unhandled grading issue "unhandled"/)
+	expect(() => render(<ExerciseInspection context={undefined} exercises={exercises} attempt={attempt} />, { wrapper: VirtualKeyboardProvider })).toThrow(/Unhandled grading note "unhandled"/)
 })
 
 it('waits for the solution and keeps report feedback if solution loading fails', async () => {

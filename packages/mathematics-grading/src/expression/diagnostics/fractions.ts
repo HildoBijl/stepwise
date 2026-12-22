@@ -1,5 +1,5 @@
 import { type Expression, expressionComparisons } from '@step-wise/cas'
-import type { GradingNote } from '@step-wise/input-exercises'
+import type { GradingNote } from '@step-wise/grading'
 
 const { areConstantMultiples, areEquivalent } = expressionComparisons
 

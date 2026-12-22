@@ -1,7 +1,8 @@
 import type { InputValueMap } from '@step-wise/input-interpretation'
 import { type FieldGradingFeedback, type GradingFeedbackSnapshot, getCorrectnessFeedback } from '@step-wise/input-components'
 import { basicFeedbackTypes } from '@step-wise/basic-inputs'
-import { type InputExerciseReport, readFieldGradeReport } from '@step-wise/input-exercises'
+import { readFieldGradeReport } from '@step-wise/grading'
+import type { InputExerciseReport } from '@step-wise/input-exercises'
 
 import type { FeedbackChecks, FeedbackOptions, FeedbackTypes, FieldFeedbackOptions } from './types.ts'
 import { resolveSubfieldMessages } from './resolveSubfieldMessages.ts'
@@ -33,10 +34,10 @@ export function resolveGradingFeedback<TData>(
 			?? typeFeedback?.(fieldReport)
 			?? runFeedbackChecks(fieldOptions?.fallbackChecks, checkData, fieldReport)
 
-		// If there is a note (issue or advisory) that hasn't been handled, then there's an error. Throw on strict mode, save it on non-strict mode.
+		// If there is a note that hasn't been handled, then there's an error. Throw on strict mode, save it on non-strict mode.
 		const { note } = fieldReport
 		const checksUnavailable = checkData === undefined && Boolean(fieldOptions?.checks?.length || fieldOptions?.fallbackChecks?.length)
-		if (strictFeedback && !presentation && note && !checksUnavailable) throw new Error(`Unhandled grading ${fieldReport.correct ? 'advisory' : 'issue'} "${note.code}" for field "${fieldId}" (input type "${inputValue.type}").`)
+		if (strictFeedback && !presentation && note && !checksUnavailable) throw new Error(`Unhandled grading note "${note.code}" for field "${fieldId}" (input type "${inputValue.type}").`)
 
 		// No feedback determined. Go for standard correct/incorrect feedback.
 		const resolved = presentation ?? { message: getCorrectnessFeedback(fieldReport.correct) }

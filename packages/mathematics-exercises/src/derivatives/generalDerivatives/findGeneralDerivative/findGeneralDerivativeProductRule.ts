@@ -1,6 +1,6 @@
 import { pickKeys, sample, randomInteger } from '@step-wise/js-utils'
 import { type Expression, expressionComparisons } from '@step-wise/cas'
-import { unavailableGrading } from '@step-wise/exercise-grading'
+import { unavailableGrading } from '@step-wise/input-exercises'
 
 import { buildStepExercise, createStepExerciseMetadata } from '#mathematicsExerciseBuilding'
 

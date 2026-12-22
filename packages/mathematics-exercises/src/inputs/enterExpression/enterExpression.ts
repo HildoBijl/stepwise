@@ -1,7 +1,7 @@
 import { sample, randomInteger } from '@step-wise/js-utils'
 import { type Expression, asExpression, expressionComparisons } from '@step-wise/cas'
 import type { MonoExerciseCallbackData, MonoExerciseMetadata } from '@step-wise/input-exercises'
-import { gradeFields } from '@step-wise/exercise-grading'
+import { gradeFields } from '@step-wise/grading'
 import { gradeExpression } from '@step-wise/mathematics-grading'
 
 import { buildMonoExercise } from '#mathematicsExerciseBuilding'

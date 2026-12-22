@@ -3,7 +3,7 @@ import type { GenerateExerciseParametersInput } from '@step-wise/exercise-defini
 import type { Quantity } from '@step-wise/physics-core'
 import { c, g, R, e, k, G } from '@step-wise/physics-data'
 import type { MonoExerciseCallbackData, MonoExerciseMetadata } from '@step-wise/input-exercises'
-import { gradeFields } from '@step-wise/exercise-grading'
+import { gradeFields } from '@step-wise/grading'
 import { gradeQuantity } from '@step-wise/physics-grading'
 
 import { buildMonoExercise } from '#physicsExerciseBuilding'

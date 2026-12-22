@@ -21,7 +21,7 @@ describe('gradePrecisionNumber', () => {
 		expect(gradePrecisionNumber(new PrecisionNumber(answer), new PrecisionNumber(expected), { significantDigitTolerance: 0, checkPower: true })).toEqual({ correct: false, note: { code } })
 	})
 
-	it('distinguishes a margin advisory from a near miss', () => {
+	it('distinguishes a accuracy warning from a near miss', () => {
 		const expected = new PrecisionNumber('10.00')
 		const options = { absoluteTolerance: 0.3 }
 		expect(gradePrecisionNumber(new PrecisionNumber('10.02'), expected, options)).toEqual({ correct: true })
@@ -29,12 +29,12 @@ describe('gradePrecisionNumber', () => {
 		expect(gradePrecisionNumber(new PrecisionNumber('10.5'), expected, options)).toEqual({ correct: false, note: { code: 'nearby' } })
 	})
 
-	it('honors the minimum tolerance without a spurious advisory', () => {
+	it('honors the minimum tolerance without a spurious note', () => {
 		expect(gradePrecisionNumber(new PrecisionNumber('10.04'), new PrecisionNumber('10.0'))).toEqual({ correct: true })
 		expect(gradePrecisionNumber(new PrecisionNumber('0.13'), new PrecisionNumber({ number: 0.125, significantDigits: 2 }))).toEqual({ correct: true })
 	})
 
-	it('uses the relative tolerance to determine whether an accuracy advisory is needed', () => {
+	it('uses the relative tolerance to determine whether an accuracy warning is needed', () => {
 		const expected = new PrecisionNumber('100.0')
 		const options = { relativeTolerance: 0.03 }
 		expect(gradePrecisionNumber(new PrecisionNumber('101.0'), expected, options)).toEqual({ correct: true })

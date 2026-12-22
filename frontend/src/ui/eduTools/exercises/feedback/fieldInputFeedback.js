@@ -3,7 +3,7 @@ import { isValidElement } from 'react'
 import { isPlainObject, mergeDefaults, deepEqual, mapValues, numbersEqual, checkNumberEquality } from '@step-wise/js-utils'
 import { Expression, Equation } from '@step-wise/cas'
 import { PrecisionNumber, Unit, Quantity, adjustPrecisionNumberTolerances, adjustQuantityTolerances } from '@step-wise/physics-core'
-import { readFieldGradeReport } from '@step-wise/input-exercises'
+import { readFieldGradeReport } from '@step-wise/grading'
 import { Translation } from '@step-wise/i18n'
 
 import { selectRandomCorrect, selectRandomIncorrect, selectRandomIncorrectUnit, selectRandomNonNumeric } from 'ui/inputs'

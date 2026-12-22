@@ -1,6 +1,7 @@
 import { hasOnlyKeys, isBoolean, isPlainObject } from '@step-wise/js-utils'
+import { type GradingResult, isGradingReport } from '@step-wise/grading'
 
-import { type GradingResult, type GroupInputExerciseReport, type InputExerciseReport, isGradingReport } from '../report/index.ts'
+import type { GroupInputExerciseReport, InputExerciseReport } from '../report/index.ts'
 
 import type { GradeInputResult } from './types.ts'
 

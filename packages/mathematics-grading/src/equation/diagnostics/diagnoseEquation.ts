@@ -1,5 +1,5 @@
 import { type Equation, type EquationEqualityOptionsInput, type EquationSideName, equationComparisons, equationSideNames, expressionComparisons, getOtherEquationSide } from '@step-wise/cas'
-import type { GradingNote } from '@step-wise/input-exercises'
+import type { GradingNote } from '@step-wise/grading'
 
 import { type ExpressionDiagnosticCode, diagnoseExpressionStructure } from '../../expression/index.ts'
 
@@ -11,16 +11,16 @@ export type EquationDiagnosticCode = ExpressionDiagnosticCode | EquationSideDiag
 // Diagnostic for the structure of sides.
 export function diagnoseEquationStructure(answer: Equation, expected: Equation) {
 	for (const side of equationSideNames) {
-		const issue = diagnoseSideStructure(answer, expected, side)
-		if (issue) return issue
+		const note = diagnoseSideStructure(answer, expected, side)
+		if (note) return note
 	}
 }
 function diagnoseSideStructure(answer: Equation, expected: Equation, side: EquationSideName, expectedSide = side): GradingNote<EquationDiagnosticCode> | undefined {
 	const actual = answer[side]
 	const target = expected[expectedSide]
 	if (!target.isSum() && actual.isSum()) return { code: 'hasSum', data: { side } }
-	const issue = diagnoseExpressionStructure(actual, target)
-	return issue && { ...issue, data: { ...issue.data, side } }
+	const note = diagnoseExpressionStructure(actual, target)
+	return note && { ...note, data: { ...note.data, side } }
 }
 
 // Diagnose an unsuccessful equation.
@@ -35,8 +35,8 @@ export function diagnoseEquation(answer: Equation, expected: Equation, allowSide
 		if (aligned) {
 			for (const side of equationSideNames) {
 				if (expressionComparisons.areEqualExceptOrder(answer[side], aligned[side])) continue
-				const issue = diagnoseSideStructure(answer, aligned, side)
-				if (issue?.code === 'unsimplifiedSumTerm' || issue?.code === 'unsimplifiedProductFactor') return issue
+				const note = diagnoseSideStructure(answer, aligned, side)
+				if (note?.code === 'unsimplifiedSumTerm' || note?.code === 'unsimplifiedProductFactor') return note
 				return { code: 'unsimplifiedSide', data: { side } }
 			}
 		}

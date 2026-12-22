@@ -1,4 +1,4 @@
-import type { GradingResult } from '@step-wise/input-exercises'
+import type { GradingResult } from '../report/index.ts'
 
 import { getFieldValues } from './getFieldValues.ts'
 import type { FieldGrader, GradingData } from './types.ts'

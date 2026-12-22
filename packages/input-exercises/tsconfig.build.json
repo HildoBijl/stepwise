@@ -9,6 +9,7 @@
     "tsBuildInfoFile": "tsconfig.tsbuildinfo"
   },
   "references": [
+    { "path": "../grading/tsconfig.build.json" },
     { "path": "../exercise-definition/tsconfig.build.json" },
     { "path": "../input-interpretation/tsconfig.build.json" },
     { "path": "../serialization/tsconfig.build.json" },

@@ -1,5 +1,5 @@
 import { randomNumber, randomInteger } from '@step-wise/js-utils'
-import { unavailableGrading } from '@step-wise/exercise-grading'
+import { unavailableGrading } from '@step-wise/input-exercises'
 import { PrecisionNumber } from '@step-wise/physics-core'
 
 import { buildStepExercise, createStepExerciseMetadata } from '#physicsExerciseBuilding'

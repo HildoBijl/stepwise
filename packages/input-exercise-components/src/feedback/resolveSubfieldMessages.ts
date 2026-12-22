@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 
 import type { FeedbackPresentation } from '@step-wise/input-components'
-import type { FieldGradeReport } from '@step-wise/input-exercises'
+import type { FieldGradeReport } from '@step-wise/grading'
 
 import type { FieldFeedbackOptions, SubfieldFeedbackData, SubfieldFeedbackMessage } from './types.ts'
 

@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 
-import { readFieldGradeReport } from '@step-wise/input-exercises'
+import { readFieldGradeReport } from '../report/index.ts'
 
 import { gradeInteger } from '../integer/index.ts'
 

@@ -1,11 +1,10 @@
 import { numbersEqual } from '@step-wise/js-utils'
-import type { FieldGradeReport, GradingNote } from '@step-wise/input-exercises'
+import type { FieldGradeReport, GradingNote } from '@step-wise/grading'
 import type { PrecisionNumber, PrecisionNumberEqualityOptionsInput, PrecisionNumberEqualityResult } from '@step-wise/physics-core'
 
 // Set up types for the grading reports.
-export type PrecisionNumberIssueCode = 'wrongSign' | 'nearby' | 'notZeroNegative' | 'notZeroPositive' | 'tooHigh' | 'tooLow' | 'negativeTooHigh' | 'negativeTooLow' | 'tooManySignificantDigits' | 'tooFewSignificantDigits' | 'tooLargePower' | 'tooSmallPower'
-export type PrecisionNumberAdvisoryCode = 'accuracyWarning'
-export type PrecisionNumberGradeReport = FieldGradeReport<GradingNote<PrecisionNumberIssueCode>, GradingNote<PrecisionNumberAdvisoryCode>>
+export type PrecisionNumberNoteCode = 'wrongSign' | 'nearby' | 'notZeroNegative' | 'notZeroPositive' | 'tooHigh' | 'tooLow' | 'negativeTooHigh' | 'negativeTooLow' | 'tooManySignificantDigits' | 'tooFewSignificantDigits' | 'tooLargePower' | 'tooSmallPower' | 'accuracyWarning'
+export type PrecisionNumberGradeReport = FieldGradeReport<GradingNote<PrecisionNumberNoteCode>>
 
 // Grade a precision number with the comparison requirements specified by the exercise.
 export function gradePrecisionNumber(answer: PrecisionNumber, expected: PrecisionNumber, options?: PrecisionNumberEqualityOptionsInput): PrecisionNumberGradeReport {
@@ -24,13 +23,13 @@ export function getPrecisionNumberGradeReport(result: PrecisionNumberEqualityRes
 		return accurate ? { correct: true } : { correct: true, note: { code: 'accuracyWarning' } }
 	}
 
-	// For inequality, add the most pressing issue.
-	const code = getPrecisionNumberIssue(result, answer, expected)
+	// For inequality, add the most pressing note.
+	const code = getPrecisionNumberNoteCode(result, answer, expected)
 	return code ? { correct: false, note: { code } } : { correct: false }
 }
 
-// Based on an equality report, find the most pressing issue.
-function getPrecisionNumberIssue(result: PrecisionNumberEqualityResult, answer: number, expected: number): PrecisionNumberIssueCode | undefined {
+// Based on an equality report, find the most pressing note.
+function getPrecisionNumberNoteCode(result: PrecisionNumberEqualityResult, answer: number, expected: number): PrecisionNumberNoteCode | undefined {
 	const { number } = result
 	if (!number.equal) {
 		if (Math.sign(answer) * Math.sign(expected) === -1) return 'wrongSign'

@@ -1,5 +1,5 @@
 import type { Quantity } from '@step-wise/physics-core'
-import type { FieldGradeReport } from '@step-wise/input-exercises'
+import type { FieldGradeReport } from '@step-wise/grading'
 import { gradeQuantity } from '@step-wise/physics-grading'
 
 // Diagnose the two common mistakes: applying the wrong temperature difference or using the wrong side of the refrigerator.

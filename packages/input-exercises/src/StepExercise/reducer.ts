@@ -2,12 +2,13 @@ import type { PlainDataObject } from '@step-wise/js-utils'
 import type { InputValueMap } from '@step-wise/input-interpretation'
 import type { SkillSetupLike } from '@step-wise/skill-setup'
 import type { GroupExerciseReducer, SoloExerciseReducer } from '@step-wise/exercise-definition'
+import { mergeGradingReports } from '@step-wise/grading'
 
 import { type InputDependency, type InputExerciseAction, type InputExerciseInput, type InputExerciseParameters, type InputExerciseSolution, type InputExerciseValueOperations, resolveSolution, resolveStaticSolution, resolveUpdatedInputDependency } from '../InputExercise/index.ts'
 import { getGroupInputExerciseReport, normalizeGradeInputResult } from '../InputExercise/gradeInput.ts'
 import { deserializeInputExerciseParameters, resolveInputExerciseParameters, serializeInputExerciseParameters } from '../InputExercise/parameterSerialization.ts'
 import { createInputExerciseValueOperations } from '../InputExercise/valueOperations.ts'
-import { type GroupInputExerciseReport, type InputExerciseReport, mergeInputExerciseReports } from '../report/index.ts'
+import type { GroupInputExerciseReport, InputExerciseReport } from '../report/index.ts'
 import { type InputExerciseActionsReduction, type InputExerciseReducerInput, addAttemptsToState, getInputDependency, hasAttempted, setInputDependencies } from '../support/reducer.ts'
 
 import type { StepExerciseState, StepExerciseStepState, StepExerciseSplitState, StepExercise, StepExerciseSpec, WithStepExerciseSolution, WithoutStepExerciseSolution } from './types.ts'
@@ -232,7 +233,7 @@ async function reduceStepWithSubsteps<
 		checkResults.forEach(({ report }, resultIndex) => {
 			if (report === undefined) return
 			const previousReport = reports[resultIndex]
-			reports[resultIndex] = previousReport === undefined ? report : mergeInputExerciseReports(previousReport, report)
+			reports[resultIndex] = previousReport === undefined ? report : mergeGradingReports(previousReport, report)
 		})
 
 		// Determine if the exercise is solved or given up, and update skills if applicable.

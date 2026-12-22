@@ -1,6 +1,6 @@
 import { Vector } from '@step-wise/geometry'
 import { getRandomQuantity, Quantity } from '@step-wise/physics-core'
-import { unavailableGrading } from '@step-wise/exercise-grading'
+import { unavailableGrading } from '@step-wise/input-exercises'
 import { createForce, createMoment, freeBodyDiagramComparisonOptions } from '@step-wise/engineering-mechanics'
 
 import { mechanicsExerciseBuilders, createStepExerciseMetadata } from '#mechanicsExerciseBuilding'

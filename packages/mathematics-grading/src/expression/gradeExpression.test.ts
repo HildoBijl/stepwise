@@ -17,7 +17,7 @@ it('gives precedence to an explicit prerequisite and makes simplification option
 	expect(gradeExpression(asExpression('x'), expected, { prerequisites: [requirements.isFraction] })).toEqual({ correct: false, note: { code: 'noFraction' } })
 	const answer = asExpression('4/6')
 	expect(gradeExpression(answer, expected, { requirements: [requirements.simplifiedFractionNumbers] })).toEqual({ correct: false, note: { code: 'unsimplifiedFractionNumbers' } })
-	expect(gradeExpression(answer, expected, { advisories: [requirements.simplifiedFractionNumbers] })).toEqual({ correct: true, note: { code: 'unsimplifiedFractionNumbers' } })
+	expect(gradeExpression(answer, expected, { noteChecks: [requirements.simplifiedFractionNumbers] })).toEqual({ correct: true, note: { code: 'unsimplifiedFractionNumbers' } })
 })
 
 it.each([
@@ -32,8 +32,8 @@ it.each([
 	['2x/(3y)', 'x/y', { code: 'constantMultiple' }],
 	['2/4', '2/3', { code: 'incorrectDenominator' }],
 	['-x', 'x', { code: 'wrongSign' }],
-] as const)('diagnoses %s against %s', (answer, expected, issue) => {
-	expect(gradeExpression(asExpression(answer), asExpression(expected))).toEqual({ correct: false, note: issue })
+] as const)('diagnoses %s against %s', (answer, expected, note) => {
+	expect(gradeExpression(asExpression(answer), asExpression(expected))).toEqual({ correct: false, note })
 })
 
 it('reports a structurally unsimplified term in an equivalent but strictly mismatched sum', () => {

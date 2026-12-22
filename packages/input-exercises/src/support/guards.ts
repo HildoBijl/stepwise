@@ -1,8 +1,8 @@
 import { hasOnlyKeys, isPlainDataObject, isPlainObject } from '@step-wise/js-utils'
+import { isGradingReport } from '@step-wise/grading'
 
 import { hasInputExerciseProperties, isInputExerciseAction } from '../InputExercise/guards.ts'
 import type { MonoExercise } from '../MonoExercise/types.ts'
-import { isGradingReport } from '../report/index.ts'
 import type { StepExercise } from '../StepExercise/types.ts'
 
 import type { InputExerciseInstance } from './history.ts'

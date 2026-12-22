@@ -1,5 +1,5 @@
 import { type Equation, type EquationEqualityOptionsInput, type EquationSideName, type ExpressionComparison, asEquationEqualityOptions, equationComparisons, equationSideNames, expressionComparisons, getEquationPreprocessor, getOtherEquationSide } from '@step-wise/cas'
-import type { GradingNote } from '@step-wise/input-exercises'
+import type { GradingNote } from '@step-wise/grading'
 
 // Diagnostic that uses equation equality options to provide better feedback.
 export function diagnoseEquationComparison(answer: Equation, expected: Equation, options: EquationEqualityOptionsInput): GradingNote<'oneSideCorrect' | 'sidesSwitched' | 'oneSideSwitched' | 'equivalentEquation' | 'nonEquivalentEquation'> {

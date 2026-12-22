@@ -1,8 +1,11 @@
-import { expect, it } from 'vitest'
+import { expect, expectTypeOf, it } from 'vitest'
 
-import { isGradingReport, readFieldGradeReport } from './index.ts'
+import { type FieldGradeReport, type GradingNote, isGradingReport, readFieldGradeReport } from './index.ts'
 
 it('retains the note for either verdict and for subfields', () => {
+	type Note = GradingNote<'wrongSign' | 'accuracyWarning' | 'wrongOption'>
+	type Report = FieldGradeReport<Note>
+	expectTypeOf<NonNullable<Report['subfields']>[string]['note']>().toEqualTypeOf<Note | undefined>()
 	const report = {
 		incorrect: { correct: false, note: { code: 'wrongSign' } },
 		correct: { correct: true, note: { code: 'accuracyWarning', data: { difference: 0.1 } } },

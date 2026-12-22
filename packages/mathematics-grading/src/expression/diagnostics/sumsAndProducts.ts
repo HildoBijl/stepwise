@@ -1,6 +1,6 @@
 import { getOneToOneMatching } from '@step-wise/js-utils'
 import { type Expression, expressionComparisons } from '@step-wise/cas'
-import type { GradingNote } from '@step-wise/input-exercises'
+import type { GradingNote } from '@step-wise/grading'
 
 export type SumDiagnosticCode = 'noSum' | 'wrongNumberOfSumTerms' | 'incorrectSumTerm' | 'unsimplifiedSumTerm'
 export type ProductDiagnosticCode = 'noProduct' | 'wrongNumberOfProductFactors' | 'incorrectProductFactor' | 'unsimplifiedProductFactor'

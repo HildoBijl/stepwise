@@ -1,5 +1,5 @@
 import { type Expression, expressionComparisons } from '@step-wise/cas'
-import type { GradingNote } from '@step-wise/input-exercises'
+import type { GradingNote } from '@step-wise/grading'
 
 import { type FractionDiagnosticCode, diagnoseFraction, diagnoseInvertedFraction } from './fractions.ts'
 import { type ProductDiagnosticCode, type SumDiagnosticCode, diagnoseProduct, diagnoseSum } from './sumsAndProducts.ts'

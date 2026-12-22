@@ -1,5 +1,5 @@
 import { interpolateTable, interpolateTableInput } from '@step-wise/interpolation'
-import { unavailableGrading } from '@step-wise/exercise-grading'
+import { unavailableGrading } from '@step-wise/input-exercises'
 import { maximumHumidityByTemperature } from '@step-wise/physics-data'
 
 import { buildStepExercise, createStepExerciseMetadata } from '#physicsExerciseBuilding'

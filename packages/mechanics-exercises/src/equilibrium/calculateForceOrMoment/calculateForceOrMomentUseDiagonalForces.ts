@@ -1,5 +1,5 @@
 import { randomBoolean, randomInteger, integerRange } from '@step-wise/js-utils'
-import { unavailableGrading } from '@step-wise/exercise-grading'
+import { unavailableGrading } from '@step-wise/input-exercises'
 import { getRandomQuantity } from '@step-wise/physics-core'
 import { Vector } from '@step-wise/geometry'
 import { type Load, type NamedLoad, createForce, deriveLoadNames } from '@step-wise/engineering-mechanics'

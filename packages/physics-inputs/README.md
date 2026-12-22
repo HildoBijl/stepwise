@@ -2,7 +2,7 @@
 
 Physics input fields for `@step-wise/form`. The package uses the shared input frame, feedback, and virtual keyboard. Its default messages use the `packages/inputs/physics` catalog with English fallbacks.
 
-`physicsFeedbackTypes` translates grading issue and advisory codes produced by `@step-wise/physics-grading`. Pass it to the input exercise component's `feedback.types` option to use the standard messages for precision numbers, units and quantities.
+`physicsFeedbackTypes` translates grading note codes produced by `@step-wise/physics-grading`. Pass it to the input exercise component's `feedback.types` option to use the standard messages for precision numbers, units and quantities.
 
 All fields accept `displayOnly` and inherit it from their form or section. Display-only fields stay outside the tab order but accept pointer focus for selection and copying. Focus in this mode shows no caret, frame glow, or virtual keyboard. Copy uses the same clipboard format as in the editable field.
 

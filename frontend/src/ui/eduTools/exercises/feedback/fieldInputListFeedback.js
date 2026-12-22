@@ -1,4 +1,4 @@
-import { readFieldGradeReport } from '@step-wise/input-exercises'
+import { readFieldGradeReport } from '@step-wise/grading'
 
 import { selectRandomCorrect, selectRandomIncorrect } from 'ui/inputs'
 

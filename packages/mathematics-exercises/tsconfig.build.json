@@ -12,7 +12,7 @@
     { "path": "../cas/tsconfig.build.json" },
     { "path": "../exercise-bundling/tsconfig.build.json" },
     { "path": "../exercise-definition/tsconfig.build.json" },
-    { "path": "../exercise-grading/tsconfig.build.json" },
+    { "path": "../grading/tsconfig.build.json" },
     { "path": "../input-exercises/tsconfig.build.json" },
     { "path": "../skill-setup/tsconfig.build.json" },
     { "path": "../js-utils/tsconfig.build.json" },

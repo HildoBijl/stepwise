@@ -1,5 +1,5 @@
 import { interpolateTable, interpolateTableInput } from '@step-wise/interpolation'
-import { unavailableGrading } from '@step-wise/exercise-grading'
+import { unavailableGrading } from '@step-wise/input-exercises'
 import { getRandomQuantity } from '@step-wise/physics-core'
 import { gasProperties, maximumHumidityByTemperature } from '@step-wise/physics-data'
 

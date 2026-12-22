@@ -1,6 +1,6 @@
 import { isPlainDataObject, isPlainObject } from '@step-wise/js-utils'
 
-import type { GradingNote, InputExerciseReport } from './types.ts'
+import type { GradingNote, GradingReport } from './types.ts'
 
 // Verify that a given value is a grading note.
 export function isGradingNote(value: unknown): value is GradingNote {
@@ -8,7 +8,7 @@ export function isGradingNote(value: unknown): value is GradingNote {
 }
 
 // Verify that a given value is a grading report.
-export function isGradingReport(value: unknown): value is InputExerciseReport {
+export function isGradingReport(value: unknown): value is GradingReport {
 	if (!isPlainDataObject(value)) return false
 	return Object.values(value).every(field => {
 		if (!isPlainObject(field) || typeof field.correct !== 'boolean') return false

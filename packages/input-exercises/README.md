@@ -51,9 +51,9 @@ function getSolution({ parameters }: CallbackData['getSolution']) {
 }
 ```
 
-Returning a structured result lets grading retain each checked field's verdict without putting it in the exercise state. `InputExerciseReport` is a flat map of field IDs to `FieldGradeReport` entries. Each entry can include a `note` with an issue when `correct` is false or an advisory when `correct` is true. Use `readFieldGradeReport(report, fieldId)` to read an entry from stored data.
+Returning a structured result lets grading retain each checked field's verdict without putting it in the exercise state. `InputExerciseReport` is a flat map of field IDs to `FieldGradeReport` entries. Each entry can include a `note` explaining an incorrect verdict or providing a hint for a correct verdict. Use `readFieldGradeReport(report, fieldId)` from `@step-wise/grading` to read an entry from stored data.
 
-`GradingNote<TCode>` represents an issue or advisory with a code and optional data. Its code type defaults to `string` and can be restricted to a specific union of codes for typed grading and feedback functions.
+`GradingNote<TCode>` represents a note with a code and optional data. Its code type defaults to `string` and can be restricted to a specific union of codes for typed grading and feedback functions.
 
 Fields that grade individual parts, such as selected multiple-choice options, can include `subfields`, a map from the original subfield IDs to their grading reports.
 
@@ -120,7 +120,7 @@ gradeInput: (data, step, substep) => {
 
 One input may solve one or more substeps if `gradeInput` accepts that same input for them. Attempts are stored per step, not separately for every substep.
 
-A submission report contains only the entries produced by its checks. The reducer combines reports from substeps using `mergeInputExerciseReports`, which throws on duplicate keys within a submission. Across submissions, `getAccumulatedReport` keeps the latest entry for each field.
+A submission report contains only the entries produced by its checks. The reducer combines reports from substeps using `mergeGradingReports` from `@step-wise/grading`, which throws on duplicate keys within a submission. Across submissions, `getAccumulatedReport` keeps the latest entry for each field.
 
 
 ## Custom value types
@@ -128,7 +128,7 @@ A submission report contains only the entries produced by its checks. The reduce
 An exercise can opt into domain-specific behavior through its optional `valueTypes` registry. Each value type may provide input interpretation, parameter serialization, equality, or any combination of those capabilities.
 
 ```ts
-import { gradeFields } from '@step-wise/exercise-grading'
+import { gradeFields } from '@step-wise/grading'
 
 const exercise = buildMonoExercise<{ expression: Expression }, { answer: Expression }>({
 	metadata: { skill: 'algebra' },

@@ -1,6 +1,6 @@
 import { type OneToOneMatching, anglesEqual } from '@step-wise/js-utils'
 import { type Load, type LoadComparisonOptions, type LoadComparisonOptionsInput, type NamedPointInput, compareLoadLists, compareLoads, freeBodyDiagramComparisonOptions, isForce, isLoadAtPoint, resolveLoadComparisonOptions } from '@step-wise/engineering-mechanics'
-import type { FieldGradeReport, GradingNote } from '@step-wise/input-exercises'
+import type { FieldGradeReport, GradingNote } from '@step-wise/grading'
 
 // Input types: what we can enter into the grading function.
 export type FreeBodyDiagramGradingOptions = LoadComparisonOptionsInput & {
@@ -10,8 +10,8 @@ export type FreeBodyDiagramGradingOptions = LoadComparisonOptionsInput & {
 }
 
 // Output types: the type of report we get from the grading function.
-export type FreeBodyDiagramIssueCode = 'missingLoads' | 'unexpectedLoads' | 'incorrectLoads' | 'incorrectLoadType' | 'incorrectLoadPosition' | 'incorrectForceLine' | 'incorrectForceDirection' | 'incorrectMomentDirection' | 'incorrectApplicationPoint' | 'incorrectOpeningDirection' | 'parallelForces'
-export type FreeBodyDiagramGradeReport = FieldGradeReport<GradingNote<FreeBodyDiagramIssueCode>>
+export type FreeBodyDiagramNoteCode = 'missingLoads' | 'unexpectedLoads' | 'incorrectLoads' | 'incorrectLoadType' | 'incorrectLoadPosition' | 'incorrectForceLine' | 'incorrectForceDirection' | 'incorrectMomentDirection' | 'incorrectApplicationPoint' | 'incorrectOpeningDirection' | 'parallelForces'
+export type FreeBodyDiagramGradeReport = FieldGradeReport<GradingNote<FreeBodyDiagramNoteCode>>
 
 // Grade a FreeBodyDiagram by matching loads one-to-one, preserving the submitted indices for the feedback on each arrow.
 export function gradeFreeBodyDiagram(answer: readonly Load[], expected: readonly Load[], options: FreeBodyDiagramGradingOptions = {}): FreeBodyDiagramGradeReport {
@@ -69,7 +69,7 @@ function resolveComparisons(expected: readonly Load[], options: FreeBodyDiagramG
 }
 
 // Based on the load grading, determine the most relevant note to add.
-function diagnoseLoads(answer: readonly Load[], expected: readonly Load[], unexpected: readonly number[], missing: readonly number[], comparisons: readonly LoadComparisonOptions[], namedPoints: readonly NamedPointInput[] = []): GradingNote<FreeBodyDiagramIssueCode> {
+function diagnoseLoads(answer: readonly Load[], expected: readonly Load[], unexpected: readonly number[], missing: readonly number[], comparisons: readonly LoadComparisonOptions[], namedPoints: readonly NamedPointInput[] = []): GradingNote<FreeBodyDiagramNoteCode> {
 	// On only missing loads, note them.
 	if (missing.length > 0 && unexpected.length === 0) {
 		const pointName = namedPoints.find(point => isLoadAtPoint(expected[missing[0]], point.position))?.name
@@ -90,7 +90,7 @@ function diagnoseLoads(answer: readonly Load[], expected: readonly Load[], unexp
 }
 
 // One load is wrong and should've been something else. Try to give a hint on what's the issue.
-function diagnoseLoad(answer: Load, expected: Load, options: LoadComparisonOptions): FreeBodyDiagramIssueCode | undefined {
+function diagnoseLoad(answer: Load, expected: Load, options: LoadComparisonOptions): FreeBodyDiagramNoteCode | undefined {
 	const { differences } = compareLoads(answer, expected, options)
 	if (differences.length !== 1) return
 	const difference = differences[0]

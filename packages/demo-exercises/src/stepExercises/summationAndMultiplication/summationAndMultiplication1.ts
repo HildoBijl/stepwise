@@ -1,7 +1,7 @@
 import { randomInteger, shuffle } from '@step-wise/js-utils'
 import type { GenerateExerciseParametersInput } from '@step-wise/exercise-definition'
 import { type StepExerciseCallbackData, type StepExerciseMetadata, buildStepExercise, createStepExerciseMetadata } from '@step-wise/input-exercises'
-import { gradeFields, gradeInteger, gradeMultipleChoice } from '@step-wise/exercise-grading'
+import { gradeFields, gradeInteger, gradeMultipleChoice } from '@step-wise/grading'
 
 // Metadata.
 const metadata = {

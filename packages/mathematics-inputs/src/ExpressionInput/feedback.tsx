@@ -4,13 +4,13 @@ import { deserializeExpression, isSerializedExpression } from '@step-wise/cas'
 import { Translation } from '@step-wise/i18n'
 import { type FeedbackMessage, type FeedbackPresentation, resolveFeedbackMessage } from '@step-wise/input-components'
 import { M } from '@step-wise/math-display'
-import type { ExpressionAdvisoryCode, ExpressionIssueCode, FieldGradeReport, GradingNote } from '@step-wise/mathematics-grading'
+import type { ExpressionNoteCode, FieldGradeReport, GradingNote } from '@step-wise/mathematics-grading'
 
 import { expressionMessages } from '../translationScopes.ts'
 
 const address = { ...expressionMessages, group: ['expression', 'feedback'] } as const
 
-// Every standard expression issue and advisory has a message. The report supplies any details.
+// Every standard expression note has a message. The report supplies any details.
 const messages = {
 	notNumeric: <Translation {...address} id="notNumeric">Try giving a numerical value here.</Translation>,
 	notInteger: <Translation {...address} id="notInteger">Your answer should be a whole number.</Translation>,
@@ -81,7 +81,7 @@ const messages = {
 	nonEquivalentExpression: <Translation {...address} id="nonEquivalentExpression">Your expression is not equivalent to the expected answer. Take another look at your steps.</Translation>,
 	tooHigh: <Translation {...address} id="tooHigh">The value of your expression is too large.</Translation>,
 	tooLow: <Translation {...address} id="tooLow">The value of your expression is too small.</Translation>,
-} satisfies Record<ExpressionIssueCode | ExpressionAdvisoryCode, FeedbackMessage>
+} satisfies Record<ExpressionNoteCode, FeedbackMessage>
 
 export function getExpressionFeedbackMessage(note: GradingNote | undefined): ReactNode {
 	return resolveFeedbackMessage(messages, note?.code, note?.data)

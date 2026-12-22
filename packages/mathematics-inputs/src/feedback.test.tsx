@@ -21,16 +21,16 @@ it('uses the submitted term index and counts from an expression report', () => {
 	expect(screen.getByText('Your sum has 3 terms. We expected 2. Check how you grouped the terms.')).toBeTruthy()
 })
 
-it('handles requirements and advisories using the same message', () => {
+it('handles requirements and note checks using the same message', () => {
 	const answer = asExpression('4/6')
 	const expected = asExpression('2/3')
 	const checks = [expressionRequirements.simplifiedFractionNumbers]
-	const issue = gradeExpression(answer, expected, { requirements: checks })
-	const advisory = gradeExpression(answer, expected, { advisories: checks })
-	expect(issue.correct).toBe(false)
-	expect(advisory.correct).toBe(true)
-	expect(expressionFeedback(issue)).toEqual(expressionFeedback(advisory))
-	render(<>{expressionFeedback(advisory)?.message}</>)
+	const incorrectReport = gradeExpression(answer, expected, { requirements: checks })
+	const correctReport = gradeExpression(answer, expected, { noteChecks: checks })
+	expect(incorrectReport.correct).toBe(false)
+	expect(correctReport.correct).toBe(true)
+	expect(expressionFeedback(incorrectReport)).toEqual(expressionFeedback(correctReport))
+	render(<>{expressionFeedback(correctReport)?.message}</>)
 	expect(screen.getByText('You can simplify the numbers in the fraction further. Look for a common divisor.')).toBeTruthy()
 })
 
@@ -47,12 +47,12 @@ it('includes the variable and renders the affected power from a report', () => {
 
 it('identifies the affected equation side when using expression feedback', () => {
 	const expected = asEquation('x+1=2')
-	const issue = gradeEquation(asEquation('x+2=2'), expected)
-	const view = render(<>{equationFeedback(issue)?.message}</>)
+	const incorrectReport = gradeEquation(asEquation('x+2=2'), expected)
+	const view = render(<>{equationFeedback(incorrectReport)?.message}</>)
 	expect(view.container.textContent).toBe('There seems to be an error in term 2 of your sum. Focus on the left side of the equation.')
-	const advisory = gradeEquation(asEquation('3=2*(x+1)'), asEquation('3=2x+2'), { advisories: [equationRequirements.noUnexpandedBrackets] })
-	expect(advisory.correct).toBe(true)
-	view.rerender(<>{equationFeedback(advisory)?.message}</>)
+	const correctReport = gradeEquation(asEquation('3=2*(x+1)'), asEquation('3=2x+2'), { noteChecks: [equationRequirements.noUnexpandedBrackets] })
+	expect(correctReport.correct).toBe(true)
+	view.rerender(<>{equationFeedback(correctReport)?.message}</>)
 	expect(view.container.textContent).toBe('There are still brackets that can be expanded. Focus on the right side of the equation.')
 })
 

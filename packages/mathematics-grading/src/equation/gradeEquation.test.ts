@@ -31,7 +31,7 @@ it('reuses expression requirements on both sides or one designated side', () => 
 	const answer = asEquation('2*(x+1)=3')
 	expect(gradeEquation(answer, expected, { requirements: [equationRequirements.noUnexpandedBrackets] })).toEqual({ correct: false, note: { code: 'hasSumWithinProduct', data: { side: 'left' } } })
 	expect(gradeEquation(answer, expected, { requirements: [onEquationSide(expressionRequirements.noUnexpandedBrackets, 'right')] })).toEqual({ correct: true })
-	expect(gradeEquation(answer, expected, { advisories: [equationRequirements.noUnexpandedBrackets] })).toEqual({ correct: true, note: { code: 'hasSumWithinProduct', data: { side: 'left' } } })
+	expect(gradeEquation(answer, expected, { noteChecks: [equationRequirements.noUnexpandedBrackets] })).toEqual({ correct: true, note: { code: 'hasSumWithinProduct', data: { side: 'left' } } })
 })
 
 it('supports CAS equality options and opt-in direct side diagnostics', () => {

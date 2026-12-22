@@ -59,17 +59,6 @@ export function useLocalExerciseSession<TContext>({ exercises, context, exercise
 	const controls: ExerciseControls = {
 		startNewExercise: attempt && startNewExercise,
 
-		// Start at a supplied state with the same parameters and a fresh attempt.
-		overrideState: attempt && allowStateOverrides ? initialState => {
-			const current = currentAttempt.current
-			if (current?.id !== attempt.id) return Promise.resolve(false)
-			return run('overrideState', signal => {
-				signal.throwIfAborted()
-				const next = { ...current, id: ++sequence.current, initialState, history: [] }
-				currentAttempt.current = next
-				setAttempt(next)
-			})
-		} : undefined,
 		submitAction: attempt && reducer ? action => {
 			const current = currentAttempt.current
 			if (current?.id !== attempt.id) return Promise.resolve(false)
@@ -78,6 +67,17 @@ export function useLocalExerciseSession<TContext>({ exercises, context, exercise
 				const result = await reducer({ parameters: current.parameters, state, action, context })
 				signal.throwIfAborted()
 				const next = { ...current, history: [...current.history, { ...result, action }] }
+				currentAttempt.current = next
+				setAttempt(next)
+			})
+		} : undefined,
+
+		overrideState: attempt && allowStateOverrides ? initialState => {
+			const current = currentAttempt.current
+			if (current?.id !== attempt.id) return Promise.resolve(false)
+			return run('overrideState', signal => {
+				signal.throwIfAborted()
+				const next = { ...current, id: ++sequence.current, initialState, history: [] }
 				currentAttempt.current = next
 				setAttempt(next)
 			})

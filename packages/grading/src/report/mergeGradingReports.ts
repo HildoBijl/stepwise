@@ -1,7 +1,7 @@
-import type { FieldGradeReport, InputExerciseReport } from './types.ts'
+import type { FieldGradeReport, GradingReport } from './types.ts'
 
 // Combine reports from checks in the same submission, where each key must be unique.
-export function mergeInputExerciseReports<TField extends FieldGradeReport>(...reports: readonly InputExerciseReport<TField>[]): InputExerciseReport<TField> {
+export function mergeGradingReports<TField extends FieldGradeReport>(...reports: readonly GradingReport<TField>[]): GradingReport<TField> {
 	const fields = new Map<string, TField>()
 	for (const report of reports) {
 		for (const [fieldId, field] of Object.entries(report)) {

@@ -1,6 +1,6 @@
 import { Translation } from '@step-wise/i18n'
 import { type FeedbackMessage, type FeedbackPresentation, resolveFeedbackMessage } from '@step-wise/input-components'
-import type { FieldGradeReport, FreeBodyDiagramIssueCode } from '@step-wise/mechanics-grading'
+import type { FieldGradeReport, FreeBodyDiagramNoteCode } from '@step-wise/mechanics-grading'
 
 import { freeBodyDiagramMessages } from './messages.ts'
 
@@ -26,12 +26,11 @@ const messages = {
 	incorrectApplicationPoint: <Translation {...address} id="incorrectApplicationPoint">Check which end of the arrow is attached to the application point.</Translation>,
 	incorrectOpeningDirection: <Translation {...address} id="incorrectOpeningDirection">Check the orientation of the gap in the highlighted moment arrow.</Translation>,
 	parallelForces: <Translation {...address} id="parallelForces">The highlighted forces are parallel. Draw forces with independent directions.</Translation>,
-} satisfies Record<FreeBodyDiagramIssueCode, FeedbackMessage>
+} satisfies Record<FreeBodyDiagramNoteCode, FeedbackMessage>
 
 // Turn a grading report into a feedback message.
 export function getFreeBodyDiagramFeedback(report: FieldGradeReport): FeedbackPresentation | undefined {
 	const { note } = report
-	if (report.correct) return
 	const message = resolveFeedbackMessage(messages, note?.code, note?.data)
 	if (message === undefined) return
 	return { message }

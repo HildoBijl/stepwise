@@ -1,5 +1,5 @@
 import { type Expression, type ExpressionEqualityOptionsInput, expressionComparisons } from '@step-wise/cas'
-import type { FieldGradeReport } from '@step-wise/input-exercises'
+import type { FieldGradeReport } from '@step-wise/grading'
 
 import { type MathematicsGradingOptions, gradeMathematicsValue } from '../grading/index.ts'
 

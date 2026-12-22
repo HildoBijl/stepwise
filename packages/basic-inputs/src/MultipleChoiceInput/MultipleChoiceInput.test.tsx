@@ -4,7 +4,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { Form } from '@step-wise/form'
-import { gradeMultipleChoice } from '@step-wise/exercise-grading'
+import { gradeMultipleChoice } from '@step-wise/grading'
 import { type GradingFeedbackSnapshot, FeedbackProvider } from '@step-wise/input-components'
 import { type MultipleChoiceInputValue, multipleChoiceInputValueAdapter } from '@step-wise/value-types'
 

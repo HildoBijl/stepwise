@@ -1,4 +1,4 @@
-import type { FieldGradeReport, GradingNote } from '@step-wise/input-exercises'
+import type { FieldGradeReport, GradingNote } from '@step-wise/grading'
 
 import type { GradingRequirement, MathematicsGradingOptions } from './types.ts'
 
@@ -11,26 +11,26 @@ function getFailedRequirement<TValue>(answer: TValue, expected: TValue, requirem
 	}
 }
 
-// Grade a mathematics value by checking prerequisites, the comparison, requirements, and finally run advisories.
+// Grade a mathematics value by checking prerequisites, the comparison, requirements, and finally the note checks.
 export function gradeMathematicsValue<TValue>(answer: TValue, expected: TValue, options: MathematicsGradingOptions<TValue>): FieldGradeReport {
 	// Check the prerequisites.
-	const prerequisiteIssue = getFailedRequirement(answer, expected, options.prerequisites)
-	if (prerequisiteIssue) return { correct: false, note: prerequisiteIssue }
+	const prerequisiteNote = getFailedRequirement(answer, expected, options.prerequisites)
+	if (prerequisiteNote) return { correct: false, note: prerequisiteNote }
 
 	// Run the comparison.
 	if (!options.comparison(answer, expected)) {
 		for (const diagnose of options.diagnostics || []) {
-			const issue = diagnose(answer, expected)
-			if (issue) return { correct: false, note: issue }
+			const note = diagnose(answer, expected)
+			if (note) return { correct: false, note }
 		}
 		return { correct: false }
 	}
 
 	// Check the requirements.
-	const issue = getFailedRequirement(answer, expected, options.requirements)
-	if (issue) return { correct: false, note: issue }
+	const note = getFailedRequirement(answer, expected, options.requirements)
+	if (note) return { correct: false, note }
 
-	// The answer is correct. Check for advisories.
-	const advisory = getFailedRequirement(answer, expected, options.advisories)
-	return advisory ? { correct: true, note: advisory } : { correct: true }
+	// The answer is correct. Run the note checks.
+	const successNote = getFailedRequirement(answer, expected, options.noteChecks)
+	return successNote ? { correct: true, note: successNote } : { correct: true }
 }

@@ -1,6 +1,6 @@
 import { type Load, createForce, createMoment } from '@step-wise/engineering-mechanics'
 import type { MonoExerciseCallbackData, MonoExerciseMetadata } from '@step-wise/input-exercises'
-import { gradeFields } from '@step-wise/exercise-grading'
+import { gradeFields } from '@step-wise/grading'
 import { gradeFreeBodyDiagram } from '@step-wise/mechanics-grading'
 
 import { mechanicsExerciseBuilders } from '#mechanicsExerciseBuilding'

@@ -1,14 +1,15 @@
 import { expect, it, vi } from 'vitest'
 
-import type { FieldGradeReport, InputExerciseReport } from '@step-wise/input-exercises'
+import type { FieldGradeReport } from '@step-wise/grading'
+import type { InputExerciseReport } from '@step-wise/input-exercises'
 
 import { resolveGradingFeedback } from './resolveGradingFeedback.ts'
 import type { FeedbackOptions } from './types.ts'
 
 const values = { ans: { type: 'Integer', value: '12' } }
 const incorrect: InputExerciseReport = { ans: { correct: false, note: { code: 'tooLow' } } }
-const advisory: InputExerciseReport = { ans: { correct: true, note: { code: 'exampleAdvisory' } } }
-const unknownIssue: InputExerciseReport = { ans: { correct: false, note: { code: 'exampleIssue' } } }
+const correctWithNote: InputExerciseReport = { ans: { correct: true, note: { code: 'correctNote' } } }
+const unknownIncorrectNote: InputExerciseReport = { ans: { correct: false, note: { code: 'incorrectNote' } } }
 
 it('runs custom checks before type feedback and stops at the first message', () => {
 	const typeFeedback = vi.fn(() => ({ message: 'Standard' }))
@@ -24,24 +25,24 @@ it('runs custom checks before type feedback and stops at the first message', () 
 	expect(unused).not.toHaveBeenCalled()
 })
 
-it('tries fallback checks after type feedback and preserves the advisory verdict', () => {
-	const fallback = vi.fn(({ fieldReport }: { fieldReport: FieldGradeReport }) => fieldReport.correct && fieldReport.note?.code === 'exampleAdvisory' ? 'Additional hint' : undefined)
+it('tries fallback checks after type feedback and preserves the correct verdict', () => {
+	const fallback = vi.fn(({ fieldReport }: { fieldReport: FieldGradeReport }) => fieldReport.correct && fieldReport.note?.code === 'correctNote' ? 'Additional hint' : undefined)
 	const options = { fields: { ans: { fallbackChecks: [fallback] } } }
 	const standard = resolveGradingFeedback<object>(values, incorrect, options, {}, true).feedback.ans
 	expect(standard?.correct).toBe(false)
 	expect(standard?.message).toBeTruthy()
 	expect(fallback).not.toHaveBeenCalled()
-	expect(resolveGradingFeedback<object>(values, advisory, options, {}, true).feedback.ans).toEqual({ correct: true, message: 'Additional hint' })
+	expect(resolveGradingFeedback<object>(values, correctWithNote, options, {}, true).feedback.ans).toEqual({ correct: true, message: 'Additional hint' })
 	expect(fallback).toHaveBeenCalledOnce()
 })
 
-it('throws for unhandled issue and advisory codes in strict mode', () => {
-	expect(() => resolveGradingFeedback(values, unknownIssue, undefined, undefined, true)).toThrow('Unhandled grading issue "exampleIssue" for field "ans" (input type "Integer").')
-	expect(() => resolveGradingFeedback(values, advisory, undefined, undefined, true)).toThrow('Unhandled grading advisory "exampleAdvisory" for field "ans" (input type "Integer").')
+it('throws for unhandled note codes for both verdicts in strict mode', () => {
+	expect(() => resolveGradingFeedback(values, unknownIncorrectNote, undefined, undefined, true)).toThrow('Unhandled grading note "incorrectNote" for field "ans" (input type "Integer").')
+	expect(() => resolveGradingFeedback(values, correctWithNote, undefined, undefined, true)).toThrow('Unhandled grading note "correctNote" for field "ans" (input type "Integer").')
 })
 
 it('uses standard correctness feedback for unknown codes by default and bare verdicts in strict mode', () => {
-	for (const report of [unknownIssue, advisory]) {
+	for (const report of [unknownIncorrectNote, correctWithNote]) {
 		const result = resolveGradingFeedback(values, report).feedback.ans
 		expect(result?.correct).toBe(report.ans?.correct)
 		expect(result?.message).toBeTruthy()
@@ -56,9 +57,9 @@ it('uses standard correctness feedback for unknown codes by default and bare ver
 it.each(['checks', 'fallbackChecks'] as const)('defers strict validation while %s cannot run', stage => {
 	const check = vi.fn(() => undefined)
 	const options = { fields: { ans: { [stage]: [check] } } }
-	expect(resolveGradingFeedback(values, unknownIssue, options, undefined, true).feedback.ans?.message).toBeTruthy()
+	expect(resolveGradingFeedback(values, unknownIncorrectNote, options, undefined, true).feedback.ans?.message).toBeTruthy()
 	expect(check).not.toHaveBeenCalled()
-	expect(() => resolveGradingFeedback(values, unknownIssue, options, {}, true)).toThrow(/exampleIssue/)
+	expect(() => resolveGradingFeedback(values, unknownIncorrectNote, options, {}, true)).toThrow(/incorrectNote/)
 	expect(check).toHaveBeenCalledOnce()
 })
 
@@ -73,7 +74,7 @@ it('supports additional types with subfield feedback without check data', () => 
 })
 
 it('preserves reported subfield verdicts when a custom check provides the message', () => {
-	const report: InputExerciseReport = { ans: { correct: false, note: { code: 'customIssue' }, subfields: { 0: { correct: true }, 1: { correct: false } } } }
+	const report: InputExerciseReport = { ans: { correct: false, note: { code: 'customNote' }, subfields: { 0: { correct: true }, 1: { correct: false } } } }
 	const options = { fields: { ans: [() => 'Custom message'] } }
 	expect(resolveGradingFeedback(values, report, options, {}, true).feedback.ans).toEqual({ correct: false, message: 'Custom message', subfields: { 0: { correct: true }, 1: { correct: false } } })
 })

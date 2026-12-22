@@ -32,15 +32,15 @@ describe('gradeQuantity', () => {
 		expect(gradeQuantity(new Quantity('-10.0 degC'), new Quantity('300.0 K'))).toEqual({ correct: false, note: { code: 'tooLow' } })
 	})
 
-	it('reports the accuracy advisory after converting units', () => {
+	it('reports the accuracy warning after converting units', () => {
 		expect(gradeQuantity(new Quantity('102 cm'), new Quantity('1.00 m'), { value: { absoluteTolerance: 0.03 } })).toEqual({ correct: true, note: { code: 'accuracyWarning' } })
 	})
 
-	it('honors the minimum tolerance after converting units without a spurious advisory', () => {
+	it('honors the minimum tolerance after converting units without a spurious note', () => {
 		expect(gradeQuantity(new Quantity('1004 m'), new Quantity('1.00 km'))).toEqual({ correct: true })
 	})
 
-	it('uses the converted tolerance for percentage verdicts and advisories', () => {
+	it('uses the converted tolerance for percentage verdicts and notes', () => {
 		const expected = new Quantity('40%').setDecimals(0)
 		const grade = (answer: string) => gradeQuantity(new Quantity(answer), expected, { value: { absoluteTolerance: 0.04 } })
 		expect(grade('41%')).toEqual({ correct: true })

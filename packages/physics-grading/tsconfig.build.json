@@ -9,7 +9,7 @@
 		"tsBuildInfoFile": "tsconfig.tsbuildinfo"
 	},
 	"references": [
-		{ "path": "../input-exercises/tsconfig.build.json" },
+		{ "path": "../grading/tsconfig.build.json" },
 		{ "path": "../js-utils/tsconfig.build.json" },
 		{ "path": "../physics-core/tsconfig.build.json" }
 	],

@@ -1,5 +1,5 @@
 import { degreesToRadians, randomInteger } from '@step-wise/js-utils'
-import { unavailableGrading } from '@step-wise/exercise-grading'
+import { unavailableGrading } from '@step-wise/input-exercises'
 import { Vector } from '@step-wise/geometry'
 import { compareLoadLists, createForce, isLoad } from '@step-wise/engineering-mechanics'
 
