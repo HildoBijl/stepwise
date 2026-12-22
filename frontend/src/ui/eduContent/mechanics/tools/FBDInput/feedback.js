@@ -2,9 +2,8 @@ import { isValidElement } from 'react'
 
 import { isPlainObject, mapValues } from '@step-wise/js-utils'
 import { compareLoadLists, isLoadAtPoint } from '@step-wise/engineering-mechanics'
-import { Translation, Condition, Plural } from '@step-wise/i18n'
+import { CountingWord, Translation, Condition, Plural } from '@step-wise/i18n'
 
-import { CountingWord } from 'i18n'
 import { selectRandomCorrect, selectRandomIncorrect } from 'ui/form'
 import { getFeedbackCheckResult, processParameterOptions } from 'ui/eduTools'
 

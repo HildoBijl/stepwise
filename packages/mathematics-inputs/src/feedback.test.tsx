@@ -16,7 +16,7 @@ it('uses the submitted term index and counts from an expression report', () => {
 	const expected = asExpression('x+1')
 	const report = gradeExpression(asExpression('x+2'), expected)
 	const view = render(<>{expressionFeedback(report)?.message}</>)
-	expect(screen.getByText('There seems to be an error in term 2 of your sum.')).toBeTruthy()
+	expect(view.container.textContent).toBe('There seems to be an error in the second term of your sum.')
 	view.rerender(<>{expressionFeedback(gradeExpression(asExpression('x+2+3'), expected))?.message}</>)
 	expect(screen.getByText('Your sum has 3 terms. We expected 2. Check how you grouped the terms.')).toBeTruthy()
 })
@@ -49,7 +49,7 @@ it('identifies the affected equation side when using expression feedback', () =>
 	const expected = asEquation('x+1=2')
 	const incorrectReport = gradeEquation(asEquation('x+2=2'), expected)
 	const view = render(<>{equationFeedback(incorrectReport)?.message}</>)
-	expect(view.container.textContent).toBe('There seems to be an error in term 2 of your sum. Focus on the left side of the equation.')
+	expect(view.container.textContent).toBe('There seems to be an error in the second term of your sum. Focus on the left side of the equation.')
 	const correctReport = gradeEquation(asEquation('3=2*(x+1)'), asEquation('3=2x+2'), { noteChecks: [equationRequirements.noUnexpandedBrackets] })
 	expect(correctReport.correct).toBe(true)
 	view.rerender(<>{equationFeedback(correctReport)?.message}</>)
@@ -71,4 +71,14 @@ it.each([expressionFeedback, equationFeedback])('leaves bare verdicts and unknow
 	expect(feedback({ correct: false })).toBeUndefined()
 	expect(feedback({ correct: false, note: { code: 'customIssue' } })).toBeUndefined()
 	expect(feedback({ correct: true, note: { code: 'toString' } })).toBeUndefined()
+})
+
+it.each([
+	['unsimplifiedSumTerm', 0, 'You can still simplify the first term of your sum.'],
+	['incorrectProductFactor', 2, 'There seems to be an error in the third factor of your product.'],
+	['unsimplifiedProductFactor', 20, 'You can still simplify the 21st factor of your product.'],
+	['incorrectSumTerm', -1, 'One of the terms in your sum seems to be incorrect.'],
+])('renders ordinal feedback for %s at index %s', (code, index, message) => {
+	const { container } = render(<>{expressionFeedback({ correct: false, note: { code, data: { index } } })?.message}</>)
+	expect(container.textContent).toBe(message)
 })

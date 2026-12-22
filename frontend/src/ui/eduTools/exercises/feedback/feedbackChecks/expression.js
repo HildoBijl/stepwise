@@ -2,12 +2,9 @@
 
 import { expressionChecks, expressionComparisons } from '@step-wise/cas'
 import { M } from '@step-wise/math-display'
-import { Translation } from '@step-wise/i18n'
-
-import { CountingWord } from 'i18n'
+import { CountingWord, Translation } from '@step-wise/i18n'
 
 const { areEqualExceptOrder, areEquivalent: equivalent, areConstantMultiples } = expressionComparisons
-
 
 /*
  * Basic checks.

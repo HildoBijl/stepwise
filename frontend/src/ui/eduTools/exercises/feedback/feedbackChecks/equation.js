@@ -2,13 +2,11 @@
 
 import { findWithValue, resolveFunctionValuesDeep, resolveFunctionValue, identity } from '@step-wise/js-utils'
 import { asEquationEqualityOptions, expressionComparisons, equationComparisons } from '@step-wise/cas'
-import { Condition, Translation } from '@step-wise/i18n'
+import { CountingWord, Condition, Translation } from '@step-wise/i18n'
 
-import { CountingWord } from 'i18n'
 import { selectRandomCorrect, selectRandomIncorrect } from 'ui/inputs'
 
 import * as expressionFeedbackChecks from './expression'
-
 
 /*
  * Full equation feedback functions: the standard function whenever feedback options are given.

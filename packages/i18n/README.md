@@ -91,6 +91,13 @@ Formatting components use the active locale directly and are opaque when placed 
 <LocalizedList items={options} type="disjunction" style="short" />
 ```
 
+`CountingWord` renders non-negative integers as cardinal or ordinal words when available, with numeric notation for other values. Applications can translate these words using the `counting/cardinal` and `counting/ordinal` groups in the `packages/i18n` catalog. Set `allowMissingProvider` to allow English formatting outside an `I18nProvider`.
+
+```tsx
+<CountingWord value={3} />
+<CountingWord ordinal>{2}</CountingWord>
+```
+
 `LocalizedDuration` formats a fixed non-negative duration. `RelativeTime` compares a date with the current time, includes the locale's equivalent of “ago” or “in,” and updates when its displayed value changes. Both use `minute` as their smallest unit by default:
 
 ```tsx

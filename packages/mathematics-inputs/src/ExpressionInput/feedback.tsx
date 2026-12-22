@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 
 import { deserializeExpression, isSerializedExpression } from '@step-wise/cas'
-import { Translation } from '@step-wise/i18n'
+import { CountingWord, Translation } from '@step-wise/i18n'
 import { type FeedbackMessage, type FeedbackPresentation, resolveFeedbackMessage } from '@step-wise/input-components'
 import { M } from '@step-wise/math-display'
 import type { ExpressionNoteCode, FieldGradeReport, GradingNote } from '@step-wise/mathematics-grading'
@@ -9,6 +9,10 @@ import type { ExpressionNoteCode, FieldGradeReport, GradingNote } from '@step-wi
 import { expressionMessages } from '../translationScopes.ts'
 
 const address = { ...expressionMessages, group: ['expression', 'feedback'] } as const
+
+function isValidIndex(index: unknown): index is number {
+	return typeof index === 'number' && index >= 0 && Number.isSafeInteger(index + 1)
+}
 
 // Every standard expression note has a message. The report supplies any details.
 const messages = {
@@ -56,20 +60,20 @@ const messages = {
 	wrongNumberOfSumTerms: data => typeof data.actual === 'number' && typeof data.expected === 'number'
 		? <Translation {...address} id="wrongNumberOfSumTerms">Your sum has {{ actual: data.actual }} terms. We expected {{ expected: data.expected }}. Check how you grouped the terms.</Translation>
 		: <Translation {...address} id="wrongNumberOfSumTermsWithoutCount">Check the number of terms in your sum.</Translation>,
-	incorrectSumTerm: data => typeof data.index === 'number'
-		? <Translation {...address} id="incorrectSumTerm">There seems to be an error in term {{ index: data.index + 1 }} of your sum.</Translation>
+	incorrectSumTerm: data => isValidIndex(data.index)
+		? <Translation {...address} id="incorrectSumTerm">There seems to be an error in the <CountingWord ordinal allowMissingProvider>{data.index + 1}</CountingWord> term of your sum.</Translation>
 		: <Translation {...address} id="incorrectSumTermWithoutIndex">One of the terms in your sum seems to be incorrect.</Translation>,
-	unsimplifiedSumTerm: data => typeof data.index === 'number'
-		? <Translation {...address} id="unsimplifiedSumTerm">You can still simplify term {{ index: data.index + 1 }} of your sum.</Translation>
+	unsimplifiedSumTerm: data => isValidIndex(data.index)
+		? <Translation {...address} id="unsimplifiedSumTerm">You can still simplify the <CountingWord ordinal allowMissingProvider>{data.index + 1}</CountingWord> term of your sum.</Translation>
 		: <Translation {...address} id="unsimplifiedSumTermWithoutIndex">One of the terms in your sum can be simplified further.</Translation>,
 	wrongNumberOfProductFactors: data => typeof data.actual === 'number' && typeof data.expected === 'number'
 		? <Translation {...address} id="wrongNumberOfProductFactors">Your product has {{ actual: data.actual }} factors. We expected {{ expected: data.expected }}. Check how you grouped the factors.</Translation>
 		: <Translation {...address} id="wrongNumberOfProductFactorsWithoutCount">Check the number of factors in your product.</Translation>,
-	incorrectProductFactor: data => typeof data.index === 'number'
-		? <Translation {...address} id="incorrectProductFactor">There seems to be an error in factor {{ index: data.index + 1 }} of your product.</Translation>
+	incorrectProductFactor: data => isValidIndex(data.index)
+		? <Translation {...address} id="incorrectProductFactor">There seems to be an error in the <CountingWord ordinal allowMissingProvider>{data.index + 1}</CountingWord> factor of your product.</Translation>
 		: <Translation {...address} id="incorrectProductFactorWithoutIndex">One of the factors in your product seems to be incorrect.</Translation>,
-	unsimplifiedProductFactor: data => typeof data.index === 'number'
-		? <Translation {...address} id="unsimplifiedProductFactor">You can still simplify factor {{ index: data.index + 1 }} of your product.</Translation>
+	unsimplifiedProductFactor: data => isValidIndex(data.index)
+		? <Translation {...address} id="unsimplifiedProductFactor">You can still simplify the <CountingWord ordinal allowMissingProvider>{data.index + 1}</CountingWord> factor of your product.</Translation>
 		: <Translation {...address} id="unsimplifiedProductFactorWithoutIndex">One of the factors in your product can be simplified further.</Translation>,
 	invertedFraction: <Translation {...address} id="invertedFraction">It looks like you have turned the fraction upside down. Check what you are dividing by.</Translation>,
 	incorrectNumerator: <Translation {...address} id="incorrectNumerator">There seems to be an error in the numerator of your fraction.</Translation>,

@@ -245,7 +245,7 @@
 				</unit>
 				<unit id="incorrectSumTerm">
 					<segment>
-						<source>There seems to be an error in term <ph id="x1" type="ui" subType="xlf:var" swi18n:name="index"/> of your sum.</source>
+						<source>There seems to be an error in the <ph id="c1" type="ui" subType="swi18n:counting-word"/> term of your sum.</source>
 					</segment>
 				</unit>
 				<unit id="incorrectSumTermWithoutIndex">
@@ -255,7 +255,7 @@
 				</unit>
 				<unit id="unsimplifiedSumTerm">
 					<segment>
-						<source>You can still simplify term <ph id="x1" type="ui" subType="xlf:var" swi18n:name="index"/> of your sum.</source>
+						<source>You can still simplify the <ph id="c1" type="ui" subType="swi18n:counting-word"/> term of your sum.</source>
 					</segment>
 				</unit>
 				<unit id="unsimplifiedSumTermWithoutIndex">
@@ -275,7 +275,7 @@
 				</unit>
 				<unit id="incorrectProductFactor">
 					<segment>
-						<source>There seems to be an error in factor <ph id="x1" type="ui" subType="xlf:var" swi18n:name="index"/> of your product.</source>
+						<source>There seems to be an error in the <ph id="c1" type="ui" subType="swi18n:counting-word"/> factor of your product.</source>
 					</segment>
 				</unit>
 				<unit id="incorrectProductFactorWithoutIndex">
@@ -285,7 +285,7 @@
 				</unit>
 				<unit id="unsimplifiedProductFactor">
 					<segment>
-						<source>You can still simplify factor <ph id="x1" type="ui" subType="xlf:var" swi18n:name="index"/> of your product.</source>
+						<source>You can still simplify the <ph id="c1" type="ui" subType="swi18n:counting-word"/> factor of your product.</source>
 					</segment>
 				</unit>
 				<unit id="unsimplifiedProductFactorWithoutIndex">

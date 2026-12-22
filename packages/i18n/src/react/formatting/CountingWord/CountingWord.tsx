@@ -1,4 +1,11 @@
-import { Plural, Translation, useI18n, withTranslation } from '@step-wise/i18n'
+import { useContext } from 'react'
+
+import { Plural } from '../../authoring/Plural.tsx'
+import { withTranslation } from '../../authoring/withTranslation.tsx'
+import { I18nContext } from '../../context/context.ts'
+import { Translation } from '../../Translation.tsx'
+
+const address = { folder: ['packages'], catalog: 'i18n' } as const
 
 const cardinalWords: Readonly<Record<number, string>> = {
 	0: 'zero', 1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine',
@@ -18,11 +25,14 @@ type CountingWordChildrenProps = { value?: never, children: number }
 export type CountingWordProps = (CountingWordValueProps | CountingWordChildrenProps) & {
 	ordinal?: boolean
 	upperCase?: boolean
+	allowMissingProvider?: boolean
 }
 
 // Render small numbers as translated words and larger numbers in the active locale's numeric notation.
-function CountingWordBase({ children, value: valueProp, ordinal = false, upperCase = false }: CountingWordProps) {
-	const { locale } = useI18n()
+function CountingWordBase({ children, value: valueProp, ordinal = false, upperCase = false, allowMissingProvider = false }: CountingWordProps) {
+	const runtime = useContext(I18nContext)
+	if (!runtime && !allowMissingProvider) throw new Error('useI18n must be used within an I18nProvider.')
+	const locale = runtime?.locale ?? 'en'
 
 	// Obtain and check the value.
 	const value = valueProp ?? children
@@ -34,14 +44,14 @@ function CountingWordBase({ children, value: valueProp, ordinal = false, upperCa
 
 	// If there's no word, just show the number (or on ordinal with counting addition). Otherwise show the counting word.
 	const contents = word === undefined
-		? ordinal ? <NumericOrdinal value={value} /> : new Intl.NumberFormat(locale).format(value)
-		: <Translation folder={['language']} catalog="language" group={['counting', ordinal ? 'ordinal' : 'cardinal']} id={String(value)}>{word}</Translation>
+		? ordinal ? <NumericOrdinal value={value} allowMissingProvider={allowMissingProvider} /> : new Intl.NumberFormat(locale).format(value)
+		: <Translation {...address} group={['counting', ordinal ? 'ordinal' : 'cardinal']} id={String(value)} allowMissingProvider={allowMissingProvider}>{word}</Translation>
 	return upperCase ? <span style={{ textTransform: 'capitalize' }}>{contents}</span> : contents
 }
 
 // Display a text-based ordinal number like "21st", "32nd", "43rd", "54th", etcetera, but then also translated to other languages.
-function NumericOrdinal({ value }: { value: number }) {
-	return <Translation folder={['language']} catalog="language" group={['counting', 'ordinal']} id="numeric">
+function NumericOrdinal({ value, allowMissingProvider }: { value: number, allowMissingProvider: boolean }) {
+	return <Translation {...address} group={['counting', 'ordinal']} id="numeric" allowMissingProvider={allowMissingProvider}>
 		<Plural value={{ value }} form="ordinal">
 			<Plural.One><Plural.Value />st</Plural.One>
 			<Plural.Two><Plural.Value />nd</Plural.Two>

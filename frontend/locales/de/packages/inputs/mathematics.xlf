@@ -293,8 +293,8 @@
 				</unit>
 				<unit id="incorrectSumTerm">
 					<segment>
-						<source>There seems to be an error in term <ph id="x1" type="ui" subType="xlf:var" swi18n:name="index"/> of your sum.</source>
-						<target swi18n:sourceContentFingerprint="44f64b338531c427" swi18n:sourceStructureFingerprint="19a5ddf8d08d4a69">In Term <ph id="x1" type="ui" subType="xlf:var" swi18n:name="index"/> deiner Summe scheint ein Fehler zu sein.</target>
+						<source>There seems to be an error in the <ph id="c1" type="ui" subType="swi18n:counting-word"/> term of your sum.</source>
+						<target swi18n:sourceContentFingerprint="09adf5dd004cf397" swi18n:sourceStructureFingerprint="786e5572dffc7a30">Der <ph id="c1" type="ui" subType="swi18n:counting-word"/> Term deiner Summe scheint fehlerhaft zu sein.</target>
 					</segment>
 				</unit>
 				<unit id="incorrectSumTermWithoutIndex">
@@ -305,8 +305,8 @@
 				</unit>
 				<unit id="unsimplifiedSumTerm">
 					<segment>
-						<source>You can still simplify term <ph id="x1" type="ui" subType="xlf:var" swi18n:name="index"/> of your sum.</source>
-						<target swi18n:sourceContentFingerprint="7bae58e1f132b7b8" swi18n:sourceStructureFingerprint="19a5ddf8d08d4a69">Du kannst Term <ph id="x1" type="ui" subType="xlf:var" swi18n:name="index"/> deiner Summe noch weiter vereinfachen.</target>
+						<source>You can still simplify the <ph id="c1" type="ui" subType="swi18n:counting-word"/> term of your sum.</source>
+						<target swi18n:sourceContentFingerprint="1627940e84edd914" swi18n:sourceStructureFingerprint="786e5572dffc7a30">Der <ph id="c1" type="ui" subType="swi18n:counting-word"/> Term deiner Summe lässt sich noch weiter vereinfachen.</target>
 					</segment>
 				</unit>
 				<unit id="unsimplifiedSumTermWithoutIndex">
@@ -329,8 +329,8 @@
 				</unit>
 				<unit id="incorrectProductFactor">
 					<segment>
-						<source>There seems to be an error in factor <ph id="x1" type="ui" subType="xlf:var" swi18n:name="index"/> of your product.</source>
-						<target swi18n:sourceContentFingerprint="7f215dcb0553b7c2" swi18n:sourceStructureFingerprint="19a5ddf8d08d4a69">In Faktor <ph id="x1" type="ui" subType="xlf:var" swi18n:name="index"/> deines Produkts scheint ein Fehler zu sein.</target>
+						<source>There seems to be an error in the <ph id="c1" type="ui" subType="swi18n:counting-word"/> factor of your product.</source>
+						<target swi18n:sourceContentFingerprint="17a7e2e5de308ac2" swi18n:sourceStructureFingerprint="786e5572dffc7a30">Der <ph id="c1" type="ui" subType="swi18n:counting-word"/> Faktor deines Produkts scheint fehlerhaft zu sein.</target>
 					</segment>
 				</unit>
 				<unit id="incorrectProductFactorWithoutIndex">
@@ -341,8 +341,8 @@
 				</unit>
 				<unit id="unsimplifiedProductFactor">
 					<segment>
-						<source>You can still simplify factor <ph id="x1" type="ui" subType="xlf:var" swi18n:name="index"/> of your product.</source>
-						<target swi18n:sourceContentFingerprint="d8b580f246042e29" swi18n:sourceStructureFingerprint="19a5ddf8d08d4a69">Du kannst Faktor <ph id="x1" type="ui" subType="xlf:var" swi18n:name="index"/> deines Produkts noch weiter vereinfachen.</target>
+						<source>You can still simplify the <ph id="c1" type="ui" subType="swi18n:counting-word"/> factor of your product.</source>
+						<target swi18n:sourceContentFingerprint="a803ad5f867d623d" swi18n:sourceStructureFingerprint="786e5572dffc7a30">Der <ph id="c1" type="ui" subType="swi18n:counting-word"/> Faktor deines Produkts lässt sich noch weiter vereinfachen.</target>
 					</segment>
 				</unit>
 				<unit id="unsimplifiedProductFactorWithoutIndex">
