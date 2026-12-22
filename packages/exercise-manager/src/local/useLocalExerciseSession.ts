@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 
-import { type ExerciseAction, type ExerciseParameters, type ExerciseReducerResult, type ExerciseState, type SoloExerciseInstance, type SoloExerciseReducer, type SoloExerciseReport, getCurrentState } from '@step-wise/exercise-definition'
+import { type ExerciseAction, type ExerciseParameters, type ExerciseState, type SoloExerciseInstance, type SoloExerciseReducer, type SoloExerciseReport, getCurrentState } from '@step-wise/exercise-definition'
 import { generateRandomExerciseInstance } from '@step-wise/exercise-selection'
 
 import type { ExerciseAttempt, ExerciseCollection, ExerciseControls, ExerciseUnavailable, ExerciseViewMode } from '../exerciseView/index.ts'
@@ -13,10 +13,10 @@ export type LocalExerciseOptions<TContext> = {
 	context: TContext
 	mode: Exclude<ExerciseViewMode, 'inspection'>
 	exerciseId?: string
-	processExampleAction?: (input: { attempt: LocalAttempt, action: ExerciseAction, context: TContext }) => ExerciseReducerResult<ExerciseState> | undefined | PromiseLike<ExerciseReducerResult<ExerciseState> | undefined>
+	allowStateOverrides?: boolean
 }
 
-export function useLocalExerciseSession<TContext>({ exercises, context, exerciseId, mode, processExampleAction }: LocalExerciseOptions<TContext>) {
+export function useLocalExerciseSession<TContext>({ exercises, context, exerciseId, mode, allowStateOverrides = false }: LocalExerciseOptions<TContext>) {
 	// Set up memory for the current exercise attempt, and a sequence number to ensure that each attempt has a unique ID.
 	const sequence = useRef(0)
 	const currentAttempt = useRef<LocalAttempt | undefined>(undefined)
@@ -58,14 +58,24 @@ export function useLocalExerciseSession<TContext>({ exercises, context, exercise
 	const reducer: SoloExerciseReducer<ExerciseAction, ExerciseState, ExerciseParameters, SoloExerciseReport, TContext> | undefined = registration?.definition.processSoloAction
 	const controls: ExerciseControls = {
 		startNewExercise: attempt && startNewExercise,
+
+		// Start at a supplied state with the same parameters and a fresh attempt.
+		overrideState: attempt && allowStateOverrides ? initialState => {
+			const current = currentAttempt.current
+			if (current?.id !== attempt.id) return Promise.resolve(false)
+			return run('overrideState', signal => {
+				signal.throwIfAborted()
+				const next = { ...current, id: ++sequence.current, initialState, history: [] }
+				currentAttempt.current = next
+				setAttempt(next)
+			})
+		} : undefined,
 		submitAction: attempt && reducer ? action => {
 			const current = currentAttempt.current
 			if (current?.id !== attempt.id) return Promise.resolve(false)
 			return run('submitAction', async signal => {
 				const state = getCurrentState(current)
-				const exampleResult = mode === 'example' && processExampleAction ? await processExampleAction({ attempt: current, action, context }) : undefined
-				signal.throwIfAborted()
-				const result = exampleResult ?? await reducer({ parameters: current.parameters, state, action, context })
+				const result = await reducer({ parameters: current.parameters, state, action, context })
 				signal.throwIfAborted()
 				const next = { ...current, history: [...current.history, { ...result, action }] }
 				currentAttempt.current = next

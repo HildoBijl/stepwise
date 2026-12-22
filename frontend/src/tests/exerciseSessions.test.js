@@ -122,6 +122,27 @@ it('renders guest practice and examples through the authored exercise', async ()
 	expect(screen.getByRole('button', { name: 'Solution' }).getAttribute('aria-expanded')).toBe('false')
 })
 
+it('lets a step example select a fresh step without generating new parameters', async () => {
+	const definition = exercises.demo.stepExercises.summationAndMultiplication.examples.summationAndMultiplication1
+	const generateParameters = vi.spyOn(definition, 'generateParameters')
+	try {
+		render(<ExamplePage skillId="summationAndMultiplication" />, { wrapper: Providers })
+		const mainAnswer = await screen.findByRole('textbox', { name: 'Answer' })
+		fireEvent.change(mainAnswer, { target: { value: '1' } })
+		fireEvent.mouseDown(screen.getByRole('combobox'))
+		fireEvent.click(await screen.findByRole('option', { name: 'Try out step 2' }))
+		await screen.findByRole('textbox', { name: 'Step answer' })
+		expect(screen.queryByRole('textbox', { name: 'Answer' })).toBeNull()
+
+		fireEvent.mouseDown(screen.getByRole('combobox'))
+		fireEvent.click(await screen.findByRole('option', { name: 'Try the main exercise' }))
+		expect((await screen.findByRole('textbox', { name: 'Answer' })).value).toBe('')
+		expect(generateParameters).toHaveBeenCalledOnce()
+	} finally {
+		generateParameters.mockRestore()
+	}
+})
+
 it('uses the exercise parity check before the default integer hint', async () => {
 	const definition = exercises.demo.inputs.enterInteger.exercises.enterInteger
 	const generateParameters = vi.spyOn(definition, 'generateParameters').mockResolvedValueOnce({ x: -7 })

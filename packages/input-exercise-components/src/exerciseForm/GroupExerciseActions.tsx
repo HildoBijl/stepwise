@@ -26,7 +26,7 @@ export function GroupExerciseActions({ participantId, group, actions, lastAction
 	lastAction?: InputExerciseAction
 	adoptedUserId?: string
 	onAdopt: (userId: string | undefined, sourceUserId?: string) => void
-	controls: ExerciseControls<InputExerciseAction>
+	controls: Pick<ExerciseControls<InputExerciseAction>, 'submitAction' | 'cancelAction' | 'resolveEvent'>
 	pending: boolean
 	submitting: boolean
 	sectionIds?: readonly FormSectionId[]

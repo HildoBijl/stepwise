@@ -32,13 +32,14 @@ export type ExerciseAttempt<TAction extends ExerciseAction = ExerciseAction, TSt
  */
 
 // The operations that can be performed on an exercise, and the errors that can occur during those operations.
-export type ExerciseControls<TAction extends ExerciseAction = ExerciseAction> = {
+export type ExerciseControls<TAction extends ExerciseAction = ExerciseAction, TState extends ExerciseState = ExerciseState> = {
 	submitAction?: (action: TAction) => Promise<boolean>
 	startNewExercise?: () => Promise<boolean>
+	overrideState?: (state: TState) => Promise<boolean>
 	cancelAction?: () => Promise<boolean>
 	resolveEvent?: () => Promise<boolean>
 }
-export type ExerciseOperation = 'startNewExercise' | 'submitAction' | 'cancelAction' | 'resolveEvent'
+export type ExerciseOperation = 'startNewExercise' | 'overrideState' | 'submitAction' | 'cancelAction' | 'resolveEvent'
 export type ExerciseOperationError = { operation: ExerciseOperation, error: Error }
 
 // The modes in which exercises can be displayed.
@@ -60,7 +61,7 @@ export type ExerciseView<TAction extends ExerciseAction = ExerciseAction, TState
 	state: TState
 	pendingOperation: ExerciseOperation | undefined
 	operationError: ExerciseOperationError | undefined
-	controls: ExerciseControls<TAction>
+	controls: ExerciseControls<TAction, TState>
 }
 
 /*

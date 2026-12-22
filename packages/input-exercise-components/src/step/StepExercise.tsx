@@ -14,7 +14,7 @@ import { ExerciseButtonRow, ExercisePanel, NextExerciseButton, getStepTitle, mes
 import type { StepExerciseContent } from './types.ts'
 import { stepSectionId } from './scope.tsx'
 import { Step } from './Step.tsx'
-import { type SelectExampleStepAction, ExampleStepSelect } from './example.tsx'
+import { ExampleStepSelect } from './example.tsx'
 import { getStepHistory, getStepInputValues } from './history.ts'
 import { useStepFeedback } from './useStepFeedback.ts'
 
@@ -59,9 +59,9 @@ function StepExerciseBody<TParameters extends InputExerciseParameters, TSolution
 	onAdopt: (userId: string | undefined, sourceUserId?: string) => void
 }) {
 	// Gather data and determine some flags from them.
-	const { attempt, state, mode, participantId, group, controls, pendingOperation, operationError } = useExercise<InputExerciseAction | SelectExampleStepAction, StepExerciseState, ExerciseParameters, InputExerciseReport, TContext>()
+	const { attempt, state, mode, participantId, group, controls, pendingOperation, operationError } = useExercise<InputExerciseAction, StepExerciseState, ExerciseParameters, InputExerciseReport, TContext>()
 	const { canSubmit, canInsertSolution, strictFeedback } = useInputExerciseData()
-	const { submitAction } = controls
+	const { submitAction, overrideState } = controls
 	const inspection = mode === 'inspection'
 	const example = mode === 'example'
 	const pending = pendingOperation !== undefined
@@ -76,8 +76,7 @@ function StepExerciseBody<TParameters extends InputExerciseParameters, TSolution
 
 	// Reconstruct the visible answers and their matching reports from partial submissions.
 	const history = attempt as InputExerciseHistoryData<StepExerciseState>
-	const exampleSelections = example && attempt.mode === 'solo' ? attempt.history.flatMap((event, eventIndex) => event.action.type === 'selectExampleStep' ? [{ eventIndex, step: event.action.step }] : []) : []
-	const events = useReferencePreservingValue(getStepHistory(history, historyUserId, exampleSelections))
+	const events = useReferencePreservingValue(getStepHistory(history, historyUserId))
 	const ownEvents = attempt.mode === 'solo' ? events : getStepHistory(history, participantId)
 	const initialInputValues = useMemo((): InputValueMap => getStepInputValues(events, currentStep), [events, currentStep])
 
@@ -102,9 +101,8 @@ function StepExerciseBody<TParameters extends InputExerciseParameters, TSolution
 		if (mode === 'practice' && currentStep === 0 && attempt.history.length === 0 && !canInsertSolution) setConfirmSplit(true)
 		else void controls.submitAction?.({ type: 'giveUp' })
 	}
-	const exampleSelect = example && <ExampleStepSelect step={currentStep} count={steps.length} pending={pending} select={step => {
-		setSolutionOpen(false)
-		void controls.submitAction?.({ type: 'selectExampleStep', step })
+	const exampleSelect = example && overrideState && <ExampleStepSelect step={currentStep} count={steps.length} pending={pending} select={step => {
+		void overrideState(step === 0 ? {} : { split: true, step, [step]: {} })
 	}} />
 
 	// Move keyboard focus to the next-exercise button when the final answer is accepted.
@@ -118,7 +116,7 @@ function StepExerciseBody<TParameters extends InputExerciseParameters, TSolution
 		gradedValues={lastOwnInput?.action.input}
 	/> : participantId && <GroupExerciseActions
 		sectionIds={sectionIds} giveUpLabel={giveUpLabel} solvingStepWise={currentStep === 0}
-		getPriorInput={userId => currentStep === 0 ? {} : getStepInputValues(getStepHistory(history, userId, [], { resolvedOnly: true }), currentStep)}
+		getPriorInput={userId => currentStep === 0 ? {} : getStepInputValues(getStepHistory(history, userId, { resolvedOnly: true }), currentStep)}
 		participantId={participantId} group={group}
 		actions={pendingGroupEvent?.actions ?? []} lastAction={lastAction} adoptedUserId={adoptedUserId}
 		onAdopt={onAdopt} controls={controls} pending={pending} submitting={pendingOperation === 'submitAction'}
@@ -145,7 +143,7 @@ function StepExerciseBody<TParameters extends InputExerciseParameters, TSolution
 
 	// Render the StepExercise.
 	return <>
-		<ExerciseForm key={JSON.stringify([split, exampleSelections.at(-1)?.eventIndex])} valueOperations={definition.valueOperations} initialInputValues={initialInputValues} submissionSections={sectionIds} readOnly={!canSubmit || pending} displayOnly={inspection || done} restoreInput onFocusCapture={onFocusCapture} onBlurCapture={onBlurCapture} onSubmit={submitAction && (input => {
+		<ExerciseForm key={split ? 'steps' : 'main'} valueOperations={definition.valueOperations} initialInputValues={initialInputValues} submissionSections={sectionIds} readOnly={!canSubmit || pending} displayOnly={inspection || done} restoreInput onFocusCapture={onFocusCapture} onBlurCapture={onBlurCapture} onSubmit={submitAction && (input => {
 			if (!canSubmit || pending) return Promise.resolve(false)
 			markSubmitted()
 			return submitAction({ type: 'input', input, ...(adoptedUserId !== undefined && { adoptUserHistory: adoptedUserId }) })
@@ -153,7 +151,7 @@ function StepExerciseBody<TParameters extends InputExerciseParameters, TSolution
 			<Step scope={{ step: 0, active: canSubmit && !split, showInput: !split && (canSubmit || events.some(event => event.step === 0)), state: {} }} title={example ? messages.example : messages.practice} refresh={example ? controls.startNewExercise : undefined} refreshing={pending} problem={<Problem parameters={parameters} />} feedback={feedback.get(0)} solutionValue={solutionValue} revealSolution={done && !split} canViewSolution={false} initiallyOpen={false} actions={!split && actions} />
 			{done && !split && !inspection && !example ? <ExercisePanel title={messages.solution} expanded={solutionOpen} onToggle={() => setSolutionOpen(!solutionOpen)}>{renderedSteps}</ExercisePanel> : renderedSteps}
 		</ExerciseForm>
-		{example && done && <ExerciseButtonRow>{exampleSelect}</ExerciseButtonRow>}
+		{done && exampleSelect && <ExerciseButtonRow>{exampleSelect}</ExerciseButtonRow>}
 		<Dialog open={confirmSplit} onClose={() => setConfirmSplit(false)}>
 			<DialogTitle sx={{ color: 'warning.main' }}>{messages.confirmSplitTitle}</DialogTitle>
 			<DialogContent>{messages.confirmSplitMessage}</DialogContent>

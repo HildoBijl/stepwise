@@ -10,7 +10,6 @@ import { VirtualKeyboardProvider } from '@step-wise/input-components'
 import { type InputExerciseAction, type StepExerciseState, type StepExerciseHistoryByMode, buildStepExercise, createStepExerciseMetadata } from '@step-wise/input-exercises'
 
 import { createStepExerciseComponent } from './createStepExerciseComponent.tsx'
-import { processStepExerciseExampleAction } from './example.tsx'
 import { StepInputArea, Substep } from './scope.tsx'
 
 const parameters = { a: 2, b: 3, c: 4, d: 5, mapping: [0, 1] }
@@ -107,7 +106,7 @@ it('allows a directly solved exercise to reveal all worked steps without registe
 })
 
 it('allows an example to select and retry a specific step', async () => {
-	render(<LocalExerciseSession context={undefined} exercises={exercises} mode="example" processExampleAction={input => processStepExerciseExampleAction(input, exercises)} />, { wrapper: VirtualKeyboardProvider })
+	render(<LocalExerciseSession context={undefined} exercises={exercises} mode="example" allowStateOverrides />, { wrapper: VirtualKeyboardProvider })
 	await screen.findByRole('textbox', { name: 'Main answer' })
 	fireEvent.mouseDown(screen.getByRole('combobox'))
 	fireEvent.click(await screen.findByRole('option', { name: 'Try out step 2' }))
@@ -119,6 +118,13 @@ it('allows an example to select and retry a specific step', async () => {
 	fireEvent.mouseDown(screen.getByRole('combobox'))
 	fireEvent.click(await screen.findByRole('option', { name: 'Try out step 2' }))
 	await waitFor(() => expect(screen.getByRole<HTMLInputElement>('textbox', { name: 'First product' }).value).toBe(''))
+	expect(screen.queryByText('First product is correct.')).toBeNull()
+	enter('First product', '6')
+	fireEvent.mouseDown(screen.getByRole('combobox'))
+	fireEvent.click(await screen.findByRole('option', { name: 'Try out step 3' }))
+	const final = await screen.findByRole<HTMLInputElement>('textbox', { name: 'Final answer' })
+	expect(final.value).toBe('')
+	expect(screen.queryByRole('group', { name: 'First product' })).toBeNull()
 })
 
 it('restores partial submissions in inspection', async () => {

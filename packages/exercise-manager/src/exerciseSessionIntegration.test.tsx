@@ -50,6 +50,7 @@ function Counter({ state, controls, pendingOperation, operationError }: View) {
 			}}>Submit twice</button>
 		</>}
 		{controls.startNewExercise && <button onClick={() => void controls.startNewExercise?.()}>Next</button>}
+		{controls.overrideState && <button disabled={pendingOperation !== undefined} onClick={() => void controls.overrideState?.({ count: 10 })}>Override state</button>}
 		{controls.cancelAction && <button onClick={() => void controls.cancelAction?.()}>Cancel action</button>}
 		{controls.resolveEvent && <button onClick={() => void controls.resolveEvent?.()}>Resolve event</button>}
 		{operationError && <div role="alert">{operationError.error.message}</div>}
@@ -103,15 +104,49 @@ it('generates the pinned example, records a local report, and starts a fresh att
 	expect(screen.getByText('example: 0 actions')).toBeTruthy()
 })
 
-it('allows an example action override and reports unavailable registrations', async () => {
-	const processExampleAction = vi.fn(() => ({ state: { count: 10 } }))
-	const { rerender } = render(<LocalExerciseSession exercises={exercises} context={undefined} exerciseId="first-counter" mode="example" processExampleAction={processExampleAction} />)
+it('can override the state of a local attempt, resetting its history and retaining the parameters', async () => {
+	const generateParameters = vi.fn(definition.generateParameters)
+	const processSoloAction = vi.fn(definition.processSoloAction)
+	const collection = [{
+		...exercises[0],
+		definition: { ...definition, generateParameters, processSoloAction },
+		component: (view: View) => <>
+			<Counter {...view} />
+			<div>Attempt {view.attempt.id}</div>
+			<div>Initial count {view.attempt.initialState.count}</div>
+			<div>Parameter {view.attempt.parameters.initial}</div>
+		</>,
+	}]
+	const session = (allowStateOverrides = false) => <LocalExerciseSession exercises={collection} context={undefined} exerciseId="first-counter" mode="example" allowStateOverrides={allowStateOverrides} />
+	const { rerender } = render(session())
 	await screen.findByText('Count 5')
-	fireEvent.click(screen.getByRole('button', { name: 'Add' }))
-	await screen.findByText('Count 10')
-	expect(processExampleAction).toHaveBeenCalledOnce()
+	expect(screen.queryByRole('button', { name: 'Override state' })).toBeNull()
 
-	rerender(<LocalExerciseSession exercises={exercises} context={undefined} mode="demo" exerciseId="missing" renderUnavailable={status => status.reason} />)
+	rerender(session(true))
+	const originalId = screen.getByText(/^Attempt /).textContent
+	fireEvent.click(screen.getByRole('button', { name: 'Add' }))
+	await screen.findByText('Count 6')
+	expect(screen.getByText('example: 1 actions with report')).toBeTruthy()
+
+	fireEvent.click(screen.getByRole('button', { name: 'Override state' }))
+	await screen.findByText('Count 10')
+	expect(screen.getByText('example: 0 actions')).toBeTruthy()
+	expect(screen.getByText('Initial count 10')).toBeTruthy()
+	expect(screen.getByText('Parameter 5')).toBeTruthy()
+	expect(screen.getByText(/^Attempt /).textContent).not.toBe(originalId)
+	expect(generateParameters).toHaveBeenCalledOnce()
+	expect(processSoloAction).toHaveBeenCalledOnce()
+
+	fireEvent.click(screen.getByRole('button', { name: 'Add' }))
+	await screen.findByText('Count 11')
+	expect(screen.getByText('example: 1 actions with report')).toBeTruthy()
+	expect(processSoloAction).toHaveBeenCalledTimes(2)
+	rerender(session())
+	expect(screen.queryByRole('button', { name: 'Override state' })).toBeNull()
+})
+
+it('reports unavailable local registrations', () => {
+	render(<LocalExerciseSession exercises={exercises} context={undefined} mode="demo" exerciseId="missing" renderUnavailable={status => status.reason} />)
 	expect(screen.getByText('missingRegistration')).toBeTruthy()
 })
 
@@ -193,6 +228,7 @@ it('offers group controls for a connected group attempt', async () => {
 	const onResolveEvent = vi.fn()
 	render(<ConnectedExerciseSession exercises={exercises} context={undefined} attempt={attempt} onCancelAction={onCancelAction} onResolveEvent={onResolveEvent} />)
 	expect(screen.getByText('Count 0')).toBeTruthy()
+	expect(screen.queryByRole('button', { name: 'Override state' })).toBeNull()
 	await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Cancel action' })))
 	await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Resolve event' })))
 	expect(onCancelAction).toHaveBeenCalledExactlyOnceWith({ attempt, signal: expect.any(AbortSignal) })
