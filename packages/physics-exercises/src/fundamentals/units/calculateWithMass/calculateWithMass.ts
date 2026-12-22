@@ -1,6 +1,6 @@
 import { sample, randomInteger } from '@step-wise/js-utils'
-import { type Quantity, getRandomExponentialQuantity } from '@step-wise/physics-core'
-import type { MonoExerciseCallbackData, MonoExerciseMetadata } from '@step-wise/input-exercises'
+import { getRandomExponentialQuantity } from '@step-wise/physics-core'
+import type { GetSolutionData, MonoExerciseCallbackData, MonoExerciseMetadata } from '@step-wise/input-exercises'
 import { gradeFields } from '@step-wise/grading'
 import { gradeQuantity } from '@step-wise/physics-grading'
 
@@ -14,7 +14,6 @@ import { buildMonoExercise } from '#physicsExerciseBuilding'
 const metadata = { skill: 'calculateWithMass' } satisfies MonoExerciseMetadata
 
 // Parameters.
-type ExerciseParameters = { m: Quantity, type: number, prefix: string }
 function generateParameters() {
 	const type = randomInteger(0, 2)
 	const prefix = sample(['mu', 'm', '', 'M'])
@@ -27,15 +26,16 @@ function generateParameters() {
 	if (type === 2) m = m.setUnit('kg')
 	return { m, type, prefix }
 }
+type ExerciseParameters = ReturnType<typeof generateParameters>
 
 // Solution.
-type ExerciseSolution = { m: Quantity, type: number, prefix: string, ans: Quantity }
-type CallbackData = MonoExerciseCallbackData<ExerciseParameters, ExerciseSolution>
-function getSolution({ parameters }: CallbackData['getSolution']) {
+function getSolution({ parameters }: GetSolutionData<ExerciseParameters>) {
 	return { ...parameters, ans: parameters.type === 2 ? parameters.m.setUnit(`${parameters.prefix}g`) : parameters.m.setUnit('kg') }
 }
+type ExerciseSolution = ReturnType<typeof getSolution>
 
 // Grading.
+type CallbackData = MonoExerciseCallbackData<ExerciseParameters, ExerciseSolution>
 function gradeInput(data: CallbackData['gradeInput']) {
 	return gradeFields(data, {
 		ans: (answer, expected) => gradeQuantity(answer, expected, { requireStandardUnits: data.parameters.type === 1, value: { relativeTolerance: 0.001, significantDigitTolerance: 0 }, unit: { target: 'unchanged', checkSize: true } }),

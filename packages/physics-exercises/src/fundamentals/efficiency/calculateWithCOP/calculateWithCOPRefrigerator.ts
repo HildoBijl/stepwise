@@ -1,6 +1,6 @@
 import { randomNumber } from '@step-wise/js-utils'
-import { type Quantity, getRandomQuantity } from '@step-wise/physics-core'
-import type { MonoExerciseCallbackData, MonoExerciseMetadata } from '@step-wise/input-exercises'
+import { getRandomQuantity } from '@step-wise/physics-core'
+import type { GetSolutionData, MonoExerciseCallbackData, MonoExerciseMetadata } from '@step-wise/input-exercises'
 import { gradeFields } from '@step-wise/grading'
 
 import { buildMonoExercise } from '#physicsExerciseBuilding'
@@ -11,7 +11,6 @@ import { gradeCOP } from './grading.ts'
 const metadata = { skill: 'calculateWithCOP' } satisfies MonoExerciseMetadata
 
 // Parameters.
-type ExerciseParameters = { Ee: Quantity, Eout: Quantity }
 function generateParameters() {
 	const Ee = getRandomQuantity({
 		min: 3,
@@ -23,18 +22,19 @@ function generateParameters() {
 	const Eout = Ee.multiply(epsilon + 1).roundToPrecision()
 	return { Ee, Eout }
 }
+type ExerciseParameters = ReturnType<typeof generateParameters>
 
 // Solution.
-type ExerciseSolution = { Ef: Quantity, epsilon: Quantity }
-type CallbackData = MonoExerciseCallbackData<ExerciseParameters, ExerciseSolution>
-function getSolution({ parameters: { Ee, Eout } }: CallbackData['getSolution']) {
+function getSolution({ parameters: { Ee, Eout } }: GetSolutionData<ExerciseParameters>) {
 	return {
 		Ef: Eout.subtract(Ee, true),
 		epsilon: Eout.subtract(Ee).divide(Ee).setUnit('').setSignificantDigits(2),
 	}
 }
+type ExerciseSolution = ReturnType<typeof getSolution>
 
 // Grading.
+type CallbackData = MonoExerciseCallbackData<ExerciseParameters, ExerciseSolution>
 function gradeInput(data: CallbackData['gradeInput']) {
 	return gradeFields(data, {
 		epsilon: (answer, expected) => gradeCOP(answer, expected, 1),

@@ -1,6 +1,6 @@
 import { randomInteger, shuffle } from '@step-wise/js-utils'
 import type { GenerateExerciseParametersInput } from '@step-wise/exercise-definition'
-import { type StepExerciseCallbackData, type StepExerciseMetadata, buildStepExercise, createStepExerciseMetadata } from '@step-wise/input-exercises'
+import { type GetSolutionData, type StepExerciseCallbackData, type StepExerciseMetadata, buildStepExercise, createStepExerciseMetadata } from '@step-wise/input-exercises'
 import { gradeFields } from '@step-wise/grading'
 import { gradeInteger, gradeMultipleChoice } from '@step-wise/fundamental-grading'
 
@@ -11,8 +11,7 @@ const metadata = {
 } satisfies StepExerciseMetadata
 
 // Parameters.
-type ExerciseParameters = { a: number, b: number, c: number, mapping: number[] }
-function generateParameters({ example }: GenerateExerciseParametersInput): ExerciseParameters {
+function generateParameters({ example }: GenerateExerciseParametersInput) {
 	return {
 		a: randomInteger(2, example ? 6 : 10),
 		b: randomInteger(2, example ? 6 : 10),
@@ -20,16 +19,17 @@ function generateParameters({ example }: GenerateExerciseParametersInput): Exerc
 		mapping: shuffle([0, 1]),
 	}
 }
+type ExerciseParameters = ReturnType<typeof generateParameters>
 
 // Solution.
-type ExerciseSolution = { order: number, ab: number, ans: number }
-type CallbackData = StepExerciseCallbackData<ExerciseParameters, ExerciseSolution>
-function getSolution({ parameters: { a, b, c } }: CallbackData['getSolution']): ExerciseSolution {
+function getSolution({ parameters: { a, b, c } }: GetSolutionData<ExerciseParameters>) {
 	const ab = a * b
 	return { order: 1, ab, ans: ab + c }
 }
+type ExerciseSolution = ReturnType<typeof getSolution>
 
 // Grading.
+type CallbackData = StepExerciseCallbackData<ExerciseParameters, ExerciseSolution>
 function gradeInput(data: CallbackData['gradeInput'], step: number) {
 	switch (step) {
 		case 1: return gradeFields(data, { order: gradeMultipleChoice })

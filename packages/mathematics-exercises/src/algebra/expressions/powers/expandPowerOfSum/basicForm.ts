@@ -3,7 +3,7 @@ import { binomialCoefficient } from '@step-wise/math-tools'
 import { repeat as skillRepeat } from '@step-wise/skill-setup'
 import { type Expression, asExpression, expressionComparisons } from '@step-wise/cas'
 import type { GenerateExerciseParametersInput } from '@step-wise/exercise-definition'
-import type { StepExerciseCallbackData, StepExerciseMetadata } from '@step-wise/input-exercises'
+import type { GetSolutionData, StepExerciseCallbackData, StepExerciseMetadata } from '@step-wise/input-exercises'
 import { gradeFields } from '@step-wise/grading'
 import { gradeInteger } from '@step-wise/fundamental-grading'
 import { expressionRequirements as requirements, gradeExpression } from '@step-wise/mathematics-grading'
@@ -12,9 +12,6 @@ import { buildStepExercise, createStepExerciseMetadata } from '#mathematicsExerc
 import { selectExpressionParameters } from '#generationTools'
 
 // (a*x^b+c*x^d)^e
-const variableSet = ['x', 'y', 'z']
-const usedVariables = ['x']
-const constants = ['a', 'b', 'c', 'd', 'e']
 
 // Metadata.
 const metadata = {
@@ -23,7 +20,9 @@ const metadata = {
 } satisfies StepExerciseMetadata
 
 // Parameters.
-type ExerciseParameters = { x: string, a: number, b: number, c: number, d: number, e: number }
+const variableSet = ['x', 'y', 'z']
+const usedVariables = ['x']
+const constants = ['a', 'b', 'c', 'd', 'e']
 function generateParameters({ example }: GenerateExerciseParametersInput) {
 	const a = randomInteger(example ? 2 : -4, 4, { exclude: [-1, 0, 1] })
 	const b = randomInteger(1, example ? 1 : 2)
@@ -35,6 +34,7 @@ function generateParameters({ example }: GenerateExerciseParametersInput) {
 		a, b, c, d, e,
 	}
 }
+type ExerciseParameters = ReturnType<typeof generateParameters>
 
 // Solution.
 type ExerciseSolution = ExerciseParameters & {
@@ -52,8 +52,7 @@ type ExerciseSolution = ExerciseParameters & {
 	[field: `term${number}`]: Expression
 	[field: `c${number}`]: number
 }
-type CallbackData = StepExerciseCallbackData<ExerciseParameters, ExerciseSolution>
-function getSolution({ parameters }: CallbackData['getSolution']): ExerciseSolution {
+function getSolution({ parameters }: GetSolutionData<ExerciseParameters>): ExerciseSolution {
 	const { e } = parameters
 	const variables = selectExpressionParameters(parameters, usedVariables, constants)
 	const t1 = asExpression('a*x^b').substitute(variables).removeTrivial()
@@ -71,6 +70,7 @@ function getSolution({ parameters }: CallbackData['getSolution']): ExerciseSolut
 }
 
 // Grading.
+type CallbackData = StepExerciseCallbackData<ExerciseParameters, ExerciseSolution>
 function gradeInput(data: CallbackData['gradeInput'], step: number) {
 	const { termsNames, coefficientsNames, expression } = data.solution!
 	const comparison = expressionComparisons.areEqualExceptOrder

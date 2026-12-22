@@ -1,6 +1,6 @@
 import { sample, randomInteger } from '@step-wise/js-utils'
-import { type Equation, asEquation, equationComparisons } from '@step-wise/cas'
-import type { MonoExerciseCallbackData, MonoExerciseMetadata } from '@step-wise/input-exercises'
+import { asEquation, equationComparisons } from '@step-wise/cas'
+import type { GetSolutionData, MonoExerciseCallbackData, MonoExerciseMetadata } from '@step-wise/input-exercises'
 import { gradeFields } from '@step-wise/grading'
 import { equationDiagnostics, equationRequirements, gradeEquation } from '@step-wise/mathematics-grading'
 
@@ -11,7 +11,6 @@ import { selectRandomVariables } from '#generationTools'
 const metadata = { skill: 'enterEquation' } satisfies MonoExerciseMetadata
 
 // Parameters.
-type ExerciseParameters = { equation: Equation }
 const availableVariableSets = [
 	['a', 'b', 'c'],
 	['x', 'y', 'z'],
@@ -31,15 +30,16 @@ function generateParameters() {
 		]).combine().substitute(variables),
 	}
 }
+type ExerciseParameters = ReturnType<typeof generateParameters>
 
 // Solution.
-type ExerciseSolution = { ans: Equation }
-type CallbackData = MonoExerciseCallbackData<ExerciseParameters, ExerciseSolution>
-function getSolution({ parameters: { equation } }: CallbackData['getSolution']) {
+function getSolution({ parameters: { equation } }: GetSolutionData<ExerciseParameters>) {
 	return { ans: equation.switchSides() }
 }
+type ExerciseSolution = ReturnType<typeof getSolution>
 
 // Grading.
+type CallbackData = MonoExerciseCallbackData<ExerciseParameters, ExerciseSolution>
 function gradeInput(data: CallbackData['gradeInput']) {
 	return gradeFields(data, {
 		ans: (answer, expected) => gradeEquation(answer, expected, {

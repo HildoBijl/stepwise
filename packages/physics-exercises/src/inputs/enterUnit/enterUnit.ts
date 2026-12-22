@@ -1,6 +1,6 @@
 import { sample } from '@step-wise/js-utils'
 import { Unit } from '@step-wise/physics-core'
-import type { MonoExerciseCallbackData, MonoExerciseMetadata } from '@step-wise/input-exercises'
+import type { GetSolutionData, MonoExerciseCallbackData, MonoExerciseMetadata } from '@step-wise/input-exercises'
 import { gradeFields } from '@step-wise/grading'
 import { gradeUnit } from '@step-wise/physics-grading'
 
@@ -10,7 +10,6 @@ import { buildMonoExercise } from '#physicsExerciseBuilding'
 const metadata = { skill: 'enterUnit' } satisfies MonoExerciseMetadata
 
 // Parameters.
-type ExerciseParameters = { unit: Unit }
 function generateParameters() {
 	return {
 		unit: sample([
@@ -24,15 +23,16 @@ function generateParameters() {
 		]),
 	}
 }
+type ExerciseParameters = ReturnType<typeof generateParameters>
 
 // Solution.
-type ExerciseSolution = { ans: Unit }
-type CallbackData = MonoExerciseCallbackData<ExerciseParameters, ExerciseSolution>
-function getSolution({ parameters: { unit } }: CallbackData['getSolution']) {
+function getSolution({ parameters: { unit } }: GetSolutionData<ExerciseParameters>) {
 	return { ans: unit }
 }
+type ExerciseSolution = ReturnType<typeof getSolution>
 
 // Grading.
+type CallbackData = MonoExerciseCallbackData<ExerciseParameters, ExerciseSolution>
 function gradeInput(data: CallbackData['gradeInput']) {
 	return gradeFields(data, {
 		ans: (answer, expected) => gradeUnit(answer, expected, { target: 'unchanged', combine: false, sort: false }),

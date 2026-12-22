@@ -1,6 +1,6 @@
 import { sample, randomInteger } from '@step-wise/js-utils'
-import { type Quantity, getRandomExponentialQuantity } from '@step-wise/physics-core'
-import type { MonoExerciseCallbackData, MonoExerciseMetadata } from '@step-wise/input-exercises'
+import { getRandomExponentialQuantity } from '@step-wise/physics-core'
+import type { GetSolutionData, MonoExerciseCallbackData, MonoExerciseMetadata } from '@step-wise/input-exercises'
 import { gradeFields } from '@step-wise/grading'
 import { gradeQuantity } from '@step-wise/physics-grading'
 
@@ -15,7 +15,6 @@ import { buildMonoExercise } from '#physicsExerciseBuilding'
 const metadata = { skill: 'calculateWithVolume' } satisfies MonoExerciseMetadata
 
 // Parameters.
-type ExerciseParameters = { V: Quantity, type: number }
 function generateParameters() {
 	let V = getRandomExponentialQuantity({
 		min: 1e-5,
@@ -32,16 +31,17 @@ function generateParameters() {
 	}
 	return { V, type }
 }
+type ExerciseParameters = ReturnType<typeof generateParameters>
 
 // Solution.
-type ExerciseSolution = { V: Quantity, type: number, ans: Quantity }
-type CallbackData = MonoExerciseCallbackData<ExerciseParameters, ExerciseSolution>
-function getSolution({ parameters }: CallbackData['getSolution']) {
+function getSolution({ parameters }: GetSolutionData<ExerciseParameters>) {
 	const V = parameters.V.simplify()
 	return { ...parameters, ans: parameters.type === 0 ? V.setUnit('l') : V }
 }
+type ExerciseSolution = ReturnType<typeof getSolution>
 
 // Grading.
+type CallbackData = MonoExerciseCallbackData<ExerciseParameters, ExerciseSolution>
 function gradeInput(data: CallbackData['gradeInput']) {
 	return gradeFields(data, {
 		ans: (answer, expected) => gradeQuantity(answer, expected, { requireStandardUnits: data.parameters.type === 1 || data.parameters.type === 3, value: { relativeTolerance: 0.001, significantDigitTolerance: 0 }, unit: { target: 'unchanged', checkSize: true } }),

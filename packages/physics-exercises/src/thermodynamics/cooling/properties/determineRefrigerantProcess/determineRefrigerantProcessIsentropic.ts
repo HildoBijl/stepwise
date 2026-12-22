@@ -1,7 +1,7 @@
 import { sample, randomBoolean } from '@step-wise/js-utils'
 import { type Quantity, getRandomQuantity, getRandomExponentialQuantity } from '@step-wise/physics-core'
 import { type RefrigerantPhase, refrigerantDatasets, getRefrigerantPropertiesFromPressureAndTemperature, getRefrigerantPropertiesFromPressureAndEnthalpy, getRefrigerantPropertiesFromPressureAndEntropy, getSaturatedMixturePropertiesFromTemperature } from '@step-wise/physics-data'
-import type { MonoExerciseCallbackData, MonoExerciseMetadata } from '@step-wise/input-exercises'
+import type { GetSolutionData, MonoExerciseCallbackData, MonoExerciseMetadata } from '@step-wise/input-exercises'
 import { gradeFields } from '@step-wise/grading'
 import { gradeQuantity } from '@step-wise/physics-grading'
 
@@ -52,9 +52,7 @@ function generateParameters(): ExerciseParameters {
 }
 
 // Solution.
-type ExerciseSolution = { refrigerant: string, phase1: RefrigerantPhase, p1: Quantity, T1: Quantity, x1?: Quantity, h1: Quantity, s1: Quantity, phase2: RefrigerantPhase, p2: Quantity, T2: Quantity, x2?: Quantity, h2: Quantity, s2: Quantity }
-type CallbackData = MonoExerciseCallbackData<ExerciseParameters, ExerciseSolution>
-function getSolution({ parameters: { refrigerant, phase1, T1, x1, p1, p2 } }: CallbackData['getSolution']) {
+function getSolution({ parameters: { refrigerant, phase1, T1, x1, p1, p2 } }: GetSolutionData<ExerciseParameters>) {
 	const refrigerantData = refrigerantDatasets[refrigerant]
 	const point1 = phase1 === 'mixture' ? getSaturatedMixturePropertiesFromTemperature(refrigerantData, T1, x1!)! : getRefrigerantPropertiesFromPressureAndTemperature(refrigerantData, p1!, T1)!
 	const point2 = getRefrigerantPropertiesFromPressureAndEntropy(refrigerantData, p2, point1.entropy)!
@@ -74,8 +72,10 @@ function getSolution({ parameters: { refrigerant, phase1, T1, x1, p1, p2 } }: Ca
 		s2: point2.entropy.setDecimals(2),
 	}
 }
+type ExerciseSolution = ReturnType<typeof getSolution>
 
 // Grading.
+type CallbackData = MonoExerciseCallbackData<ExerciseParameters, ExerciseSolution>
 function gradeInput(data: CallbackData['gradeInput']) {
 	return gradeFields(data, {
 		h1: (answer, expected) => gradeQuantity(answer, expected, { value: { absoluteTolerance: 4000, significantDigitTolerance: 2 } }),

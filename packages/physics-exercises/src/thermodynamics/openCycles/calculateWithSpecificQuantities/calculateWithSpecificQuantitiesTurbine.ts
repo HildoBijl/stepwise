@@ -1,5 +1,5 @@
-import { type Quantity, getRandomQuantity } from '@step-wise/physics-core'
-import type { MonoExerciseCallbackData, MonoExerciseMetadata } from '@step-wise/input-exercises'
+import { getRandomQuantity } from '@step-wise/physics-core'
+import type { GetSolutionData, MonoExerciseCallbackData, MonoExerciseMetadata } from '@step-wise/input-exercises'
 import { gradeFields } from '@step-wise/grading'
 import { gradeQuantity } from '@step-wise/physics-grading'
 
@@ -9,24 +9,24 @@ import { buildMonoExercise } from '#physicsExerciseBuilding'
 const metadata = { skill: 'calculateWithSpecificQuantities' } satisfies MonoExerciseMetadata
 
 // Parameters.
-type ExerciseParameters = { wt: Quantity, m: Quantity }
 function generateParameters() {
 	const wt = getRandomQuantity({ min: 600, max: 1200, unit: 'kJ/kg', decimals: -1 }).setDecimals(0)
 	const m = getRandomQuantity({ min: 2, max: 10, unit: 'Mg', significantDigits: 2 })
 	return { wt, m }
 }
+type ExerciseParameters = ReturnType<typeof generateParameters>
 
 // Solution.
-type ExerciseSolution = { wts: Quantity, ms: Quantity, Wt: Quantity }
-type CallbackData = MonoExerciseCallbackData<ExerciseParameters, ExerciseSolution>
-function getSolution({ parameters: { wt, m } }: CallbackData['getSolution']) {
+function getSolution({ parameters: { wt, m } }: GetSolutionData<ExerciseParameters>) {
 	const wts = wt.simplify()
 	const ms = m.simplify()
 	const Wt = wts.multiply(ms).setUnit('J')
 	return { wts, ms, Wt }
 }
+type ExerciseSolution = ReturnType<typeof getSolution>
 
 // Grading.
+type CallbackData = MonoExerciseCallbackData<ExerciseParameters, ExerciseSolution>
 function gradeInput(data: CallbackData['gradeInput']) {
 	return gradeFields(data, {
 		Wt: (answer, expected) => gradeQuantity(answer, expected, { value: { relativeTolerance: 0.01, significantDigitTolerance: 1 } }),

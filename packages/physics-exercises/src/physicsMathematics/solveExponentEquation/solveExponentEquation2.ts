@@ -1,5 +1,5 @@
-import { type PrecisionNumber, getRandomPrecisionNumber, getRandomExponentialPrecisionNumber } from '@step-wise/physics-core'
-import type { MonoExerciseCallbackData, MonoExerciseMetadata } from '@step-wise/input-exercises'
+import { getRandomPrecisionNumber, getRandomExponentialPrecisionNumber } from '@step-wise/physics-core'
+import type { GetSolutionData, MonoExerciseCallbackData, MonoExerciseMetadata } from '@step-wise/input-exercises'
 import { gradeFields } from '@step-wise/grading'
 import { gradePrecisionNumber } from '@step-wise/physics-grading'
 
@@ -11,7 +11,6 @@ import { buildMonoExercise } from '#physicsExerciseBuilding'
 const metadata = { skill: 'solveExponentEquation' } satisfies MonoExerciseMetadata
 
 // Parameters.
-type ExerciseParameters = { a: PrecisionNumber, b: PrecisionNumber, p: PrecisionNumber, c: PrecisionNumber }
 function generateParameters() {
 	const a = getRandomPrecisionNumber({ min: -20, max: 20, significantDigits: 2, prevent: 0 })
 	const c = getRandomPrecisionNumber({ min: -20, max: 20, significantDigits: 2, prevent: [0, a.number] })
@@ -20,18 +19,19 @@ function generateParameters() {
 	const b = c.subtract(a).divide(x.toPower(p)).setSignificantDigits(2).roundToPrecision()
 	return { a, b, p, c }
 }
+type ExerciseParameters = ReturnType<typeof generateParameters>
 
 // Solution.
-type ExerciseSolution = { cMinusA: PrecisionNumber, cMinusADivB: PrecisionNumber, ans: PrecisionNumber }
-type CallbackData = MonoExerciseCallbackData<ExerciseParameters, ExerciseSolution>
-function getSolution({ parameters: { a, b, p, c } }: CallbackData['getSolution']) {
+function getSolution({ parameters: { a, b, p, c } }: GetSolutionData<ExerciseParameters>) {
 	const cMinusA = c.subtract(a, true)
 	const cMinusADivB = cMinusA.divide(b, true)
 	const ans = cMinusADivB.toPower(p.invert())
 	return { cMinusA, cMinusADivB, ans }
 }
+type ExerciseSolution = ReturnType<typeof getSolution>
 
 // Grading.
+type CallbackData = MonoExerciseCallbackData<ExerciseParameters, ExerciseSolution>
 function gradeInput(data: CallbackData['gradeInput']) {
 	return gradeFields(data, {
 		ans: (answer, expected) => gradePrecisionNumber(answer, expected, { significantDigitTolerance: 2 }),

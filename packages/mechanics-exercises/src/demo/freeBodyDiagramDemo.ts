@@ -1,5 +1,5 @@
-import { type Load, createForce, createMoment } from '@step-wise/engineering-mechanics'
-import type { MonoExerciseCallbackData, MonoExerciseMetadata } from '@step-wise/input-exercises'
+import { createForce, createMoment } from '@step-wise/engineering-mechanics'
+import type { GetSolutionData, MonoExerciseCallbackData, MonoExerciseMetadata } from '@step-wise/input-exercises'
 import { gradeFields } from '@step-wise/grading'
 import { gradeFreeBodyDiagram } from '@step-wise/mechanics-grading'
 
@@ -15,16 +15,16 @@ function generateParameters(): ExerciseParameters {
 }
 
 // Solution.
-type ExerciseSolution = { loads: Load[] }
-type CallbackData = MonoExerciseCallbackData<ExerciseParameters, ExerciseSolution>
-function getSolution({ parameters: { points } }: CallbackData['getSolution']): ExerciseSolution {
+function getSolution({ parameters: { points } }: GetSolutionData<ExerciseParameters>) {
 	return { loads: [
 		createForce({ position: points[0], angle: -Math.PI / 2, applicationPointAt: 'start' }),
 		createMoment({ position: points[1], clockwise: true }),
 	] }
 }
+type ExerciseSolution = ReturnType<typeof getSolution>
 
 // Grading.
+type CallbackData = MonoExerciseCallbackData<ExerciseParameters, ExerciseSolution>
 function gradeInput(data: CallbackData['gradeInput']) {
 	const { points } = data.parameters
 	return gradeFields(data, {

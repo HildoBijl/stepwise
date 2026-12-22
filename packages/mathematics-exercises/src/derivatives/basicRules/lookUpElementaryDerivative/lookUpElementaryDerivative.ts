@@ -1,6 +1,6 @@
 import { sample } from '@step-wise/js-utils'
 import { type Expression, expressionConstants } from '@step-wise/cas'
-import type { MonoExerciseCallbackData, MonoExerciseMetadata } from '@step-wise/input-exercises'
+import type { GetSolutionData, MonoExerciseCallbackData, MonoExerciseMetadata } from '@step-wise/input-exercises'
 import { gradeFields } from '@step-wise/grading'
 import { type GradingNote, diagnoseExpression, gradeExpression } from '@step-wise/mathematics-grading'
 
@@ -14,21 +14,21 @@ const metadata = { skill: 'lookUpElementaryDerivative' } satisfies MonoExerciseM
 // Parameters.
 const variableSet = ['x', 'y', 't']
 const functionSet = ['f', 'g', 'h']
-type ExerciseParameters = { x: string, f: string, func: Expression }
 function generateParameters() {
 	const func = getRandomElementaryFunction(true)
 	const x = sample(variableSet)
 	return { x, f: sample(functionSet), func: func.substitute('x', x) }
 }
+type ExerciseParameters = ReturnType<typeof generateParameters>
 
 // Solution.
-type ExerciseSolution = { x: string, f: string, func: Expression, derivative: Expression }
-type CallbackData = MonoExerciseCallbackData<ExerciseParameters, ExerciseSolution>
-function getSolution({ parameters }: CallbackData['getSolution']) {
+function getSolution({ parameters }: GetSolutionData<ExerciseParameters>) {
 	return { ...parameters, derivative: parameters.func.differentiate().combine() }
 }
+type ExerciseSolution = ReturnType<typeof getSolution>
 
 // Grading.
+type CallbackData = MonoExerciseCallbackData<ExerciseParameters, ExerciseSolution>
 function gradeInput(data: CallbackData['gradeInput']) {
 	return gradeFields(data, {
 		derivative: (answer, expected) => gradeExpression(answer, expected, {

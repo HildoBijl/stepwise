@@ -1,6 +1,5 @@
 import { sample } from '@step-wise/js-utils'
-import type { Quantity } from '@step-wise/physics-core'
-import type { MonoExerciseCallbackData, MonoExerciseMetadata } from '@step-wise/input-exercises'
+import type { GetSolutionData, MonoExerciseCallbackData, MonoExerciseMetadata } from '@step-wise/input-exercises'
 import { gradeFields } from '@step-wise/grading'
 
 import { buildMonoExercise } from '#physicsExerciseBuilding'
@@ -13,23 +12,23 @@ import { gradeFridgeTemperature } from './grading.ts'
 const metadata = { skill: 'findFridgeTemperatures' } satisfies MonoExerciseMetadata
 
 // Parameters.
-type ExerciseParameters = { type: 'fridge' | 'heatPump', TCold: Quantity, TWarm: Quantity, dTCold: Quantity, dTWarm: Quantity }
 function generateParameters() {
 	const type = sample(['fridge', 'heatPump'] as const)
 	const { TCold, TWarm, dTCold, dTWarm } = getTemperatures()
 	return { type, TCold, TWarm, dTCold, dTWarm }
 }
+type ExerciseParameters = ReturnType<typeof generateParameters>
 
 // Solution.
-type ExerciseSolution = { type: 'fridge' | 'heatPump', TCold: Quantity, TWarm: Quantity, dTCold: Quantity, dTWarm: Quantity, TEvap: Quantity, TCond: Quantity }
-type CallbackData = MonoExerciseCallbackData<ExerciseParameters, ExerciseSolution>
-function getSolution({ parameters: { type, TCold, TWarm, dTCold, dTWarm } }: CallbackData['getSolution']) {
+function getSolution({ parameters: { type, TCold, TWarm, dTCold, dTWarm } }: GetSolutionData<ExerciseParameters>) {
 	const TEvap = TCold.subtract(dTCold)
 	const TCond = TWarm.add(dTWarm)
 	return { type, TCold, TWarm, dTCold, dTWarm, TEvap, TCond }
 }
+type ExerciseSolution = ReturnType<typeof getSolution>
 
 // Grading.
+type CallbackData = MonoExerciseCallbackData<ExerciseParameters, ExerciseSolution>
 function gradeInput(data: CallbackData['gradeInput']) {
 	const { TCold, TWarm, dTCold, dTWarm } = data.parameters
 	const { TEvap, TCond } = data.solution!

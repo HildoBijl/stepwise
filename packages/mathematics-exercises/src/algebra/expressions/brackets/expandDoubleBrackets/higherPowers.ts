@@ -1,6 +1,6 @@
 import { sample, randomInteger, randomBoolean } from '@step-wise/js-utils'
-import { type Expression, asExpression } from '@step-wise/cas'
-import type { StepExerciseCallbackData, StepExerciseMetadata } from '@step-wise/input-exercises'
+import { asExpression } from '@step-wise/cas'
+import type { GetSolutionData, StepExerciseMetadata } from '@step-wise/input-exercises'
 
 import { buildStepExercise, createStepExerciseMetadata } from '#mathematicsExerciseBuilding'
 import { selectExpressionParameters } from '#generationTools'
@@ -8,9 +8,6 @@ import { selectExpressionParameters } from '#generationTools'
 import { gradeInput } from './grading.ts'
 
 // (ax^p+bx^q)(cx^r+dx^s) = ...
-const variableSet = ['x', 'y', 'z']
-const usedVariables = ['x']
-const constants = ['a', 'b', 'c', 'd', 'p', 'q', 'r', 's']
 
 // Metadata.
 const metadata = {
@@ -19,7 +16,9 @@ const metadata = {
 } satisfies StepExerciseMetadata
 
 // Parameters.
-type ExerciseParameters = { x: string, a: number, b: number, c: number, d: number, p: number, q: number, r: number, s: number, switch: boolean }
+const variableSet = ['x', 'y', 'z']
+const usedVariables = ['x']
+const constants = ['a', 'b', 'c', 'd', 'p', 'q', 'r', 's']
 function generateParameters() {
 	for (let attempt = 0; attempt < 100; attempt++) {
 		const p = randomInteger(1, 4)
@@ -39,22 +38,10 @@ function generateParameters() {
 	}
 	throw new Error('Failed to generate valid higher-power bracket parameters after 100 attempts.')
 }
+type ExerciseParameters = ReturnType<typeof generateParameters>
 
 // Solution.
-type ExerciseSolution = ExerciseParameters & {
-	variables: Record<string, Expression>
-	factor1: Expression
-	factor2: Expression
-	expression: Expression
-	firstExpanded: Expression
-	allExpanded: Expression
-	jointFactor: Expression
-	ans: Expression
-	xFactors: Expression[]
-	xFactorsMerged: Expression
-}
-type CallbackData = StepExerciseCallbackData<ExerciseParameters, ExerciseSolution>
-function getSolution({ parameters }: CallbackData['getSolution']): ExerciseSolution {
+function getSolution({ parameters }: GetSolutionData<ExerciseParameters>) {
 	const variables = selectExpressionParameters(parameters, usedVariables, constants)
 	const factor1 = asExpression(parameters.switch ? 'a*x^p+b*x^q' : 'b*x^q+a*x^p').substitute(variables).removeTrivial()
 	const factor2 = asExpression(parameters.switch ? 'c*x^r+d*x^s' : 'd*x^s+c*x^r').substitute(variables).removeTrivial()
@@ -67,6 +54,7 @@ function getSolution({ parameters }: CallbackData['getSolution']): ExerciseSolut
 	const xFactorsMerged = xFactors[0].add(xFactors[1]).normalize()
 	return { ...parameters, variables, factor1, factor2, expression, firstExpanded, allExpanded, jointFactor, ans, xFactors, xFactorsMerged }
 }
+type ExerciseSolution = ReturnType<typeof getSolution>
 
 // Build.
 export default buildStepExercise<ExerciseParameters, ExerciseSolution>({ metadata, generateParameters, getSolution, gradeInput })

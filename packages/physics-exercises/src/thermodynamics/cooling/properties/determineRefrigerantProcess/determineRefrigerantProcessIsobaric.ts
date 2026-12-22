@@ -1,7 +1,7 @@
 import { sample, randomBoolean } from '@step-wise/js-utils'
 import { type Quantity, getRandomQuantity, getRandomExponentialQuantity } from '@step-wise/physics-core'
 import { type RefrigerantPhase, refrigerantDatasets, getRefrigerantPropertiesFromPressureAndTemperature, getRefrigerantPropertiesFromPressureAndEnthalpy, getSaturatedMixturePropertiesFromTemperature, getSaturatedMixturePropertiesFromPressure } from '@step-wise/physics-data'
-import type { MonoExerciseCallbackData, MonoExerciseMetadata } from '@step-wise/input-exercises'
+import type { GetSolutionData, MonoExerciseCallbackData, MonoExerciseMetadata } from '@step-wise/input-exercises'
 import { gradeFields } from '@step-wise/grading'
 import { gradeQuantity } from '@step-wise/physics-grading'
 
@@ -57,9 +57,7 @@ function generateParameters(): ExerciseParameters {
 }
 
 // Solution.
-type ExerciseSolution = { refrigerant: string, p: Quantity, phase1: RefrigerantPhase, T1: Quantity, x1?: Quantity, h1: Quantity, phase2: RefrigerantPhase, T2: Quantity, x2?: Quantity, h2: Quantity }
-type CallbackData = MonoExerciseCallbackData<ExerciseParameters, ExerciseSolution>
-function getSolution({ parameters: { refrigerant, phase1, T1, x1, p1, phase2, x2, T2 } }: CallbackData['getSolution']) {
+function getSolution({ parameters: { refrigerant, phase1, T1, x1, p1, phase2, x2, T2 } }: GetSolutionData<ExerciseParameters>) {
 	const refrigerantData = refrigerantDatasets[refrigerant]
 	const point1 = phase1 === 'mixture' ? getSaturatedMixturePropertiesFromTemperature(refrigerantData, T1, x1!)! : getRefrigerantPropertiesFromPressureAndTemperature(refrigerantData, p1!, T1)!
 	const point2 = phase2 === 'mixture' ? getSaturatedMixturePropertiesFromPressure(refrigerantData, point1.pressure, x2!)! : getRefrigerantPropertiesFromPressureAndTemperature(refrigerantData, point1.pressure, T2!)!
@@ -76,8 +74,10 @@ function getSolution({ parameters: { refrigerant, phase1, T1, x1, p1, phase2, x2
 		h2: point2.enthalpy.setDecimals(0),
 	}
 }
+type ExerciseSolution = ReturnType<typeof getSolution>
 
 // Grading.
+type CallbackData = MonoExerciseCallbackData<ExerciseParameters, ExerciseSolution>
 function gradeInput(data: CallbackData['gradeInput']) {
 	return gradeFields(data, {
 		h1: (answer, expected) => gradeQuantity(answer, expected, { value: { absoluteTolerance: 4000, significantDigitTolerance: 2 } }),

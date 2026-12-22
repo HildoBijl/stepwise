@@ -1,8 +1,8 @@
 import { first, last } from '@step-wise/js-utils'
 import { interpolateTable } from '@step-wise/interpolation'
-import { type Quantity, getRandomQuantity } from '@step-wise/physics-core'
+import { getRandomQuantity } from '@step-wise/physics-core'
 import { maximumHumidityByTemperature } from '@step-wise/physics-data'
-import type { MonoExerciseCallbackData, MonoExerciseMetadata } from '@step-wise/input-exercises'
+import type { GetSolutionData, MonoExerciseCallbackData, MonoExerciseMetadata } from '@step-wise/input-exercises'
 import { gradeFields } from '@step-wise/grading'
 import { gradeQuantity } from '@step-wise/physics-grading'
 
@@ -12,7 +12,6 @@ import { buildMonoExercise } from '#physicsExerciseBuilding'
 const metadata = { skill: 'readMollierDiagram' } satisfies MonoExerciseMetadata
 
 // Parameters.
-type ExerciseParameters = { T: Quantity, AH: Quantity }
 function generateParameters() {
 	const temperatureRange = maximumHumidityByTemperature.inputAxes[0]
 	const T = getRandomQuantity({ min: 5, max: last(temperatureRange).number, unit: first(temperatureRange).unit, decimals: 0 })
@@ -21,17 +20,18 @@ function generateParameters() {
 	const AH = RH.multiply(AHmax).setDecimals(0).roundToPrecision()
 	return { T, AH }
 }
+type ExerciseParameters = ReturnType<typeof generateParameters>
 
 // Solution.
-type ExerciseSolution = { AHmax: Quantity, RH: Quantity }
-type CallbackData = MonoExerciseCallbackData<ExerciseParameters, ExerciseSolution>
-function getSolution({ parameters: { T, AH } }: CallbackData['getSolution']) {
+function getSolution({ parameters: { T, AH } }: GetSolutionData<ExerciseParameters>) {
 	const AHmax = interpolateTable(T, maximumHumidityByTemperature)!.setSignificantDigits(2)
 	const RH = AH.divide(AHmax).setUnit('%').setDecimals(0)
 	return { AHmax, RH }
 }
+type ExerciseSolution = ReturnType<typeof getSolution>
 
 // Grading.
+type CallbackData = MonoExerciseCallbackData<ExerciseParameters, ExerciseSolution>
 function gradeInput(data: CallbackData['gradeInput']) {
 	return gradeFields(data, {
 		RH: (answer, expected) => gradeQuantity(answer, expected, { value: { absoluteTolerance: 0.04 } }),

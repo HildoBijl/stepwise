@@ -33,7 +33,6 @@ function ExpandedProblem() {
 		<StepInputArea><ExpressionInput fieldId="expanded" prefix={<M>{expression}=</M>} fullWidth preset="algebra" features={{ division: false, roots: false }} validateDomainValue={validateWithVariables(expression.collectVariables())} /></StepInputArea>
 	</>
 }
-
 function ExpandedSolution({ solution }: Content['Solution']) {
 	if (!solution) return null
 	const { expression, expanded } = solution
@@ -50,7 +49,6 @@ function NumbersMergedProblem() {
 		<StepInputArea><ExpressionInput fieldId="numbersMerged" prefix={<M>{expression}=</M>} fullWidth preset="algebra" features={{ division: false, roots: false }} validateDomainValue={validateWithVariables(expression.collectVariables())} /></StepInputArea>
 	</>
 }
-
 function NumbersMergedSolution({ solution }: Content['Solution']) {
 	if (!solution) return null
 	const { expanded, numbersMerged } = solution
@@ -67,7 +65,6 @@ function FinalAnswerProblem() {
 		<StepInputArea><ExpressionInput fieldId="ans" prefix={<M>{expression}=</M>} fullWidth preset="algebra" features={{ division: false, roots: false }} validateDomainValue={validateWithVariables(expression.collectVariables())} /></StepInputArea>
 	</>
 }
-
 function FinalAnswerSolution({ solution }: Content['Solution']) {
 	if (!solution) return null
 	const { expression, variables, numbersMerged, ans } = solution
