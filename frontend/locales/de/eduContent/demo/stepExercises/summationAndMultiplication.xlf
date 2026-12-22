@@ -31,51 +31,89 @@
 		</group>
 		<group id="practice">
 			<group id="summationAndMultiplication1">
-				<unit id="mainProblem">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">Calculate <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</pc><pc id="c3" type="ui" subType="swi18n:input-space" swi18n:slot="children"><pc id="c4" type="ui" subType="swi18n:par" swi18n:slot="children"><pc id="c5" type="ui" subType="swi18n:integer-input"><pc id="x1" type="other" subType="swi18n:slot" swi18n:name="label">Answer</pc><pc id="x2" type="other" subType="swi18n:slot" swi18n:name="prelabel"><ph id="c6" type="ui" subType="swi18n:inline-math"/></pc></pc></pc></pc></source>
-						<target swi18n:sourceContentFingerprint="9d1b143e007042b6" swi18n:sourceStructureFingerprint="645be15b53f8f488"><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">Berechne <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</pc><pc id="c3" type="ui" subType="swi18n:input-space" swi18n:slot="children"><pc id="c4" type="ui" subType="swi18n:par" swi18n:slot="children"><pc id="c5" type="ui" subType="swi18n:integer-input"><pc id="x1" type="other" subType="swi18n:slot" swi18n:name="label">Antwort</pc><pc id="x2" type="other" subType="swi18n:slot" swi18n:name="prelabel"><ph id="c6" type="ui" subType="swi18n:inline-math"/></pc></pc></pc></pc></target>
-					</segment>
-				</unit>
-				<group id="step1">
-					<unit id="problem">
+				<group id="problem">
+					<unit id="text">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">Determine which operation must be applied first.</pc><pc id="c2" type="ui" subType="swi18n:input-space" swi18n:slot="children"><pc id="c3" type="ui" subType="swi18n:multiple-choice"><pc id="x1" type="other" subType="swi18n:slot" swi18n:name="choice-1">Addition comes first, before multiplication.</pc><pc id="x2" type="other" subType="swi18n:slot" swi18n:name="choice-2">Multiplication comes first, before addition.</pc></pc></pc></source>
-							<target swi18n:sourceContentFingerprint="f27cbc81c7101df8" swi18n:sourceStructureFingerprint="0ed14b612f5b3ac2"><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">Entscheide, welcher der Operationen zuerst ausgeführt werden soll.</pc><pc id="c2" type="ui" subType="swi18n:input-space" swi18n:slot="children"><pc id="c3" type="ui" subType="swi18n:multiple-choice"><pc id="x1" type="other" subType="swi18n:slot" swi18n:name="choice-1">Zuerst kommt die Addition, dann die Multiplikation.</pc><pc id="x2" type="other" subType="swi18n:slot" swi18n:name="choice-2">Zuerst kommt die Multiplikation, dann die Addition.</pc></pc></pc></target>
+							<source>Calculate <ph id="c1" type="ui" subType="swi18n:inline-math"/>.</source>
+							<target swi18n:sourceContentFingerprint="5c8ccd0b83329f68" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Berechne <ph id="c1" type="ui" subType="swi18n:inline-math"/>.</target>
 						</segment>
 					</unit>
+					<unit id="label">
+						<segment>
+							<source>Answer</source>
+							<target swi18n:sourceContentFingerprint="d22a85630b4f6fae" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Antwort</target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step1">
+					<group id="problem">
+						<unit id="text">
+							<segment>
+								<source>Determine which operation must be applied first.</source>
+								<target swi18n:sourceContentFingerprint="53df0e13ee64159e" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Entscheide, welcher der Operationen zuerst ausgeführt werden soll.</target>
+							</segment>
+						</unit>
+						<unit id="addition">
+							<segment>
+								<source>Addition comes first, before multiplication.</source>
+								<target swi18n:sourceContentFingerprint="c438709ead551b24" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Zuerst kommt die Addition, dann die Multiplikation.</target>
+							</segment>
+						</unit>
+						<unit id="multiplication">
+							<segment>
+								<source>Multiplication comes first, before addition.</source>
+								<target swi18n:sourceContentFingerprint="fba35303019c08f0" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Zuerst kommt die Multiplikation, dann die Addition.</target>
+							</segment>
+						</unit>
+					</group>
 					<unit id="solution">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">Multiplication always comes before addition.</pc></source>
-							<target swi18n:sourceContentFingerprint="f699165e60947722" swi18n:sourceStructureFingerprint="94141ced550f4025"><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">Die Multiplikation kommt immer vor der Addition.</pc></target>
+							<source>Multiplication always comes before addition.</source>
+							<target swi18n:sourceContentFingerprint="5855829f2b41b565" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Die Multiplikation kommt immer vor der Addition.</target>
 						</segment>
 					</unit>
 				</group>
 				<group id="step2">
-					<unit id="problem">
-						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">Calculate the multiplication.</pc><pc id="c2" type="ui" subType="swi18n:input-space" swi18n:slot="children"><pc id="c3" type="ui" subType="swi18n:par" swi18n:slot="children"><pc id="c4" type="ui" subType="swi18n:integer-input"><pc id="x1" type="other" subType="swi18n:slot" swi18n:name="label">Step answer</pc><pc id="x2" type="other" subType="swi18n:slot" swi18n:name="prelabel"><ph id="c5" type="ui" subType="swi18n:inline-math"/></pc></pc></pc></pc></source>
-							<target swi18n:sourceContentFingerprint="1344bd35aad1def9" swi18n:sourceStructureFingerprint="b78ead6af00bbe5e"><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">Berechne die Multiplikation.</pc><pc id="c2" type="ui" subType="swi18n:input-space" swi18n:slot="children"><pc id="c3" type="ui" subType="swi18n:par" swi18n:slot="children"><pc id="c4" type="ui" subType="swi18n:integer-input"><pc id="x1" type="other" subType="swi18n:slot" swi18n:name="label">Schrittantwort</pc><pc id="x2" type="other" subType="swi18n:slot" swi18n:name="prelabel"><ph id="c5" type="ui" subType="swi18n:inline-math"/></pc></pc></pc></pc></target>
-						</segment>
-					</unit>
+					<group id="problem">
+						<unit id="text">
+							<segment>
+								<source>Calculate the multiplication.</source>
+								<target swi18n:sourceContentFingerprint="7b00d2aa3b4d6401" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Berechne die Multiplikation.</target>
+							</segment>
+						</unit>
+						<unit id="label">
+							<segment>
+								<source>Step answer</source>
+								<target swi18n:sourceContentFingerprint="310b1219a50db48c" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Schrittantwort</target>
+							</segment>
+						</unit>
+					</group>
 					<unit id="solution">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">The result of the multiplication is <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</pc></source>
-							<target swi18n:sourceContentFingerprint="84c25b34563a4d53" swi18n:sourceStructureFingerprint="b25dc440c6e288ab"><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">Das Ergebnis der Multiplikation ist <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</pc></target>
+							<source>The result of the multiplication is <ph id="c1" type="ui" subType="swi18n:inline-math"/>.</source>
+							<target swi18n:sourceContentFingerprint="4fb02c82769b5744" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Das Ergebnis der Multiplikation ist <ph id="c1" type="ui" subType="swi18n:inline-math"/>.</target>
 						</segment>
 					</unit>
 				</group>
 				<group id="step3">
-					<unit id="problem">
-						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">Calculate the addition.</pc><pc id="c2" type="ui" subType="swi18n:input-space" swi18n:slot="children"><pc id="c3" type="ui" subType="swi18n:par" swi18n:slot="children"><pc id="c4" type="ui" subType="swi18n:integer-input"><pc id="x1" type="other" subType="swi18n:slot" swi18n:name="label">Final answer</pc><pc id="x2" type="other" subType="swi18n:slot" swi18n:name="prelabel"><ph id="c5" type="ui" subType="swi18n:inline-math"/></pc></pc></pc></pc></source>
-							<target swi18n:sourceContentFingerprint="8af30eb21de6bcf7" swi18n:sourceStructureFingerprint="b78ead6af00bbe5e"><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">Berechne die Addition.</pc><pc id="c2" type="ui" subType="swi18n:input-space" swi18n:slot="children"><pc id="c3" type="ui" subType="swi18n:par" swi18n:slot="children"><pc id="c4" type="ui" subType="swi18n:integer-input"><pc id="x1" type="other" subType="swi18n:slot" swi18n:name="label">Endgültige Antwort</pc><pc id="x2" type="other" subType="swi18n:slot" swi18n:name="prelabel"><ph id="c5" type="ui" subType="swi18n:inline-math"/></pc></pc></pc></pc></target>
-						</segment>
-					</unit>
+					<group id="problem">
+						<unit id="text">
+							<segment>
+								<source>Calculate the addition.</source>
+								<target swi18n:sourceContentFingerprint="15213c89c65951cf" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Berechne die Addition.</target>
+							</segment>
+						</unit>
+						<unit id="label">
+							<segment>
+								<source>Final answer</source>
+								<target swi18n:sourceContentFingerprint="33d2798e401004f6" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Endgültige Antwort</target>
+							</segment>
+						</unit>
+					</group>
 					<unit id="solution">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">After the multiplication we add everything together. This gets us the final result <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</pc></source>
-							<target swi18n:sourceContentFingerprint="0e63558bb68195ad" swi18n:sourceStructureFingerprint="b25dc440c6e288ab"><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">Dann addieren wir alles zusammen. Auf diese Weise erhalten wir die endgültige Antwort <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</pc></target>
+							<source>After the multiplication we add everything together. This gets us the final result <ph id="c1" type="ui" subType="swi18n:inline-math"/>.</source>
+							<target swi18n:sourceContentFingerprint="d8e731a2fa6f3cc4" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Dann addieren wir alles zusammen. Auf diese Weise erhalten wir die endgültige Antwort <ph id="c1" type="ui" subType="swi18n:inline-math"/>.</target>
 						</segment>
 					</unit>
 				</group>
@@ -97,51 +135,95 @@
 				</group>
 			</group>
 			<group id="summationAndMultiplication2">
-				<unit id="mainProblem">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">Calculate <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</pc><pc id="c3" type="ui" subType="swi18n:input-space" swi18n:slot="children"><pc id="c4" type="ui" subType="swi18n:par" swi18n:slot="children"><pc id="c5" type="ui" subType="swi18n:integer-input"><pc id="x1" type="other" subType="swi18n:slot" swi18n:name="label">Answer</pc><pc id="x2" type="other" subType="swi18n:slot" swi18n:name="prelabel"><ph id="c6" type="ui" subType="swi18n:inline-math"/></pc></pc></pc></pc></source>
-						<target swi18n:sourceContentFingerprint="9d1b143e007042b6" swi18n:sourceStructureFingerprint="645be15b53f8f488"><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">Berechne <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</pc><pc id="c3" type="ui" subType="swi18n:input-space" swi18n:slot="children"><pc id="c4" type="ui" subType="swi18n:par" swi18n:slot="children"><pc id="c5" type="ui" subType="swi18n:integer-input"><pc id="x1" type="other" subType="swi18n:slot" swi18n:name="label">Antwort</pc><pc id="x2" type="other" subType="swi18n:slot" swi18n:name="prelabel"><ph id="c6" type="ui" subType="swi18n:inline-math"/></pc></pc></pc></pc></target>
-					</segment>
-				</unit>
-				<group id="step1">
-					<unit id="problem">
+				<group id="problem">
+					<unit id="text">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">Determine which operation must be applied first.</pc><pc id="c2" type="ui" subType="swi18n:input-space" swi18n:slot="children"><pc id="c3" type="ui" subType="swi18n:multiple-choice"><pc id="x1" type="other" subType="swi18n:slot" swi18n:name="choice-1">Addition comes first, before multiplication.</pc><pc id="x2" type="other" subType="swi18n:slot" swi18n:name="choice-2">Multiplication comes first, before addition.</pc></pc></pc></source>
-							<target swi18n:sourceContentFingerprint="f27cbc81c7101df8" swi18n:sourceStructureFingerprint="0ed14b612f5b3ac2"><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">Entscheide, welcher der Operationen zuerst ausgeführt werden soll.</pc><pc id="c2" type="ui" subType="swi18n:input-space" swi18n:slot="children"><pc id="c3" type="ui" subType="swi18n:multiple-choice"><pc id="x1" type="other" subType="swi18n:slot" swi18n:name="choice-1">Zuerst kommt die Addition, dann die Multiplikation.</pc><pc id="x2" type="other" subType="swi18n:slot" swi18n:name="choice-2">Zuerst kommt die Multiplikation, dann die Addition.</pc></pc></pc></target>
+							<source>Calculate <ph id="c1" type="ui" subType="swi18n:inline-math"/>.</source>
+							<target swi18n:sourceContentFingerprint="5c8ccd0b83329f68" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Berechne <ph id="c1" type="ui" subType="swi18n:inline-math"/>.</target>
 						</segment>
 					</unit>
+					<unit id="label">
+						<segment>
+							<source>Answer</source>
+							<target swi18n:sourceContentFingerprint="d22a85630b4f6fae" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Antwort</target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step1">
+					<group id="problem">
+						<unit id="text">
+							<segment>
+								<source>Determine which operation must be applied first.</source>
+								<target swi18n:sourceContentFingerprint="53df0e13ee64159e" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Entscheide, welcher der Operationen zuerst ausgeführt werden soll.</target>
+							</segment>
+						</unit>
+						<unit id="addition">
+							<segment>
+								<source>Addition comes first, before multiplication.</source>
+								<target swi18n:sourceContentFingerprint="c438709ead551b24" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Zuerst kommt die Addition, dann die Multiplikation.</target>
+							</segment>
+						</unit>
+						<unit id="multiplication">
+							<segment>
+								<source>Multiplication comes first, before addition.</source>
+								<target swi18n:sourceContentFingerprint="fba35303019c08f0" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Zuerst kommt die Multiplikation, dann die Addition.</target>
+							</segment>
+						</unit>
+					</group>
 					<unit id="solution">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">Multiplication always comes before addition.</pc></source>
-							<target swi18n:sourceContentFingerprint="f699165e60947722" swi18n:sourceStructureFingerprint="94141ced550f4025"><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">Die Multiplikation kommt immer vor der Addition.</pc></target>
+							<source>Multiplication always comes before addition.</source>
+							<target swi18n:sourceContentFingerprint="5855829f2b41b565" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Die Multiplikation kommt immer vor der Addition.</target>
 						</segment>
 					</unit>
 				</group>
 				<group id="step2">
-					<unit id="problem">
-						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">Calculate the multiplications.</pc><pc id="c2" type="ui" subType="swi18n:input-space" swi18n:slot="children"><pc id="c3" type="ui" subType="swi18n:par" swi18n:slot="children"><pc id="c4" type="ui" subType="swi18n:substep" swi18n:slot="children"><pc id="c5" type="ui" subType="swi18n:integer-input"><pc id="x1" type="other" subType="swi18n:slot" swi18n:name="label">Step answer</pc><pc id="x2" type="other" subType="swi18n:slot" swi18n:name="prelabel"><ph id="c6" type="ui" subType="swi18n:inline-math"/></pc></pc></pc><pc id="c7" type="ui" subType="swi18n:substep" swi18n:slot="children"><pc id="c8" type="ui" subType="swi18n:integer-input"><pc id="x3" type="other" subType="swi18n:slot" swi18n:name="label">Step answer</pc><pc id="x4" type="other" subType="swi18n:slot" swi18n:name="prelabel"><ph id="c9" type="ui" subType="swi18n:inline-math"/></pc></pc></pc></pc></pc></source>
-							<target swi18n:sourceContentFingerprint="cfffd8e24da0c3af" swi18n:sourceStructureFingerprint="99b220dad5d96a6f"><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">Berechne die Multiplikationen.</pc><pc id="c2" type="ui" subType="swi18n:input-space" swi18n:slot="children"><pc id="c3" type="ui" subType="swi18n:par" swi18n:slot="children"><pc id="c4" type="ui" subType="swi18n:substep" swi18n:slot="children"><pc id="c5" type="ui" subType="swi18n:integer-input"><pc id="x1" type="other" subType="swi18n:slot" swi18n:name="label">Schrittantwort</pc><pc id="x2" type="other" subType="swi18n:slot" swi18n:name="prelabel"><ph id="c6" type="ui" subType="swi18n:inline-math"/></pc></pc></pc><pc id="c7" type="ui" subType="swi18n:substep" swi18n:slot="children"><pc id="c8" type="ui" subType="swi18n:integer-input"><pc id="x3" type="other" subType="swi18n:slot" swi18n:name="label">Schrittantwort</pc><pc id="x4" type="other" subType="swi18n:slot" swi18n:name="prelabel"><ph id="c9" type="ui" subType="swi18n:inline-math"/></pc></pc></pc></pc></pc></target>
-						</segment>
-					</unit>
+					<group id="problem">
+						<unit id="text">
+							<segment>
+								<source>Calculate the multiplications.</source>
+								<target swi18n:sourceContentFingerprint="b3745395f54aed46" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Berechne die Multiplikationen.</target>
+							</segment>
+						</unit>
+						<unit id="firstLabel">
+							<segment>
+								<source>Step answer</source>
+								<target swi18n:sourceContentFingerprint="310b1219a50db48c" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Schrittantwort</target>
+							</segment>
+						</unit>
+						<unit id="secondLabel">
+							<segment>
+								<source>Step answer</source>
+								<target swi18n:sourceContentFingerprint="310b1219a50db48c" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Schrittantwort</target>
+							</segment>
+						</unit>
+					</group>
 					<unit id="solution">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">The results of the multiplications are <ph id="c2" type="ui" subType="swi18n:inline-math"/> and <ph id="c3" type="ui" subType="swi18n:inline-math"/>.</pc></source>
-							<target swi18n:sourceContentFingerprint="8136320804a4e776" swi18n:sourceStructureFingerprint="2519d6521c612811"><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">Die Ergebnisse der Multiplikationen sind <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</pc></target>
+							<source>The results of the multiplications are <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</source>
+							<target swi18n:sourceContentFingerprint="dcfd3823bf624b67" swi18n:sourceStructureFingerprint="98f3255e641e5524">Die Ergebnisse der Multiplikationen sind <ph id="c1" type="ui" subType="swi18n:inline-math"/>.</target>
 						</segment>
 					</unit>
 				</group>
 				<group id="step3">
-					<unit id="problem">
-						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">Calculate the addition.</pc><pc id="c2" type="ui" subType="swi18n:input-space" swi18n:slot="children"><pc id="c3" type="ui" subType="swi18n:par" swi18n:slot="children"><pc id="c4" type="ui" subType="swi18n:integer-input"><pc id="x1" type="other" subType="swi18n:slot" swi18n:name="label">Final answer</pc><pc id="x2" type="other" subType="swi18n:slot" swi18n:name="prelabel"><ph id="c5" type="ui" subType="swi18n:inline-math"/></pc></pc></pc></pc></source>
-							<target swi18n:sourceContentFingerprint="8af30eb21de6bcf7" swi18n:sourceStructureFingerprint="b78ead6af00bbe5e"><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">Berechne die Addition.</pc><pc id="c2" type="ui" subType="swi18n:input-space" swi18n:slot="children"><pc id="c3" type="ui" subType="swi18n:par" swi18n:slot="children"><pc id="c4" type="ui" subType="swi18n:integer-input"><pc id="x1" type="other" subType="swi18n:slot" swi18n:name="label">Endgültige Antwort</pc><pc id="x2" type="other" subType="swi18n:slot" swi18n:name="prelabel"><ph id="c5" type="ui" subType="swi18n:inline-math"/></pc></pc></pc></pc></target>
-						</segment>
-					</unit>
+					<group id="problem">
+						<unit id="text">
+							<segment>
+								<source>Calculate the addition.</source>
+								<target swi18n:sourceContentFingerprint="15213c89c65951cf" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Berechne die Addition.</target>
+							</segment>
+						</unit>
+						<unit id="label">
+							<segment>
+								<source>Final answer</source>
+								<target swi18n:sourceContentFingerprint="33d2798e401004f6" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Endgültige Antwort</target>
+							</segment>
+						</unit>
+					</group>
 					<unit id="solution">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">In the end we add everything together. This get us the final result <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</pc></source>
-							<target swi18n:sourceContentFingerprint="34782260a0770088" swi18n:sourceStructureFingerprint="b25dc440c6e288ab"><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">Schließlich addieren wir alles zusammen. Auf diese Weise erhalten wir die endgültige Antwort <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</pc></target>
+							<source>In the end we add everything together. This gives us the final result <ph id="c1" type="ui" subType="swi18n:inline-math"/>.</source>
+							<target swi18n:sourceContentFingerprint="174e63ea6c6b74f9" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Schließlich addieren wir alles zusammen. Auf diese Weise erhalten wir die endgültige Antwort <ph id="c1" type="ui" subType="swi18n:inline-math"/>.</target>
 						</segment>
 					</unit>
 				</group>

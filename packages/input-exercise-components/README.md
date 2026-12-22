@@ -5,7 +5,7 @@ Render input exercises built with `@step-wise/input-exercises` in an `@step-wise
 
 ## Authoring a mono exercise
 
-Pair the existing definition with the problem, optional worked solution, and optional feedback settings. The factory infers the problem parameters and the solution type from the definition.
+Pair the existing definition with the problem, worked solution, and optional feedback settings. The factory infers the problem parameters and the solution type from the definition.
 
 ```tsx
 import { IntegerInput } from '@step-wise/basic-inputs'
@@ -41,6 +41,42 @@ Solo practice checks answers immediately. Group practice sends individual action
 Problem fields inherit display-only mode during inspection and after completion. They remain read-only editors while grading is pending. The form validates the input before sending it to the session. Inspection restores the selected historical input. The original submit controls are available again after a failed connected submission.
 
 The package exports `QuickPracticeIcon` for reuse in exercise-related buttons. It accepts the standard MUI SVG icon presentation props.
+
+
+## Authoring a step exercise
+
+Use `createStepExerciseComponent` with a step exercise definition, the main problem, and an ordered array of step problems and solutions. Every step requires a `Solution` component. Derive argument types with `StepExerciseComponentData<typeof definition>` just as for mono exercises.
+
+```tsx
+import { IntegerInput } from '@step-wise/basic-inputs'
+import { StepInputArea, Substep, createStepExerciseComponent } from '@step-wise/input-exercise-components'
+
+const component = createStepExerciseComponent(definition, {
+	Problem: () => <>
+		<p>Calculate the full expression.</p>
+		<StepInputArea><IntegerInput fieldId="ans" label="Answer" /></StepInputArea>
+	</>,
+	steps: [
+		{
+			Problem: () => <>
+				<p>Calculate each product.</p>
+				<StepInputArea>
+					<Substep substep={1}><IntegerInput fieldId="ab" label="First product" /></Substep>
+					<Substep substep={2}><IntegerInput fieldId="cd" label="Second product" /></Substep>
+				</StepInputArea>
+			</>,
+			Solution: ({ solution }) => <p>The products are {String(solution?.ab)} and {String(solution?.cd)}.</p>,
+		},
+		// Additional steps ...
+	],
+})
+```
+
+Wrap the fields of each problem in `StepInputArea` so they are only rendered when that part has an active or historical answer. The main answer field can share its ID with a later step because the main input area is removed on splitting. Fields displayed simultaneously must have distinct IDs. Substep numbers start at 1 and correspond to the definition's substep metadata.
+
+The exercise maintains a shared form, submits only active sections, and makes previously completed steps and solved substeps display-only. Per-field feedback is reconstructed from the submission and report that graded it. Custom feedback checks receive the step number (0 for the main problem) alongside their usual feedback data. Worked solutions and custom feedback use the cached solution loader, including the dependencies recorded in historical states.
+
+To allow freely selecting a step in local example sessions, pass `processExampleAction={input => processStepExerciseExampleAction(input, exercises)}` to `LocalExerciseSession`. The selection action is handled locally by the example callback. It is not a regular input exercise submission.
 
 
 ## Feedback and solutions
@@ -84,7 +120,7 @@ feedback: {
 
 An indexed message can also be a function. These functions receive the usual feedback check data, plus the original option `index` and its `optionCorrect` verdict. On completion, the exercise supplies its revealed solution to the shared feedback provider, and multiple-choice fields highlight the remaining correct options.
 
-When the definition supplies `getSolution`, the exercise runs its custom feedback checks after the solution resolves. Type feedback can use the grading report while the solution loads or if loading fails. For a definition without `getSolution`, checks receive `solution: undefined`.
+When the definition supplies `getSolution`, the exercise runs its custom feedback checks after the solution resolves. Type feedback can use the grading report while the solution loads or if loading fails. For a definition without `getSolution`, checks and worked solution components receive `solution: undefined`. A worked solution can provide a textual explanation in this case.
 
 Solution resolution is shared within the attempt. It caches the static part separately from the result for the current input dependency. The worked solution, feedback, and solution insertion can use the same result. A problem can render while that data is loading. Descendants that need solution data directly can use `useExerciseSolution()`.
 
@@ -99,4 +135,4 @@ Wrap localized exercises in the application's `TranslationCatalog` and exercise 
 
 Use `<FeedbackTranslation id="checkSign">Check the sign.</FeedbackTranslation>` for an authored hint. The helper resolves the message under the exercise's `feedback` group, including when a field renders the hint inside the problem. Add `shared` for hints used across exercises in a skill. Shared hints are resolved in a sibling `shared/feedback` group, so an exercise at `practice/enterInteger` uses `practice/shared/feedback`. An optional `group` adds a subgroup to either path.
 
-Package labels use the `packages/inputExerciseComponents` catalog, and shared correctness feedback uses the `packages/inputComponents` catalog through `@step-wise/input-components`. Integer hints use the `packages/inputs/basic` catalog. These messages and `FeedbackTranslation` render in their source language without an `I18nProvider`. For authored problem and solution messages that also need to work standalone, add `allowMissingProvider` to their `<Translation>` tags.
+Package labels use the `packages/inputExerciseComponents` catalog, grouped first by attempt mode (shared, solo or group) and then by exercise type (shared, mono or step). Shared correctness feedback uses the `packages/inputComponents` catalog through `@step-wise/input-components`. Integer hints use the `packages/inputs/basic` catalog. These messages and `FeedbackTranslation` render in their source language without an `I18nProvider`. For authored problem and solution messages that also need to work standalone, add `allowMissingProvider` to their `<Translation>` tags.

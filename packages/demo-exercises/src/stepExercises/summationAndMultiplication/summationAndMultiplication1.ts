@@ -1,34 +1,41 @@
-import { randomInteger } from '@step-wise/js-utils'
-import { buildStepExercise, createStepExerciseMetadata } from '@step-wise/input-exercises'
-import { gradeFields, gradeInteger } from '@step-wise/exercise-grading'
+import { randomInteger, shuffle } from '@step-wise/js-utils'
+import type { GenerateExerciseParametersInput } from '@step-wise/exercise-definition'
+import { type StepExerciseCallbackData, type StepExerciseMetadata, buildStepExercise, createStepExerciseMetadata } from '@step-wise/input-exercises'
+import { gradeFields, gradeInteger, gradeMultipleChoice } from '@step-wise/exercise-grading'
 
-export default buildStepExercise<{ a: number, b: number, c: number }, { order: number, ab: number, ans: number }>({
-	metadata: {
-		skill: 'summationAndMultiplication',
-		...createStepExerciseMetadata([undefined, 'multiplication', 'summation']),
-	},
+// Metadata.
+const metadata = {
+	skill: 'summationAndMultiplication',
+	...createStepExerciseMetadata([undefined, 'multiplication', 'summation']),
+} satisfies StepExerciseMetadata
 
-	generateParameters({ example }) {
-		return {
-			a: randomInteger(2, example ? 6 : 10),
-			b: randomInteger(2, example ? 6 : 10),
-			c: randomInteger(8, example ? 30 : 100),
-		}
-	},
+// Parameters.
+type ExerciseParameters = { a: number, b: number, c: number, mapping: number[] }
+function generateParameters({ example }: GenerateExerciseParametersInput): ExerciseParameters {
+	return {
+		a: randomInteger(2, example ? 6 : 10),
+		b: randomInteger(2, example ? 6 : 10),
+		c: randomInteger(8, example ? 30 : 100),
+		mapping: shuffle([0, 1]),
+	}
+}
 
-	getSolution({ parameters: { a, b, c } }) {
-		return {
-			order: 1,
-			ab: a * b,
-			ans: a * b + c,
-		}
-	},
+// Solution.
+type ExerciseSolution = { order: number, ab: number, ans: number }
+type CallbackData = StepExerciseCallbackData<ExerciseParameters, ExerciseSolution>
+function getSolution({ parameters: { a, b, c } }: CallbackData['getSolution']): ExerciseSolution {
+	const ab = a * b
+	return { order: 1, ab, ans: ab + c }
+}
 
-	gradeInput(data, step) {
-		switch (step) {
-			case 1: return gradeFields(data, { order: (answer, expected) => ({ correct: answer === expected }) })
-			case 2: return gradeFields(data, { ab: gradeInteger })
-			default: return gradeFields(data, { ans: gradeInteger })
-		}
-	},
-})
+// Grading.
+function gradeInput(data: CallbackData['gradeInput'], step: number) {
+	switch (step) {
+		case 1: return gradeFields(data, { order: gradeMultipleChoice })
+		case 2: return gradeFields(data, { ab: gradeInteger })
+		default: return gradeFields(data, { ans: gradeInteger })
+	}
+}
+
+// Build.
+export default buildStepExercise<ExerciseParameters, ExerciseSolution>({ metadata, generateParameters, getSolution, gradeInput })

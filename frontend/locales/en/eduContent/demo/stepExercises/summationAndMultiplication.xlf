@@ -27,44 +27,77 @@
 		</group>
 		<group id="practice">
 			<group id="summationAndMultiplication1">
-				<unit id="mainProblem">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">Calculate <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</pc><pc id="c3" type="ui" subType="swi18n:input-space" swi18n:slot="children"><pc id="c4" type="ui" subType="swi18n:par" swi18n:slot="children"><pc id="c5" type="ui" subType="swi18n:integer-input"><pc id="x1" type="other" subType="swi18n:slot" swi18n:name="label">Answer</pc><pc id="x2" type="other" subType="swi18n:slot" swi18n:name="prelabel"><ph id="c6" type="ui" subType="swi18n:inline-math"/></pc></pc></pc></pc></source>
-					</segment>
-				</unit>
-				<group id="step1">
-					<unit id="problem">
+				<group id="problem">
+					<unit id="text">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">Determine which operation must be applied first.</pc><pc id="c2" type="ui" subType="swi18n:input-space" swi18n:slot="children"><pc id="c3" type="ui" subType="swi18n:multiple-choice"><pc id="x1" type="other" subType="swi18n:slot" swi18n:name="choice-1">Addition comes first, before multiplication.</pc><pc id="x2" type="other" subType="swi18n:slot" swi18n:name="choice-2">Multiplication comes first, before addition.</pc></pc></pc></source>
+							<source>Calculate <ph id="c1" type="ui" subType="swi18n:inline-math"/>.</source>
 						</segment>
 					</unit>
+					<unit id="label">
+						<segment>
+							<source>Answer</source>
+						</segment>
+					</unit>
+				</group>
+				<group id="step1">
+					<group id="problem">
+						<unit id="text">
+							<segment>
+								<source>Determine which operation must be applied first.</source>
+							</segment>
+						</unit>
+						<unit id="addition">
+							<segment>
+								<source>Addition comes first, before multiplication.</source>
+							</segment>
+						</unit>
+						<unit id="multiplication">
+							<segment>
+								<source>Multiplication comes first, before addition.</source>
+							</segment>
+						</unit>
+					</group>
 					<unit id="solution">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">Multiplication always comes before addition.</pc></source>
+							<source>Multiplication always comes before addition.</source>
 						</segment>
 					</unit>
 				</group>
 				<group id="step2">
-					<unit id="problem">
-						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">Calculate the multiplication.</pc><pc id="c2" type="ui" subType="swi18n:input-space" swi18n:slot="children"><pc id="c3" type="ui" subType="swi18n:par" swi18n:slot="children"><pc id="c4" type="ui" subType="swi18n:integer-input"><pc id="x1" type="other" subType="swi18n:slot" swi18n:name="label">Step answer</pc><pc id="x2" type="other" subType="swi18n:slot" swi18n:name="prelabel"><ph id="c5" type="ui" subType="swi18n:inline-math"/></pc></pc></pc></pc></source>
-						</segment>
-					</unit>
+					<group id="problem">
+						<unit id="text">
+							<segment>
+								<source>Calculate the multiplication.</source>
+							</segment>
+						</unit>
+						<unit id="label">
+							<segment>
+								<source>Step answer</source>
+							</segment>
+						</unit>
+					</group>
 					<unit id="solution">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">The result of the multiplication is <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</pc></source>
+							<source>The result of the multiplication is <ph id="c1" type="ui" subType="swi18n:inline-math"/>.</source>
 						</segment>
 					</unit>
 				</group>
 				<group id="step3">
-					<unit id="problem">
-						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">Calculate the addition.</pc><pc id="c2" type="ui" subType="swi18n:input-space" swi18n:slot="children"><pc id="c3" type="ui" subType="swi18n:par" swi18n:slot="children"><pc id="c4" type="ui" subType="swi18n:integer-input"><pc id="x1" type="other" subType="swi18n:slot" swi18n:name="label">Final answer</pc><pc id="x2" type="other" subType="swi18n:slot" swi18n:name="prelabel"><ph id="c5" type="ui" subType="swi18n:inline-math"/></pc></pc></pc></pc></source>
-						</segment>
-					</unit>
+					<group id="problem">
+						<unit id="text">
+							<segment>
+								<source>Calculate the addition.</source>
+							</segment>
+						</unit>
+						<unit id="label">
+							<segment>
+								<source>Final answer</source>
+							</segment>
+						</unit>
+					</group>
 					<unit id="solution">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">After the multiplication we add everything together. This gets us the final result <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</pc></source>
+							<source>After the multiplication we add everything together. This gets us the final result <ph id="c1" type="ui" subType="swi18n:inline-math"/>.</source>
 						</segment>
 					</unit>
 				</group>
@@ -84,44 +117,82 @@
 				</group>
 			</group>
 			<group id="summationAndMultiplication2">
-				<unit id="mainProblem">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">Calculate <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</pc><pc id="c3" type="ui" subType="swi18n:input-space" swi18n:slot="children"><pc id="c4" type="ui" subType="swi18n:par" swi18n:slot="children"><pc id="c5" type="ui" subType="swi18n:integer-input"><pc id="x1" type="other" subType="swi18n:slot" swi18n:name="label">Answer</pc><pc id="x2" type="other" subType="swi18n:slot" swi18n:name="prelabel"><ph id="c6" type="ui" subType="swi18n:inline-math"/></pc></pc></pc></pc></source>
-					</segment>
-				</unit>
-				<group id="step1">
-					<unit id="problem">
+				<group id="problem">
+					<unit id="text">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">Determine which operation must be applied first.</pc><pc id="c2" type="ui" subType="swi18n:input-space" swi18n:slot="children"><pc id="c3" type="ui" subType="swi18n:multiple-choice"><pc id="x1" type="other" subType="swi18n:slot" swi18n:name="choice-1">Addition comes first, before multiplication.</pc><pc id="x2" type="other" subType="swi18n:slot" swi18n:name="choice-2">Multiplication comes first, before addition.</pc></pc></pc></source>
+							<source>Calculate <ph id="c1" type="ui" subType="swi18n:inline-math"/>.</source>
 						</segment>
 					</unit>
+					<unit id="label">
+						<segment>
+							<source>Answer</source>
+						</segment>
+					</unit>
+				</group>
+				<group id="step1">
+					<group id="problem">
+						<unit id="text">
+							<segment>
+								<source>Determine which operation must be applied first.</source>
+							</segment>
+						</unit>
+						<unit id="addition">
+							<segment>
+								<source>Addition comes first, before multiplication.</source>
+							</segment>
+						</unit>
+						<unit id="multiplication">
+							<segment>
+								<source>Multiplication comes first, before addition.</source>
+							</segment>
+						</unit>
+					</group>
 					<unit id="solution">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">Multiplication always comes before addition.</pc></source>
+							<source>Multiplication always comes before addition.</source>
 						</segment>
 					</unit>
 				</group>
 				<group id="step2">
-					<unit id="problem">
-						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">Calculate the multiplications.</pc><pc id="c2" type="ui" subType="swi18n:input-space" swi18n:slot="children"><pc id="c3" type="ui" subType="swi18n:par" swi18n:slot="children"><pc id="c4" type="ui" subType="swi18n:substep" swi18n:slot="children"><pc id="c5" type="ui" subType="swi18n:integer-input"><pc id="x1" type="other" subType="swi18n:slot" swi18n:name="label">Step answer</pc><pc id="x2" type="other" subType="swi18n:slot" swi18n:name="prelabel"><ph id="c6" type="ui" subType="swi18n:inline-math"/></pc></pc></pc><pc id="c7" type="ui" subType="swi18n:substep" swi18n:slot="children"><pc id="c8" type="ui" subType="swi18n:integer-input"><pc id="x3" type="other" subType="swi18n:slot" swi18n:name="label">Step answer</pc><pc id="x4" type="other" subType="swi18n:slot" swi18n:name="prelabel"><ph id="c9" type="ui" subType="swi18n:inline-math"/></pc></pc></pc></pc></pc></source>
-						</segment>
-					</unit>
+					<group id="problem">
+						<unit id="text">
+							<segment>
+								<source>Calculate the multiplications.</source>
+							</segment>
+						</unit>
+						<unit id="firstLabel">
+							<segment>
+								<source>Step answer</source>
+							</segment>
+						</unit>
+						<unit id="secondLabel">
+							<segment>
+								<source>Step answer</source>
+							</segment>
+						</unit>
+					</group>
 					<unit id="solution">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">The results of the multiplications are <ph id="c2" type="ui" subType="swi18n:inline-math"/> and <ph id="c3" type="ui" subType="swi18n:inline-math"/>.</pc></source>
+							<source>The results of the multiplications are <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</source>
 						</segment>
 					</unit>
 				</group>
 				<group id="step3">
-					<unit id="problem">
-						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">Calculate the addition.</pc><pc id="c2" type="ui" subType="swi18n:input-space" swi18n:slot="children"><pc id="c3" type="ui" subType="swi18n:par" swi18n:slot="children"><pc id="c4" type="ui" subType="swi18n:integer-input"><pc id="x1" type="other" subType="swi18n:slot" swi18n:name="label">Final answer</pc><pc id="x2" type="other" subType="swi18n:slot" swi18n:name="prelabel"><ph id="c5" type="ui" subType="swi18n:inline-math"/></pc></pc></pc></pc></source>
-						</segment>
-					</unit>
+					<group id="problem">
+						<unit id="text">
+							<segment>
+								<source>Calculate the addition.</source>
+							</segment>
+						</unit>
+						<unit id="label">
+							<segment>
+								<source>Final answer</source>
+							</segment>
+						</unit>
+					</group>
 					<unit id="solution">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">In the end we add everything together. This get us the final result <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</pc></source>
+							<source>In the end we add everything together. This gives us the final result <ph id="c1" type="ui" subType="swi18n:inline-math"/>.</source>
 						</segment>
 					</unit>
 				</group>

@@ -2,7 +2,8 @@ import type { ExerciseParameters } from '@step-wise/exercise-definition'
 import type { ExerciseView } from '@step-wise/exercise-manager'
 import type { InputExerciseAction, InputExerciseParameters, InputExerciseReport, InputExerciseSolution, MonoExercise as MonoExerciseDefinition, MonoExerciseState } from '@step-wise/input-exercises'
 
-import { type MonoExerciseContent, type MonoFeedbackSolution, MonoExercise } from './MonoExercise.tsx'
+import type { MonoExerciseContent, MonoFeedbackSolution } from './types.ts'
+import { MonoExercise } from './MonoExercise.tsx'
 
 // The utility function that creates a React component for a mono exercise, given its definition and content.
 export function createMonoExerciseComponent<TParameters extends InputExerciseParameters, TSolution extends InputExerciseSolution, TDependency, TContext, TDefinition>(

@@ -479,7 +479,25 @@ it.each([
 })
 
 it('shows an unavailable state for a skill with a legacy renderer', async () => {
-	render(<ExamplePage skillId="summationAndMultiplication" />, { wrapper: Providers })
+	render(<ExamplePage skillId="applyProductRule" />, { wrapper: Providers })
 	await screen.findByText('This exercise is currently unavailable.')
 	expect(screen.queryByRole('textbox')).toBeNull()
+})
+
+it('renders the converted step exercise with translated problem, solution and per-option feedback', async () => {
+	const stepAttempt = {
+		...attempt, exerciseId: 'summationAndMultiplication1', parameters: { a: 2, b: 3, c: 4, mapping: [0, 1] },
+		history: [
+			{ action: { type: 'giveUp' }, state: { split: true, step: 1, 1: {} } },
+			{ action: { type: 'input', input: { order: { type: 'MultipleChoice', value: 1 } } }, state: { split: true, step: 2, 1: { solved: true, done: true }, 2: {} }, report: { order: { correct: true, subfields: { 1: { correct: true } } } } },
+		],
+	}
+	render(<I18nProvider locale="nl" sourceLocale="en" loadCatalog={loadCatalog}>
+		<CurrentExercise skillId="summationAndMultiplication" exercise={stepAttempt} submissionIndex={1} participantId="alice" />
+	</I18nProvider>)
+	await screen.findByText('Bepaal welke operatie eerst uitgevoerd moet worden.')
+	await screen.findByText('Ja! Vermenigvuldiging gaat inderdaad voor.')
+	await screen.findByText('Vermenigvuldigen gaat altijd voor optellen.')
+	await screen.findByText('Stap 1')
+	await screen.findByText('Bereken de vermenigvuldiging.')
 })

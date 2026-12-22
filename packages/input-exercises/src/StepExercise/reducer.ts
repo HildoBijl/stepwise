@@ -10,11 +10,14 @@ import { createInputExerciseValueOperations } from '../InputExercise/valueOperat
 import { type GroupInputExerciseReport, type InputExerciseReport, mergeInputExerciseReports } from '../report/index.ts'
 import { type InputExerciseActionsReduction, type InputExerciseReducerInput, addAttemptsToState, getInputDependency, hasAttempted, setInputDependencies } from '../support/reducer.ts'
 
-import type { StepExerciseState, StepExerciseStepState, StepExerciseSplitState, StepExercise, StepExerciseSpec } from './types.ts'
+import type { StepExerciseState, StepExerciseStepState, StepExerciseSplitState, StepExercise, StepExerciseSpec, WithStepExerciseSolution, WithoutStepExerciseSolution } from './types.ts'
 import { ensureStepExerciseSteps } from './preprocessing.ts'
 import { getCurrentStep } from './history.ts'
 
 // Build a StepExercise from its author-facing spec.
+export function buildStepExercise<TParameters extends InputExerciseParameters = InputExerciseParameters, TSolution extends InputExerciseSolution = InputExerciseSolution, TInputDependency = InputDependency, TContext = undefined>(spec: WithStepExerciseSolution<StepExerciseSpec<TParameters, TSolution, TInputDependency, TContext>>): WithStepExerciseSolution<StepExercise<TParameters, TSolution, TInputDependency, TContext>>
+export function buildStepExercise<TParameters extends InputExerciseParameters = InputExerciseParameters, TSolution extends InputExerciseSolution = InputExerciseSolution, TInputDependency = InputDependency, TContext = undefined>(spec: WithoutStepExerciseSolution<StepExerciseSpec<TParameters, TSolution, TInputDependency, TContext>>): WithoutStepExerciseSolution<StepExercise<TParameters, TSolution, TInputDependency, TContext>>
+export function buildStepExercise<TParameters extends InputExerciseParameters = InputExerciseParameters, TSolution extends InputExerciseSolution = InputExerciseSolution, TInputDependency = InputDependency, TContext = undefined>(spec: StepExerciseSpec<TParameters, TSolution, TInputDependency, TContext>): StepExercise<TParameters, TSolution, TInputDependency, TContext>
 export function buildStepExercise<
 	TParameters extends InputExerciseParameters = InputExerciseParameters,
 	TSolution extends InputExerciseSolution = InputExerciseSolution,

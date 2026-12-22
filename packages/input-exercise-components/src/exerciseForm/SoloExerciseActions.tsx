@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { type ReactNode, useState } from 'react'
 import { Button } from '@mui/material'
 import { Check, Clear } from '@mui/icons-material'
 
+import type { FormSectionId } from '@step-wise/form'
 import type { InputExerciseSolution, InputExerciseValueOperations } from '@step-wise/input-exercises'
 import { type InputValueMap, isInputValue } from '@step-wise/input-interpretation'
 
@@ -10,7 +11,7 @@ import { ExerciseButtonRow, QuickPracticeIcon, messages } from '../presentation/
 import { useExerciseFormState } from './useExerciseFormState.ts'
 
 // The action buttons for solo exercises.
-export function SoloExerciseActions({ pending, submitting, example, giveUp, solution, valueOperations, gradedValues }: {
+export function SoloExerciseActions({ pending, submitting, example, giveUp, solution, valueOperations, gradedValues, sectionIds, giveUpLabel, additionalActions }: {
 	pending: boolean
 	submitting: boolean
 	example: boolean
@@ -18,9 +19,12 @@ export function SoloExerciseActions({ pending, submitting, example, giveUp, solu
 	solution: InputExerciseSolution | undefined
 	valueOperations: InputExerciseValueOperations
 	gradedValues: InputValueMap | undefined
+	sectionIds?: readonly FormSectionId[]
+	giveUpLabel?: ReactNode
+	additionalActions?: ReactNode
 }) {
 	// Determine the current status of the exercise form.
-	const { store, fieldIds, inputValues, isSubmitting, matchesInput } = useExerciseFormState()
+	const { store, fieldIds, inputValues, isSubmitting, matchesInput } = useExerciseFormState(sectionIds)
 	const disabled = pending || isSubmitting
 	const matchesLastSubmission = gradedValues !== undefined && matchesInput(gradedValues)
 
@@ -46,7 +50,8 @@ export function SoloExerciseActions({ pending, submitting, example, giveUp, solu
 		<ExerciseButtonRow>
 			{solutionFields.length > 0 && <Button type="button" variant="contained" color="info" startIcon={<QuickPracticeIcon />} disabled={disabled} onClick={insertSolution}>{messages.insertSolution}</Button>}
 			<Button type="submit" variant="contained" startIcon={<Check />} disabled={disabled || matchesLastSubmission}>{submitting ? messages.submitting : messages.check}</Button>
-			{!example && <Button type="button" variant="contained" color="secondary" startIcon={<Clear />} disabled={disabled} onClick={giveUp}>{messages.giveUp}</Button>}
+			{(!example || giveUpLabel !== undefined) && <Button type="button" variant="contained" color="secondary" startIcon={<Clear />} disabled={disabled} onClick={giveUp}>{giveUpLabel ?? messages.giveUp}</Button>}
+			{additionalActions}
 		</ExerciseButtonRow>
 		{insertFailed && <p role="alert">{messages.insertError}</p>}
 	</>

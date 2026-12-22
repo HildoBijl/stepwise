@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { createInputExerciseValueOperations } from '../InputExercise/valueOperations.ts'
 
-import { getCurrentStep, getLastInputAtStep, getLastRawInputAtStep, hasPreviousInputAtStep } from './history.ts'
+import { getCurrentStep, getLastInputAtStep, getLastRawInputAtStep, getStepInputEvents, hasPreviousInputAtStep } from './history.ts'
 
 describe('getCurrentStep', () => {
 	it('gets the current main problem or step', () => {
@@ -22,6 +22,7 @@ describe('step-exercise history', () => {
 			{ action: { type: 'input', input: mainInput }, state: { split: true, step: 1, 1: {} } },
 		] } as const
 
+		expect(getStepInputEvents(instance).map(({ eventIndex, step }) => [eventIndex, step])).toEqual([[1, 1], [2, 1]])
 		expect(getLastRawInputAtStep(instance, 0)).toBeUndefined()
 		expect(getLastRawInputAtStep(instance, 1)).toBe(mainInput)
 		expect(getLastInputAtStep(exercise, instance, 1)).toEqual({ answer: 0 })
@@ -37,6 +38,8 @@ describe('step-exercise history', () => {
 		] as const
 		const instance = { mode: 'group', parameters: {}, initialState: {}, history } as const
 
+		expect(getStepInputEvents(instance, userId).map(({ eventIndex, step }) => [eventIndex, step])).toEqual([[0, 0], [1, 1]])
+		expect(getStepInputEvents(instance, userId, { resolvedOnly: true }).map(({ eventIndex }) => eventIndex)).toEqual([0])
 		expect(getLastRawInputAtStep(instance, 0, userId, { resolvedOnly: true })).toBe(resolvedInput)
 	})
 

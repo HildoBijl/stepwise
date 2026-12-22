@@ -278,6 +278,7 @@ The history helpers accept either solo or group exercise instances:
 - `getAccumulatedInput(exercise, instance, userId?, options?)` provides the interpreted version of that combined input.
 - `getAccumulatedReport(instance, userId?, options?)` combines reports from the corresponding resolved input actions in the same way.
 - `hasPreviousInput(instance, userId?)` reports whether an input exists.
+- `getStepInputEvents(instance, userId?, options?)` returns the input events with their step numbers in chronological order, following adopted group histories. It supports reconstructing partial submissions and matching them with their original reports.
 - `getLastRawInputAtStep`, `getLastInputAtStep(exercise, instance, step, userId?, options?)`, and `hasPreviousInputAtStep` provide the corresponding operations for one step.
 
 For group histories, `userId` is required. By default, lookups may return input from a pending group event. Pass `{ resolvedOnly: true }` to ignore pending actions. The accumulated helpers also accept `throughEventIndex` to reconstruct input at an earlier point in the history:
@@ -292,7 +293,7 @@ const input = getAccumulatedInput(exercise, instance, userId, { resolvedOnly: tr
 The main author-facing types are:
 
 - `MonoExerciseSpec` and `MonoExercise` for single-stage exercises.
-- `StepExerciseSpec` and `StepExercise` for guided exercises.
+- `StepExerciseSpec` and `StepExercise` for guided exercises. `StepExerciseCallbackData` provides the argument types for separately declared authoring functions.
 - `InputExerciseParameters`, `InputExerciseInput`, and `InputExerciseSolution` for exercise-specific data.
 - `GradeInputData` for the object supplied to `gradeInput`, including context and the exercise-bound `areValuesEqual` operation.
 - `ValueTypes` for optional domain capabilities on an exercise specification, and `InputExerciseValueOperations` for the operations exposed by a built exercise.

@@ -1,10 +1,12 @@
-import { useFormSnapshot, useFormStore } from '@step-wise/form'
+import { type FormSectionId, useFormSnapshot, useFormStore } from '@step-wise/form'
 import type { InputValueMap } from '@step-wise/input-interpretation'
 
 // Hook to gather properties about the state of the exercise in the form.
-export function useExerciseFormState() {
+export function useExerciseFormState(sectionIds?: readonly FormSectionId[]) {
 	const store = useFormStore<InputValueMap>()
-	const { fieldIds, inputValues, isSubmitting } = useFormSnapshot()
+	const { fieldIds: registeredFieldIds, inputValues: allInputValues, isSubmitting } = useFormSnapshot()
+	const fieldIds = sectionIds === undefined ? registeredFieldIds : [...new Set(sectionIds.flatMap(store.getSectionFieldIds))]
+	const inputValues = sectionIds === undefined ? allInputValues : Object.fromEntries(fieldIds.filter(id => Object.hasOwn(allInputValues, id)).map(id => [id, allInputValues[id]]))
 
 	// Comparison checks.
 	const areInputsEqual = (first: InputValueMap, second: InputValueMap) => {

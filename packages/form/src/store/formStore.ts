@@ -175,6 +175,7 @@ export function createFormStore<
 		subscribe,
 		registerField,
 		getSnapshot,
+		getSectionFieldIds: registry.getSectionFieldIds,
 		getFieldDomainValue,
 		getFormDomainValues,
 		setFieldInputState,

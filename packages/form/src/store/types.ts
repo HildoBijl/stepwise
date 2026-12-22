@@ -2,7 +2,7 @@ import type { FormFieldDefinition, FormFieldId, FormInputValue, FormSectionId } 
 import type { FormInputStates, FormInputValues, InitialInputUpdatePolicy, InputStateUpdater } from '../input/index.ts'
 import type { FormDomainValues, InterpretInputValue } from '../interpretation/index.ts'
 import type { FieldValidationState, FormValidationResult } from '../validation/index.ts'
-import type { FormSubmissionManagerOptions, FormSubmissionOptions, FormSubmissionResult } from '../submission/index.ts'
+import type { FormSubmissionOptions, FormSubmissionManagerOptions, FormSubmissionResult } from '../submission/index.ts'
 
 /*
  * Form store snapshot type.
@@ -41,6 +41,7 @@ export type FormStore<
 		sectionId?: FormSectionId,
 	) => () => void
 	getSnapshot: () => FormStoreSnapshot
+	getSectionFieldIds: (sectionId: FormSectionId) => FormFieldId[]
 	getFieldDomainValue: <TFieldId extends keyof TDomainValues & FormFieldId>(fieldId: TFieldId, inputValue?: FormInputValue) => TDomainValues[TFieldId] | undefined
 	getFormDomainValues: (inputValues?: FormInputValues) => Partial<TDomainValues>
 	setFieldInputState: (fieldId: FormFieldId, update: InputStateUpdater) => void

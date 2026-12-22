@@ -31,5 +31,14 @@ export type StepExerciseGradeInput<TParameters extends InputExerciseParameters =
 // Author-facing definition before the mode-specific reducers are added.
 export type StepExerciseSpec<TParameters extends InputExerciseParameters = InputExerciseParameters, TSolution extends InputExerciseSolution = InputExerciseSolution, TInputDependency = InputDependency, TContext = undefined> = InputExerciseSpec<StepExerciseMetadata, TParameters, TSolution, TInputDependency, TContext> & { gradeInput: StepExerciseGradeInput<TParameters, TInputDependency, TSolution, TContext> }
 
+// Types for exercise functions within the exercise definition file.
+type StepExerciseCallback = 'generateParameters' | 'getStaticSolution' | 'getSolution' | 'updateInputDependency' | 'gradeInput'
+export type StepExerciseCallbackData<TParameters extends InputExerciseParameters = InputExerciseParameters, TSolution extends InputExerciseSolution = InputExerciseSolution, TInputDependency = InputDependency, TContext = undefined> = {
+	[Callback in StepExerciseCallback]: Parameters<NonNullable<StepExerciseSpec<TParameters, TSolution, TInputDependency, TContext>[Callback]>>[0]
+}
+
+export type WithStepExerciseSolution<T extends { getSolution?: unknown }> = T & Required<Pick<T, 'getSolution'>>
+export type WithoutStepExerciseSolution<T> = T & { getSolution?: undefined }
+
 // Runtime exercise after the mode-specific reducers are added.
 export type StepExercise<TParameters extends InputExerciseParameters = InputExerciseParameters, TSolution extends InputExerciseSolution = InputExerciseSolution, TInputDependency = InputDependency, TContext = undefined> = InputExercise<StepExerciseMetadata, InputExerciseAction, StepExerciseState, TParameters, TSolution, TInputDependency, TContext> & Omit<StepExerciseSpec<TParameters, TSolution, TInputDependency, TContext>, 'generateParameters' | 'valueTypes'> & { type: 'step' }

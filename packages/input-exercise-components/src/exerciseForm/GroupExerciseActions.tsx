@@ -4,6 +4,8 @@ import { Check, Clear, Face, Info, Search, Send, Warning } from '@mui/icons-mate
 
 import type { UserExerciseAction } from '@step-wise/exercise-definition'
 import type { ExerciseControls, ExerciseGroup } from '@step-wise/exercise-manager'
+import type { FormSectionId } from '@step-wise/form'
+import type { InputValueMap } from '@step-wise/input-interpretation'
 import type { InputExerciseAction } from '@step-wise/input-exercises'
 
 import { messages } from '../presentation/index.ts'
@@ -17,19 +19,23 @@ type GroupMember = ExerciseGroup['members'][number]
 const firstButton = { gridColumn: { xs: '1 / -1', sm: '3' } }
 const lastButton = { gridColumn: { xs: '1 / -1', sm: '4' } }
 
-export function GroupExerciseActions({ participantId, group, actions, lastAction, adoptedUserId, onAdopt, controls, pending, submitting }: {
+export function GroupExerciseActions({ participantId, group, actions, lastAction, adoptedUserId, onAdopt, controls, pending, submitting, sectionIds, giveUpLabel, solvingStepWise, getPriorInput }: {
 	participantId: string
 	group?: ExerciseGroup
 	actions: readonly UserExerciseAction<InputExerciseAction>[]
 	lastAction?: InputExerciseAction
 	adoptedUserId?: string
-	onAdopt: (userId: string | undefined) => void
+	onAdopt: (userId: string | undefined, sourceUserId?: string) => void
 	controls: ExerciseControls<InputExerciseAction>
 	pending: boolean
 	submitting: boolean
+	sectionIds?: readonly FormSectionId[]
+	giveUpLabel?: ReactNode
+	solvingStepWise?: boolean
+	getPriorInput?: (userId: string) => InputValueMap
 }) {
 	// Determine the current status of the exercise form.
-	const { store, isSubmitting, areInputsEqual, matchesInput } = useExerciseFormState()
+	const { store, fieldIds, isSubmitting, areInputsEqual, matchesInput } = useExerciseFormState(sectionIds)
 	const disabled = pending || isSubmitting
 	const ownAction = actions.find(item => item.userId === participantId)?.action
 	const sameAsLast = lastAction?.type === 'input' && lastAction.adoptUserHistory === adoptedUserId && matchesInput(lastAction.input)
@@ -37,8 +43,9 @@ export function GroupExerciseActions({ participantId, group, actions, lastAction
 	// Group matching submissions of different group members together into submission groups.
 	const inputs = actions.filter((item): item is SubmittedInput => item.action.type === 'input')
 	const submissionGroups: SubmittedInput[][] = []
+	const priorInputs = new Map(inputs.map(({ userId }) => [userId, Object.fromEntries(Object.entries(getPriorInput?.(userId) ?? {}).filter(([id]) => !fieldIds.includes(id)))]))
 	for (const item of inputs) {
-		const matchingSubmissionGroup = submissionGroups.find(([first]) => areInputsEqual(first.action.input, item.action.input))
+		const matchingSubmissionGroup = submissionGroups.find(([first]) => areInputsEqual(first.action.input, item.action.input) && areInputsEqual(priorInputs.get(first.userId) ?? {}, priorInputs.get(item.userId) ?? {}))
 		if (matchingSubmissionGroup) matchingSubmissionGroup.push(item)
 		else submissionGroups.push([item])
 	}
@@ -59,8 +66,9 @@ export function GroupExerciseActions({ participantId, group, actions, lastAction
 
 	// Handler that lets a user see the submission of another user.
 	function showSubmission({ action, userId }: SubmittedInput) {
-		store.setInputValues(action.input)
-		onAdopt(userId === participantId ? action.adoptUserHistory : userId)
+		if (sectionIds === undefined) store.setInputValues(action.input)
+		else store.patchInputValues(action.input)
+		onAdopt(userId === participantId ? action.adoptUserHistory : userId, userId)
 	}
 
 	// Render the exercise buttons.
@@ -73,7 +81,7 @@ export function GroupExerciseActions({ participantId, group, actions, lastAction
 			<GroupStatus gridColumn={{ xs: '1 / -1', sm: '1 / 3' }}>{messages.unequalSolution}</GroupStatus>}
 
 		{ownAction?.type !== 'giveUp' && <Button sx={firstButton} type="button" variant="contained" color="secondary" startIcon={<Clear />} disabled={disabled}
-			onClick={() => void controls.submitAction?.({ type: 'giveUp' })}><span className="groupActionLabel">{messages.giveUp}</span></Button>}
+			onClick={() => void controls.submitAction?.({ type: 'giveUp' })}><span className="groupActionLabel">{giveUpLabel ?? messages.giveUp}</span></Button>}
 		<Button sx={lastButton} type="submit" variant="contained" endIcon={<Send />} disabled={disabled || sameAsLast}>
 			<span className="groupActionLabel">{submitting ? messages.submitting : messages.sendSubmission}</span>
 		</Button>
@@ -93,14 +101,14 @@ export function GroupExerciseActions({ participantId, group, actions, lastAction
 			</GroupMemberRow>
 		})}
 
-		{voters.length > 0 && <GroupMemberRow label={messages.givenUp} members={getMembers(voters)}>
-			{ownAction?.type === 'giveUp' && controls.cancelAction && <Button sx={lastButton} type="button" variant="contained" color="secondary" startIcon={<Clear />} disabled={disabled} onClick={() => void controls.cancelAction?.()}><span className="groupActionLabel">{messages.cancelGivingUp}</span></Button>}
+		{voters.length > 0 && <GroupMemberRow label={solvingStepWise ? messages.solveStepWiseStatus : messages.givenUp} members={getMembers(voters)}>
+			{ownAction?.type === 'giveUp' && controls.cancelAction && <Button sx={lastButton} type="button" variant="contained" color="secondary" startIcon={<Clear />} disabled={disabled} onClick={() => void controls.cancelAction?.()}><span className="groupActionLabel">{solvingStepWise ? messages.cancelSolveStepWise : messages.cancelGivingUp}</span></Button>}
 		</GroupMemberRow>}
 
 		{canResolve && <>
-			<GroupStatus info gridColumn={{ xs: '1 / -1', sm: '1 / 4' }}>{allGaveUp ? messages.allGaveUp : messages.submissionsReceived}</GroupStatus>
+			<GroupStatus info gridColumn={{ xs: '1 / -1', sm: '1 / 4' }}>{allGaveUp ? (solvingStepWise ? messages.allStepWise : messages.allGaveUp) : messages.submissionsReceived}</GroupStatus>
 			<Button sx={lastButton} type="button" variant="contained" startIcon={allGaveUp ? <Clear /> : <Check />} disabled={disabled} onClick={() => void controls.resolveEvent?.()}>
-				<span className="groupActionLabel">{allGaveUp ? messages.confirmGivingUp : messages.resolveEvent}</span>
+				<span className="groupActionLabel">{allGaveUp ? (solvingStepWise ? messages.confirmSolvingStepWise : messages.confirmGivingUp) : messages.resolveEvent}</span>
 			</Button>
 		</>}
 

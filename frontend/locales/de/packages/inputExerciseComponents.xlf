@@ -2,87 +2,165 @@
 <xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" xmlns:swi18n="https://step-wise.com/ns/i18n" version="2.1" srcLang="en" trgLang="de">
 	<file id="catalog">
 		<group id="shared">
-			<unit id="practice">
-				<segment>
-					<source>Practice exercise</source>
-					<target swi18n:sourceContentFingerprint="f8d957306534c6ff" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Übung</target>
-				</segment>
-			</unit>
-			<unit id="example">
-				<segment>
-					<source>Example exercise</source>
-					<target swi18n:sourceContentFingerprint="a9cff989d4c6832c" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Beispielübung</target>
-				</segment>
-			</unit>
-			<unit id="solution">
-				<segment>
-					<source>Solution</source>
-					<target swi18n:sourceContentFingerprint="581e97f84c2e1a91" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Lösung</target>
-				</segment>
-			</unit>
-			<unit id="refreshExample">
-				<segment>
-					<source>Refresh example</source>
-					<target swi18n:sourceContentFingerprint="68e61e0e537619d7" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Beispiel neu laden</target>
-				</segment>
-			</unit>
-			<unit id="check">
-				<segment>
-					<source>Submit and check</source>
-					<target swi18n:sourceContentFingerprint="7d168d9513e3eac7" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Überprüfen</target>
-				</segment>
-			</unit>
-			<unit id="submitting">
-				<segment>
-					<source>Submitting…</source>
-					<target swi18n:sourceContentFingerprint="e5639396c82ff192" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Wird eingereicht…</target>
-				</segment>
-			</unit>
-			<unit id="next">
-				<segment>
-					<source>Next exercise</source>
-					<target swi18n:sourceContentFingerprint="26c68e79d1885c87" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Nächste Aufgabe</target>
-				</segment>
-			</unit>
-			<unit id="starting">
-				<segment>
-					<source>Starting…</source>
-					<target swi18n:sourceContentFingerprint="6921d1a5e47547fa" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Wird gestartet…</target>
-				</segment>
-			</unit>
-			<unit id="insertSolution">
-				<segment>
-					<source>Insert solution</source>
-					<target swi18n:sourceContentFingerprint="971a0acf92473ae4" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Lösung einfügen</target>
-				</segment>
-			</unit>
-			<unit id="loadingSolution">
-				<segment>
-					<source>Loading solution…</source>
-					<target swi18n:sourceContentFingerprint="93f298eb0112aab1" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Lösung wird geladen…</target>
-				</segment>
-			</unit>
-			<unit id="solutionError">
-				<segment>
-					<source>The solution could not be loaded.</source>
-					<target swi18n:sourceContentFingerprint="41081fe31f0ea28a" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Die Lösung konnte nicht geladen werden.</target>
-				</segment>
-			</unit>
-			<unit id="insertError">
-				<segment>
-					<source>The solution could not be inserted.</source>
-					<target swi18n:sourceContentFingerprint="9b56ee800d432d33" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Die Lösung konnte nicht eingefügt werden.</target>
-				</segment>
-			</unit>
-			<unit id="operationError">
-				<segment>
-					<source>The exercise action failed. Try again.</source>
-					<target swi18n:sourceContentFingerprint="828adcf0197d7581" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Die Aktion ist fehlgeschlagen. Versuche es erneut.</target>
-				</segment>
-			</unit>
+			<group id="shared">
+				<unit id="practice">
+					<segment>
+						<source>Practice exercise</source>
+						<target swi18n:sourceContentFingerprint="f8d957306534c6ff" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Übung</target>
+					</segment>
+				</unit>
+				<unit id="solution">
+					<segment>
+						<source>Solution</source>
+						<target swi18n:sourceContentFingerprint="581e97f84c2e1a91" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Lösung</target>
+					</segment>
+				</unit>
+				<unit id="submitting">
+					<segment>
+						<source>Submitting…</source>
+						<target swi18n:sourceContentFingerprint="e5639396c82ff192" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Wird eingereicht…</target>
+					</segment>
+				</unit>
+				<unit id="next">
+					<segment>
+						<source>Next exercise</source>
+						<target swi18n:sourceContentFingerprint="26c68e79d1885c87" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Nächste Aufgabe</target>
+					</segment>
+				</unit>
+				<unit id="starting">
+					<segment>
+						<source>Starting…</source>
+						<target swi18n:sourceContentFingerprint="6921d1a5e47547fa" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Wird gestartet…</target>
+					</segment>
+				</unit>
+				<unit id="loadingSolution">
+					<segment>
+						<source>Loading solution…</source>
+						<target swi18n:sourceContentFingerprint="93f298eb0112aab1" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Lösung wird geladen…</target>
+					</segment>
+				</unit>
+				<unit id="solutionError">
+					<segment>
+						<source>The solution could not be loaded.</source>
+						<target swi18n:sourceContentFingerprint="41081fe31f0ea28a" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Die Lösung konnte nicht geladen werden.</target>
+					</segment>
+				</unit>
+				<unit id="operationError">
+					<segment>
+						<source>The exercise action failed. Try again.</source>
+						<target swi18n:sourceContentFingerprint="828adcf0197d7581" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Die Aktion ist fehlgeschlagen. Versuche es erneut.</target>
+					</segment>
+				</unit>
+			</group>
+			<group id="mono">
+				<unit id="giveUp">
+					<segment>
+						<source>I give up</source>
+						<target swi18n:sourceContentFingerprint="611a312ac782e00f" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Ich gebe auf</target>
+					</segment>
+				</unit>
+			</group>
+			<group id="step">
+				<unit id="step">
+					<segment>
+						<source>Step <ph id="x1" type="ui" subType="xlf:var" swi18n:name="step"/></source>
+						<target swi18n:sourceContentFingerprint="73ab7efc224067f2" swi18n:sourceStructureFingerprint="f220b14c56cbd7bc">Schritt <ph id="x1" type="ui" subType="xlf:var" swi18n:name="step"/></target>
+					</segment>
+				</unit>
+				<unit id="solveStepWise">
+					<segment>
+						<source>Solve this Step-Wise</source>
+						<target swi18n:sourceContentFingerprint="c092faafdcbd5cb4" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Schrittweise lösen</target>
+					</segment>
+				</unit>
+				<unit id="giveUpStep">
+					<segment>
+						<source>I give up this step</source>
+						<target swi18n:sourceContentFingerprint="843e19b84587b131" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Ich gebe diesen Schritt auf</target>
+					</segment>
+				</unit>
+			</group>
 		</group>
-		<group id="attemptMode">
-			<group id="group">
+		<group id="solo">
+			<group id="shared">
+				<unit id="example">
+					<segment>
+						<source>Example exercise</source>
+						<target swi18n:sourceContentFingerprint="a9cff989d4c6832c" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Beispielübung</target>
+					</segment>
+				</unit>
+				<unit id="refreshExample">
+					<segment>
+						<source>Refresh example</source>
+						<target swi18n:sourceContentFingerprint="68e61e0e537619d7" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Beispiel neu laden</target>
+					</segment>
+				</unit>
+				<unit id="check">
+					<segment>
+						<source>Submit and check</source>
+						<target swi18n:sourceContentFingerprint="7d168d9513e3eac7" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Überprüfen</target>
+					</segment>
+				</unit>
+				<unit id="insertSolution">
+					<segment>
+						<source>Insert solution</source>
+						<target swi18n:sourceContentFingerprint="971a0acf92473ae4" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Lösung einfügen</target>
+					</segment>
+				</unit>
+				<unit id="insertError">
+					<segment>
+						<source>The solution could not be inserted.</source>
+						<target swi18n:sourceContentFingerprint="9b56ee800d432d33" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Die Lösung konnte nicht eingefügt werden.</target>
+					</segment>
+				</unit>
+			</group>
+			<group id="step">
+				<unit id="tryMain">
+					<segment>
+						<source>Try the main exercise</source>
+						<target swi18n:sourceContentFingerprint="173d11535a301b19" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Versuche die Hauptaufgabe</target>
+					</segment>
+				</unit>
+				<unit id="tryStep">
+					<segment>
+						<source>Try out step <ph id="x1" type="ui" subType="xlf:var" swi18n:name="step"/></source>
+						<target swi18n:sourceContentFingerprint="65db94eef83b5649" swi18n:sourceStructureFingerprint="f220b14c56cbd7bc">Versuche Schritt <ph id="x1" type="ui" subType="xlf:var" swi18n:name="step"/></target>
+					</segment>
+				</unit>
+				<unit id="exampleStepLabel">
+					<segment>
+						<source>Example step</source>
+						<target swi18n:sourceContentFingerprint="9d39b9da0f76fac4" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Beispielschritt</target>
+					</segment>
+				</unit>
+				<unit id="confirmSplitTitle">
+					<segment>
+						<source>Are you sure?</source>
+						<target swi18n:sourceContentFingerprint="18dd8e655009fb7d" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Bist du dir sicher?</target>
+					</segment>
+				</unit>
+				<unit id="confirmSplitMessage">
+					<segment>
+						<source>The goal of Step-Wise is that you can eventually solve exercises without using steps. If you give up without trying, then this counts as an incorrect submission. Your skill rating will decrease.</source>
+						<target swi18n:sourceContentFingerprint="63f8b08e2a7912eb" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Das Ziel von Step-Wise ist, dass du die Aufgaben irgendwann ohne Zwischenschritte lösen kannst. Wenn du aufgibst, ohne es versucht zu haben, wird dies als fehlerhafte Antwort gewertet. Deine Kompetenzbewertung sinkt.</target>
+					</segment>
+				</unit>
+				<unit id="confirmSplitCancel">
+					<segment>
+						<source>Not yet ...</source>
+						<target swi18n:sourceContentFingerprint="03bf6241ee2ff74b" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Moment mal ...</target>
+					</segment>
+				</unit>
+				<unit id="showSteps">
+					<segment>
+						<source>Show steps</source>
+						<target swi18n:sourceContentFingerprint="6c7a5acdb3e2757a" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Schritte anzeigen</target>
+					</segment>
+				</unit>
+			</group>
+		</group>
+		<group id="group">
+			<group id="shared">
 				<unit id="sendSubmission">
 					<segment>
 						<source>Send submission</source>
@@ -99,6 +177,12 @@
 					<segment>
 						<source>Cancel giving up</source>
 						<target swi18n:sourceContentFingerprint="0de1f6e20dac3d67" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Aufgeben abbrechen</target>
+					</segment>
+				</unit>
+				<unit id="resolveEvent">
+					<segment>
+						<source>Check submissions</source>
+						<target swi18n:sourceContentFingerprint="1395f33f7eb98ecf" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Einreichungen überprüfen</target>
 					</segment>
 				</unit>
 				<unit id="confirmGivingUp">
@@ -119,12 +203,6 @@
 						<target swi18n:sourceContentFingerprint="6543f6b0c8cd2911" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Auch einreichen</target>
 					</segment>
 				</unit>
-				<unit id="resolveEvent">
-					<segment>
-						<source>Check submissions</source>
-						<target swi18n:sourceContentFingerprint="1395f33f7eb98ecf" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Einreichungen überprüfen</target>
-					</segment>
-				</unit>
 				<unit id="submitted">
 					<segment>
 						<source>Submitted:</source>
@@ -137,6 +215,12 @@
 						<target swi18n:sourceContentFingerprint="37928f7417e4fcbc" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Aufgegeben:</target>
 					</segment>
 				</unit>
+				<unit id="missing">
+					<segment>
+						<source>Missing:</source>
+						<target swi18n:sourceContentFingerprint="6bf11826166bafba" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Fehlt:</target>
+					</segment>
+				</unit>
 				<unit id="submissionsReceived">
 					<segment>
 						<source>All submissions have been received.</source>
@@ -147,12 +231,6 @@
 					<segment>
 						<source>Everyone gave up.</source>
 						<target swi18n:sourceContentFingerprint="adb1336df9d2a7d1" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Alle haben aufgegeben.</target>
-					</segment>
-				</unit>
-				<unit id="missing">
-					<segment>
-						<source>Missing:</source>
-						<target swi18n:sourceContentFingerprint="6bf11826166bafba" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Fehlt:</target>
 					</segment>
 				</unit>
 				<unit id="unequalSolution">
@@ -168,13 +246,29 @@
 					</segment>
 				</unit>
 			</group>
-		</group>
-		<group id="exerciseType">
-			<group id="mono">
-				<unit id="giveUp">
+			<group id="step">
+				<unit id="solveStepWiseStatus">
 					<segment>
-						<source>I give up</source>
-						<target swi18n:sourceContentFingerprint="611a312ac782e00f" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Ich gebe auf</target>
+						<source>Solve Step-Wise:</source>
+						<target swi18n:sourceContentFingerprint="68b2f34f7c1185ac" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Schrittweise lösen:</target>
+					</segment>
+				</unit>
+				<unit id="cancelSolveStepWise">
+					<segment>
+						<source>Cancel solving Step-Wise</source>
+						<target swi18n:sourceContentFingerprint="b547f4f30efb2ef5" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Schrittweises Lösen abbrechen</target>
+					</segment>
+				</unit>
+				<unit id="allStepWise">
+					<segment>
+						<source>Everyone votes for solving this Step-Wise.</source>
+						<target swi18n:sourceContentFingerprint="41eb91872503ff3e" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Alle stimmen für eine schrittweise Lösung.</target>
+					</segment>
+				</unit>
+				<unit id="confirmSolvingStepWise">
+					<segment>
+						<source>Confirm solving Step-Wise</source>
+						<target swi18n:sourceContentFingerprint="aada283038c8c0bb" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Schrittweises Lösen bestätigen</target>
 					</segment>
 				</unit>
 			</group>

@@ -3,6 +3,7 @@ import { Alert, Button } from '@mui/material'
 
 import { type ExerciseCollection, type ExerciseUnavailable, LocalExerciseSession } from '@step-wise/exercise-manager'
 import { Translation, TranslationGroup, useTextTranslation } from '@step-wise/i18n'
+import { processStepExerciseExampleAction } from '@step-wise/input-exercise-components'
 import type { SkillId } from '@step-wise/module-tree-definition'
 
 import { ErrorBoundary, ErrorNote, LoadingNote } from 'ui/components'
@@ -53,6 +54,7 @@ export function LocalExercisePage({ skillId, mode, exerciseId }: { skillId: Skil
 			exercises={exercises}
 			context={undefined}
 			mode={mode}
+			processExampleAction={input => processStepExerciseExampleAction(input, exercises)}
 			{...(exerciseId !== undefined && { exerciseId })}
 			fallback={<GeneratingExercise />}
 			renderUnavailable={renderExerciseUnavailable}

@@ -123,6 +123,8 @@ import { FormSection } from '@step-wise/form'
 
 For a step-by-step form, pass `submissionSections={['step-2']}` to `Form` or call `store.submit({ sectionIds: ['step-2'] })` directly. Only the active fields in those sections are validated and included in the submission. Multiple section IDs may be supplied. The form's section selection can change between submissions. Omit the selection to submit all active fields. When the submitted field set varies, use input and domain value maps that allow those fields to be absent.
 
+Use `store.getSectionFieldIds(sectionId)` to read the currently registered field IDs of a section, for example when determining which inputs to compare with a partial submission.
+
 Native form submission with `submissionSections` uses the Form's validation instead of browser-wide constraint validation.
 
 Set `readOnly` on `Form`, `FormProvider`, `FormSection`, or in the options passed to `useFormField`. The hook returns an effective `readOnly` flag when any enclosing scope or the field enables it. Use this flag to control editor interactions. Store operations remain available for loading saved answers, validating fields, and submitting values.

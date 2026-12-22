@@ -46,9 +46,12 @@ describe('form store', () => {
 			inputValues: { answer: { type: 'Test', value: '3' } },
 		})
 		expect(store.getSnapshot()).toBe(registeredSnapshot)
+		expect(store.getSectionFieldIds('main')).toEqual(['answer'])
+		expect(store.getSectionFieldIds('other')).toEqual([])
 
 		unregister()
 		expect(store.getSnapshot().fieldIds).toEqual([])
+		expect(store.getSectionFieldIds('main')).toEqual([])
 		expect(listener).toHaveBeenCalledTimes(2)
 	})
 

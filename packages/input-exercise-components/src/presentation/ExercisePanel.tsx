@@ -1,4 +1,4 @@
-import { type PropsWithChildren, type ReactNode, type Ref, useId, useRef, useState } from 'react'
+import { type PropsWithChildren, type ReactNode, type Ref, useId, useLayoutEffect, useRef, useState } from 'react'
 import { Box, Button, ButtonBase, Collapse, SvgIcon } from '@mui/material'
 import { ArrowForward, Refresh } from '@mui/icons-material'
 
@@ -51,12 +51,13 @@ const railStyle = {
 } as const
 
 // A display container in which to show a part of an input exercise. 
-export function ExercisePanel({ title, children, expanded = true, onToggle, refresh, refreshing }: PropsWithChildren<{
+export function ExercisePanel({ title, children, expanded = true, onToggle, refresh, refreshing, scrollIntoView }: PropsWithChildren<{
 	title: ReactNode
 	expanded?: boolean
 	onToggle?: () => void
 	refresh?: () => Promise<boolean>
 	refreshing?: boolean
+	scrollIntoView?: boolean
 }>) {
 	// Define IDs and labels for accessibility.
 	const headingId = useId()
@@ -67,6 +68,9 @@ export function ExercisePanel({ title, children, expanded = true, onToggle, refr
 	// Set up references for the panel and whether or not to scroll.
 	const panel = useRef<HTMLDivElement>(null)
 	const scrollWhenOpened = useRef(false)
+	useLayoutEffect(() => {
+		if (scrollIntoView) panel.current?.scrollIntoView?.({ behavior: 'smooth', block: 'nearest' })
+	}, [scrollIntoView])
 
 	// Set up a toggle function for opening/closing.
 	const toggle = () => {
