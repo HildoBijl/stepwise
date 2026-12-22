@@ -50,7 +50,6 @@
 		"@step-wise/react-components": "^0.1.0",
 		"@step-wise/react-utils": "^0.1.2",
 		"@step-wise/serialization": "^0.1.0",
-		"@step-wise/settings": "^0.1.0",
 		"@step-wise/skill-setup": "^0.1.0",
 		"@step-wise/skill-tracking": "^0.1.0",
 		"@step-wise/value-types": "^0.1.0",

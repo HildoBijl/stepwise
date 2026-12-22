@@ -1,9 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 
-import { currentPrivacyPolicyVersion } from '@step-wise/settings'
-
 import { InvalidInputError } from '../../../../src/errors.ts'
-import { createUserResolvers } from '../../../../src/modules/user/resolvers.ts'
+import { createUserResolvers, currentPrivacyPolicyVersion } from '../../../../src/modules/user/resolvers.ts'
 import type { UserContext, UserRecord } from '../../../../src/modules/user/index.ts'
 
 function createUser(overrides: Partial<UserRecord> = {}): UserRecord {

@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { currentPrivacyPolicyVersion } from '@step-wise/settings'
-
+import { currentPrivacyPolicyVersion } from '../../../../src/modules/user/resolvers.ts'
 import surfConextMockData from '../../../../src/modules/authentication/surfConext/mockData.json' with { type: 'json' }
 
 import { createClient } from '../../../support/client.ts'

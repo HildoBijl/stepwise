@@ -1,11 +1,11 @@
-import { currentPrivacyPolicyVersion } from '@step-wise/settings'
-
 import { InvalidInputError } from '../../errors.ts'
 
 import type { ApiContext } from '../types.ts'
 
 import type { UserRecord } from './models.ts'
 import { getAllUsers, getUser } from './service.ts'
+
+export const currentPrivacyPolicyVersion = 4
 
 export type UserContext = Pick<ApiContext, 'db' | 'user' | 'isAdmin' | 'loaders' | 'ensureSignedIn' | 'ensureAdmin'>
 

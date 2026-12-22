@@ -1,5 +1,4 @@
 import { isNumber, isNumeric, isLetter, removeAt, insertAt, first } from '@step-wise/js-utils'
-import { defaultDecimalSeparator as decimalSeparator } from '@step-wise/settings'
 import { accentNames, constructTypes, textFunctions } from '@step-wise/cas'
 import { getHorizontalClickSide } from '@step-wise/browser-utils'
 import { latexMinus } from '@step-wise/math-display'
@@ -12,8 +11,6 @@ import { isCharElementEmpty, getCursorPropertiesFromElements, getClosestElement 
 import { allFunctions as ExpressionFunctions } from './Expression'
 import { getDeepestExpression } from './support/ExpressionSupport'
 import { isCursorKey } from './support/acceptsKey'
-
-const decimalSeparatorTex = decimalSeparator === ',' ? '{,}' : decimalSeparator
 
 const pmSymbols = [
 	{ name: 'pm', symbol: '±' },
@@ -86,7 +83,7 @@ function getLatex(FI, options) {
 			return str // Don't change the last string.
 		if (str.endsWith('\\left') || str.endsWith('\\right') || str.endsWith('\\'))
 			return `${str}.` // Add a period after this string.
-		return `${str}${decimalSeparatorTex}` // Apply the decimalSeparator.
+		return `${str}{,}` // Use a comma as the decimal separator.
 	}).join('')
 
 	// All done.
@@ -99,7 +96,7 @@ function getLatexChars(FI) {
 		return emptyElementChar.split('')
 
 	value = value.replace(/\*/g, '⋅') // This is what appears for the cdot.
-	value = value.replace(/\./g, decimalSeparator) // Decimal separator for language-dependent processing of numbers.
+	value = value.replace(/\./g, ',') // Use the decimal separator for legacy number processing.
 	value = value.replace(/-/g, latexMinus) // Latex minuses.
 	return value.split('')
 }

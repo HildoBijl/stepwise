@@ -1,7 +1,6 @@
 import React from 'react'
 
 import { isNumber } from '@step-wise/js-utils'
-import { defaultDecimalSeparator } from '@step-wise/settings'
 import { latexMinus } from '@step-wise/math-display'
 
 import { InlineCursor } from './InlineCursor'
@@ -16,7 +15,7 @@ export function CharString({ str, cursor = undefined }) {
 
 	// Preprocess the string.
 	str = str.replace('-', latexMinus) // Replace a minus sign by a special minus sign.
-	str = str.replace('.', defaultDecimalSeparator) // Replace a period by a decimal separator.
+	str = str.replace('.', ',') // Replace a period by a decimal separator.
 
 	// Set up the digits array with JSX elements, add a potential cursor and return it all.
 	const chars = str.split('').map((char, ind) => <span className="char" key={ind}>{char}</span>)
