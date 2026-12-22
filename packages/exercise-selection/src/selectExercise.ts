@@ -2,8 +2,8 @@ import { ensureArray, ensureNumber, sum, sample, filterProperties } from '@step-
 import { normalPDF } from '@step-wise/math-tools'
 import type { SkillId } from '@step-wise/skill-setup'
 import type { SkillLevelSet } from '@step-wise/skill-tracking'
-import { type ExerciseMode, resolveExerciseMetadata } from '@step-wise/exercise-definition'
-import { type ExerciseId, type ExerciseCollection, filterExerciseCollectionByMode, isExerciseCollection } from '@step-wise/exercise-bundling'
+import { resolveExerciseMetadata } from '@step-wise/exercise-definition'
+import { type ExerciseId, type ExerciseCollection, getExercisesSupportingMode } from '@step-wise/exercise-bundling'
 
 import type { PreviousExercise } from './types.ts'
 import { selectionThresholdFactor, successRateSpread, targetSuccessRate } from './settings.ts'
@@ -59,18 +59,4 @@ export function getSelectionProbabilities(successRates: number[], weights?: numb
 	const selectionScoresSum = sum(selectionScores)
 	if (selectionScoresSum <= 0) throw new RangeError('Invalid selection weights: at least one eligible exercise must have a positive weight.')
 	return selectionScores.map(rate => rate / selectionScoresSum)
-}
-
-// Select a random exercise without taking skill data into account.
-export function selectRandomExercise(exercises: ExerciseCollection, mode: ExerciseMode): ExerciseId {
-	const exercisesForMode = getExercisesSupportingMode(exercises, mode)
-	const weights = Object.values(exercisesForMode).map(exercise => resolveExerciseMetadata(exercise.metadata).weight)
-	return sample(Object.keys(exercisesForMode), { weights })
-}
-
-function getExercisesSupportingMode(exercises: ExerciseCollection, mode: ExerciseMode): ExerciseCollection {
-	if (!isExerciseCollection(exercises)) throw new TypeError('Invalid request: cannot pick an exercise. No valid exercise collection was provided.')
-	const exercisesForMode = filterExerciseCollectionByMode(exercises, mode)
-	if (Object.values(exercisesForMode).length === 0) throw new Error(`Invalid request: cannot pick an exercise. No exercises support the requested mode "${mode}".`)
-	return exercisesForMode
 }

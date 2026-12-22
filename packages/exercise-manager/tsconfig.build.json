@@ -11,7 +11,7 @@
 	},
 	"references": [
 		{ "path": "../exercise-definition/tsconfig.build.json" },
-		{ "path": "../exercise-selection/tsconfig.build.json" }
+		{ "path": "../exercise-bundling/tsconfig.build.json" }
 	],
 	"include": ["src/**/*.ts", "src/**/*.tsx"]
 }

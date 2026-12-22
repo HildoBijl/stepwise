@@ -30,8 +30,8 @@
 		"test:watch": "vitest"
 	},
 	"dependencies": {
-		"@step-wise/exercise-definition": "^0.3.0",
-		"@step-wise/exercise-selection": "^0.1.0"
+		"@step-wise/exercise-bundling": "^0.1.0",
+		"@step-wise/exercise-definition": "^0.3.0"
 	},
 	"peerDependencies": {
 		"react": "^19.2.0"

@@ -32,7 +32,7 @@ Use `ExerciseOptionsProvider` to configure general rendering options such as tea
 />
 ```
 
-The session generates an in-memory solo attempt and starts it with empty history. `controls.submitAction(action)` runs the definition's solo reducer and records its state and optional report. `controls.startNewExercise()` selects and generates another attempt. Supply `exerciseId` to always regenerate the same exercise, such as in a developer playground. Key the session by skill or module when navigating between collections.
+The session uses random instance generation from `@step-wise/exercise-bundling` to create an in-memory solo attempt with empty history. `controls.submitAction(action)` runs the definition's solo reducer and records its state and optional report. `controls.startNewExercise()` selects and generates another attempt. Supply `exerciseId` to always regenerate the same exercise, such as in a developer playground. Key the session by skill or module when navigating between collections.
 
 Set `mode` to `practice` for guest practice, `demo` for a sandbox, or `example` to pass `example: true` to parameter generation. The supplied `context` is available to the renderer and the local definition's generation and reducer functions.
 

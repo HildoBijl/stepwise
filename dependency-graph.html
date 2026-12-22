@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Step-Wise package dependencies</title>
+	<style>
+		:root {
+			color-scheme: light;
+			--ink: #172a35;
+			--muted: #647580;
+			--line: #d7e1e4;
+			--green: #127b45;
+			--blue: #1762a1;
+			--orange: #a76b25;
+			--paper: #fff;
+			font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+		}
+		* { box-sizing: border-box; }
+		body { background: #f2f5f4; color: var(--ink); margin: 0; padding: 24px clamp(14px, 3vw, 44px) 36px; }
+		main { max-width: 2600px; margin: auto; }
+		h1 { font-size: clamp(24px, 3vw, 34px); line-height: 1.15; letter-spacing: -.025em; margin: 0 0 8px; }
+		h2 { font-size: 15px; margin: 0 0 8px; }
+		p { margin: 0; }
+		.subtitle { color: var(--muted); margin-bottom: 20px; }
+		.panel { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 2px 6px #244a3310; }
+		.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 16px; }
+		.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+		.toolbar .view-toggle { margin-left: auto; }
+		button, select { font: inherit; color: inherit; background: white; border: 1px solid #c8d6d9; border-radius: 6px; padding: 7px 11px; cursor: pointer; }
+		button:hover, select:hover { border-color: var(--green); }
+		button[aria-pressed="true"] { background: #e3f2e8; color: #075c32; border-color: #9dc9ac; font-weight: 600; }
+		button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+		#package-select { min-width: 180px; max-width: 100%; }
+		#zoom-label { min-width: 45px; text-align: center; color: var(--muted); font-variant-numeric: tabular-nums; }
+		.legend { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; padding: 10px 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+		.legend span { display: inline-flex; align-items: center; gap: 6px; }
+		.badge { display: inline-flex; justify-content: center; align-items: center; font-size: 11px; font-weight: 650; padding: 1px 5px; border-radius: 4px; white-space: nowrap; }
+		.badge.react { background: #e6f4fb; color: #16638c; border: 1px solid #add5e8; }
+		.badge.mui { background: #ece9fa; color: #5842a0; border: 1px solid #cfc7ef; }
+		.swatch { width: 20px; border-top: 3px solid; }
+		.swatch.dep { color: var(--blue); }
+		.swatch.dependent { color: var(--orange); }
+		#selection { border-top: 1px solid var(--line); padding: 14px 16px; display: grid; grid-template-columns: minmax(200px, 1fr) minmax(180px, 1.5fr) minmax(180px, 1.5fr); gap: 16px; align-items: start; }
+		#selection[hidden], [hidden] { display: none !important; }
+		.detail-label { color: var(--muted); font-size: 12px; margin-bottom: 5px; }
+		.detail-meta { font-size: 12px; color: var(--muted); margin-top: 5px; }
+		.package-links { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 5px; }
+		.package-link { font-size: 12px; padding: 3px 7px; color: var(--blue); }
+		#graph-viewport { overflow: auto; max-height: 76vh; border-top: 1px solid var(--line); background: #fafcfb; border-radius: 0 0 12px 12px; }
+		#graph { display: block; }
+		.layer-band { fill: #f5f8f6; }
+		.layer-band.alternate { fill: #edf3f0; }
+		.layer-heading { font-size: 15px; font-weight: 700; fill: #3a5a51; }
+		.layer-count { font-size: 12px; fill: #73877f; }
+		.edge { fill: none; stroke: #adc1ba; stroke-width: 1.25; opacity: .8; }
+		.edge.dim { opacity: .12; }
+		.edge.dependency { stroke: var(--blue); stroke-width: 2.5; opacity: .95; }
+		.edge.dependent { stroke: var(--orange); stroke-width: 2.5; opacity: .95; }
+		.node { cursor: pointer; }
+		.node rect.card { fill: white; stroke: #abc0b8; stroke-width: 1.2; }
+		.node:hover rect.card, .node:focus-visible rect.card { stroke: var(--green); stroke-width: 2.5; }
+		.node.selected rect.card { fill: #e2f4e7; stroke: var(--green); stroke-width: 2.8; }
+		.node.dependency rect.card { fill: #edf6fc; stroke: var(--blue); stroke-width: 2; }
+		.node.dependent rect.card { fill: #fff4e5; stroke: var(--orange); stroke-width: 2; }
+		.node.dim { opacity: .27; }
+		.node-name { font-size: 14px; font-weight: 620; fill: var(--ink); pointer-events: none; }
+		.node-type { font-size: 10px; font-weight: 650; pointer-events: none; }
+		#list-viewport { overflow-x: auto; border-top: 1px solid var(--line); padding: 0 16px 16px; }
+		table { border-collapse: collapse; width: 100%; text-align: left; min-width: 660px; }
+		th, td { padding: 9px 10px; border-bottom: 1px solid #e4ece8; vertical-align: top; }
+		th { font-size: 12px; color: var(--muted); font-weight: 650; }
+		td:first-child { width: 65px; font-variant-numeric: tabular-nums; }
+		tr.layer-start td { border-top: 2px solid #c9d9d1; }
+		tr.selected td { background: #e3f2e8; }
+		.list-name { font: inherit; font-weight: 650; border: none; color: var(--ink); padding: 0; background: transparent; text-align: left; }
+		.list-name:hover { text-decoration: underline; }
+		.muted { color: var(--muted); }
+		.footnote { color: var(--muted); font-size: 12px; margin-top: 12px; }
+		@media (max-width: 750px) {
+			body { padding-top: 14px; }
+			#selection { grid-template-columns: 1fr; gap: 10px; }
+			.toolbar .view-toggle { margin-left: 0; }
+			#graph-viewport { max-height: 68vh; }
+		}
+	</style>
+</head>
+<body>
+	<main>
+		<h1>Step-Wise package dependencies</h1>
+		<p class="subtitle">Dependencies point upward. Packages within each layer are positioned near the packages they use.</p>
+		<section class="panel" aria-label="Dependency overview">
+			<div class="toolbar">
+				<div class="controls">
+					<label for="package-select">Package</label>
+					<select id="package-select"><option value="">All packages</option></select>
+					<button id="clear" type="button">Clear selection</button>
+				</div>
+				<label><input type="checkbox" id="transitive"> Include indirect connections</label>
+				<div class="controls view-toggle" aria-label="View">
+					<button id="graph-button" type="button" aria-pressed="true">Graph</button>
+					<button id="list-button" type="button" aria-pressed="false">List</button>
+				</div>
+				<div class="controls" id="zoom-controls" aria-label="Graph zoom">
+					<button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+					<output id="zoom-label">100%</output>
+					<button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+					<button type="button" id="fit">Fit width</button>
+				</div>
+			</div>
+			<div class="legend">
+				<span><b class="badge react">React</b> Declared React dependency</span>
+				<span><b class="badge mui">MUI</b> Declared MUI dependency</span>
+				<span><i class="swatch dep"></i> Dependencies of selection</span>
+				<span><i class="swatch dependent"></i> Packages using selection</span>
+			</div>
+			<div id="selection" hidden aria-live="polite">
+				<div><h2 id="selected-name"></h2><p id="selected-meta" class="detail-meta"></p></div>
+				<div><p id="dependencies-label" class="detail-label">Dependencies</p><div id="dependency-links" class="package-links"></div></div>
+				<div><p id="dependents-label" class="detail-label">Used by</p><div id="dependent-links" class="package-links"></div></div>
+			</div>
+			<div id="graph-viewport">
+				<svg id="graph" role="group" aria-label="Layered package dependency graph" xmlns="http://www.w3.org/2000/svg"></svg>
+			</div>
+			<div id="list-viewport" hidden>
+				<table>
+					<thead><tr><th>Layer</th><th>Package</th><th>Dependencies</th><th>React</th><th>MUI</th></tr></thead>
+					<tbody id="package-list"></tbody>
+				</table>
+			</div>
+		</section>
+		<p id="footer" class="footnote"></p>
+	</main>
+	<script type="application/json" id="package-data">[{"name":"basic-inputs","layer":6,"dependencies":["grading","input-components"],"react":true,"mui":true,"reactTransitive":true,"muiTransitive":true},{"name":"bernstein-polynomials","layer":2,"dependencies":["math-tools"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"browser-utils","layer":2,"dependencies":["geometry"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"cas","layer":2,"dependencies":["math-input-value","math-tools"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"course-analysis","layer":5,"dependencies":["course-definition","skill-tracking"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"course-definition","layer":4,"dependencies":["module-tree-definition"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"demo-exercises","layer":5,"dependencies":["exercise-bundling","input-exercises"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"drawing","layer":4,"dependencies":["react-utils"],"react":true,"mui":false,"reactTransitive":true,"muiTransitive":false},{"name":"drawing-inputs","layer":6,"dependencies":["drawing","input-components"],"react":true,"mui":true,"reactTransitive":true,"muiTransitive":true},{"name":"engineering-diagrams","layer":5,"dependencies":["drawing","engineering-mechanics"],"react":true,"mui":false,"reactTransitive":true,"muiTransitive":false},{"name":"engineering-mechanics","layer":2,"dependencies":["geometry"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"exercise-bundling","layer":4,"dependencies":["exercise-definition"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"exercise-definition","layer":3,"dependencies":["skill-setup"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"exercise-manager","layer":5,"dependencies":["exercise-bundling"],"react":true,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"exercise-selection","layer":5,"dependencies":["exercise-bundling","skill-tracking"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"exercises","layer":6,"dependencies":["demo-exercises","mathematics-exercises","mechanics-exercises","physics-exercises","module-tree"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"form","layer":4,"dependencies":["react-utils"],"react":true,"mui":false,"reactTransitive":true,"muiTransitive":false},{"name":"geometry","layer":1,"dependencies":["js-utils"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"grading","layer":3,"dependencies":["value-types"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"i18n","layer":1,"dependencies":["js-utils"],"react":true,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"input-components","layer":5,"dependencies":["form","i18n"],"react":true,"mui":true,"reactTransitive":true,"muiTransitive":false},{"name":"input-exercise-components","layer":7,"dependencies":["basic-inputs","exercise-manager","input-exercises"],"react":true,"mui":true,"reactTransitive":true,"muiTransitive":true},{"name":"input-exercises","layer":4,"dependencies":["exercise-definition","grading"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"input-interpretation","layer":1,"dependencies":["js-utils"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"interpolation","layer":1,"dependencies":["js-utils"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"js-utils","layer":0,"dependencies":[],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"math-display","layer":5,"dependencies":["i18n","react-components"],"react":true,"mui":true,"reactTransitive":true,"muiTransitive":true},{"name":"math-input-value","layer":1,"dependencies":["js-utils"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"math-tools","layer":1,"dependencies":["js-utils"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"mathematics-exercises","layer":5,"dependencies":["exercise-bundling","input-exercises","mathematics-grading","mathematics-value-types"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"mathematics-grading","layer":4,"dependencies":["cas","grading"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"mathematics-inputs","layer":6,"dependencies":["input-components","math-display","mathematics-grading"],"react":true,"mui":true,"reactTransitive":true,"muiTransitive":true},{"name":"mathematics-value-types","layer":3,"dependencies":["cas","value-types"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"mechanics-exercises","layer":5,"dependencies":["exercise-bundling","input-exercises","mathematics-value-types","mechanics-grading","mechanics-value-types","physics-value-types"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"mechanics-grading","layer":4,"dependencies":["engineering-mechanics","grading"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"mechanics-inputs","layer":7,"dependencies":["drawing-inputs","engineering-diagrams","math-display","mechanics-grading","mechanics-value-types"],"react":true,"mui":true,"reactTransitive":true,"muiTransitive":true},{"name":"mechanics-value-types","layer":3,"dependencies":["engineering-mechanics","value-types"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"module-tree","layer":4,"dependencies":["module-tree-definition"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"module-tree-definition","layer":3,"dependencies":["skill-setup"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"physics-core","layer":1,"dependencies":["js-utils"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"physics-data","layer":2,"dependencies":["interpolation","physics-core"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"physics-exercises","layer":5,"dependencies":["exercise-bundling","input-exercises","physics-data","physics-grading","physics-value-types"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"physics-grading","layer":4,"dependencies":["grading","physics-core"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"physics-inputs","layer":6,"dependencies":["input-components","physics-grading","physics-value-types"],"react":true,"mui":true,"reactTransitive":true,"muiTransitive":true},{"name":"physics-value-types","layer":3,"dependencies":["physics-core","value-types"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"polynomials","layer":1,"dependencies":["js-utils"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"react-components","layer":4,"dependencies":["react-utils"],"react":true,"mui":true,"reactTransitive":true,"muiTransitive":false},{"name":"react-utils","layer":3,"dependencies":["browser-utils"],"react":true,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"serialization","layer":1,"dependencies":["js-utils"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"settings","layer":0,"dependencies":[],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"skill-setup","layer":2,"dependencies":["polynomials"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"skill-tracking","layer":4,"dependencies":["bernstein-polynomials","module-tree-definition"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"value-equality","layer":1,"dependencies":["js-utils"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"value-types","layer":2,"dependencies":["input-interpretation","serialization","value-equality"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"api","layer":7,"dependencies":["course-definition","exercise-selection","exercises","settings"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"frontend","layer":8,"dependencies":["course-analysis","exercises","input-exercise-components","mathematics-inputs","mechanics-inputs","physics-inputs","settings"],"react":true,"mui":true,"reactTransitive":true,"muiTransitive":true}]</script>
+	<script>
+		'use strict'
+		const packages = JSON.parse(document.getElementById('package-data').textContent)
+		const byName = new Map(packages.map(pkg => [pkg.name, pkg]))
+		const maxLayer = Math.max(...packages.map(pkg => pkg.layer))
+		const layerOneOrder = ['math-tools', 'polynomials', 'serialization', 'input-interpretation', 'value-equality', 'math-input-value', 'physics-core', 'interpolation', 'geometry', 'i18n']
+		const rows = Array.from({ length: maxLayer + 1 }, (_, layer) => packages.filter(pkg => pkg.layer === layer))
+		const nodeWidth = 188
+		const nodeHeight = 58
+		const gap = 22
+		const stride = nodeWidth + gap
+		const rowHeight = 105
+		const marginLeft = 104
+		const marginRight = 30
+		const rowWidth = Math.max(...rows.map(row => row.length)) * stride - gap
+		const width = marginLeft + rowWidth + marginRight
+		const height = rows.length * rowHeight + 20
+		const positions = new Map()
+		const svg = document.getElementById('graph')
+		const viewport = document.getElementById('graph-viewport')
+		const selectEl = document.getElementById('package-select')
+		const transitiveEl = document.getElementById('transitive')
+		let selected = ''
+		let zoom = 1
+
+		function element(tag, attributes = {}, text) {
+			const node = document.createElementNS('http://www.w3.org/2000/svg', tag)
+			for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value)
+			if (text !== undefined) node.textContent = text
+			return node
+		}
+
+		// Prefer the layer-one sequence requested for the overview. On later layers,
+		// anchor each package to its dependencies, with more weight on the rightmost
+		// dependency so groups with multiple dependencies remain in dependency order.
+		// Move overlapping packages apart while preserving the resulting order.
+		function dependencyAnchor(pkg) {
+			const centers = pkg.dependencies.map(name => positions.get(name).x + nodeWidth / 2)
+			const mean = centers.reduce((sum, center) => sum + center, 0) / centers.length
+			return mean * .25 + Math.max(...centers) * .75
+		}
+
+		function arrange() {
+			rows[0].sort((a, b) => a.name === 'js-utils' ? -1 : b.name === 'js-utils' ? 1 : a.name.localeCompare(b.name))
+			rows[1].sort((a, b) => layerOneOrder.indexOf(a.name) - layerOneOrder.indexOf(b.name))
+			for (let layer = 0; layer < rows.length; layer++) {
+				const row = rows[layer]
+				if (layer > 1) row.sort((a, b) => dependencyAnchor(a) - dependencyAnchor(b) || a.name.localeCompare(b.name))
+				const y = layer * rowHeight + 24
+				const left = marginLeft
+				const right = marginLeft + rowWidth - nodeWidth
+				if (layer === 0) {
+					const jsUtilsX = marginLeft + rowWidth / 2 - nodeWidth / 2
+					row.forEach(pkg => positions.set(pkg.name, { x: pkg.name === 'js-utils' ? jsUtilsX : right, y }))
+					continue
+				}
+				if (layer === 1) {
+					row.forEach((pkg, index) => positions.set(pkg.name, { x: left + (right - left) * index / Math.max(1, row.length - 1), y }))
+					continue
+				}
+
+				// Find the closest feasible positions to the dependency anchors using
+				// adjacent block averaging (minimum distance between package cards).
+				const blocks = []
+				row.forEach((pkg, index) => {
+					blocks.push({ start: index, end: index, sum: dependencyAnchor(pkg) - nodeWidth / 2 - index * stride, count: 1 })
+					while (blocks.length > 1) {
+						const last = blocks[blocks.length - 1]
+						const previous = blocks[blocks.length - 2]
+						if (previous.sum / previous.count <= last.sum / last.count) break
+						blocks.splice(-2, 2, { start: previous.start, end: last.end, sum: previous.sum + last.sum, count: previous.count + last.count })
+					}
+				})
+				const maxStart = right - (row.length - 1) * stride
+				for (const block of blocks) {
+					const start = Math.max(left, Math.min(maxStart, block.sum / block.count))
+					for (let index = block.start; index <= block.end; index++) positions.set(row[index].name, { x: start + index * stride, y })
+				}
+			}
+		}
+
+		const nodes = new Map()
+		const edges = []
+		const tableRows = new Map()
+		function makeGraph() {
+			svg.setAttribute('viewBox', '0 0 ' + width + ' ' + height)
+			const defs = element('defs')
+			for (const [id, fill] of [['arrow', '#adc1ba'], ['arrow-dependency', '#1762a1'], ['arrow-dependent', '#a76b25']]) {
+				const marker = element('marker', { id, viewBox: '0 0 8 8', refX: 7, refY: 4, markerWidth: 5, markerHeight: 5, orient: 'auto-start-reverse' })
+				marker.append(element('path', { d: 'M 0 0 L 8 4 L 0 8 Z', fill }))
+				defs.append(marker)
+			}
+			svg.append(defs)
+			for (const [layer, row] of rows.entries()) {
+				svg.append(element('rect', { x: 0, y: layer * rowHeight + 5, width, height: rowHeight - 4, class: 'layer-band' + (layer % 2 ? ' alternate' : '') }))
+				svg.append(element('text', { x: 18, y: layer * rowHeight + 46, class: 'layer-heading' }, 'Layer ' + layer))
+				svg.append(element('text', { x: 18, y: layer * rowHeight + 64, class: 'layer-count' }, row.length + (row.length === 1 ? ' package' : ' packages')))
+			}
+			const edgeLayer = element('g', { 'aria-hidden': 'true' })
+			for (const pkg of packages) {
+				const from = positions.get(pkg.name)
+				for (const depName of pkg.dependencies) {
+					const to = positions.get(depName)
+					const startX = from.x + nodeWidth / 2
+					const endX = to.x + nodeWidth / 2
+					const startY = from.y
+					const endY = to.y + nodeHeight + 2
+					const bend = Math.max(16, (startY - endY) * .5)
+					const edge = element('path', { d: 'M ' + startX + ' ' + startY + ' C ' + startX + ' ' + (startY - bend) + ', ' + endX + ' ' + (endY + bend) + ', ' + endX + ' ' + endY, class: 'edge', 'marker-end': 'url(#arrow)' })
+					edgeLayer.append(edge)
+					edges.push({ edge, from: pkg.name, to: depName })
+				}
+			}
+			svg.append(edgeLayer)
+			for (const row of rows) {
+				for (const pkg of row) {
+					const { x, y } = positions.get(pkg.name)
+					const group = element('g', { class: 'node', transform: 'translate(' + x + ' ' + y + ')', tabindex: 0, role: 'button', 'aria-label': pkg.name + ', layer ' + pkg.layer, 'aria-pressed': 'false' })
+					group.append(element('title', {}, pkg.name + '\nDependencies: ' + (pkg.dependencies.join(', ') || 'none')))
+					group.append(element('rect', { class: 'card', width: nodeWidth, height: nodeHeight, rx: 7 }))
+					const label = element('text', { x: nodeWidth / 2, y: pkg.react || pkg.mui ? 23 : 34, 'text-anchor': 'middle', class: 'node-name' }, pkg.name)
+					group.append(label)
+					const badges = [pkg.react && { label: 'React', width: 43, fill: '#e6f4fb', text: '#16638c' }, pkg.mui && { label: 'MUI', width: 34, fill: '#ece9fa', text: '#5842a0' }].filter(Boolean)
+					let bx = (nodeWidth - badges.reduce((sum, badge) => sum + badge.width, Math.max(0, badges.length - 1) * 5)) / 2
+					for (const badge of badges) {
+						group.append(element('rect', { x: bx, y: 33, width: badge.width, height: 16, rx: 4, fill: badge.fill }))
+						group.append(element('text', { x: bx + badge.width / 2, y: 44.5, 'text-anchor': 'middle', class: 'node-type', fill: badge.text }, badge.label))
+						bx += badge.width + 5
+					}
+					group.addEventListener('click', () => setSelected(selected === pkg.name ? '' : pkg.name))
+					group.addEventListener('keydown', event => {
+						if (event.key === 'Enter' || event.key === ' ') {
+							event.preventDefault()
+							setSelected(selected === pkg.name ? '' : pkg.name)
+						}
+					})
+					svg.append(group)
+					if (typeof label.getComputedTextLength === 'function') {
+						const labelWidth = label.getComputedTextLength()
+						if (labelWidth > nodeWidth - 16) label.style.fontSize = (14 * (nodeWidth - 16) / labelWidth) + 'px'
+					}
+					nodes.set(pkg.name, group)
+				}
+			}
+		}
+
+		function related(name, reverse = false, recursive = false) {
+			const found = new Set()
+			function visit(current) {
+				const neighbors = reverse ? packages.filter(pkg => pkg.dependencies.includes(current)).map(pkg => pkg.name) : byName.get(current).dependencies
+				for (const neighbor of neighbors) {
+					if (found.has(neighbor)) continue
+					found.add(neighbor)
+					if (recursive) visit(neighbor)
+				}
+			}
+			visit(name)
+			return found
+		}
+
+		function sorted(names) {
+			return rows.flat().map(pkg => pkg.name).filter(name => names.has(name))
+		}
+
+		function packageLink(name) {
+			const button = document.createElement('button')
+			button.type = 'button'
+			button.className = 'package-link'
+			button.textContent = name
+			button.addEventListener('click', () => setSelected(name, true))
+			return button
+		}
+
+		function renderLinks(target, names) {
+			target.replaceChildren(...names.map(packageLink))
+			if (!names.length) {
+				const none = document.createElement('span')
+				none.className = 'muted'
+				none.textContent = 'None'
+				target.append(none)
+			}
+		}
+
+		function setSelected(name, reveal = false) {
+			selected = name
+			selectEl.value = name
+			const recursive = transitiveEl.checked
+			const dependencies = name ? related(name, false, recursive) : new Set()
+			const dependents = name ? related(name, true, recursive) : new Set()
+			for (const [nodeName, group] of nodes) {
+				const status = !name ? '' : nodeName === name ? 'selected' : dependencies.has(nodeName) ? 'dependency' : dependents.has(nodeName) ? 'dependent' : 'dim'
+				group.setAttribute('class', ('node ' + status).trim())
+				group.setAttribute('aria-pressed', String(nodeName === name))
+				tableRows.get(nodeName).classList.toggle('selected', nodeName === name)
+			}
+			for (const { edge, from, to } of edges) {
+				const dependency = name && (from === name || recursive && dependencies.has(from)) && dependencies.has(to)
+				const dependent = name && dependents.has(from) && (to === name || recursive && dependents.has(to))
+				const status = dependency ? 'dependency' : dependent ? 'dependent' : name ? 'dim' : ''
+				edge.setAttribute('class', ('edge ' + status).trim())
+				edge.setAttribute('marker-end', 'url(#arrow' + (dependency || dependent ? '-' + status : '') + ')')
+				if (dependency || dependent) edge.parentNode.append(edge)
+			}
+			const details = document.getElementById('selection')
+			details.hidden = !name
+			if (name) {
+				const pkg = byName.get(name)
+				document.getElementById('selected-name').textContent = name + ' · Layer ' + pkg.layer
+				document.getElementById('selected-meta').textContent = 'React: ' + dependencyStatus(pkg.react, pkg.reactTransitive) + ' · MUI: ' + dependencyStatus(pkg.mui, pkg.muiTransitive)
+				document.getElementById('dependencies-label').textContent = (recursive ? 'All dependencies' : 'Dependencies') + ' (' + dependencies.size + ')'
+				document.getElementById('dependents-label').textContent = (recursive ? 'All packages using this' : 'Used by') + ' (' + dependents.size + ')'
+				renderLinks(document.getElementById('dependency-links'), sorted(dependencies))
+				renderLinks(document.getElementById('dependent-links'), sorted(dependents))
+				if (reveal && !viewport.hidden) {
+					const position = positions.get(name)
+					viewport.scrollTo({ left: Math.max(0, (position.x + nodeWidth / 2) * zoom - viewport.clientWidth / 2), top: Math.max(0, (position.y + nodeHeight / 2) * zoom - viewport.clientHeight / 2), behavior: 'smooth' })
+				}
+			}
+		}
+
+		function dependencyStatus(direct, indirect) {
+			return direct ? 'Direct' : indirect ? 'Indirect' : 'None'
+		}
+
+		function makeList() {
+			const list = document.getElementById('package-list')
+			for (const row of rows) {
+				for (const [index, pkg] of row.entries()) {
+					const option = document.createElement('option')
+					option.value = pkg.name
+					option.textContent = 'L' + pkg.layer + ' · ' + pkg.name
+					selectEl.append(option)
+					const tr = document.createElement('tr')
+					if (index === 0) tr.className = 'layer-start'
+					const layer = tr.insertCell()
+					layer.textContent = pkg.layer
+					const name = tr.insertCell()
+					const button = packageLink(pkg.name)
+					button.className = 'list-name'
+					name.append(button)
+					const dependencies = tr.insertCell()
+					renderLinks(dependencies, sorted(new Set(pkg.dependencies)))
+					tr.insertCell().textContent = dependencyStatus(pkg.react, pkg.reactTransitive)
+					tr.insertCell().textContent = dependencyStatus(pkg.mui, pkg.muiTransitive)
+					list.append(tr)
+					tableRows.set(pkg.name, tr)
+				}
+			}
+		}
+
+		function setZoom(value) {
+			zoom = Math.min(1.7, Math.max(.25, value))
+			svg.setAttribute('width', width * zoom)
+			svg.setAttribute('height', height * zoom)
+			document.getElementById('zoom-label').textContent = Math.round(zoom * 100) + '%'
+		}
+
+		function showList(list) {
+			viewport.hidden = list
+			document.getElementById('list-viewport').hidden = !list
+			document.getElementById('zoom-controls').hidden = list
+			document.getElementById('graph-button').setAttribute('aria-pressed', String(!list))
+			document.getElementById('list-button').setAttribute('aria-pressed', String(list))
+			if (!list && selected) setSelected(selected, true)
+		}
+
+		arrange()
+		makeGraph()
+		makeList()
+		setZoom(Math.max(.75, Math.min(1, (viewport.clientWidth - 16) / width)))
+		selectEl.addEventListener('change', () => setSelected(selectEl.value, true))
+		transitiveEl.addEventListener('change', () => setSelected(selected))
+		document.getElementById('clear').addEventListener('click', () => setSelected(''))
+		document.getElementById('zoom-out').addEventListener('click', () => setZoom(zoom / 1.2))
+		document.getElementById('zoom-in').addEventListener('click', () => setZoom(zoom * 1.2))
+		document.getElementById('fit').addEventListener('click', () => setZoom((viewport.clientWidth - 16) / width))
+		document.getElementById('graph-button').addEventListener('click', () => showList(false))
+		document.getElementById('list-button').addEventListener('click', () => showList(true))
+		document.getElementById('footer').textContent = packages.length + ' workspaces · ' + rows.length + ' layers · ' + edges.length + ' connections. Based on workspace dependencies, peer dependencies and optional dependencies as of 22 December 2026. Development-only and transitively redundant workspace dependencies are omitted. The list also shows indirect React and MUI dependencies.'
+	</script>
+</body>
+</html>

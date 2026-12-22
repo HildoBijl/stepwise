@@ -22,3 +22,11 @@ export function filterExerciseCollectionByMode(exerciseCollection: ExerciseColle
 	const ensuredMode = ensureExerciseMode(mode)
 	return filterProperties(exerciseCollection, exercise => exerciseSupportsMode(exercise, ensuredMode)) as ExerciseCollection
 }
+
+// Validate the collection and obtain the exercises supporting the requested mode.
+export function getExercisesSupportingMode(exercises: ExerciseCollection, mode: ExerciseMode): ExerciseCollection {
+	if (!isExerciseCollection(exercises)) throw new TypeError('Invalid request: cannot pick an exercise. No valid exercise collection was provided.')
+	const exercisesForMode = filterExerciseCollectionByMode(exercises, mode)
+	if (Object.values(exercisesForMode).length === 0) throw new Error(`Invalid request: cannot pick an exercise. No exercises support the requested mode "${mode}".`)
+	return exercisesForMode
+}

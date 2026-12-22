@@ -1,7 +1,7 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 
 import { type ExerciseAction, type ExerciseParameters, type ExerciseState, type SoloExerciseInstance, type SoloExerciseReducer, type SoloExerciseReport, getCurrentState } from '@step-wise/exercise-definition'
-import { generateRandomExerciseInstance } from '@step-wise/exercise-selection'
+import { generateRandomExerciseInstance } from '@step-wise/exercise-bundling'
 
 import type { ExerciseAttempt, ExerciseCollection, ExerciseControls, ExerciseUnavailable, ExerciseViewMode } from '../exerciseView/index.ts'
 import { useExerciseOperation } from '../session/index.ts'

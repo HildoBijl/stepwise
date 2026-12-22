@@ -1,11 +1,6 @@
 # @step-wise/exercise-selection
 
-Select an exercise from a collection and create a ready-to-use exercise instance.
-
-The package supports two strategies:
-
-- **Random selection** uses exercise weights and works for any requested exercise mode.
-- **Skill-based selection** estimates which solo exercise best suits one learner's current skill levels.
+Select a solo exercise based on a learner's current skill levels and previous attempts, and generate its instance. Random selection and general instance generation are provided by `@step-wise/exercise-bundling`.
 
 Exercise definitions come from [`@step-wise/exercise-definition`](https://www.npmjs.com/package/@step-wise/exercise-definition), while collections are defined by [`@step-wise/exercise-bundling`](https://www.npmjs.com/package/@step-wise/exercise-bundling).
 
@@ -15,70 +10,6 @@ Exercise definitions come from [`@step-wise/exercise-definition`](https://www.np
 ```bash
 npm install @step-wise/exercise-selection
 ```
-
-
-## Quick start
-
-Use `generateRandomExerciseInstance` when no learner-specific skill data is available:
-
-```ts
-import type { ExerciseCollection } from '@step-wise/exercise-bundling'
-import { generateRandomExerciseInstance } from '@step-wise/exercise-selection'
-
-const exercises = {
-	addition: {
-		metadata: { weight: 2 },
-		generateParameters: () => ({ left: 2, right: 3 }),
-		getInitialState: () => ({ done: false }),
-		processSoloAction: ({ action, parameters }) => ({
-			state: { done: action.answer === parameters.left + parameters.right },
-		}),
-	},
-} satisfies ExerciseCollection
-
-const instance = await generateRandomExerciseInstance(exercises, 'solo')
-```
-
-The result contains everything needed to start the exercise:
-
-```ts
-{
-	exerciseId: 'addition',
-	exerciseVersion: 1,
-	mode: 'solo',
-	parameters: { left: 2, right: 3 },
-	initialState: { done: false },
-	history: [],
-}
-```
-
-
-## Random selection
-
-`selectRandomExercise` returns an exercise ID without generating parameters:
-
-```ts
-import { selectRandomExercise } from '@step-wise/exercise-selection'
-
-const exerciseId = selectRandomExercise(exercises, 'solo')
-```
-
-Only exercises supporting the requested mode participate. A solo-only exercise cannot be selected for group mode, while an exercise implementing both reducers is eligible for both modes.
-
-Selection is random but respects `metadata.weight`. An exercise with weight `2` is twice as likely to be selected as an otherwise equivalent exercise with weight `1`. A weight of `0` excludes an exercise. The default weight is `1`.
-
-To select and immediately instantiate an exercise, use:
-
-```ts
-const instance = await generateRandomExerciseInstance(
-	exercises,
-	'group',
-	false,
-	context,
-)
-```
-
-The optional third argument is the `example` flag passed to the selected exercise's parameter generator. It defaults to `false`. A fourth argument supplies the transient exercise context to parameter and initial-state generation. It defaults to `undefined` and is not stored in the resulting instance. Instance generation is asynchronous because both parameter generators and initial-state functions may be asynchronous.
 
 
 ## Skill-based selection
@@ -100,7 +31,7 @@ const exerciseId = await selectSkillBasedExercise(
 
 The loader receives all required skill IDs at once. Duplicate IDs are removed before it is called. When none of the candidate exercises declare a skill or setup, no skill data is loaded and every exercise receives the neutral expected success rate `0.5`.
 
-Skill-based selection intentionally considers only exercises supporting solo mode. One learner's skill estimates cannot meaningfully personalize an exercise for an entire group with different skill levels. Group selection should therefore use `selectRandomExercise` or `generateRandomExerciseInstance`.
+Skill-based selection intentionally considers only exercises supporting solo mode. One learner's skill estimates cannot meaningfully personalize an exercise for an entire group with different skill levels. Group selection should therefore use `selectRandomExercise` or `generateRandomExerciseInstance` from `@step-wise/exercise-bundling`.
 
 ### Generating the instance
 
@@ -184,14 +115,12 @@ Metadata is validated through exercise-definition. Invalid weights, repetition c
 Use selection functions when only the chosen ID is needed:
 
 ```ts
-selectRandomExercise(exercises, mode)
 selectSkillBasedExercise(exercises, loadSkillLevelSet, previousExercises?)
 ```
 
 Use generation functions when a complete instance should be created immediately:
 
 ```ts
-generateRandomExerciseInstance(exercises, mode, example?, context?)
 generateSkillBasedExerciseInstance(exercises, loadSkillLevelSet, previousExercises?, context?)
 ```
 
@@ -202,7 +131,4 @@ All functions reject malformed exercise collections. Selection also throws when 
 
 ## TypeScript types
 
-The package exports two supporting types:
-
-- `PreviousExercise` contains the `exerciseId` and `createdAt` date used for repeat avoidance.
-- `ExerciseInstance` extends `BaseExerciseInstance` with the selected `exerciseId` and `exerciseVersion`. Its mode determines the corresponding history type.
+`PreviousExercise` contains the `exerciseId` and `createdAt` date used for repeat avoidance. Generated instances use the `ExerciseInstance` type from `@step-wise/exercise-bundling`.

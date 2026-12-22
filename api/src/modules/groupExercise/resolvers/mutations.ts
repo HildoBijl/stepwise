@@ -1,7 +1,7 @@
 import { type Transaction, UniqueConstraintError } from 'sequelize'
 
 import { type UpdateSkills, ensureExerciseAction, isStateDone } from '@step-wise/exercise-definition'
-import { generateRandomExerciseInstance } from '@step-wise/exercise-selection'
+import { generateRandomExerciseInstance } from '@step-wise/exercise-bundling'
 import { getExercise, getExercises } from '@step-wise/exercises'
 
 import { InvalidInputError } from '../../../errors.ts'

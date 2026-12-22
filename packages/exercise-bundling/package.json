@@ -1,7 +1,7 @@
 {
 	"name": "@step-wise/exercise-bundling",
 	"version": "0.1.0",
-	"description": "Organize educational exercise definitions into named collections and skill bundles.",
+	"description": "Organize exercise definitions into collections and generate exercise instances.",
 	"license": "MIT",
 	"repository": {
 		"type": "git",
