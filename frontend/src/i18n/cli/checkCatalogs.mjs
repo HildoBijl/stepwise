@@ -7,6 +7,14 @@ const targetLanguages = languages.filter(language => language !== defaultLanguag
 const catalogPaths = await findCatalogPaths(defaultLanguage)
 const problems = []
 
+// These component tags have mandatory, single-use occurrences in the application's React translations.
+const requiredComponentTags = new Set([
+	'inline-math', 'block-math', 'math-list', 'math-list-part',
+	'integer-input', 'multiple-choice', 'precision-number-input', 'unit-input', 'quantity-input', 'expression-input', 'equation-input',
+	'translation', 'relative-time', 'duration', 'localized-list', 'counting-word',
+])
+const getComponentPermissions = component => requiredComponentTags.has(component.component) ? { canCopy: false, canDelete: false } : undefined
+
 // Iterate over all Catalog files in the default language's folder.
 for (const path of catalogPaths) {
 	// Load the source Catalog, and note any problem that may appear.
@@ -23,7 +31,7 @@ for (const path of catalogPaths) {
 		try {
 			const targetCatalog = await readCatalog(targetLanguage, path)
 			if (targetCatalog.targetLocale !== targetLanguage) problems.push(`${targetLanguage}/${path}$.targetLocale: Expected target locale "${targetLanguage}", but received "${targetCatalog.targetLocale ?? 'none'}".`)
-			validateCatalogSynchronization(sourceCatalog, targetCatalog).forEach(issue => {
+			validateCatalogSynchronization(sourceCatalog, targetCatalog, getComponentPermissions).forEach(issue => {
 				problems.push(`${targetLanguage}/${path}${issue.path}: ${issue.message}`)
 			})
 		} catch (error) {

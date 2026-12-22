@@ -278,7 +278,7 @@ Each approved target stores fingerprints for the source Message against which it
 - `stale`: the source Message structure changed;
 - `missing`: the unit has no target Message.
 
-`validateCatalogSynchronization` checks that source units exist in the target Catalog, source snapshots are synchronized, targets are current, and translated Messages remain semantically compatible. Compatibility permits language-dependent text order and plural categories while preserving variables, component identities, slots, and grammatical constructs.
+`validateCatalogSynchronization` checks that source units exist in the target Catalog, source snapshots are synchronized, targets are current, and translated Messages remain semantically compatible. Compatibility permits language-dependent text order and plural categories while preserving variables, component identities, slots, and grammatical constructs. Pass an optional component permissions resolver as its third argument to check required component occurrences and restrictions on copying. The resolver receives each source component node and returns its `canDelete` and `canCopy` permissions. This enables static catalog tooling to enforce the same usage rules as React rendering without loading the components themselves.
 
 Node tooling can import locale validation without loading React through `@step-wise/i18n/locale`.
 

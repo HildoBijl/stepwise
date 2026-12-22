@@ -17,8 +17,7 @@ type RenderingContext = {
 export function messageToReact(message: Message, sourceNode: unknown, locale: string): ReactNode {
 	assertValidMessage(message)
 	const source = createReactMessageSource(sourceNode)
-	assertCompatibleMessage(source.message, message)
-	assertValidComponentUsage(source, message)
+	assertCompatibleMessage(source.message, message, node => source.components.get(node.id)?.definition)
 	const renderedNodes = renderMessage(message, { locale, source }, '$')
 	return renderedNodes.length === 1 ? renderedNodes[0] : renderedNodes
 }
@@ -104,48 +103,8 @@ function renderCondition(node: ConditionNode, context: RenderingContext, path: s
 }
 
 /*
- * Shape checking.
- */
-
-// Enforce the React-specific component copy and deletion rules.
-function assertValidComponentUsage(source: ReactMessageSource, message: Message): void {
-	// Count how often a component is used. Check if the component isn't accidentally copied when not allowed.
-	const uses = new Map<string, number>()
-	visitComponents(message, node => {
-		const sourceId = node.copyOf ?? node.id
-		const binding = source.components.get(sourceId)!
-		const count = (uses.get(sourceId) ?? 0) + 1
-		uses.set(sourceId, count)
-		if (count > 1 && !binding.definition.canCopy) throw new Error(`Component "${sourceId}" may not be copied.`)
-	})
-
-	// Check that no component has been deleted (unless allowed).
-	source.components.forEach(binding => {
-		if ((uses.get(binding.source.id) ?? 0) === 0 && !binding.definition.canDelete) throw new Error(`Component "${binding.source.id}" may not be deleted.`)
-	})
-}
-
-/*
  * Support functions.
  */
-
-// Traverse through all the nodes inside a message.
-function visitComponents(message: Message, visit: (node: ComponentNode) => void): void {
-	message.forEach(node => {
-		if (node.type === 'component') {
-			visit(node)
-			Object.values(node.slots).forEach(slot => visitComponents(slot, visit))
-		} else if (node.type === 'plural') {
-			Object.values(node.branches).forEach(branch => visitComponents(branch, visit))
-			Object.values(node.exactBranches ?? {}).forEach(branch => visitComponents(branch, visit))
-		} else if (node.type === 'select') {
-			Object.values(node.branches).forEach(branch => visitComponents(branch, visit))
-		} else if (node.type === 'condition') {
-			visitComponents(node.true, visit)
-			visitComponents(node.false, visit)
-		}
-	})
-}
 
 // Get a specific variable from the rendering context.
 function getVariable(name: string, context: RenderingContext): unknown {

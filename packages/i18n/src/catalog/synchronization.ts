@@ -1,5 +1,5 @@
 import { getMessageContentSignature, getMessageStructureSignature } from '../message/signatures.ts'
-import { validateMessageCompatibility } from '../message/compatibility.ts'
+import { type GetComponentPermissions, validateMessageCompatibility } from '../message/compatibility.ts'
 import { type Catalog, type CatalogEntry, type CatalogGroup, type CatalogUnit } from './types.ts'
 import { getCatalogUnitStatus } from './status.ts'
 import { assertSourceCatalog, assertTargetCatalog } from './validation.ts'
@@ -58,7 +58,7 @@ export type CatalogSynchronizationIssue = {
 }
 
 // Report whether a target Catalog has all current source snapshots and reviewed translations. Entries absent from the source are deliberately ignored.
-export function validateCatalogSynchronization(sourceCatalog: Catalog, targetCatalog: Catalog): CatalogSynchronizationIssue[] {
+export function validateCatalogSynchronization(sourceCatalog: Catalog, targetCatalog: Catalog, getComponentPermissions?: GetComponentPermissions): CatalogSynchronizationIssue[] {
 	const issues: CatalogSynchronizationIssue[] = []
 
 	// Check the locale settings.
@@ -67,12 +67,12 @@ export function validateCatalogSynchronization(sourceCatalog: Catalog, targetCat
 	if (targetCatalog.sourceLocale !== sourceCatalog.sourceLocale) issues.push({ path: '$.sourceLocale', message: `Expected source locale "${sourceCatalog.sourceLocale}", but received "${targetCatalog.sourceLocale}".` })
 
 	// Check the entries.
-	validateSynchronizedEntries(sourceCatalog.entries, targetCatalog.entries, '$.entries', issues)
+	validateSynchronizedEntries(sourceCatalog.entries, targetCatalog.entries, '$.entries', issues, getComponentPermissions)
 	return issues
 }
 
 // Compare the entries of the source and the target to find potential issues.
-function validateSynchronizedEntries(sourceEntries: readonly CatalogEntry[], targetEntries: readonly CatalogEntry[], path: string, issues: CatalogSynchronizationIssue[]): void {
+function validateSynchronizedEntries(sourceEntries: readonly CatalogEntry[], targetEntries: readonly CatalogEntry[], path: string, issues: CatalogSynchronizationIssue[], getComponentPermissions?: GetComponentPermissions): void {
 	sourceEntries.forEach(sourceEntry => {
 		const entryPath = `${path}.${sourceEntry.id}`
 
@@ -91,17 +91,17 @@ function validateSynchronizedEntries(sourceEntries: readonly CatalogEntry[], tar
 
 		// Recurse into groups.
 		if (sourceEntry.type === 'group') {
-			validateSynchronizedEntries(sourceEntry.entries, (targetEntry as CatalogGroup).entries, `${entryPath}.entries`, issues)
+			validateSynchronizedEntries(sourceEntry.entries, (targetEntry as CatalogGroup).entries, `${entryPath}.entries`, issues, getComponentPermissions)
 			return
 		}
 
 		// Check the unit.
-		validateSynchronizedUnit(sourceEntry, targetEntry as CatalogUnit, entryPath, issues)
+		validateSynchronizedUnit(sourceEntry, targetEntry as CatalogUnit, entryPath, issues, getComponentPermissions)
 	})
 }
 
 // Check if a source unit matches its target unit.
-function validateSynchronizedUnit(sourceUnit: CatalogUnit, targetUnit: CatalogUnit, path: string, issues: CatalogSynchronizationIssue[]): void {
+function validateSynchronizedUnit(sourceUnit: CatalogUnit, targetUnit: CatalogUnit, path: string, issues: CatalogSynchronizationIssue[], getComponentPermissions?: GetComponentPermissions): void {
 	// Check if there are recent changes in the source, that have not been applied to the source tag yet: the signatures mismatch.
 	const contentMatches = getMessageContentSignature(sourceUnit.source) === getMessageContentSignature(targetUnit.source)
 	const structureMatches = getMessageStructureSignature(sourceUnit.source) === getMessageStructureSignature(targetUnit.source)
@@ -110,7 +110,7 @@ function validateSynchronizedUnit(sourceUnit: CatalogUnit, targetUnit: CatalogUn
 	}
 
 	// Check whether the translation is semantically compatible with the latest source.
-	if (targetUnit.target) issues.push(...validateMessageCompatibility(sourceUnit.source, targetUnit.target.message).map(issue => ({ ...issue, path: `${path}.target.message${issue.path.slice(1)}` })))
+	if (targetUnit.target) issues.push(...validateMessageCompatibility(sourceUnit.source, targetUnit.target.message, getComponentPermissions).map(issue => ({ ...issue, path: `${path}.target.message${issue.path.slice(1)}` })))
 
 	// If the source has been updated, but the target has not been adjusted accordingly. This is shown by the status.
 	const status = getCatalogUnitStatus(targetUnit)

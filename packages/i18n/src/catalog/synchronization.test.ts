@@ -108,4 +108,27 @@ describe('Catalog synchronization', () => {
 			{ path: '$.entries.missing.target', message: 'Translation status is missing.' },
 		])
 	})
+	it('checks required component occurrences and copies when component permissions are supplied', () => {
+		const source = [
+			{ type: 'component', id: 'c1', component: 'equation', slots: {} },
+			{ type: 'component', id: 'c2', component: 'equation', slots: {} },
+			{ type: 'component', id: 'c3', component: 'optional', slots: {} },
+		] as const
+		const sourceUnit: CatalogUnit = { type: 'unit', id: 'solution', source }
+		const sourceCatalog: Catalog = { sourceLocale: 'en', entries: [sourceUnit] }
+		const targetCatalog: Catalog = { sourceLocale: 'en', targetLocale: 'nl', entries: [{
+			...sourceUnit,
+			target: {
+				message: [source[0], { ...source[0], id: 'copy1', copyOf: 'c1' }],
+				reviewedSourceContentFingerprint: getMessageContentFingerprint(source),
+				reviewedSourceStructureFingerprint: getMessageStructureFingerprint(source),
+			},
+		}] }
+		expect(validateCatalogSynchronization(sourceCatalog, targetCatalog)).toEqual([])
+		expect(validateCatalogSynchronization(sourceCatalog, targetCatalog, node => node.component === 'equation' ? { canCopy: false, canDelete: false } : undefined)).toEqual([
+			{ path: '$.entries.solution.target.message', message: 'Component "c1" may not be copied.' },
+			{ path: '$.entries.solution.target.message', message: 'Component "c2" may not be deleted.' },
+		])
+	})
+
 })

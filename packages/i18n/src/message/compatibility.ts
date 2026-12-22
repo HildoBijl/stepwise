@@ -18,14 +18,17 @@ export class IncompatibleMessageError extends Error {
  * Public functions for compatibility validation.
  */
 
+// Optional usage permissions for a component occurrence, supplied by the renderer or catalog tooling.
+export type GetComponentPermissions = (component: ComponentNode) => { canCopy?: boolean, canDelete?: boolean } | undefined
+
 // Assume that a target message is semantically compatible with its source and throw otherwise.
-export function assertCompatibleMessage(source: Message, target: Message): void {
-	const issues = validateMessageCompatibility(source, target)
+export function assertCompatibleMessage(source: Message, target: Message, getComponentPermissions?: GetComponentPermissions): void {
+	const issues = validateMessageCompatibility(source, target, getComponentPermissions)
 	if (issues.length > 0) throw new IncompatibleMessageError(issues)
 }
 
 // Validate source-dependent target semantics while allowing text and node ordering to differ.
-export function validateMessageCompatibility(source: Message, target: Message): MessageValidationIssue[] {
+export function validateMessageCompatibility(source: Message, target: Message, getComponentPermissions?: GetComponentPermissions): MessageValidationIssue[] {
 	// Get the shape of the source and the target.
 	const sourceShape = collectMessageShape(source)
 	const targetShape = collectMessageShape(target)
@@ -33,7 +36,7 @@ export function validateMessageCompatibility(source: Message, target: Message): 
 	// Check all parts of the shape and see if they match. Add any potential issues to the issues list.
 	const issues: MessageValidationIssue[] = []
 	validateVariables(sourceShape, targetShape, issues)
-	validateComponents(sourceShape.components, targetShape.components, issues)
+	validateComponents(sourceShape.components, targetShape.components, issues, getComponentPermissions)
 	validateConstructs(sourceShape.plurals, targetShape.plurals, pluralKey, 'plural', issues)
 	validateConstructs(sourceShape.selects, targetShape.selects, selectKey, 'select', issues)
 	validateConstructs(sourceShape.conditions, targetShape.conditions, conditionKey, 'condition', issues)
@@ -118,7 +121,8 @@ function validateVariables(source: MessageShape, target: MessageShape, issues: M
 }
 
 // Check if the components of the two messages line up by shape.
-function validateComponents(source: Map<string, LocatedNode<ComponentNode>>, target: Map<string, LocatedNode<ComponentNode>>, issues: MessageValidationIssue[]): void {
+function validateComponents(source: Map<string, LocatedNode<ComponentNode>>, target: Map<string, LocatedNode<ComponentNode>>, issues: MessageValidationIssue[], getComponentPermissions?: GetComponentPermissions): void {
+	const uses = new Map<string, number>()
 	target.forEach(({ node, path }) => {
 		// Check if the source has this target component.
 		const sourceId = node.copyOf ?? node.id
@@ -127,6 +131,7 @@ function validateComponents(source: Map<string, LocatedNode<ComponentNode>>, tar
 			issues.push({ path, message: `Component references unknown source occurrence "${sourceId}".` })
 			return
 		}
+		uses.set(sourceId, (uses.get(sourceId) ?? 0) + 1)
 		if (node.copyOf && source.has(node.id)) issues.push({ path: `${path}.id`, message: `Copied component ID "${node.id}" collides with a source occurrence.` })
 		if (node.component !== sourceComponent.component) issues.push({ path: `${path}.component`, message: `Expected component "${sourceComponent.component}", received "${node.component}".` })
 
@@ -134,6 +139,15 @@ function validateComponents(source: Map<string, LocatedNode<ComponentNode>>, tar
 		const sourceSlots = Object.keys(sourceComponent.slots).sort()
 		const targetSlots = Object.keys(node.slots).sort()
 		if (!shallowEqualArrays(sourceSlots, targetSlots)) issues.push({ path: `${path}.slots`, message: `Component "${sourceId}" must retain its translated slots: ${sourceSlots.join(', ') || '(none)'}.` })
+	})
+
+	// Enforce required component occurrences and copying restrictions when definitions are available.
+	if (!getComponentPermissions) return
+	source.forEach(({ node }, id) => {
+		const permissions = getComponentPermissions(node)
+		const count = uses.get(id) ?? 0
+		if (count === 0 && permissions?.canDelete === false) issues.push({ path: '$', message: `Component "${id}" may not be deleted.` })
+		if (count > 1 && permissions?.canCopy === false) issues.push({ path: '$', message: `Component "${id}" may not be copied.` })
 	})
 }
 

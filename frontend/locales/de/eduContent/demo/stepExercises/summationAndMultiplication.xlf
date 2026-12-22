@@ -201,7 +201,7 @@
 					<unit id="solution">
 						<segment>
 							<source>The results of the multiplications are <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</source>
-							<target swi18n:sourceContentFingerprint="dcfd3823bf624b67" swi18n:sourceStructureFingerprint="98f3255e641e5524">Die Ergebnisse der Multiplikationen sind <ph id="c1" type="ui" subType="swi18n:inline-math"/>.</target>
+							<target swi18n:sourceContentFingerprint="dcfd3823bf624b67" swi18n:sourceStructureFingerprint="98f3255e641e5524">Die Ergebnisse der Multiplikationen sind <ph id="c1" type="ui" subType="swi18n:inline-math"/> und <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</target>
 						</segment>
 					</unit>
 				</group>

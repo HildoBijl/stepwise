@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest'
 
 import React from 'react'
-import { fireEvent, render, within } from '@testing-library/react'
+import { fireEvent, render, waitFor, within } from '@testing-library/react'
 import { MockedProvider } from '@apollo/client/testing/react'
 import ResizeObserver from 'resize-observer-polyfill'
 import { ThemeProvider } from '@mui/material/styles'
 
 import { noop } from '@step-wise/js-utils'
-import { ConnectedExerciseSession, LocalExerciseSession } from '@step-wise/exercise-manager'
+import { LocalExerciseSession } from '@step-wise/exercise-manager'
 import { moduleTree } from '@step-wise/module-tree'
 import { VirtualKeyboardProvider } from '@step-wise/input-components'
 import { resolveSolution, resolveStaticSolution } from '@step-wise/input-exercises'
@@ -53,14 +53,9 @@ describe('Check all exercises:', () => {
 					it('renders properly', async () => {
 						const shared = exercise
 						const module = await loadExercise(skill, exerciseId)
-						const storedParameters = await shared.generateParameters({ example: false, context: undefined })
-						const initialState = await shared.getInitialState({ parameters: storedParameters, context: undefined })
 						if (module.exerciseComponent) {
 							const registrations = await loadExerciseRegistrations(skill.id, 'all')
-							const session = shared.type === 'mono'
-								? <TestProvider><LocalExerciseSession exercises={registrations} exerciseId={exerciseId} context={undefined} mode="demo" /></TestProvider>
-								: <ConnectedExerciseSession exercises={registrations} context={undefined}
-									attempt={{ id: 'test', exerciseId, mode: 'solo', parameters: storedParameters, initialState, history: [] }} onSubmitAction={noop} />
+							const session = <TestProvider><LocalExerciseSession exercises={registrations} exerciseId={exerciseId} context={undefined} mode="demo" /></TestProvider>
 							const { container, unmount } = render(<MockedProvider mocks={apolloMocks}>
 								<I18nProvider locale="en" sourceLocale="en">
 									<ThemeProvider theme={theme}>
@@ -75,13 +70,34 @@ describe('Check all exercises:', () => {
 								</I18nProvider>
 							</MockedProvider>)
 							try {
+								const queries = within(container)
 								if (shared.type === 'mono') {
-									const queries = within(container)
-									fireEvent.click(await queries.findByRole('button', { name: 'Insert solution' }))
-									fireEvent.click(queries.getByRole('button', { name: 'Submit and check' }))
+									// Check the worked solution through the exercise's ordinary submission flow.
+									if (shared.getSolution) {
+										fireEvent.click(await queries.findByRole('button', { name: 'Insert solution' }))
+										fireEvent.click(queries.getByRole('button', { name: 'Submit and check' }))
+										await queries.findByRole('button', { name: 'Next exercise' })
+										fireEvent.click(queries.getByRole('button', { name: 'Solution' }))
+									} else {
+										fireEvent.click(await queries.findByRole('button', { name: 'I give up' }))
+										await queries.findByRole('button', { name: 'Next exercise' })
+									}
+									expect(queries.getByRole('button', { name: 'Solution' }).getAttribute('aria-expanded')).toBe('true')
+								} else {
+									// Walk through every step, giving up to open each worked solution.
+									fireEvent.click(await queries.findByRole('button', { name: 'Solve this Step-Wise' }))
+									for (let step = 0; step < shared.metadata.steps.length; step++) {
+										fireEvent.click(await queries.findByRole('button', { name: 'I give up this step' }))
+										await waitFor(() => {
+											const solutions = queries.getAllByRole('button', { name: 'Solution' })
+											expect(solutions).toHaveLength(step + 1)
+											expect(solutions[step].getAttribute('aria-expanded')).toBe('true')
+										})
+									}
 									await queries.findByRole('button', { name: 'Next exercise' })
-									fireEvent.click(queries.getByRole('button', { name: 'Solution' }))
 								}
+								await waitFor(() => expect(queries.queryByText('Loading solution…')).toBeNull())
+								expect(queries.queryByText('The solution could not be loaded.')).toBeNull()
 								expect(container.querySelector('form')).toBeTruthy()
 							} finally {
 								unmount()
@@ -90,6 +106,8 @@ describe('Check all exercises:', () => {
 						}
 
 						// Keep rendering coverage for the authored files that are still awaiting migration.
+						const storedParameters = await shared.generateParameters({ example: false, context: undefined })
+						const initialState = await shared.getInitialState({ parameters: storedParameters, context: undefined })
 						const Exercise = module.default
 						const parameters = shared.valueOperations.deserialize(storedParameters)
 						const staticSolution = await resolveStaticSolution(shared, parameters, undefined)
