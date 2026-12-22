@@ -49,7 +49,7 @@
 		</group>
 		<group id="practice">
 			<group id="powerOfProductOfPower">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the expression <ph id="c1" type="ui" subType="swi18n:block-math"/> Expand brackets and merge powers to simplify the result as much as possible.</source>
 						<target swi18n:sourceContentFingerprint="557c94358a7f93b8" swi18n:sourceStructureFingerprint="918cf026eb35bd5c">Betrachte den Ausdruck <ph id="c1" type="ui" subType="swi18n:block-math"/> Löse die Klammern auf, füge Potenzen zusammen und vereinfache das Ergebnis so weit wie möglich.</target>
@@ -99,7 +99,7 @@
 				</group>
 			</group>
 			<group id="productOfPowerOfPower">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the expression <ph id="c1" type="ui" subType="swi18n:block-math"/> Expand brackets and merge powers to simplify the result as much as possible.</source>
 						<target swi18n:sourceContentFingerprint="557c94358a7f93b8" swi18n:sourceStructureFingerprint="918cf026eb35bd5c">Betrachte den Ausdruck <ph id="c1" type="ui" subType="swi18n:block-math"/> Löse die Klammern auf, füge Potenzen zusammen und vereinfache das Ergebnis so weit wie möglich.</target>
@@ -135,7 +135,7 @@
 				</group>
 			</group>
 			<group id="productOfPowerOfProduct">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the expression <ph id="c1" type="ui" subType="swi18n:block-math"/> Expand brackets and merge powers to simplify the result as much as possible.</source>
 						<target swi18n:sourceContentFingerprint="557c94358a7f93b8" swi18n:sourceStructureFingerprint="918cf026eb35bd5c">Betrachte den Ausdruck <ph id="c1" type="ui" subType="swi18n:block-math"/> Löse die Klammern auf, füge Potenzen zusammen und vereinfache das Ergebnis so weit wie möglich.</target>

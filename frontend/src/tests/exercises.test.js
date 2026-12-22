@@ -84,15 +84,21 @@ describe('Check all exercises:', () => {
 									}
 									expect(queries.getByRole('button', { name: 'Solution' }).getAttribute('aria-expanded')).toBe('true')
 								} else {
-									// Walk through every step, giving up to open each worked solution.
+									// Walk through every step, checking its worked solution through the ordinary submission flow.
 									fireEvent.click(await queries.findByRole('button', { name: 'Solve this Step-Wise' }))
+									await queries.findByRole('button', { name: 'I give up this step' })
 									for (let step = 0; step < shared.metadata.steps.length; step++) {
-										fireEvent.click(await queries.findByRole('button', { name: 'I give up this step' }))
+										if (shared.getSolution) {
+											fireEvent.click(await queries.findByRole('button', { name: 'Insert solution' }))
+											fireEvent.click(queries.getByRole('button', { name: 'Submit and check' }))
+										} else fireEvent.click(await queries.findByRole('button', { name: 'I give up this step' }))
 										await waitFor(() => {
 											const solutions = queries.getAllByRole('button', { name: 'Solution' })
 											expect(solutions).toHaveLength(step + 1)
-											expect(solutions[step].getAttribute('aria-expanded')).toBe('true')
 										})
+										const solution = queries.getAllByRole('button', { name: 'Solution' })[step]
+										if (solution.getAttribute('aria-expanded') !== 'true') fireEvent.click(solution)
+										expect(solution.getAttribute('aria-expanded')).toBe('true')
 									}
 									await queries.findByRole('button', { name: 'Next exercise' })
 								}

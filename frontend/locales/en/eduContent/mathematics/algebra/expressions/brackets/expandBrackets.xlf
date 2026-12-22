@@ -27,7 +27,7 @@
 		</group>
 		<group id="practice">
 			<group id="basicForm">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the expression <ph id="c1" type="ui" subType="swi18n:block-math"/> Expand the brackets and simplify the result as much as possible.</source>
 					</segment>
@@ -70,7 +70,7 @@
 				</group>
 			</group>
 			<group id="negativeFactor">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the expression <ph id="c1" type="ui" subType="swi18n:block-math"/> Expand the brackets and simplify the result as much as possible.</source>
 					</segment>
@@ -113,7 +113,7 @@
 				</group>
 			</group>
 			<group id="multipleTerms">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the expression <ph id="c1" type="ui" subType="swi18n:block-math"/> Expand the brackets and simplify the result as much as possible.</source>
 					</segment>
@@ -156,7 +156,7 @@
 				</group>
 			</group>
 			<group id="factorBehind">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the expression <ph id="c1" type="ui" subType="swi18n:block-math"/> Expand the brackets and simplify the result as much as possible.</source>
 					</segment>

@@ -42,7 +42,7 @@
 		</group>
 		<group id="practice">
 			<group id="powerOfProductOfPower">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the expression <ph id="c1" type="ui" subType="swi18n:block-math"/> Expand brackets and merge powers to simplify the result as much as possible.</source>
 					</segment>
@@ -85,7 +85,7 @@
 				</group>
 			</group>
 			<group id="productOfPowerOfPower">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the expression <ph id="c1" type="ui" subType="swi18n:block-math"/> Expand brackets and merge powers to simplify the result as much as possible.</source>
 					</segment>
@@ -116,7 +116,7 @@
 				</group>
 			</group>
 			<group id="productOfPowerOfProduct">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the expression <ph id="c1" type="ui" subType="swi18n:block-math"/> Expand brackets and merge powers to simplify the result as much as possible.</source>
 					</segment>

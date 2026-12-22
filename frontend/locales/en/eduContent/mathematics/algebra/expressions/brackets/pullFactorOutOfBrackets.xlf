@@ -44,7 +44,7 @@
 		</group>
 		<group id="practice">
 			<group id="twoTerms">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the expression <ph id="c1" type="ui" subType="swi18n:block-math"/> Pull a factor <ph id="c2" type="ui" subType="swi18n:inline-math"/> out of brackets and simplify the result as much as possible.</source>
 					</segment>
@@ -99,7 +99,7 @@
 				</group>
 			</group>
 			<group id="threeTerms">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the expression <ph id="c1" type="ui" subType="swi18n:block-math"/> Pull a factor <ph id="c2" type="ui" subType="swi18n:inline-math"/> out of brackets and simplify the result as much as possible.</source>
 					</segment>
@@ -157,22 +157,22 @@
 				<group id="feedback">
 					<unit id="missingFactor">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Your answer should be of the form <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</pc></source>
+							<source>Your answer should be of the form <ph id="c1" type="ui" subType="swi18n:inline-math"/>.</source>
 						</segment>
 					</unit>
 					<unit id="incorrectFractionDenominator">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Your answer should be in the given starting form. Have you put the factor <ph id="c2" type="ui" subType="swi18n:inline-math"/> in the denominator of a fraction?</pc></source>
+							<source>Your answer should be in the given starting form. Have you put the factor <ph id="c1" type="ui" subType="swi18n:inline-math"/> in the denominator of a fraction?</source>
 						</segment>
 					</unit>
 					<unit id="incorrectFractionNumerator">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Your answer should be in the given starting form. Have you put the original expression <ph id="c2" type="ui" subType="swi18n:inline-math"/> in the numerator of a fraction?</pc></source>
+							<source>Your answer should be in the given starting form. Have you put the original expression <ph id="c1" type="ui" subType="swi18n:inline-math"/> in the numerator of a fraction?</source>
 						</segment>
 					</unit>
 					<unit id="hasFractionBeenSplit">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Have you split up the fraction into a summation?</pc></source>
+							<source>Have you split up the fraction into a summation?</source>
 						</segment>
 					</unit>
 				</group>

@@ -31,7 +31,7 @@
 		</group>
 		<group id="practice">
 			<group id="basicForm">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the expression <ph id="c1" type="ui" subType="swi18n:block-math"/> Expand the brackets and simplify the result as much as possible.</source>
 						<target swi18n:sourceContentFingerprint="b0aa50a7221b8512" swi18n:sourceStructureFingerprint="918cf026eb35bd5c">Bekijk de uitdrukking <ph id="c1" type="ui" subType="swi18n:block-math"/> Werk de haakjes uit en vereenvoudig het resultaat zo veel als mogelijk.</target>
@@ -81,7 +81,7 @@
 				</group>
 			</group>
 			<group id="higherPowers">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the expression <ph id="c1" type="ui" subType="swi18n:block-math"/> Expand the brackets and simplify the result as much as possible.</source>
 						<target swi18n:sourceContentFingerprint="b0aa50a7221b8512" swi18n:sourceStructureFingerprint="918cf026eb35bd5c">Bekijk de uitdrukking <ph id="c1" type="ui" subType="swi18n:block-math"/> Werk de haakjes uit en vereenvoudig het resultaat zo veel als mogelijk.</target>
@@ -131,7 +131,7 @@
 				</group>
 			</group>
 			<group id="multipleTerms">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the expression <ph id="c1" type="ui" subType="swi18n:block-math"/> Expand the brackets and simplify the result as much as possible.</source>
 						<target swi18n:sourceContentFingerprint="b0aa50a7221b8512" swi18n:sourceStructureFingerprint="918cf026eb35bd5c">Bekijk de uitdrukking <ph id="c1" type="ui" subType="swi18n:block-math"/> Werk de haakjes uit en vereenvoudig het resultaat zo veel als mogelijk.</target>
@@ -181,7 +181,7 @@
 				</group>
 			</group>
 			<group id="squared">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the expression <ph id="c1" type="ui" subType="swi18n:block-math"/> Expand the brackets and simplify the result as much as possible.</source>
 						<target swi18n:sourceContentFingerprint="b0aa50a7221b8512" swi18n:sourceStructureFingerprint="918cf026eb35bd5c">Bekijk de uitdrukking <ph id="c1" type="ui" subType="swi18n:block-math"/> Werk de haakjes uit en vereenvoudig het resultaat zo veel als mogelijk.</target>
@@ -248,20 +248,14 @@
 				<group id="feedback">
 					<unit id="wrongBracketsExpanded">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Make sure to expand all brackets, except for <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</pc></source>
-							<target swi18n:sourceContentFingerprint="544d977439eb22b3" swi18n:sourceStructureFingerprint="902ab596e11695cf"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Zorg ervoor dat je alle haakjes uitwerkt behalve <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</pc></target>
-						</segment>
-					</unit>
-					<unit id="stillHasPower">
-						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">There are still brackets with an exponent above it.</pc></source>
-							<target swi18n:sourceContentFingerprint="04bebc8df33cee78" swi18n:sourceStructureFingerprint="beaa593419cd9789"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Er zijn nog steeds haakjes met een macht erboven.</pc></target>
+							<source>Make sure to expand all brackets, except for <ph id="c1" type="ui" subType="swi18n:inline-math"/>.</source>
+							<target swi18n:sourceContentFingerprint="7e3b86aa732faa72" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Zorg ervoor dat je alle haakjes uitwerkt behalve <ph id="c1" type="ui" subType="swi18n:inline-math"/>.</target>
 						</segment>
 					</unit>
 					<unit id="bracketProductRemains">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Make sure to expand one set of brackets: you cannot have brackets multiplied by brackets anymore.</pc></source>
-							<target swi18n:sourceContentFingerprint="654e748b010e4704" swi18n:sourceStructureFingerprint="beaa593419cd9789"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Zorg ervoor dat je één set haakjes uitwerkt: je mag niet meer haakjes vermenigvuldigd met haakjes hebben.</pc></target>
+							<source>Make sure to expand one set of brackets: you cannot have brackets multiplied by brackets anymore.</source>
+							<target swi18n:sourceContentFingerprint="0ed41fb64d69d9ad" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Zorg ervoor dat je één set haakjes uitwerkt: je mag niet meer haakjes vermenigvuldigd met haakjes hebben.</target>
 						</segment>
 					</unit>
 				</group>

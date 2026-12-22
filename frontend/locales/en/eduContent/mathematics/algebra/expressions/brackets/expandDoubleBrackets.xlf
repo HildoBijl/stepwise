@@ -27,7 +27,7 @@
 		</group>
 		<group id="practice">
 			<group id="basicForm">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the expression <ph id="c1" type="ui" subType="swi18n:block-math"/> Expand the brackets and simplify the result as much as possible.</source>
 					</segment>
@@ -70,7 +70,7 @@
 				</group>
 			</group>
 			<group id="higherPowers">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the expression <ph id="c1" type="ui" subType="swi18n:block-math"/> Expand the brackets and simplify the result as much as possible.</source>
 					</segment>
@@ -113,7 +113,7 @@
 				</group>
 			</group>
 			<group id="multipleTerms">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the expression <ph id="c1" type="ui" subType="swi18n:block-math"/> Expand the brackets and simplify the result as much as possible.</source>
 					</segment>
@@ -156,7 +156,7 @@
 				</group>
 			</group>
 			<group id="squared">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the expression <ph id="c1" type="ui" subType="swi18n:block-math"/> Expand the brackets and simplify the result as much as possible.</source>
 					</segment>
@@ -214,17 +214,12 @@
 				<group id="feedback">
 					<unit id="wrongBracketsExpanded">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Make sure to expand all brackets, except for <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</pc></source>
-						</segment>
-					</unit>
-					<unit id="stillHasPower">
-						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">There are still brackets with an exponent above it.</pc></source>
+							<source>Make sure to expand all brackets, except for <ph id="c1" type="ui" subType="swi18n:inline-math"/>.</source>
 						</segment>
 					</unit>
 					<unit id="bracketProductRemains">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Make sure to expand one set of brackets: you cannot have brackets multiplied by brackets anymore.</pc></source>
+							<source>Make sure to expand one set of brackets: you cannot have brackets multiplied by brackets anymore.</source>
 						</segment>
 					</unit>
 				</group>

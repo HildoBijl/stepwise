@@ -12,10 +12,12 @@
     { "path": "../cas/tsconfig.build.json" },
     { "path": "../exercise-bundling/tsconfig.build.json" },
     { "path": "../exercise-definition/tsconfig.build.json" },
+    { "path": "../fundamental-grading/tsconfig.build.json" },
     { "path": "../grading/tsconfig.build.json" },
     { "path": "../input-exercises/tsconfig.build.json" },
     { "path": "../skill-setup/tsconfig.build.json" },
     { "path": "../js-utils/tsconfig.build.json" },
+    { "path": "../math-tools/tsconfig.build.json" },
     { "path": "../mathematics-grading/tsconfig.build.json" },
     { "path": "../value-types/tsconfig.build.json" },
     { "path": "../mathematics-value-types/tsconfig.build.json" }

@@ -1,54 +1,55 @@
-import { sample, randomInteger, count } from '@step-wise/js-utils'
-import { type Expression, asExpression, expressionComparisons, expressionChecks } from '@step-wise/cas'
-import { unavailableGrading } from '@step-wise/input-exercises'
+import { sample, randomInteger } from '@step-wise/js-utils'
+import { type Expression, asExpression } from '@step-wise/cas'
+import type { GenerateExerciseParametersInput } from '@step-wise/exercise-definition'
+import type { StepExerciseCallbackData, StepExerciseMetadata } from '@step-wise/input-exercises'
 
 import { buildStepExercise, createStepExerciseMetadata } from '#mathematicsExerciseBuilding'
 import { selectExpressionParameters } from '#generationTools'
 
-const { areEquivalent, areEqualExceptOrder } = expressionComparisons
-const { hasProductWithinPowerBase } = expressionChecks
+import { gradeInput } from './grading.ts'
 
 // (ax^b)^c = a^c*x^(bc).
 const variableSet = ['x', 'y', 'z']
 const usedVariables = ['x']
 const constants = ['a', 'b', 'c']
 
-export default buildStepExercise({
-	metadata: {
-		skill: 'simplifyProductOfPowers',
-		...createStepExerciseMetadata(['rewritePower', 'simplifyNumberProduct', 'rewritePower']),
-		comparisons: {
-			bracketsExpanded: (input: Expression, correct: Expression) => !hasProductWithinPowerBase(input) && areEquivalent(input, correct),
-			numbersSimplified: (input: Expression, correct: Expression) => !hasProductWithinPowerBase(input) && !input.some(term => term.isProduct() && count(term.factors, factor => factor.isNumeric()) > 1) && areEquivalent(input, correct),
-			ans: areEqualExceptOrder,
-		},
-	},
+// Metadata.
+const metadata = {
+	skill: 'simplifyProductOfPowers',
+	...createStepExerciseMetadata(['rewritePower', 'simplifyNumberProduct', 'rewritePower']),
+} satisfies StepExerciseMetadata
 
-	generateParameters({ example }) {
-		const a = randomInteger(example ? 2 : -8, 8, { exclude: [-1, 0, 1] })
-		return {
-			x: sample(variableSet),
-			a,
-			b: randomInteger(2, 6),
-			c: randomInteger(2, Math.abs(a) >= 6 ? 3 : 4),
-		}
-	},
+// Parameters.
+type ExerciseParameters = { x: string, a: number, b: number, c: number }
+function generateParameters({ example }: GenerateExerciseParametersInput) {
+	const a = randomInteger(example ? 2 : -8, 8, { exclude: [-1, 0, 1] })
+	return {
+		x: sample(variableSet),
+		a,
+		b: randomInteger(2, 6),
+		c: randomInteger(2, Math.abs(a) >= 6 ? 3 : 4),
+	}
+}
 
-	getSolution({ parameters }) {
-		const variables = selectExpressionParameters(parameters, usedVariables, constants)
-		const expression = asExpression('(a*x^b)^c').substitute(variables).removeTrivial()
-		const bracketsExpanded = expression.removeTrivial(['expandPowersOfProducts', 'combineMinusSignsInPowers'])
-		const numbersSimplified = bracketsExpanded.removeTrivial(['combineNumbersInProducts', 'evaluateNumericPowers'])
-		const powersMerged = numbersSimplified.removeTrivial(['flattenNestedPowers'])
-		const ans = powersMerged.combine()
-		return { ...parameters, variables, expression, bracketsExpanded, numbersSimplified, powersMerged, ans }
-	},
+// Solution.
+type ExerciseSolution = ExerciseParameters & {
+	variables: Record<string, Expression>
+	expression: Expression
+	bracketsExpanded: Expression
+	numbersSimplified: Expression
+	powersMerged: Expression
+	ans: Expression
+}
+type CallbackData = StepExerciseCallbackData<ExerciseParameters, ExerciseSolution>
+function getSolution({ parameters }: CallbackData['getSolution']): ExerciseSolution {
+	const variables = selectExpressionParameters(parameters, usedVariables, constants)
+	const expression = asExpression('(a*x^b)^c').substitute(variables).removeTrivial()
+	const bracketsExpanded = expression.removeTrivial(['expandPowersOfProducts', 'combineMinusSignsInPowers'])
+	const numbersSimplified = bracketsExpanded.removeTrivial(['combineNumbersInProducts', 'evaluateNumericPowers'])
+	const powersMerged = numbersSimplified.removeTrivial(['flattenNestedPowers'])
+	const ans = powersMerged.combine()
+	return { ...parameters, variables, expression, bracketsExpanded, numbersSimplified, powersMerged, ans }
+}
 
-	gradeInput(data, step) {
-		switch (step) {
-			case 1: return unavailableGrading('bracketsExpanded')
-			case 2: return unavailableGrading('numbersSimplified')
-			default: return unavailableGrading('ans')
-		}
-	},
-})
+// Build.
+export default buildStepExercise<ExerciseParameters, ExerciseSolution>({ metadata, generateParameters, getSolution, gradeInput })
