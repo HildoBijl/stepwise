@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" xmlns:swi18n="https://step-wise.com/ns/i18n" version="2.1" srcLang="en">
+	<file id="catalog">
+		<group id="practice">
+			<group id="lookUpElementaryDerivative">
+				<group id="feedback">
+					<unit id="constantDerivative">
+						<segment>
+							<source>The derivative is simply a constant number.</source>
+						</segment>
+					</unit>
+					<unit id="missingPowerRuleProduct">
+						<segment>
+							<source>A product is expected here. Have you brought the exponent down as a factor?</source>
+						</segment>
+					</unit>
+					<unit id="missingPowerRuleCoefficient">
+						<segment>
+							<source>Bring the exponent down as a constant factor.</source>
+						</segment>
+					</unit>
+					<unit id="wrongPowerRuleCoefficient">
+						<segment>
+							<source>Check the number you multiplied by. It should be the original exponent.</source>
+						</segment>
+					</unit>
+					<unit id="missingPowerRuleVariable">
+						<segment>
+							<source>Your product is missing a factor containing the variable.</source>
+						</segment>
+					</unit>
+					<unit id="wrongPowerRuleVariable">
+						<segment>
+							<source>Check the factor containing the variable. It can be written more simply.</source>
+						</segment>
+					</unit>
+					<unit id="missingPowerRulePower">
+						<segment>
+							<source>The product should also contain a power of the variable.</source>
+						</segment>
+					</unit>
+					<unit id="wrongPowerRuleExponent">
+						<segment>
+							<source>Check the exponent. Have you reduced it by one?</source>
+						</segment>
+					</unit>
+					<unit id="rewriteNegativePower">
+						<segment>
+							<source>Try rewriting the function using a negative exponent first.</source>
+						</segment>
+					</unit>
+					<unit id="rewriteFractionalPower">
+						<segment>
+							<source>Try rewriting the root using a fractional exponent first.</source>
+						</segment>
+					</unit>
+					<unit id="checkDerivativeBase">
+						<segment>
+							<source>Check whether you used the correct base in the differentiation rule.</source>
+						</segment>
+					</unit>
+					<unit id="checkConstantSlope">
+						<segment>
+							<source>Picture the graph of the constant function. What is its slope?</source>
+						</segment>
+					</unit>
+					<unit id="lookUpDerivative">
+						<segment>
+							<source>You can look up this derivative directly in the table of rules.</source>
+						</segment>
+					</unit>
+				</group>
+			</group>
+		</group>
+	</file>
+</xliff>

@@ -12,6 +12,8 @@ The package supports React 19 and Material UI 9. The frame, feedback icons, and 
 
 ## Fields
 
+Use `InputGroup` to stack multiple input fields vertically with consistent spacing. Individual input fields can be rendered directly.
+
 Call `useInputField({ fieldId, definition, sectionId, readOnly, disabled })` inside a `Form` or `FormProvider` when the editor owns its rendering. The hook returns the Form field controller with its typed InputState, normalized InputValue, setters, validation state, and `validate`, plus field identity and presentation flags. Keep the field definition stable across renders.
 
 Use `InputField` to make presentation data available to nested components. Its render function receives the typed controller. Descendants can call `useInputFieldContext()` to access the field ID, flags, and validation state.

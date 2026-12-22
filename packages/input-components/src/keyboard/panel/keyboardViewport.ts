@@ -1,6 +1,6 @@
 import { useLayoutEffect, useState } from 'react'
 
-type KeyboardViewport = { width: number, height: number, top: number, bottom: number }
+type KeyboardViewport = { width: number, widthWithoutScrollbar: number, height: number, top: number, bottom: number }
 
 // Hook that tracks the bounds of the keyboard viewport.
 export function useKeyboardViewport(): KeyboardViewport | undefined {
@@ -9,10 +9,12 @@ export function useKeyboardViewport(): KeyboardViewport | undefined {
 		const visual = window.visualViewport
 		const update = () => {
 			const width = visual?.width ?? window.innerWidth
+			const scrollbarWidth = Math.max(0, window.innerWidth - document.documentElement.clientWidth)
+			const widthWithoutScrollbar = visual ? width + scrollbarWidth / visual.scale : width
 			const height = visual?.height ?? window.innerHeight
 			const top = visual?.offsetTop ?? 0
 			const bottom = Math.max(0, window.innerHeight - top - height)
-			setViewport(current => current?.width === width && current.height === height && current.top === top && current.bottom === bottom ? current : { width, height, top, bottom })
+			setViewport(current => current?.width === width && current.widthWithoutScrollbar === widthWithoutScrollbar && current.height === height && current.top === top && current.bottom === bottom ? current : { width, widthWithoutScrollbar, height, top, bottom })
 		}
 		update()
 		window.addEventListener('resize', update)

@@ -1,24 +1,33 @@
-import { unavailableGrading } from '@step-wise/exercise-grading'
-import { getRandomQuantity } from '@step-wise/physics-core'
+import { type Quantity, getRandomQuantity } from '@step-wise/physics-core'
+import type { MonoExerciseCallbackData, MonoExerciseMetadata } from '@step-wise/input-exercises'
+import { gradeFields } from '@step-wise/exercise-grading'
+import { gradeQuantity } from '@step-wise/physics-grading'
 
 import { buildMonoExercise } from '#physicsExerciseBuilding'
 
-export default buildMonoExercise({
-	metadata: {
-		skill: 'calculateWithSpecificQuantities',
-		comparisons: { Quantity: { value: { relativeTolerance: 0.01, significantDigitTolerance: 1 } } },
-	},
+// Metadata.
+const metadata = { skill: 'calculateWithSpecificQuantities' } satisfies MonoExerciseMetadata
 
-	generateParameters() {
-		const rho = getRandomQuantity({ min: 0.4, max: 1.2, unit: 'kg/m^3', significantDigits: 2 })
-		return { rho }
-	},
+// Parameters.
+type ExerciseParameters = { rho: Quantity }
+function generateParameters() {
+	const rho = getRandomQuantity({ min: 0.4, max: 1.2, unit: 'kg/m^3', significantDigits: 2 })
+	return { rho }
+}
 
-	getSolution({ parameters: { rho } }) {
-		return { v: rho.invert() }
-	},
+// Solution.
+type ExerciseSolution = { v: Quantity }
+type CallbackData = MonoExerciseCallbackData<ExerciseParameters, ExerciseSolution>
+function getSolution({ parameters: { rho } }: CallbackData['getSolution']) {
+	return { v: rho.invert() }
+}
 
-	gradeInput(data) {
-		return unavailableGrading('v')
-	},
-})
+// Grading.
+function gradeInput(data: CallbackData['gradeInput']) {
+	return gradeFields(data, {
+		v: (answer, expected) => gradeQuantity(answer, expected, { value: { relativeTolerance: 0.01, significantDigitTolerance: 1 } }),
+	})
+}
+
+// Build.
+export default buildMonoExercise<ExerciseParameters, ExerciseSolution>({ metadata, generateParameters, getSolution, gradeInput })

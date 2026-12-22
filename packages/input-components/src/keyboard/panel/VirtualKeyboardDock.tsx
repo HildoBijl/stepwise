@@ -27,11 +27,11 @@ export function VirtualKeyboardDock() {
 	const dockWidth = useElementMeasurement(panelProps.ref, element => element.clientWidth)
 	const availableWidth = Math.min(dockWidth ?? Infinity, viewport?.width ?? Infinity)
 	const availableHeight = viewport ? Math.max(0, viewport.height / 2 - controlsHeight) : Infinity
-	const scale = keypadSize?.width && keypadSize.height
-		? Math.min(1, availableWidth / keypadSize.width, availableHeight / keypadSize.height)
-		: 1
+	const getScale = (width: number) => keypadSize?.width && keypadSize.height ? Math.min(1, width / keypadSize.width, availableHeight / keypadSize.height) : 1
+	const scale = getScale(availableWidth)
 	const keypadHeight = (keypadSize?.height ?? 0) * scale
 	const height = controlsHeight + (panelExpanded ? keypadHeight : 0)
+	const spacerHeight = controlsHeight + (panelExpanded ? (keypadSize?.height ?? 0) * getScale(viewport?.widthWithoutScrollbar ?? availableWidth) : 0)
 
 	// Use the expanded height so the opening animation does not repeatedly scroll the page.
 	useLayoutEffect(() => {
@@ -69,7 +69,7 @@ export function VirtualKeyboardDock() {
 		</Box>
 
 		<Box aria-hidden="true" sx={theme => ({
-			height: visible ? `${height}px` : 0,
+			height: visible ? `${spacerHeight}px` : 0,
 			transition: visible ? undefined : theme.transitions.create('height'),
 			'@media (prefers-reduced-motion: reduce)': { transition: 'none' },
 		})} />

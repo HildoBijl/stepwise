@@ -20,6 +20,8 @@ Each grader reports the verdict and, where applicable, a `note` with an issue or
 
 For a unit that must match its original representation and order, use `{ target: 'unchanged', combine: false, sort: false }`. By default, unit grading accepts equivalent units of the same size, while quantity grading allows equivalent units of different sizes when the converted numerical values match.
 
+Use `gradeQuantity(answer, expected, { requireStandardUnits: true })` when an exercise explicitly asks for standard units. This prerequisite checks the original unit and its prefixes before the normal quantity comparison.
+
 The React feedback messages for these codes are available through `physicsFeedbackTypes` in `@step-wise/physics-inputs`.
 
 Import `FieldGradeReport` and `GradingNote` from this package to type consumers of the grading results. These are the shared report types defined by `@step-wise/input-exercises`.

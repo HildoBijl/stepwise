@@ -216,6 +216,42 @@ it('validates variables and grades the exact expression in enterExpression', asy
 	}
 })
 
+it.each(['Enter', 'Check'])('focuses Next exercise after submitting an expression with %s', async method => {
+	api.isAdmin = true
+	const definition = exercises.mathematics.calculation.powers.rewriteNegativePower.exercises.negativeExponentToFraction
+	const generateParameters = vi.spyOn(definition, 'generateParameters').mockResolvedValueOnce({ a: 2, b: 3 })
+	const grading = Promise.withResolvers()
+	const reduce = definition.processSoloAction
+	const processSoloAction = vi.spyOn(definition, 'processSoloAction').mockImplementationOnce(async data => {
+		await grading.promise
+		return reduce(data)
+	})
+	try {
+		render(<MemoryRouter initialEntries={['/rewriteNegativePower/negativeExponentToFraction']}>
+			<Routes><Route path="/:skillId/:exerciseName" element={<BlankExercise />} /></Routes>
+		</MemoryRouter>, { wrapper: Providers })
+		const editor = await screen.findByRole('textbox')
+		act(() => editor.focus())
+		fireEvent.paste(editor, { clipboardData: { getData: () => '1/8' } })
+		const check = screen.getByRole('button', { name: 'Submit and check' })
+		if (method === 'Enter') fireEvent.keyDown(editor, { key: 'Enter' })
+		else {
+			act(() => check.focus())
+			fireEvent.click(check)
+		}
+		await waitFor(() => expect(editor.getAttribute('aria-readonly')).toBe('true'))
+		// Browsers can drop focus when contentEditable is removed or a button is disabled.
+		act(() => document.activeElement.blur())
+		grading.resolve()
+		const next = await screen.findByRole('button', { name: 'Next exercise' })
+		expect(document.activeElement).toBe(next)
+	} finally {
+		grading.resolve()
+		generateParameters.mockRestore()
+		processSoloAction.mockRestore()
+	}
+})
+
 it('requires a changed equivalent equation in enterEquation', async () => {
 	const definition = exercises.mathematics.inputs.enterEquation.exercises.enterEquation
 	const generateParameters = vi.spyOn(definition, 'generateParameters').mockResolvedValueOnce({ equation: serializeEquation(asEquation('x+1=2')) })
@@ -443,7 +479,7 @@ it.each([
 })
 
 it('shows an unavailable state for a skill with a legacy renderer', async () => {
-	render(<ExamplePage skillId="multiplication" />, { wrapper: Providers })
+	render(<ExamplePage skillId="summationAndMultiplication" />, { wrapper: Providers })
 	await screen.findByText('This exercise is currently unavailable.')
 	expect(screen.queryByRole('textbox')).toBeNull()
 })

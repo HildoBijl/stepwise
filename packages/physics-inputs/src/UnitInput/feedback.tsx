@@ -6,6 +6,7 @@ const address = { folder: ['packages', 'inputs'], catalog: 'physics', group: ['u
 
 // Define standard messages.
 const issues = {
+	nonStandardUnit: <Translation {...address} id="nonStandardUnit">This is not in standard units.</Translation>,
 	wrongDimension: <Translation {...address} id="wrongDimension">This unit has the wrong physical dimension. Check which unit you need.</Translation>,
 	wrongUnitSize: <Translation {...address} id="wrongUnitSize">The unit has the right dimension, but its size is different. Check the prefixes and units you used.</Translation>,
 	reorderedUnit: <Translation {...address} id="reorderedUnit">The unit is equivalent, but the order of its factors is different from what is required.</Translation>,

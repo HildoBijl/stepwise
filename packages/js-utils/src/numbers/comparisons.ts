@@ -74,8 +74,8 @@ export function checkNumberEquality(input: number, reference: number, options: N
 	const absoluteDifference = getAbsoluteDifference(input, reference)
 	const relativeDifference = getRelativeDifference(input, reference)
 
-	const absoluteEqual = absoluteDifference <= equalityOptions.absoluteTolerance
-	const relativeEqual = relativeDifference <= equalityOptions.relativeTolerance
+	const absoluteEqual = absoluteDifference <= equalityOptions.absoluteTolerance || isWithinToleranceBounds(input, reference, equalityOptions.absoluteTolerance)
+	const relativeEqual = relativeDifference <= equalityOptions.relativeTolerance || isWithinToleranceBounds(input, reference, equalityOptions.relativeTolerance * Math.max(Math.abs(input), Math.abs(reference)))
 	const equal = absoluteEqual || relativeEqual
 
 	return {
@@ -86,6 +86,12 @@ export function checkNumberEquality(input: number, reference: number, options: N
 		absoluteTolerance: equalityOptions.absoluteTolerance,
 		relativeTolerance: equalityOptions.relativeTolerance,
 	}
+}
+
+function isWithinToleranceBounds(input: number, reference: number, tolerance: number): boolean {
+	if (tolerance <= 0 || !Number.isFinite(input) || !Number.isFinite(reference)) return false
+	const roundoff = Math.min(tolerance * epsilon, Math.max(Math.abs(input), Math.abs(reference)) * Number.EPSILON)
+	return Math.abs(input - reference) <= tolerance + roundoff
 }
 
 export function resolveNumberEqualityOptions(options: NumberEqualityOptionsInput = {}): NumberEqualityOptions {

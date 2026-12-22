@@ -149,6 +149,17 @@ describe('Quantity', () => {
 			expect(new Quantity('2.00 m').equals('200 cm')).toBe(true)
 			expect(new Quantity('2.00 m').equals('2.00 s')).toBe(false)
 		})
+		test('applies the rounding tolerance in the converted unit', () => {
+			const expected = new Quantity('40%').setDecimals(0)
+			const options = { value: { absoluteTolerance: 0.04 } }
+			expect(expected.checkEquality('44%', options).value.number.absoluteTolerance).toBe(0.04)
+			expect(expected.equals('44%', options)).toBe(true)
+			expect(expected.equals('36%', options)).toBe(true)
+			expect(expected.equals('35%', options)).toBe(false)
+			expect(expected.equals('45%', options)).toBe(false)
+			expect(expected.equals('80%', options)).toBe(false)
+			expect(new Quantity('40%').setDecimals(0).equals('40.4%')).toBe(true)
+		})
 		test('rejects large relative errors for very small values', () => {
 			expect(new Quantity('1.602176634 * 10^-19 C').equals('1.6 * 10^-17 C', { value: { relativeTolerance: 0.0001 } })).toBe(false)
 		})

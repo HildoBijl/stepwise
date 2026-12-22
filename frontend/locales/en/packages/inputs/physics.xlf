@@ -172,6 +172,11 @@
 				</segment>
 			</unit>
 			<group id="feedback">
+				<unit id="nonStandardUnit">
+					<segment>
+						<source>This is not in standard units.</source>
+					</segment>
+				</unit>
 				<unit id="wrongDimension">
 					<segment>
 						<source>This unit has the wrong physical dimension. Check which unit you need.</source>

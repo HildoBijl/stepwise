@@ -18,6 +18,17 @@ describe('number comparisons', () => {
 		expect(checkNumberEquality(4, 5)).toMatchObject({ equal: false, direction: -1, absoluteDifference: 1, relativeDifference: 0.2 })
 	})
 
+	it('accepts inclusive tolerance boundaries despite floating-point subtraction', () => {
+		expect(numbersEqual(0.13, 0.125, { absoluteTolerance: 0.005 })).toBe(true)
+		expect(numbersEqual(1.3, 1.25, { absoluteTolerance: 0.05 })).toBe(true)
+		expect(numbersEqual(0.36, 0.4, { absoluteTolerance: 0.04 })).toBe(true)
+		expect(numbersEqual(0.3599999, 0.4, { absoluteTolerance: 0.04 })).toBe(false)
+		expect(numbersEqual(1 + Number.EPSILON, 1, { absoluteTolerance: 1e-20 })).toBe(false)
+		expect(numbersEqual(0.13, 0.125, { relativeTolerance: 0.005 / 0.13 })).toBe(true)
+		expect(numbersEqual(0.1300001, 0.125, { absoluteTolerance: 0.005 })).toBe(false)
+		expect(numbersEqual(0.1 + 0.2, 0.3)).toBe(false)
+	})
+
 	it('resolves, validates and adjusts options', () => {
 		expect(resolveNumberEqualityOptions({ absoluteTolerance: 2 })).toEqual({ absoluteTolerance: 2, relativeTolerance: 0 })
 		expect(validateNumberEqualityOptions({ absoluteTolerance: 1, relativeTolerance: Infinity })).toEqual({ absoluteTolerance: 1, relativeTolerance: Infinity })

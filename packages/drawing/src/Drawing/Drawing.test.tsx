@@ -26,6 +26,8 @@ describe('Drawing', () => {
 		expect(canvas.width).toBe(300)
 		expect(canvas.height).toBe(200)
 		expect(svg.getAttribute('viewBox')).toBe('0 0 300 200')
+		expect(svg.getAttribute('tabindex')).toBe('-1')
+		expect(svg.getAttribute('focusable')).toBe('false')
 		expect(canvas.style.zIndex).toBe('0')
 		expect(htmlLayers[0].style.zIndex).toBe('1')
 		expect(svg.style.zIndex).toBe('2')

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" xmlns:swi18n="https://step-wise.com/ns/i18n" version="2.1" srcLang="en" trgLang="de">
+	<file id="catalog">
+		<group id="practice">
+			<group id="shared">
+				<group id="feedback">
+					<unit id="wrongUsefulEnergy">
+						<segment>
+							<source>Almost! Take another look at which energy transfer is useful here.</source>
+							<target swi18n:sourceContentFingerprint="be86896a1ceacd25" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Fast! Überlege noch einmal, welche Energieübertragung hier nützlich ist.</target>
+						</segment>
+					</unit>
+				</group>
+			</group>
+		</group>
+	</file>
+</xliff>

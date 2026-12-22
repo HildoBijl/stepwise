@@ -1,21 +1,27 @@
 import { randomInteger } from '@step-wise/js-utils'
-import { buildMonoExercise } from '@step-wise/input-exercises'
+import { type MonoExerciseCallbackData, type MonoExerciseMetadata, buildMonoExercise } from '@step-wise/input-exercises'
 import { gradeFields, gradeInteger } from '@step-wise/exercise-grading'
 
-export default buildMonoExercise<{ x: number }, { ans: number }>({
-	metadata: {
-		skill: 'demo',
-	},
+// Metadata.
+const metadata = { skill: 'demo' } satisfies MonoExerciseMetadata
 
-	generateParameters() {
-		return { x: randomInteger(-100, 100) }
-	},
+// Parameters.
+type ExerciseParameters = { x: number }
+function generateParameters() {
+	return { x: randomInteger(-100, 100) }
+}
 
-	getSolution({ parameters: { x } }) {
-		return { ans: x }
-	},
+// Solution.
+type ExerciseSolution = { ans: number }
+type CallbackData = MonoExerciseCallbackData<ExerciseParameters, ExerciseSolution>
+function getSolution({ parameters: { x } }: CallbackData['getSolution']) {
+	return { ans: x }
+}
 
-	gradeInput(data) {
-		return gradeFields(data, { ans: gradeInteger })
-	},
-})
+// Grading.
+function gradeInput(data: CallbackData['gradeInput']) {
+	return gradeFields(data, { ans: gradeInteger })
+}
+
+// Build.
+export default buildMonoExercise<ExerciseParameters, ExerciseSolution>({ metadata, generateParameters, getSolution, gradeInput })

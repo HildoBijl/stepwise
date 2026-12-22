@@ -2,7 +2,7 @@ import type { FieldGradeReport, GradingNote } from '@step-wise/input-exercises'
 import { type Unit, type UnitEqualityOptionsInput, resolveUnitEqualityOptions } from '@step-wise/physics-core'
 
 // Set up types for the grading reports.
-export type UnitIssueCode = 'wrongDimension' | 'wrongUnitSize' | 'reorderedUnit' | 'equivalentUnit'
+export type UnitIssueCode = 'wrongDimension' | 'wrongUnitSize' | 'reorderedUnit' | 'equivalentUnit' | 'nonStandardUnit'
 export type UnitGradeReport = FieldGradeReport<GradingNote<UnitIssueCode>>
 
 // Grade the unit according to the required representation and size.

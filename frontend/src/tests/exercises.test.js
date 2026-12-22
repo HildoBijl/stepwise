@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest'
 
 import React from 'react'
-import { render } from '@testing-library/react'
+import { fireEvent, render, within } from '@testing-library/react'
 import { MockedProvider } from '@apollo/client/testing/react'
 import ResizeObserver from 'resize-observer-polyfill'
 import { ThemeProvider } from '@mui/material/styles'
 
 import { noop } from '@step-wise/js-utils'
-import { ConnectedExerciseSession } from '@step-wise/exercise-manager'
+import { ConnectedExerciseSession, LocalExerciseSession } from '@step-wise/exercise-manager'
 import { moduleTree } from '@step-wise/module-tree'
 import { VirtualKeyboardProvider } from '@step-wise/input-components'
 import { resolveSolution, resolveStaticSolution } from '@step-wise/input-exercises'
@@ -19,6 +19,7 @@ import { ModalManager } from 'ui/components'
 import { ExerciseContext } from 'ui/eduTools'
 import { loadExerciseModule, loadExerciseRegistrations } from 'ui/eduTools/exercises/containers/exerciseRegistrations'
 import { ModuleTranslationScope } from 'ui/eduTools/skills/components'
+import { TestProvider } from 'ui/admin'
 import theme from 'ui/theme'
 
 const apolloMocks = [{ request: { query: CURRENT_USER_QUERY }, result: { data: { me: null } }, maxUsageCount: Infinity }]
@@ -44,6 +45,7 @@ describe('Check all exercises:', () => {
 				describe(`Exercise ${exerciseId}`, () => {
 					it('has a front-end exercise component', async () => {
 						const module = await loadExercise(skill, exerciseId)
+						if (exercise.type === 'mono') expect(typeof module.exerciseComponent).toBe('function')
 						const Exercise = module.exerciseComponent ?? module.default
 						expect(typeof Exercise).toBe('function')
 					})
@@ -55,16 +57,17 @@ describe('Check all exercises:', () => {
 						const initialState = await shared.getInitialState({ parameters: storedParameters, context: undefined })
 						if (module.exerciseComponent) {
 							const registrations = await loadExerciseRegistrations(skill.id, 'all')
+							const session = shared.type === 'mono'
+								? <TestProvider><LocalExerciseSession exercises={registrations} exerciseId={exerciseId} context={undefined} mode="demo" /></TestProvider>
+								: <ConnectedExerciseSession exercises={registrations} context={undefined}
+									attempt={{ id: 'test', exerciseId, mode: 'solo', parameters: storedParameters, initialState, history: [] }} onSubmitAction={noop} />
 							const { container, unmount } = render(<MockedProvider mocks={apolloMocks}>
 								<I18nProvider locale="en" sourceLocale="en">
 									<ThemeProvider theme={theme}>
 										<VirtualKeyboardProvider>
 											<ModuleTranslationScope moduleId={skill.id}>
 												<TranslationGroup path="practice">
-													<ConnectedExerciseSession exercises={registrations} context={undefined}
-														attempt={{ id: 'test', exerciseId, mode: 'solo', parameters: storedParameters, initialState, history: [] }}
-														onSubmitAction={noop}
-													/>
+													{session}
 												</TranslationGroup>
 											</ModuleTranslationScope>
 										</VirtualKeyboardProvider>
@@ -72,6 +75,13 @@ describe('Check all exercises:', () => {
 								</I18nProvider>
 							</MockedProvider>)
 							try {
+								if (shared.type === 'mono') {
+									const queries = within(container)
+									fireEvent.click(await queries.findByRole('button', { name: 'Insert solution' }))
+									fireEvent.click(queries.getByRole('button', { name: 'Submit and check' }))
+									await queries.findByRole('button', { name: 'Next exercise' })
+									fireEvent.click(queries.getByRole('button', { name: 'Solution' }))
+								}
 								expect(container.querySelector('form')).toBeTruthy()
 							} finally {
 								unmount()

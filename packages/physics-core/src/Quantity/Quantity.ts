@@ -222,7 +222,7 @@ export class Quantity {
 
 	checkEquality(input: QuantityLike, options?: QuantityEqualityOptionsInput): QuantityEqualityResult {
 		const x = asQuantity(input)
-		const equalityOptions = resolveQuantityEqualityOptions(options, this.value.getMinimumAbsoluteTolerance())
+		const equalityOptions = resolveQuantityEqualityOptions(options, 0)
 
 		// Check the unit.
 		const unitResult = this.unit.checkEquality(x.unit, equalityOptions.unit)

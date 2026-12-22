@@ -205,6 +205,12 @@
 				</segment>
 			</unit>
 			<group id="feedback">
+				<unit id="nonStandardUnit">
+					<segment>
+						<source>This is not in standard units.</source>
+						<target swi18n:sourceContentFingerprint="f6212a04322a1114" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Dit is niet in standaardeenheden.</target>
+					</segment>
+				</unit>
 				<unit id="wrongDimension">
 					<segment>
 						<source>This unit has the wrong physical dimension. Check which unit you need.</source>

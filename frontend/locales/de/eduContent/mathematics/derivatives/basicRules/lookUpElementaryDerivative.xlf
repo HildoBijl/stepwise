@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" xmlns:swi18n="https://step-wise.com/ns/i18n" version="2.1" srcLang="en" trgLang="de">
+	<file id="catalog">
+		<group id="practice">
+			<group id="lookUpElementaryDerivative">
+				<group id="feedback">
+					<unit id="constantDerivative">
+						<segment>
+							<source>The derivative is simply a constant number.</source>
+							<target swi18n:sourceContentFingerprint="1d217e0db32dba6a" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Die Ableitung ist einfach eine konstante Zahl.</target>
+						</segment>
+					</unit>
+					<unit id="missingPowerRuleProduct">
+						<segment>
+							<source>A product is expected here. Have you brought the exponent down as a factor?</source>
+							<target swi18n:sourceContentFingerprint="6be30696c32e182f" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Hier wird ein Produkt erwartet. Hast du den Exponenten als Faktor nach vorne gezogen?</target>
+						</segment>
+					</unit>
+					<unit id="missingPowerRuleCoefficient">
+						<segment>
+							<source>Bring the exponent down as a constant factor.</source>
+							<target swi18n:sourceContentFingerprint="571c69f6689b4e28" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Ziehe den Exponenten als konstanten Faktor nach vorne.</target>
+						</segment>
+					</unit>
+					<unit id="wrongPowerRuleCoefficient">
+						<segment>
+							<source>Check the number you multiplied by. It should be the original exponent.</source>
+							<target swi18n:sourceContentFingerprint="8372d53296dfa4e9" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Überprüfe die Zahl, mit der du multipliziert hast. Es sollte der ursprüngliche Exponent sein.</target>
+						</segment>
+					</unit>
+					<unit id="missingPowerRuleVariable">
+						<segment>
+							<source>Your product is missing a factor containing the variable.</source>
+							<target swi18n:sourceContentFingerprint="ed8428458249103d" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">In deinem Produkt fehlt ein Faktor mit der Variablen.</target>
+						</segment>
+					</unit>
+					<unit id="wrongPowerRuleVariable">
+						<segment>
+							<source>Check the factor containing the variable. It can be written more simply.</source>
+							<target swi18n:sourceContentFingerprint="83e42eed4430da0b" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Überprüfe den Faktor mit der Variablen. Er lässt sich einfacher schreiben.</target>
+						</segment>
+					</unit>
+					<unit id="missingPowerRulePower">
+						<segment>
+							<source>The product should also contain a power of the variable.</source>
+							<target swi18n:sourceContentFingerprint="fee40531ec7e8838" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Das Produkt sollte auch eine Potenz der Variablen enthalten.</target>
+						</segment>
+					</unit>
+					<unit id="wrongPowerRuleExponent">
+						<segment>
+							<source>Check the exponent. Have you reduced it by one?</source>
+							<target swi18n:sourceContentFingerprint="07abf64d2c25f67e" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Überprüfe den Exponenten. Hast du ihn um eins verringert?</target>
+						</segment>
+					</unit>
+					<unit id="rewriteNegativePower">
+						<segment>
+							<source>Try rewriting the function using a negative exponent first.</source>
+							<target swi18n:sourceContentFingerprint="1a8e09ba82cb03e6" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Versuche zuerst, die Funktion mit einem negativen Exponenten umzuschreiben.</target>
+						</segment>
+					</unit>
+					<unit id="rewriteFractionalPower">
+						<segment>
+							<source>Try rewriting the root using a fractional exponent first.</source>
+							<target swi18n:sourceContentFingerprint="45a458d72e394622" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Versuche zuerst, die Wurzel mit einem gebrochenen Exponenten umzuschreiben.</target>
+						</segment>
+					</unit>
+					<unit id="checkDerivativeBase">
+						<segment>
+							<source>Check whether you used the correct base in the differentiation rule.</source>
+							<target swi18n:sourceContentFingerprint="dacf594b515065b0" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Überprüfe, ob du in der Ableitungsregel die richtige Basis verwendet hast.</target>
+						</segment>
+					</unit>
+					<unit id="checkConstantSlope">
+						<segment>
+							<source>Picture the graph of the constant function. What is its slope?</source>
+							<target swi18n:sourceContentFingerprint="08a2b5f66edddc01" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Stelle dir den Graphen der konstanten Funktion vor. Welche Steigung hat er?</target>
+						</segment>
+					</unit>
+					<unit id="lookUpDerivative">
+						<segment>
+							<source>You can look up this derivative directly in the table of rules.</source>
+							<target swi18n:sourceContentFingerprint="01c2c327d0f7ceea" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Du kannst diese Ableitung direkt in der Formelsammlung nachschlagen.</target>
+						</segment>
+					</unit>
+				</group>
+			</group>
+		</group>
+	</file>
+</xliff>

@@ -1,3 +1,4 @@
+import { numbersEqual } from '@step-wise/js-utils'
 import type { FieldGradeReport, GradingNote } from '@step-wise/input-exercises'
 import type { PrecisionNumber, PrecisionNumberEqualityOptionsInput, PrecisionNumberEqualityResult } from '@step-wise/physics-core'
 
@@ -18,7 +19,8 @@ export function getPrecisionNumberGradeReport(result: PrecisionNumberEqualityRes
 	if (result.equal) {
 		const { number } = result
 		const absoluteTolerance = Math.max(minimumAbsoluteTolerance, number.absoluteTolerance / 3)
-		const accurate = number.absoluteDifference <= absoluteTolerance || number.relativeDifference <= number.relativeTolerance / 3
+		const relativeTolerance = number.relativeTolerance / 3
+		const accurate = numbersEqual(answer, expected, { absoluteTolerance, relativeTolerance })
 		return accurate ? { correct: true } : { correct: true, note: { code: 'accuracyWarning' } }
 	}
 

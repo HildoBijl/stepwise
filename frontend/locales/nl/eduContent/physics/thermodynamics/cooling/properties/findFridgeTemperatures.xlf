@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" xmlns:swi18n="https://step-wise.com/ns/i18n" version="2.1" srcLang="en" trgLang="nl">
+	<file id="catalog">
+		<group id="practice">
+			<group id="shared">
+				<group id="feedback">
+					<unit id="wrongTemperatureSide">
+						<segment>
+							<source>That's the temperature on the other side. Check where the condenser and evaporator are located.</source>
+							<target swi18n:sourceContentFingerprint="1474298164f8f698" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Dit is de temperatuur aan de andere kant. Controleer waar de condensor en de verdamper zitten.</target>
+						</segment>
+					</unit>
+					<unit id="wrongTemperatureSideAndDifference">
+						<segment>
+							<source>Check which side you need, and whether to add or subtract the temperature difference.</source>
+							<target swi18n:sourceContentFingerprint="4ca4077ff127c28e" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Controleer welke kant je nodig hebt en of je het temperatuursverschil erbij moet optellen of ervan af moet trekken.</target>
+						</segment>
+					</unit>
+					<unit id="coldTemperatureDifference">
+						<segment>
+							<source>Should the refrigerant in the evaporator be warmer or colder than the space it absorbs heat from?</source>
+							<target swi18n:sourceContentFingerprint="eba32cf94e5ff2cf" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Moet het koudemiddel in de verdamper warmer of kouder zijn dan de ruimte waaruit het warmte onttrekt?</target>
+						</segment>
+					</unit>
+					<unit id="warmTemperatureDifference">
+						<segment>
+							<source>Should the refrigerant in the condenser be warmer or colder than the space it releases heat to?</source>
+							<target swi18n:sourceContentFingerprint="f4ae7574541ff47c" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Moet het koudemiddel in de condensor warmer of kouder zijn dan de ruimte waaraan het warmte afgeeft?</target>
+						</segment>
+					</unit>
+				</group>
+			</group>
+		</group>
+	</file>
+</xliff>

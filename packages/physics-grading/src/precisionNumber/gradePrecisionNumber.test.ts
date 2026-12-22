@@ -31,6 +31,7 @@ describe('gradePrecisionNumber', () => {
 
 	it('honors the minimum tolerance without a spurious advisory', () => {
 		expect(gradePrecisionNumber(new PrecisionNumber('10.04'), new PrecisionNumber('10.0'))).toEqual({ correct: true })
+		expect(gradePrecisionNumber(new PrecisionNumber('0.13'), new PrecisionNumber({ number: 0.125, significantDigits: 2 }))).toEqual({ correct: true })
 	})
 
 	it('uses the relative tolerance to determine whether an accuracy advisory is needed', () => {

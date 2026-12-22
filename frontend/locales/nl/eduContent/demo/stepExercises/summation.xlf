@@ -25,12 +25,20 @@
 		</group>
 		<group id="practice">
 			<group id="summation1">
-				<unit id="problem">
-					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">Calculate the addition <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</pc><pc id="c3" type="ui" subType="swi18n:input-space" swi18n:slot="children"><pc id="c4" type="ui" subType="swi18n:par" swi18n:slot="children"><pc id="c5" type="ui" subType="swi18n:integer-input"><pc id="x1" type="other" subType="swi18n:slot" swi18n:name="label">Answer</pc><pc id="x2" type="other" subType="swi18n:slot" swi18n:name="prelabel"><ph id="c6" type="ui" subType="swi18n:inline-math"/></pc></pc></pc></pc></source>
-						<target swi18n:sourceContentFingerprint="6abb0f2f222343ad" swi18n:sourceStructureFingerprint="645be15b53f8f488"><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">Bereken de optelsom <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</pc><pc id="c3" type="ui" subType="swi18n:input-space" swi18n:slot="children"><pc id="c4" type="ui" subType="swi18n:par" swi18n:slot="children"><pc id="c5" type="ui" subType="swi18n:integer-input"><pc id="x1" type="other" subType="swi18n:slot" swi18n:name="label">Antwoord</pc><pc id="x2" type="other" subType="swi18n:slot" swi18n:name="prelabel"><ph id="c6" type="ui" subType="swi18n:inline-math"/></pc></pc></pc></pc></target>
-					</segment>
-				</unit>
+				<group id="problem">
+					<unit id="text">
+						<segment>
+							<source>Calculate the addition <ph id="c1" type="ui" subType="swi18n:inline-math"/>.</source>
+							<target swi18n:sourceContentFingerprint="5c9ad5acf790c26d" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Bereken de optelsom <ph id="c1" type="ui" subType="swi18n:inline-math"/>.</target>
+						</segment>
+					</unit>
+					<unit id="label">
+						<segment>
+							<source>Answer</source>
+							<target swi18n:sourceContentFingerprint="d22a85630b4f6fae" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Antwoord</target>
+						</segment>
+					</unit>
+				</group>
 				<unit id="solution">
 					<segment>
 						<source>The solution is <ph id="c1" type="ui" subType="swi18n:inline-math"/>.</source>

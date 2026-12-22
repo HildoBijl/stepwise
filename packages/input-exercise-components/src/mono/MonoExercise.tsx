@@ -111,12 +111,16 @@ function MonoExerciseBody<TParameters, TSolution extends InputExerciseSolution, 
 	const readOnly = !canSubmit || pending
 	const displayOnly = inspection || !!state.done
 	const focusedEditor = useRef<HTMLElement | null>(null)
+	const focusAfterSubmit = useRef(false)
 	const nextButton = useRef<HTMLButtonElement>(null)
 
 	useLayoutEffect(() => {
+		if (pending) return
 		const button = nextButton.current
 		const editor = focusedEditor.current
-		if (!button || button.disabled || !editor) return
+		const shouldFocus = focusAfterSubmit.current || editor !== null
+		focusAfterSubmit.current = false
+		if (!button || button.disabled || !shouldFocus) return
 		const { activeElement, body } = button.ownerDocument
 		if (activeElement === editor || activeElement === body) button.focus()
 		focusedEditor.current = null
@@ -163,9 +167,10 @@ function MonoExerciseBody<TParameters, TSolution extends InputExerciseSolution, 
 					focusedEditor.current = event.target.matches('input, textarea, select, [role="textbox"], [role="group"][tabindex]') ? event.target : null
 				}}
 				onBlurCapture={() => { focusedEditor.current = null }}
-				onSubmit={submitAction && (input => submitAction({
-					type: 'input', input, ...(adoptedUserId !== undefined && { adoptUserHistory: adoptedUserId }),
-				}))}>
+				onSubmit={submitAction && (input => {
+					focusAfterSubmit.current = true
+					return submitAction({ type: 'input', input, ...(adoptedUserId !== undefined && { adoptUserHistory: adoptedUserId }) })
+				})}>
 				<ExerciseTranslationArea name="problem">
 					<Problem parameters={parameters} />
 				</ExerciseTranslationArea>

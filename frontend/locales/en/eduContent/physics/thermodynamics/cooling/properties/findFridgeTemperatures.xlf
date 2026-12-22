@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" xmlns:swi18n="https://step-wise.com/ns/i18n" version="2.1" srcLang="en">
+	<file id="catalog">
+		<group id="practice">
+			<group id="shared">
+				<group id="feedback">
+					<unit id="wrongTemperatureSide">
+						<segment>
+							<source>That's the temperature on the other side. Check where the condenser and evaporator are located.</source>
+						</segment>
+					</unit>
+					<unit id="wrongTemperatureSideAndDifference">
+						<segment>
+							<source>Check which side you need, and whether to add or subtract the temperature difference.</source>
+						</segment>
+					</unit>
+					<unit id="coldTemperatureDifference">
+						<segment>
+							<source>Should the refrigerant in the evaporator be warmer or colder than the space it absorbs heat from?</source>
+						</segment>
+					</unit>
+					<unit id="warmTemperatureDifference">
+						<segment>
+							<source>Should the refrigerant in the condenser be warmer or colder than the space it releases heat to?</source>
+						</segment>
+					</unit>
+				</group>
+			</group>
+		</group>
+	</file>
+</xliff>

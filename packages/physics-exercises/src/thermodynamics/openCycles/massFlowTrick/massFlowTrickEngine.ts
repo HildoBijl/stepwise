@@ -1,28 +1,37 @@
+import { type Quantity, getRandomQuantity } from '@step-wise/physics-core'
 import { and } from '@step-wise/skill-setup'
-import { unavailableGrading } from '@step-wise/exercise-grading'
-import { getRandomQuantity } from '@step-wise/physics-core'
+import type { MonoExerciseCallbackData, MonoExerciseMetadata } from '@step-wise/input-exercises'
+import { gradeFields } from '@step-wise/exercise-grading'
+import { gradeQuantity } from '@step-wise/physics-grading'
 
 import { buildMonoExercise } from '#physicsExerciseBuilding'
 
-export default buildMonoExercise({
-	metadata: {
-		setup: and('calculateWithSpecificQuantities', 'massFlowTrick'),
-		comparisons: { Quantity: { value: { relativeTolerance: 0.01, significantDigitTolerance: 1 } } },
-	},
+// Metadata.
+const metadata = { setup: and('calculateWithSpecificQuantities', 'massFlowTrick') } satisfies MonoExerciseMetadata
 
-	generateParameters() {
-		const rho = getRandomQuantity({ min: 0.35, max: 0.6, unit: 'kg/m^3', significantDigits: 2 })
-		const mdot = getRandomQuantity({ min: 20, max: 80, unit: 'kg/s', significantDigits: 2 })
-		return { rho, mdot }
-	},
+// Parameters.
+type ExerciseParameters = { rho: Quantity, mdot: Quantity }
+function generateParameters() {
+	const rho = getRandomQuantity({ min: 0.35, max: 0.6, unit: 'kg/m^3', significantDigits: 2 })
+	const mdot = getRandomQuantity({ min: 20, max: 80, unit: 'kg/s', significantDigits: 2 })
+	return { rho, mdot }
+}
 
-	getSolution({ parameters: { rho, mdot } }) {
-		const v = rho.invert()
-		const Vdot = mdot.multiply(v).setUnit('m^3/s')
-		return { v, Vdot }
-	},
+// Solution.
+type ExerciseSolution = { v: Quantity, Vdot: Quantity }
+type CallbackData = MonoExerciseCallbackData<ExerciseParameters, ExerciseSolution>
+function getSolution({ parameters: { rho, mdot } }: CallbackData['getSolution']) {
+	const v = rho.invert()
+	const Vdot = mdot.multiply(v).setUnit('m^3/s')
+	return { v, Vdot }
+}
 
-	gradeInput(data) {
-		return unavailableGrading('Vdot')
-	},
-})
+// Grading.
+function gradeInput(data: CallbackData['gradeInput']) {
+	return gradeFields(data, {
+		Vdot: (answer, expected) => gradeQuantity(answer, expected, { value: { relativeTolerance: 0.01, significantDigitTolerance: 1 } }),
+	})
+}
+
+// Build.
+export default buildMonoExercise<ExerciseParameters, ExerciseSolution>({ metadata, generateParameters, getSolution, gradeInput })

@@ -1,28 +1,35 @@
 import { sample } from '@step-wise/js-utils'
-import { unavailableGrading } from '@step-wise/exercise-grading'
+import type { Quantity } from '@step-wise/physics-core'
 import { gasProperties } from '@step-wise/physics-data'
+import type { MonoExerciseCallbackData, MonoExerciseMetadata } from '@step-wise/input-exercises'
+import { gradeFields } from '@step-wise/exercise-grading'
+import { gradeQuantity } from '@step-wise/physics-grading'
 
 import { buildMonoExercise } from '#physicsExerciseBuilding'
 
+// Metadata.
+const metadata = { skill: 'specificGasConstant' } satisfies MonoExerciseMetadata
+
+// Parameters.
 const media = ['air', 'argon', 'carbonMonoxide', 'helium', 'hydrogen', 'methane', 'nitrogen', 'oxygen'] as const
+type ExerciseParameters = { medium: typeof media[number] }
+function generateParameters() {
+	return { medium: sample(media) }
+}
 
-export default buildMonoExercise({
-	metadata: {
-		skill: 'specificGasConstant',
-		comparisons: {
-			Quantity: { value: { relativeTolerance: 0.015 } },
-		},
-	},
+// Solution.
+type ExerciseSolution = { Rs: Quantity }
+type CallbackData = MonoExerciseCallbackData<ExerciseParameters, ExerciseSolution>
+function getSolution({ parameters: { medium } }: CallbackData['getSolution']) {
+	return { Rs: gasProperties[medium].Rs }
+}
 
-	generateParameters() {
-		return { medium: sample(media) }
-	},
+// Grading.
+function gradeInput(data: CallbackData['gradeInput']) {
+	return gradeFields(data, {
+		Rs: (answer, expected) => gradeQuantity(answer, expected, { value: { relativeTolerance: 0.015 } }),
+	})
+}
 
-	getSolution({ parameters: { medium } }) {
-		return { Rs: gasProperties[medium].Rs }
-	},
-
-	gradeInput(data) {
-		return unavailableGrading('Rs')
-	},
-})
+// Build.
+export default buildMonoExercise<ExerciseParameters, ExerciseSolution>({ metadata, generateParameters, getSolution, gradeInput })

@@ -1,33 +1,42 @@
 import { first, last } from '@step-wise/js-utils'
 import { interpolateTable } from '@step-wise/interpolation'
-import { unavailableGrading } from '@step-wise/exercise-grading'
-import { getRandomQuantity } from '@step-wise/physics-core'
+import { type Quantity, getRandomQuantity } from '@step-wise/physics-core'
 import { maximumHumidityByTemperature } from '@step-wise/physics-data'
+import type { MonoExerciseCallbackData, MonoExerciseMetadata } from '@step-wise/input-exercises'
+import { gradeFields } from '@step-wise/exercise-grading'
+import { gradeQuantity } from '@step-wise/physics-grading'
 
 import { buildMonoExercise } from '#physicsExerciseBuilding'
 
-export default buildMonoExercise({
-	metadata: {
-		skill: 'readMollierDiagram',
-		comparisons: { Quantity: { value: { absoluteTolerance: 0.04 } } },
-	},
+// Metadata.
+const metadata = { skill: 'readMollierDiagram' } satisfies MonoExerciseMetadata
 
-	generateParameters() {
-		const temperatureRange = maximumHumidityByTemperature.inputAxes[0]
-		const T = getRandomQuantity({ min: 5, max: last(temperatureRange).number, unit: first(temperatureRange).unit, decimals: 0 })
-		const RH = getRandomQuantity({ min: 0.2, max: 1, unit: '' })
-		const AHmax = interpolateTable(T, maximumHumidityByTemperature)!
-		const AH = RH.multiply(AHmax).setDecimals(0).roundToPrecision()
-		return { T, AH }
-	},
+// Parameters.
+type ExerciseParameters = { T: Quantity, AH: Quantity }
+function generateParameters() {
+	const temperatureRange = maximumHumidityByTemperature.inputAxes[0]
+	const T = getRandomQuantity({ min: 5, max: last(temperatureRange).number, unit: first(temperatureRange).unit, decimals: 0 })
+	const RH = getRandomQuantity({ min: 0.2, max: 1, unit: '' })
+	const AHmax = interpolateTable(T, maximumHumidityByTemperature)!
+	const AH = RH.multiply(AHmax).setDecimals(0).roundToPrecision()
+	return { T, AH }
+}
 
-	getSolution({ parameters: { T, AH } }) {
-		const AHmax = interpolateTable(T, maximumHumidityByTemperature)!.setSignificantDigits(2)
-		const RH = AH.divide(AHmax).setUnit('%').setDecimals(0)
-		return { AHmax, RH }
-	},
+// Solution.
+type ExerciseSolution = { AHmax: Quantity, RH: Quantity }
+type CallbackData = MonoExerciseCallbackData<ExerciseParameters, ExerciseSolution>
+function getSolution({ parameters: { T, AH } }: CallbackData['getSolution']) {
+	const AHmax = interpolateTable(T, maximumHumidityByTemperature)!.setSignificantDigits(2)
+	const RH = AH.divide(AHmax).setUnit('%').setDecimals(0)
+	return { AHmax, RH }
+}
 
-	gradeInput(data) {
-		return unavailableGrading('RH')
-	},
-})
+// Grading.
+function gradeInput(data: CallbackData['gradeInput']) {
+	return gradeFields(data, {
+		RH: (answer, expected) => gradeQuantity(answer, expected, { value: { absoluteTolerance: 0.04 } }),
+	})
+}
+
+// Build.
+export default buildMonoExercise<ExerciseParameters, ExerciseSolution>({ metadata, generateParameters, getSolution, gradeInput })

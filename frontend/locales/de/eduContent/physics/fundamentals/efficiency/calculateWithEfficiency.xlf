@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" xmlns:swi18n="https://step-wise.com/ns/i18n" version="2.1" srcLang="en" trgLang="de">
+	<file id="catalog">
+		<group id="practice">
+			<group id="shared">
+				<group id="feedback">
+					<unit id="negativeEfficiency">
+						<segment>
+							<source>Efficiency can never be negative.</source>
+							<target swi18n:sourceContentFingerprint="2e4fdf4299bb769f" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Ein Wirkungsgrad kann niemals negativ sein.</target>
+						</segment>
+					</unit>
+					<unit id="efficiencyAboveHundredPercent">
+						<segment>
+							<source>Efficiency can never exceed 100%.</source>
+							<target swi18n:sourceContentFingerprint="87a72bbac8e4cc49" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Ein Wirkungsgrad kann niemals größer als 100 % sein.</target>
+						</segment>
+					</unit>
+					<unit id="efficiencyAboveOne">
+						<segment>
+							<source>Efficiency can never exceed 1.</source>
+							<target swi18n:sourceContentFingerprint="09ea9ca022bb659a" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Ein Wirkungsgrad kann niemals größer als 1 sein.</target>
+						</segment>
+					</unit>
+				</group>
+			</group>
+		</group>
+	</file>
+</xliff>

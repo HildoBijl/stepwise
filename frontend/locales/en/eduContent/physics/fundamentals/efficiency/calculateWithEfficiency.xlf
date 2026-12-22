@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" xmlns:swi18n="https://step-wise.com/ns/i18n" version="2.1" srcLang="en">
+	<file id="catalog">
+		<group id="practice">
+			<group id="shared">
+				<group id="feedback">
+					<unit id="negativeEfficiency">
+						<segment>
+							<source>Efficiency can never be negative.</source>
+						</segment>
+					</unit>
+					<unit id="efficiencyAboveHundredPercent">
+						<segment>
+							<source>Efficiency can never exceed 100%.</source>
+						</segment>
+					</unit>
+					<unit id="efficiencyAboveOne">
+						<segment>
+							<source>Efficiency can never exceed 1.</source>
+						</segment>
+					</unit>
+				</group>
+			</group>
+		</group>
+	</file>
+</xliff>
