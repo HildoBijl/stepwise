@@ -21,7 +21,13 @@ export function createFormStore<
 	const inputManager = createInputManager({ registry, initialInputValues })
 	const interpretationManager = createInterpretationManager(registry, interpretInputValue as InterpretInputValue)
 	const validationManager = createValidationManager({ registry, inputManager, interpretationManager, onValidationChange: () => emit() })
-	const submissionManager = createSubmissionManager({ validateForm: () => validateForm(), onSubmit })
+	const submissionManager = createSubmissionManager({
+		validateForm: ({ sectionIds } = {}) => {
+			if (sectionIds === undefined) return validateForm()
+			return validationManager.validateFields(sectionIds.flatMap(registry.getSectionFieldIds)) as Promise<FormValidationResult<TInputValues, TDomainValues>>
+		},
+		onSubmit,
+	})
 
 	/*
 	 * Subscription management.
@@ -147,8 +153,8 @@ export function createFormStore<
 	 */
 
 	// Submit the form through the submission manager.
-	const submit: FormStore<TInputValues, TDomainValues, TResult>['submit'] = async () => {
-		const submission = submissionManager.submit()
+	const submit: FormStore<TInputValues, TDomainValues, TResult>['submit'] = async options => {
+		const submission = submissionManager.submit(options)
 		emit()
 		try {
 			return await submission

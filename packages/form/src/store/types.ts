@@ -2,7 +2,7 @@ import type { FormFieldDefinition, FormFieldId, FormInputValue, FormSectionId } 
 import type { FormInputStates, FormInputValues, InitialInputUpdatePolicy, InputStateUpdater } from '../input/index.ts'
 import type { FormDomainValues, InterpretInputValue } from '../interpretation/index.ts'
 import type { FieldValidationState, FormValidationResult } from '../validation/index.ts'
-import type { FormSubmissionManagerOptions, FormSubmissionResult } from '../submission/index.ts'
+import type { FormSubmissionManagerOptions, FormSubmissionOptions, FormSubmissionResult } from '../submission/index.ts'
 
 /*
  * Form store snapshot type.
@@ -55,5 +55,5 @@ export type FormStore<
 	validateSection: (sectionId: FormSectionId) => Promise<FormValidationResult>
 	validateForm: () => Promise<FormValidationResult<TInputValues, TDomainValues>>
 	invalidateFormValidation: () => void
-	submit: () => Promise<FormSubmissionResult<TInputValues, TDomainValues, TResult>>
+	submit: (options?: FormSubmissionOptions) => Promise<FormSubmissionResult<TInputValues, TDomainValues, TResult>>
 }

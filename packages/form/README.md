@@ -121,6 +121,10 @@ import { FormSection } from '@step-wise/form'
 </FormSection>
 ```
 
+For a step-by-step form, pass `submissionSections={['step-2']}` to `Form` or call `store.submit({ sectionIds: ['step-2'] })` directly. Only the active fields in those sections are validated and included in the submission. Multiple section IDs may be supplied. The form's section selection can change between submissions. Omit the selection to submit all active fields. When the submitted field set varies, use input and domain value maps that allow those fields to be absent.
+
+Native form submission with `submissionSections` uses the Form's validation instead of browser-wide constraint validation.
+
 Set `readOnly` on `Form`, `FormProvider`, `FormSection`, or in the options passed to `useFormField`. The hook returns an effective `readOnly` flag when any enclosing scope or the field enables it. Use this flag to control editor interactions. Store operations remain available for loading saved answers, validating fields, and submitting values.
 
 The same scopes accept `displayOnly`. It also sets the effective `readOnly` flag. Use the field controller's `displayOnly` flag to keep the value out of the tab order while preserving selection and copying where supported.
@@ -185,7 +189,7 @@ validateDomainValue: async ({ domainValue, signal }) => {
 
 The manager also rejects stale results when a validator does not cooperate with cancellation. Successful validation reports are included in the eventual submission.
 
-Use `validateField`, `validateSection`, or `validateForm` for the desired scope. A form submission always validates the complete active form first.
+Use `validateField`, `validateSection`, or `validateForm` for the desired scope. A submission validates the selected sections, or the complete active form when no selection is provided.
 
 
 ## Input updates and resets

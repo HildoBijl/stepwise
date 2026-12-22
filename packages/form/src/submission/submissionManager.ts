@@ -15,14 +15,14 @@ export function createSubmissionManager<
 	const getIsSubmitting = (): boolean => isSubmitting
 
 	// Submit the form, performing validation and invoking the submission handler if valid, while managing the submission state to prevent concurrent submissions.
-	const submit: FormSubmissionManager<TInputValues, TDomainValues, TResult>['submit'] = async () => {
+	const submit: FormSubmissionManager<TInputValues, TDomainValues, TResult>['submit'] = async options => {
 		// If the form is already being submitted, return an indication that submission is not possible due to an ongoing submission process.
 		if (isSubmitting) return { submitted: false, reason: 'already-submitting' }
 		isSubmitting = true
 
 		// Perform validation and handle submission, ensuring that the submission state is reset after the process completes, regardless of success or failure.
 		try {
-			const validation = await validateForm()
+			const validation = await validateForm(options)
 			if (!validation.valid) return { submitted: false, reason: 'invalid', validation }
 			const submission: FormSubmission<TInputValues, TDomainValues> = {
 				inputValues: validation.inputValues,

@@ -1,5 +1,6 @@
 import type { Awaitable } from '@step-wise/js-utils'
 
+import type { FormSectionId } from '../fields/index.ts'
 import type { FormInputValues } from '../input/index.ts'
 import type { FormDomainValues } from '../interpretation/index.ts'
 import type { FormValidationReports, FormValidationResult, InvalidFormValidationResult } from '../validation/index.ts'
@@ -7,6 +8,10 @@ import type { FormValidationReports, FormValidationResult, InvalidFormValidation
 /*
  * Form submission data.
  */
+
+export type FormSubmissionOptions = {
+	sectionIds?: readonly FormSectionId[]
+}
 
 export type FormSubmission<
 	TInputValues extends FormInputValues = FormInputValues,
@@ -45,7 +50,7 @@ export type FormSubmissionManagerOptions<
 	TDomainValues extends FormDomainValues = FormDomainValues,
 	TResult = void,
 > = {
-	validateForm: () => Awaitable<FormValidationResult<TInputValues, TDomainValues>>
+	validateForm: (options?: FormSubmissionOptions) => Awaitable<FormValidationResult<TInputValues, TDomainValues>>
 	onSubmit: FormSubmitHandler<TInputValues, TDomainValues, TResult>
 }
 
@@ -55,5 +60,5 @@ export type FormSubmissionManager<
 	TResult = void,
 > = {
 	getIsSubmitting: () => boolean
-	submit: () => Promise<FormSubmissionResult<TInputValues, TDomainValues, TResult>>
+	submit: (options?: FormSubmissionOptions) => Promise<FormSubmissionResult<TInputValues, TDomainValues, TResult>>
 }

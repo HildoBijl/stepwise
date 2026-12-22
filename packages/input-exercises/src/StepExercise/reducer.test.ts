@@ -14,6 +14,21 @@ function buildExercise(steps: StepExerciseSteps = ['step-one', 'step-two']) {
 	})
 }
 
+const partialInput = (values: Record<string, number>) => ({ type: 'input' as const, input: Object.fromEntries(Object.entries(values).map(([fieldId, value]) => [fieldId, { type: 'Integer', value: String(value) }])) })
+
+function buildPartialSubmissionExercise() {
+	return buildStepExercise<{}, { a: number, b: number, c: number }, number>({
+		metadata: createStepExerciseMetadata(['step-one', ['sub-one', 'sub-two']]),
+		updateInputDependency: ({ previousInputDependency, input, step }) => step === 1 && (input.a === 2 || input.a === 3) ? input.a : previousInputDependency,
+		getSolution: ({ inputDependency = 2 }) => ({ a: inputDependency, b: 2 * inputDependency, c: 3 * inputDependency }),
+		gradeInput: ({ input, solution }, step, substep) => {
+			const fieldId = step === 1 ? 'a' : substep === 1 ? 'b' : 'c'
+			const correct = input[fieldId] === solution?.[fieldId]
+			return { correct, report: { [fieldId]: { correct } } }
+		},
+	})
+}
+
 describe('buildStepExercise', () => {
 	it('solves the main problem directly', async () => {
 		const exercise = buildExercise()
@@ -75,6 +90,43 @@ describe('buildStepExercise', () => {
 		expect(first.report).toEqual({ substep1: { correct: false }, substep2: { correct: true } })
 		const second = await exercise.processSoloAction({ parameters, context: undefined, state: first.state, action: { type: 'input', input: rawInput(1) } })
 		expect(second.report).toEqual({ substep1: { correct: true } })
+	})
+
+	it('grades partial submissions using the stored input dependency and skips completed substeps', async () => {
+		const exercise = buildPartialSubmissionExercise()
+		const parameters = await exercise.generateParameters({ example: false, context: undefined })
+		const split = await exercise.processSoloAction({ parameters, context: undefined, state: {}, action: { type: 'giveUp' } })
+		const first = await exercise.processSoloAction({ parameters, context: undefined, state: split.state, action: partialInput({ a: 3 }) })
+		expect(first.state).toMatchObject({ step: 2, inputDependency: 3 })
+		expect(first.report).toEqual({ a: { correct: true } })
+		const second = await exercise.processSoloAction({ parameters, context: undefined, state: first.state, action: partialInput({ b: 5, c: 9 }) })
+		expect(second.state).toMatchObject({ step: 2, 2: { 2: true }, inputDependency: 3 })
+		expect(second.report).toEqual({ b: { correct: false }, c: { correct: true } })
+		const final = await exercise.processSoloAction({ parameters, context: undefined, state: second.state, action: partialInput({ b: 6 }) })
+		expect(final.state).toMatchObject({ done: true, 2: { 1: true, 2: true, solved: true }, inputDependency: 3 })
+		expect(final.report).toEqual({ b: { correct: true } })
+	})
+
+	it('grades group partial submissions against each participant’s input dependency', async () => {
+		const exercise = buildPartialSubmissionExercise()
+		const parameters = await exercise.generateParameters({ example: false, context: undefined })
+		const split = await exercise.processGroupActions({ parameters, context: undefined, state: {}, actions: [
+			{ userId: 'one', action: { type: 'giveUp' } }, { userId: 'two', action: { type: 'giveUp' } },
+		] })
+		const first = await exercise.processGroupActions({ parameters, context: undefined, state: split.state, actions: [
+			{ userId: 'one', action: partialInput({ a: 2 }) }, { userId: 'two', action: partialInput({ a: 3 }) },
+		] })
+		expect(first.state).toMatchObject({ step: 2, inputDependencies: { one: 2, two: 3 } })
+		const second = await exercise.processGroupActions({ parameters, context: undefined, state: first.state, actions: [
+			{ userId: 'one', action: partialInput({ b: 5, c: 6 }) }, { userId: 'two', action: partialInput({ b: 5, c: 6 }) },
+		] })
+		expect(second.state).toMatchObject({ step: 2, 2: { 2: true } })
+		expect(second.report).toEqual({ one: { b: { correct: false }, c: { correct: true } }, two: { b: { correct: false }, c: { correct: false } } })
+		const final = await exercise.processGroupActions({ parameters, context: undefined, state: second.state, actions: [
+			{ userId: 'one', action: partialInput({ b: 4 }) }, { userId: 'two', action: partialInput({ b: 6 }) },
+		] })
+		expect(final.state).toMatchObject({ done: true, 2: { 1: true, 2: true, solved: true }, inputDependencies: { one: 2, two: 3 } })
+		expect(final.report).toEqual({ one: { b: { correct: true } }, two: { b: { correct: true } } })
 	})
 
 	it('does not penalize giving up at a step after an attempt', async () => {

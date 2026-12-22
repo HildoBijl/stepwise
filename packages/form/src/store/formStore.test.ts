@@ -185,4 +185,30 @@ describe('form store', () => {
 		await expect(firstSubmission).resolves.toMatchObject({ submitted: true, result: 'saved' })
 		expect(store.getSnapshot().isSubmitting).toBe(false)
 	})
+
+	it('submits only active fields from the selected sections, with full form validation context', async () => {
+		const onSubmit = vi.fn()
+		const store = createStore({ onSubmit })
+		const previousValidator = vi.fn((): FieldValidationResult => ({ valid: false, feedback: 'Previous answer' }))
+		const selectedValidator = vi.fn((): FieldValidationResult => ({ valid: true, report: 'checked' }))
+		store.registerField('previous', createDefinition({ validateDomainValue: previousValidator }), 'step1')
+		const selectedDefinition = createDefinition({ validateDomainValue: selectedValidator })
+		store.registerField('answer', selectedDefinition, 'step2-substep1')
+		store.registerField('answer', selectedDefinition, 'step2-substep3')
+		store.registerField('other', selectedDefinition, 'step2-substep3')
+		store.registerField('inactive', createDefinition({ retainOnUnmount: true }), 'step2-substep1')()
+		store.setFieldInputState('answer', { value: '2' })
+		store.setFieldInputState('other', { value: '3' })
+
+		const submission = { inputValues: { answer: { type: 'Test', value: '2' }, other: { type: 'Test', value: '3' } }, domainValues: { answer: 2, other: 3 }, validationReports: { answer: 'checked', other: 'checked' } }
+		await expect(store.submit({ sectionIds: ['step2-substep1', 'step2-substep3', 'step2-substep1'] })).resolves.toMatchObject({ submitted: true, submission })
+		expect(onSubmit).toHaveBeenCalledExactlyOnceWith(submission)
+		expect(previousValidator).not.toHaveBeenCalled()
+		expect(selectedValidator).toHaveBeenCalledTimes(2)
+		expect(selectedValidator).toHaveBeenCalledWith(expect.objectContaining({ fieldId: 'answer', domainValues: { previous: 1, answer: 2, other: 3 } }))
+
+		await expect(store.submit()).resolves.toMatchObject({ submitted: false, reason: 'invalid', validation: { invalidFieldIds: ['previous'] } })
+		expect(previousValidator).toHaveBeenCalledOnce()
+		expect(onSubmit).toHaveBeenCalledOnce()
+	})
 })

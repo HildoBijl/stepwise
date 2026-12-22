@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import type { FormFieldDefinition } from '../fields/index.ts'
@@ -99,6 +99,27 @@ describe('Form', () => {
 			inputValues: { answer: { type: 'Test', value: '3' } },
 			domainValues: { answer: 3 },
 		})))
+	})
+
+	it('uses the current submission sections for native form submission', async () => {
+		const onSubmit = vi.fn()
+		const example = (submissionSections: readonly string[]) => <Form<InputValues, DomainValues> submissionSections={submissionSections} interpretInputValue={interpretInputValue} onSubmit={onSubmit}>
+			<FormSection sectionId="step1"><AnswerField /></FormSection>
+			<FormSection sectionId="step2"><AnswerField id="other" label="Other answer" /></FormSection>
+			<input required aria-label="Unselected native input" />
+			<button type="submit">Submit</button>
+		</Form>
+		const { rerender } = render(example(['step1']))
+		fireEvent.change(screen.getByLabelText('Answer'), { target: { value: '2' } })
+		fireEvent.change(screen.getByLabelText('Other answer'), { target: { value: '3' } })
+		fireEvent.click(screen.getByRole('button', { name: 'Submit' }))
+		await waitFor(() => expect(onSubmit).toHaveBeenCalledExactlyOnceWith({ inputValues: { answer: { type: 'Test', value: '2' } }, domainValues: { answer: 2 }, validationReports: {} }))
+
+		rerender(example(['step2']))
+		const form = screen.getByRole<HTMLInputElement>('textbox', { name: 'Other answer' }).form!
+		act(() => form.requestSubmit())
+		await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(2))
+		expect(onSubmit).toHaveBeenLastCalledWith({ inputValues: { other: { type: 'Test', value: '3' } }, domainValues: { other: 3 }, validationReports: {} })
 	})
 
 	it('applies changed initial values according to the selected policy', () => {

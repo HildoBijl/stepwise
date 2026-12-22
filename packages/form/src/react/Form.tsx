@@ -3,6 +3,7 @@ import { type ComponentPropsWithoutRef, type PropsWithChildren, type SubmitEvent
 import { deepEqual } from '@step-wise/js-utils'
 import { useLatestRef } from '@step-wise/react-utils'
 
+import type { FormSectionId } from '../fields/index.ts'
 import type { FormInputValues, InitialInputUpdatePolicy } from '../input/index.ts'
 import type { FormDomainValues } from '../interpretation/index.ts'
 import type { FormSubmitHandler } from '../submission/index.ts'
@@ -17,6 +18,7 @@ export type FormProps<
 > = PropsWithChildren<Omit<ComponentPropsWithoutRef<'form'>, 'children' | 'onSubmit'> & Pick<FormStoreOptions<TInputValues, TDomainValues, TResult>, 'interpretInputValue'> & {
 	initialInputValues?: TInputValues
 	initialInputUpdatePolicy?: InitialInputUpdatePolicy
+	submissionSections?: readonly FormSectionId[]
 	readOnly?: boolean
 	displayOnly?: boolean
 	onSubmit: FormSubmitHandler<TInputValues, TDomainValues, TResult>
@@ -30,6 +32,7 @@ export function Form<
 >({
 	initialInputValues,
 	initialInputUpdatePolicy = 'untouched',
+	submissionSections,
 	readOnly = false,
 	displayOnly = false,
 	interpretInputValue,
@@ -67,12 +70,12 @@ export function Form<
 	// Handle form submission by preventing the default behavior and calling the store's submit method.
 	const handleSubmit = (event: SubmitEvent<HTMLFormElement>): void => {
 		event.preventDefault()
-		void store.submit()
+		void store.submit({ sectionIds: submissionSections })
 	}
 
 	// Render the form provider and the form element, passing along the form props and handling submission.
 	return <FormProvider store={store} readOnly={readOnly} displayOnly={displayOnly}>
-		<form {...formProps} onSubmit={handleSubmit}>
+		<form noValidate={submissionSections !== undefined} {...formProps} onSubmit={handleSubmit}>
 			{children}
 		</form>
 	</FormProvider>

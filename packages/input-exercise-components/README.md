@@ -40,6 +40,8 @@ Solo practice checks answers immediately. Group practice sends individual action
 
 Problem fields inherit display-only mode during inspection and after completion. They remain read-only editors while grading is pending. The form validates the input before sending it to the session. Inspection restores the selected historical input. The original submit controls are available again after a failed connected submission.
 
+The package exports `QuickPracticeIcon` for reuse in exercise-related buttons. It accepts the standard MUI SVG icon presentation props.
+
 
 ## Feedback and solutions
 
