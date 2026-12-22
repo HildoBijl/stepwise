@@ -129,13 +129,13 @@ it('lets a step example select a fresh step without generating new parameters', 
 		render(<ExamplePage skillId="summationAndMultiplication" />, { wrapper: Providers })
 		const mainAnswer = await screen.findByRole('textbox', { name: 'Answer' })
 		fireEvent.change(mainAnswer, { target: { value: '1' } })
-		fireEvent.mouseDown(screen.getByRole('combobox'))
-		fireEvent.click(await screen.findByRole('option', { name: 'Try out step 2' }))
+		fireEvent.click(screen.getByRole('button', { name: 'Example step' }))
+		fireEvent.click(await screen.findByRole('menuitemradio', { name: 'Try out step 2' }))
 		await screen.findByRole('textbox', { name: 'Step answer' })
 		expect(screen.queryByRole('textbox', { name: 'Answer' })).toBeNull()
 
-		fireEvent.mouseDown(screen.getByRole('combobox'))
-		fireEvent.click(await screen.findByRole('option', { name: 'Try the main exercise' }))
+		fireEvent.click(screen.getByRole('button', { name: 'Example step' }))
+		fireEvent.click(await screen.findByRole('menuitemradio', { name: 'Try the main exercise' }))
 		expect((await screen.findByRole('textbox', { name: 'Answer' })).value).toBe('')
 		expect(generateParameters).toHaveBeenCalledOnce()
 	} finally {

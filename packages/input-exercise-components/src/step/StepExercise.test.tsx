@@ -11,10 +11,13 @@ import { type InputExerciseAction, type StepExerciseState, type StepExerciseHist
 
 import { createStepExerciseComponent } from './createStepExerciseComponent.tsx'
 import { StepInputArea, Substep } from './scope.tsx'
+import { getExampleStepOverride } from './history.ts'
+import { ExampleStepSelect } from './example.tsx'
 
 const parameters = { a: 2, b: 3, c: 4, d: 5, mapping: [0, 1] }
 const original = demoExercises.stepExercises.summationAndMultiplication.exercises.summationAndMultiplication2
 const definition = { ...original, generateParameters: () => parameters }
+const checkFirstProduct = vi.fn((correct: boolean) => correct ? 'First product is correct.' : undefined)
 const component = createStepExerciseComponent(definition, {
 	Problem: () => <StepInputArea><IntegerInput fieldId="ans" label="Main answer" /></StepInputArea>,
 	steps: [
@@ -36,7 +39,7 @@ const component = createStepExerciseComponent(definition, {
 	],
 	feedback: { fields: {
 		order: { 1: 'Multiplication is correct.' },
-		ab: [({ fieldReport }) => fieldReport.correct ? 'First product is correct.' : undefined],
+		ab: [({ fieldReport }) => checkFirstProduct(fieldReport.correct)],
 	} },
 })
 const exercises = [{ exerciseId: 'products', definition, component }] satisfies ExerciseCollection<undefined>
@@ -72,6 +75,7 @@ it('splits the main problem and submits only the unsolved substeps, retaining th
 	const first = await screen.findByRole('group', { name: 'First product' })
 	expect(first.textContent).toBe('6')
 	await screen.findByText('First product is correct.')
+	const firstProductCheckCount = checkFirstProduct.mock.calls.length
 	expect(screen.getByRole<HTMLInputElement>('textbox', { name: 'Second product' }).value).toBe('19')
 	await screen.findByText('Your answer is too small.')
 	enter('Second product', '20')
@@ -84,6 +88,7 @@ it('splits the main problem and submits only the unsolved substeps, retaining th
 	enter('Final answer', '26')
 	check()
 	await screen.findByRole('button', { name: 'Next exercise' })
+	expect(checkFirstProduct).toHaveBeenCalledTimes(firstProductCheckCount)
 	expect(inputs).toEqual([
 		{ ans: integer('1') },
 		{ order: { type: 'MultipleChoice', value: 1 } },
@@ -105,26 +110,114 @@ it('allows a directly solved exercise to reveal all worked steps without registe
 	expect(screen.queryByRole('group', { name: 'Final answer' })).toBeNull()
 })
 
-it('allows an example to select and retry a specific step', async () => {
+it('opens the step selection menu from the keyboard and identifies the current step', async () => {
+	const select = vi.fn()
+	render(<ExampleStepSelect step={1} count={3} pending={false} select={select} />)
+	const button = screen.getByRole('button', { name: 'Example step' })
+	expect(button.textContent).toContain('Try out step 1')
+	fireEvent.keyDown(button, { key: 'ArrowDown' })
+	const selected = await screen.findByRole('menuitemradio', { name: 'Try out step 1' })
+	expect(selected.getAttribute('aria-checked')).toBe('true')
+	expect(button.getAttribute('aria-expanded')).toBe('true')
+	fireEvent.click(screen.getByRole('menuitemradio', { name: 'Try out step 2' }))
+	expect(select).toHaveBeenCalledExactlyOnceWith(2)
+	expect(button.getAttribute('aria-expanded')).toBe('false')
+})
+
+it('allows an example to reopen a completed step and keep its inputs and earlier feedback', async () => {
 	render(<LocalExerciseSession context={undefined} exercises={exercises} mode="example" allowStateOverrides />, { wrapper: VirtualKeyboardProvider })
 	await screen.findByRole('textbox', { name: 'Main answer' })
-	fireEvent.mouseDown(screen.getByRole('combobox'))
-	fireEvent.click(await screen.findByRole('option', { name: 'Try out step 2' }))
+	fireEvent.click(screen.getByRole('button', { name: 'Example step' }))
+	fireEvent.click(await screen.findByRole('menuitemradio', { name: 'Try out step 1' }))
+	fireEvent.click(await screen.findByRole('radio', { name: 'Multiplication' }))
+	check()
 	await screen.findByRole('textbox', { name: 'First product' })
+	const earlierChoice = screen.getByRole<HTMLInputElement>('radio', { name: 'Multiplication' })
+	expect(earlierChoice.checked).toBe(true)
+	fireEvent.click(screen.getAllByRole('button', { name: 'Solution' })[0])
 	enter('First product', '6')
 	enter('Second product', '20')
 	check()
 	await screen.findByRole('textbox', { name: 'Final answer' })
-	fireEvent.mouseDown(screen.getByRole('combobox'))
-	fireEvent.click(await screen.findByRole('option', { name: 'Try out step 2' }))
-	await waitFor(() => expect(screen.getByRole<HTMLInputElement>('textbox', { name: 'First product' }).value).toBe(''))
+	enter('Final answer', '26')
+	check()
+	await waitFor(() => expect(screen.getByRole<HTMLButtonElement>('button', { name: 'Submit and check' }).disabled).toBe(true))
+	fireEvent.click(screen.getByRole('button', { name: 'Example step' }))
+	fireEvent.click(await screen.findByRole('menuitemradio', { name: 'Try out step 2' }))
+	expect((await screen.findByRole<HTMLInputElement>('textbox', { name: 'First product' })).value).toBe('6')
+	expect(screen.getByRole<HTMLInputElement>('textbox', { name: 'Second product' }).value).toBe('20')
+	await screen.findByText('First product is correct.')
+	await screen.findByText('Multiplication is correct.')
+	expect(screen.getByRole<HTMLInputElement>('radio', { name: 'Multiplication' })).toBe(earlierChoice)
+	expect(earlierChoice.checked).toBe(true)
+	expect(screen.getAllByRole('button', { name: 'Solution' }).map(button => button.getAttribute('aria-expanded'))).toEqual(['true', 'false', 'false'])
+	expect(screen.queryByRole('textbox', { name: 'Final answer' })).toBeNull()
+
+	// Unsubmitted edits survive jumping forward, even when a later submission changes the history.
+	enter('First product', '8')
+	fireEvent.click(screen.getByRole('button', { name: 'Example step' }))
+	fireEvent.click(await screen.findByRole('menuitemradio', { name: 'Try out step 3' }))
+	await screen.findByRole('textbox', { name: 'Final answer' })
+	expect(screen.getByRole('group', { name: 'First product' }).textContent).toBe('8')
 	expect(screen.queryByText('First product is correct.')).toBeNull()
+	enter('Final answer', '25')
+	check()
+	await screen.findByText('Your answer is too small.')
+	expect(screen.getByRole('group', { name: 'First product' }).textContent).toBe('8')
+	fireEvent.click(screen.getByRole('button', { name: 'Example step' }))
+	fireEvent.click(await screen.findByRole('menuitemradio', { name: 'Try out step 2' }))
+	expect((await screen.findByRole<HTMLInputElement>('textbox', { name: 'First product' })).value).toBe('8')
 	enter('First product', '6')
-	fireEvent.mouseDown(screen.getByRole('combobox'))
-	fireEvent.click(await screen.findByRole('option', { name: 'Try out step 3' }))
-	const final = await screen.findByRole<HTMLInputElement>('textbox', { name: 'Final answer' })
-	expect(final.value).toBe('')
-	expect(screen.queryByRole('group', { name: 'First product' })).toBeNull()
+	enter('Second product', '19')
+	check()
+	await screen.findByText('Your answer is too small.')
+	expect(screen.getByRole('group', { name: 'First product' }).textContent).toBe('6')
+	enter('Second product', '20')
+	check()
+	expect((await screen.findByRole<HTMLInputElement>('textbox', { name: 'Final answer' })).value).toBe('')
+	expect(screen.getByRole('group', { name: 'First product' }).textContent).toBe('6')
+})
+
+it.each([['Main answer', undefined], ['Final answer', 'Try out step 3']] as const)('allows resubmitting a completed example through %s', async (name, step) => {
+	render(<LocalExerciseSession context={undefined} exercises={exercises} mode="example" allowStateOverrides />, { wrapper: VirtualKeyboardProvider })
+	await screen.findByRole('textbox', { name: 'Main answer' })
+	if (step) {
+		fireEvent.click(screen.getByRole('button', { name: 'Example step' }))
+		fireEvent.click(await screen.findByRole('menuitemradio', { name: step }))
+		await screen.findByRole('textbox', { name })
+	}
+	const solutionButtons = screen.getAllByRole('button', { name: 'Solution' })
+	expect(solutionButtons.map(button => button.getAttribute('aria-expanded'))).toEqual(['false', 'false', 'false'])
+	fireEvent.click(solutionButtons[1])
+	enter(name, '26')
+	check()
+	await waitFor(() => expect(screen.getByRole<HTMLButtonElement>('button', { name: 'Submit and check' }).disabled).toBe(true))
+	expect(screen.queryByRole('button', { name: 'Next exercise' })).toBeNull()
+	expect(screen.getAllByRole('button', { name: 'Solution' }).map(button => button.getAttribute('aria-expanded'))).toEqual(['false', 'true', 'false'])
+	expect(screen.getByRole<HTMLInputElement>('textbox', { name }).value).toBe('26')
+	enter(name, '25')
+	check()
+	await screen.findByText('Your answer is too small.')
+	expect(screen.getByRole<HTMLInputElement>('textbox', { name }).value).toBe('25')
+	enter(name, '26')
+	check()
+	await waitFor(() => expect(screen.getByRole<HTMLButtonElement>('button', { name: 'Submit and check' }).disabled).toBe(true))
+	expect(screen.queryByRole('button', { name: 'Next exercise' })).toBeNull()
+})
+
+it('restores the dependency and earlier step states from the retained history', () => {
+	const first = { done: true, solved: true } as const
+	const result = getExampleStepOverride({
+		mode: 'solo',
+		initialState: {},
+		history: [
+			{ action: { type: 'overrideState' }, state: { split: true, step: 1, 1: {} } },
+			{ action: { type: 'input', input: { order: integer('1') } }, state: { split: true, step: 2, 1: first, 2: {}, inputDependency: 'first' } },
+			{ action: { type: 'input', input: { ab: integer('6') } }, state: { split: true, step: 3, 1: first, 2: first, 3: {}, inputDependency: 'second' } },
+			{ action: { type: 'input', input: { ans: integer('26') } }, state: { split: true, step: 3, 1: first, 2: first, 3: first, done: true, inputDependency: 'third' } },
+		],
+	}, 2)
+	expect(result).toEqual({ retainHistory: 3, state: { split: true, step: 2, 1: first, 2: {}, inputDependency: 'second' } })
 })
 
 it('restores partial submissions in inspection', async () => {
@@ -181,6 +274,7 @@ it('adopts the earlier group history but submits only the remaining substep', as
 it('reconstructs the solution associated with each historical report and shares the solution cache', async () => {
 	const getStaticSolution = vi.fn(() => ({}))
 	const getSolution = vi.fn(({ inputDependency }: { inputDependency: number | undefined }) => ({ a: inputDependency ?? 0, b: inputDependency ?? 0 }))
+	const checkA = vi.fn((step: number, answer: number) => `Step ${step} solution: ${answer}`)
 	const dependent = buildStepExercise<Record<string, never>, { a: number, b: number }, number>({
 		metadata: createStepExerciseMetadata([undefined, undefined]),
 		getStaticSolution, getSolution, updateInputDependency: ({ previousInputDependency }) => previousInputDependency,
@@ -193,18 +287,23 @@ it('reconstructs the solution associated with each historical report and shares 
 			{ Problem: () => <StepInputArea><IntegerInput fieldId="b" label="B" /></StepInputArea>, Solution: ({ solution }) => <p>Use {solution?.b} for B.</p> },
 		],
 		feedback: { fields: {
-			a: [({ solution, step }) => `Step ${step} solution: ${solution.a}`],
+			a: [({ solution, step }) => checkA(step, solution.a)],
 			b: [({ solution, step }) => `Step ${step} solution: ${solution.b}`],
 		} },
 	})
-	render(<ExerciseInspection context={undefined} exercises={[{ exerciseId: 'dependent', definition: dependent, component: dependentComponent }]}
+	const inspection = (historyIndex?: number) => <ExerciseInspection context={undefined} historyIndex={historyIndex} exercises={[{ exerciseId: 'dependent', definition: dependent, component: dependentComponent }]}
 		attempt={{ id: 'dependent', exerciseId: 'dependent', mode: 'solo', parameters: {}, initialState: {}, history: [
 			{ action: { type: 'giveUp' }, state: { split: true, step: 1, 1: {} } },
 			{ action: { type: 'input', input: { a: integer('1') } }, state: { split: true, step: 2, 1: { solved: true, done: true }, 2: {}, inputDependency: 1 }, report: { a: { correct: true } } },
 			{ action: { type: 'input', input: { b: integer('2') } }, state: { split: true, step: 2, 1: { solved: true, done: true }, 2: { solved: true, done: true }, done: true, inputDependency: 2 }, report: { b: { correct: true } } },
-		] }} />, { wrapper: VirtualKeyboardProvider })
+		] }} />
+	const { rerender } = render(inspection(1), { wrapper: VirtualKeyboardProvider })
 	await screen.findByText('Step 1 solution: 1')
+	expect(checkA).toHaveBeenCalledOnce()
+	rerender(inspection())
 	await screen.findByText('Step 2 solution: 2')
+	expect(screen.getByText('Step 1 solution: 1')).toBeTruthy()
+	expect(checkA).toHaveBeenCalledOnce()
 	expect(getStaticSolution).toHaveBeenCalledOnce()
 	expect(getSolution).toHaveBeenCalledTimes(2)
 })

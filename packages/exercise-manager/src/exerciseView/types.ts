@@ -1,6 +1,6 @@
 import type { ComponentType, ReactNode } from 'react'
 
-import type { BaseExerciseInstance, Exercise, ExerciseAction, ExerciseMetadata, ExerciseParameters, ExerciseReport, ExerciseState } from '@step-wise/exercise-definition'
+import type { BaseExerciseInstance, Exercise, ExerciseAction, ExerciseMetadata, ExerciseParameters, ExerciseReport, ExerciseState, StateOverrideAction } from '@step-wise/exercise-definition'
 
 /*
  * Exercise definition: registrations and collections.
@@ -31,11 +31,17 @@ export type ExerciseAttempt<TAction extends ExerciseAction = ExerciseAction, TSt
  * Exercise controls and views.
  */
 
+// Retain a prefix of local history and optionally submit from the overridden state in one operation.
+export type StateOverrideOptions<TAction extends ExerciseAction = ExerciseAction> = {
+	retainHistory?: number
+	action?: TAction
+}
+
 // The operations that can be performed on an exercise, and the errors that can occur during those operations.
 export type ExerciseControls<TAction extends ExerciseAction = ExerciseAction, TState extends ExerciseState = ExerciseState> = {
 	submitAction?: (action: TAction) => Promise<boolean>
 	startNewExercise?: () => Promise<boolean>
-	overrideState?: (state: TState) => Promise<boolean>
+	overrideState?: (state: TState, options?: StateOverrideOptions<TAction>) => Promise<boolean>
 	cancelAction?: () => Promise<boolean>
 	resolveEvent?: () => Promise<boolean>
 }
@@ -57,7 +63,7 @@ export type ExerciseView<TAction extends ExerciseAction = ExerciseAction, TState
 	context: TContext
 	participantId?: string
 	group?: ExerciseGroup
-	attempt: ExerciseAttempt<TAction, TState, TParameters, TReport>
+	attempt: ExerciseAttempt<TAction, TState, TParameters, TReport> | (ExerciseAttempt<TAction | StateOverrideAction, TState, TParameters, TReport> & { mode: 'solo' })
 	state: TState
 	pendingOperation: ExerciseOperation | undefined
 	operationError: ExerciseOperationError | undefined

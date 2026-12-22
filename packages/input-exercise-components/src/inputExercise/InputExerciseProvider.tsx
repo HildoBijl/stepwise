@@ -7,7 +7,7 @@ import type { InputExerciseParameters, InputExerciseSolution } from '@step-wise/
 import { type DependencySolutionLoader, type SolutionLoader, type SolutionLoaderOptions, useSolutionLoader } from './useSolutionLoader.ts'
 
 // Input: The properties needed to be passed on to the InputExerciseProvider.
-type InputExerciseProviderProps<TParameters extends InputExerciseParameters, TSolution extends InputExerciseSolution, TDependency, TContext> = PropsWithChildren<SolutionLoaderOptions<TParameters, TSolution, TDependency, TContext>>
+type InputExerciseProviderProps<TParameters extends InputExerciseParameters, TSolution extends InputExerciseSolution, TDependency, TContext> = PropsWithChildren<SolutionLoaderOptions<TParameters, TSolution, TDependency, TContext> & { allowCompletedSubmission?: boolean }>
 
 // Output: The value that will be provided by the InputExerciseProvider.
 type InputExerciseData = {
@@ -26,14 +26,14 @@ export function useInputExerciseData(): InputExerciseData {
 }
 
 // The provider that determines and provides the respective data.
-export function InputExerciseProvider<TParameters extends InputExerciseParameters, TSolution extends InputExerciseSolution, TDependency, TContext>({ definition, parameters, storedDependency, context, children }: InputExerciseProviderProps<TParameters, TSolution, TDependency, TContext>) {
+export function InputExerciseProvider<TParameters extends InputExerciseParameters, TSolution extends InputExerciseSolution, TDependency, TContext>({ definition, parameters, storedDependency, context, children, allowCompletedSubmission = false }: InputExerciseProviderProps<TParameters, TSolution, TDependency, TContext>) {
 	// Load in general exercise data.
 	const { attempt, state, mode, participantId, controls } = useExercise()
 	const { teacherMode, strictChecks } = useExerciseOptions()
 	const translationScope = useTranslationScope()
 
 	// Determine which buttons should be available.
-	const canSubmit = Boolean(controls.submitAction && (attempt.mode === 'solo' || participantId !== undefined) && !state.done && mode !== 'inspection')
+	const canSubmit = Boolean(controls.submitAction && (attempt.mode === 'solo' || participantId !== undefined) && (!state.done || allowCompletedSubmission) && mode !== 'inspection')
 	const canInsertSolution = teacherMode && canSubmit && attempt.mode === 'solo'
 
 	// Set up a loader for the solution object.

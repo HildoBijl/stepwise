@@ -76,7 +76,7 @@ Wrap the fields of each problem in `StepInputArea` so they are only rendered whe
 
 The exercise maintains a shared form, submits only active sections, and makes previously completed steps and solved substeps display-only. Per-field feedback is reconstructed from the submission and report that graded it. Custom feedback checks receive the step number (0 for the main problem) alongside their usual feedback data. Worked solutions and custom feedback use the cached solution loader, including the dependencies recorded in historical states.
 
-To allow freely selecting a step in local example sessions, pass `allowStateOverrides` to `LocalExerciseSession`. Selecting a step starts a fresh attempt at that step with the same exercise parameters and empty history.
+To allow freely selecting a step in local example sessions, pass `allowStateOverrides` to `LocalExerciseSession`. Selecting a step retains the submitted answers and reports through that step, removes later history and reopens the selected step. Completed examples remain editable and can be resubmitted from the reopened state. The form preserves unsubmitted edits in mounted fields when navigating between steps. The refresh button starts a new example.
 
 
 ## Feedback and solutions

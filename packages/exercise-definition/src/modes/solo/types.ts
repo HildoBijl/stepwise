@@ -1,5 +1,8 @@
 import type { ExerciseParameters, ExerciseAction, ExerciseState, SoloExerciseReport } from '../../types.ts'
 
+// A local history checkpoint created when an exercise state is overridden.
+export type StateOverrideAction = { type: 'overrideState' }
+
 export type SoloExerciseEvent<TAction extends ExerciseAction = ExerciseAction, TState extends ExerciseState = ExerciseState, TReport extends SoloExerciseReport = SoloExerciseReport> = {
 	action: TAction
 	state: TState

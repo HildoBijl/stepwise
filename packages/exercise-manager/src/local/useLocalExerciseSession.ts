@@ -72,12 +72,20 @@ export function useLocalExerciseSession<TContext>({ exercises, context, exercise
 			})
 		} : undefined,
 
-		overrideState: attempt && allowStateOverrides ? initialState => {
+		overrideState: attempt && allowStateOverrides ? (state, { retainHistory, action } = {}) => {
 			const current = currentAttempt.current
 			if (current?.id !== attempt.id) return Promise.resolve(false)
-			return run('overrideState', signal => {
+			if (action && !reducer) return Promise.resolve(false)
+			return run(action ? 'submitAction' : 'overrideState', async signal => {
+				if (retainHistory !== undefined && (!Number.isSafeInteger(retainHistory) || retainHistory < 0 || retainHistory > current.history.length)) throw new RangeError('Invalid retained history length.')
+				const initialState = retainHistory === undefined ? state : current.initialState
+				const history = retainHistory === undefined ? [] : [...current.history.slice(0, retainHistory), { action: { type: 'overrideState' } as const, state }]
+				if (action && reducer) {
+					const result = await reducer({ parameters: current.parameters, state, action, context })
+					history.push({ ...result, action })
+				}
 				signal.throwIfAborted()
-				const next = { ...current, id: ++sequence.current, initialState, history: [] }
+				const next = { ...current, id: retainHistory === undefined ? ++sequence.current : current.id, initialState, history }
 				currentAttempt.current = next
 				setAttempt(next)
 			})

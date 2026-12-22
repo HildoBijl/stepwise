@@ -1,5 +1,5 @@
 import type { PlainDataObject } from '@step-wise/js-utils'
-import { type BaseExerciseInstanceByMode, type ExerciseMode, type ExerciseState, type GroupExerciseEvent, type SoloExerciseEvent, throwUnsupportedExerciseMode } from '@step-wise/exercise-definition'
+import { type BaseExerciseInstanceByMode, type ExerciseMode, type ExerciseState, type GroupExerciseEvent, type SoloExerciseEvent, type SoloExerciseInstance, type StateOverrideAction, throwUnsupportedExerciseMode } from '@step-wise/exercise-definition'
 import type { InputValueMap } from '@step-wise/input-interpretation'
 
 import type { InputExerciseAction, InputExerciseInput, InputExerciseValueOperations } from '../InputExercise/types.ts'
@@ -15,17 +15,17 @@ export type InputExerciseInstanceByMode<TState extends ExerciseState = ExerciseS
 }
 export type InputExerciseInstance<TState extends ExerciseState = ExerciseState> = InputExerciseInstanceByMode<TState>[ExerciseMode]
 
-// Define a type with the minimally expected entries needed by history-inspecting functions.
-export type InputExerciseHistoryData<TState extends ExerciseState = ExerciseState> = {
-	[Mode in ExerciseMode]: Pick<InputExerciseInstanceByMode<TState>[Mode], 'mode' | 'initialState' | 'history'>
-}[ExerciseMode]
+// Define the entries needed by history-inspecting functions, including local solo state override checkpoints.
+export type InputExerciseHistoryData<TState extends ExerciseState = ExerciseState> =
+	| Pick<SoloExerciseInstance<InputExerciseAction | StateOverrideAction, TState, PlainDataObject, InputExerciseReport>, 'mode' | 'initialState' | 'history'>
+	| Pick<InputExerciseInstanceByMode<TState>['group'], 'mode' | 'initialState' | 'history'>
 
 type InputAction = Extract<InputExerciseAction, { type: 'input' }>
 
 export type LastInputEventMatch<TState extends ExerciseState = ExerciseState> = {
 	mode: 'solo'
 	eventIndex: number
-	event: SoloExerciseEvent<InputExerciseAction, TState, InputExerciseReport>
+	event: SoloExerciseEvent<InputExerciseAction | StateOverrideAction, TState, InputExerciseReport>
 	action: InputAction
 } | {
 	mode: 'group'
@@ -90,7 +90,7 @@ export function getAccumulatedRawInput(instance: InputExerciseHistoryData, userI
 	// Set up accumulators.
 	const input: InputValueMap = {}
 	let hasInput = false
-	const addInput = (action: InputExerciseAction | undefined) => {
+	const addInput = (action: InputExerciseAction | StateOverrideAction | undefined) => {
 		if (action?.type !== 'input') return
 		Object.assign(input, action.input)
 		hasInput = true

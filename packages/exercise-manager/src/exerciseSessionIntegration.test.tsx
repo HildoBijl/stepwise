@@ -145,6 +145,30 @@ it('can override the state of a local attempt, resetting its history and retaini
 	expect(screen.queryByRole('button', { name: 'Override state' })).toBeNull()
 })
 
+it('keeps a local history prefix and submits from the overridden state atomically', async () => {
+	const processSoloAction = vi.fn(definition.processSoloAction)
+	const collection = [{
+		...exercises[0],
+		definition: { ...definition, processSoloAction },
+		component: (view: View) => <>
+			<Counter {...view} />
+			<button onClick={() => void view.controls.overrideState?.({ count: 10 }, { retainHistory: 1, action })}>Retry from checkpoint</button>
+			<div>{view.attempt.mode === 'solo' && view.attempt.history.map(event => event.action.type).join(', ')}</div>
+		</>,
+	}]
+	render(<LocalExerciseSession exercises={collection} context={undefined} exerciseId="first-counter" mode="example" allowStateOverrides />)
+	await screen.findByText('Count 5')
+	fireEvent.click(screen.getByRole('button', { name: 'Add' }))
+	await screen.findByText('Count 6')
+	fireEvent.click(screen.getByRole('button', { name: 'Add' }))
+	await screen.findByText('Count 7')
+	fireEvent.click(screen.getByRole('button', { name: 'Retry from checkpoint' }))
+	await screen.findByText('Count 11')
+	expect(screen.getByText('add, overrideState, add')).toBeTruthy()
+	expect(processSoloAction).toHaveBeenCalledTimes(3)
+	expect(processSoloAction).toHaveBeenLastCalledWith(expect.objectContaining({ action, state: { count: 10 } }))
+})
+
 it('reports unavailable local registrations', () => {
 	render(<LocalExerciseSession exercises={exercises} context={undefined} mode="demo" exerciseId="missing" renderUnavailable={status => status.reason} />)
 	expect(screen.getByText('missingRegistration')).toBeTruthy()

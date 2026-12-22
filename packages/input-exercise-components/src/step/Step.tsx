@@ -1,4 +1,4 @@
-import { type PropsWithChildren, type ReactNode, useState } from 'react'
+import type { PropsWithChildren, ReactNode } from 'react'
 
 import { FormSection } from '@step-wise/form'
 import { TranslationGroup, useTranslationScope } from '@step-wise/i18n'
@@ -11,7 +11,7 @@ import { ExercisePanel, messages } from '../presentation/index.ts'
 import { type StepScope, StepScopeContext, stepSectionId } from './scope.tsx'
 
 // A single Step in a StepExercise.
-export function Step({ scope, title, feedback, solutionValue, revealSolution, problem, solution, canViewSolution, initiallyOpen, actions, refresh, refreshing }: {
+export function Step({ scope, title, feedback, solutionValue, revealSolution, problem, solution, canViewSolution, solutionOpen, onSolutionToggle, actions, refresh, refreshing }: {
 	scope: StepScope
 	title: ReactNode
 	feedback?: GradingFeedbackSnapshot
@@ -20,13 +20,12 @@ export function Step({ scope, title, feedback, solutionValue, revealSolution, pr
 	problem: ReactNode
 	solution?: ReactNode
 	canViewSolution: boolean
-	initiallyOpen: boolean
+	solutionOpen: boolean
+	onSolutionToggle?: () => void
 	actions?: ReactNode
 	refresh?: () => Promise<boolean>
 	refreshing?: boolean
 }) {
-	const [open, setOpen] = useState<boolean>()
-	const expanded = open ?? initiallyOpen
 	return <StepTranslationGroup step={scope.step}>
 		<ExercisePanel title={title} refresh={refresh} refreshing={refreshing} scrollIntoView={scope.step > 0 && scope.active}>
 			<FormSection sectionId={stepSectionId(scope.step)} displayOnly={!scope.active}>
@@ -38,7 +37,7 @@ export function Step({ scope, title, feedback, solutionValue, revealSolution, pr
 			</FormSection>
 			{actions}
 		</ExercisePanel>
-		{canViewSolution && <ExercisePanel title={messages.solution} expanded={expanded} onToggle={() => setOpen(!expanded)}>
+		{canViewSolution && <ExercisePanel title={messages.solution} expanded={solutionOpen} onToggle={onSolutionToggle}>
 			<ExerciseTranslationArea name="solution">
 				<StepSolution>{solution}</StepSolution>
 			</ExerciseTranslationArea>

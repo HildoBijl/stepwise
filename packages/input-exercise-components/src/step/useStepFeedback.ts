@@ -16,6 +16,11 @@ function getReport(event: StepInputEvent): InputExerciseReport | undefined {
 	return 'state' in event.event ? event.event.report?.[event.userId] : undefined
 }
 
+function getDependency(event: StepInputEvent): unknown {
+	if (!('state' in event.event)) return undefined
+	return event.mode === 'solo' ? event.event.state.inputDependency : event.event.state.inputDependencies?.[event.userId]
+}
+
 // Get the feedback for each step in the history of the exercise. Use the correct solution object (upon input dependencies) for each step.
 export function useStepFeedback<TParameters extends InputExerciseParameters, TSolution extends InputExerciseSolution, TDependency, TContext, TFeedbackSolution>(
 	definition: StepExercise<TParameters, TSolution, TDependency, TContext>,
@@ -29,42 +34,42 @@ export function useStepFeedback<TParameters extends InputExerciseParameters, TSo
 	const { valueOperations } = definition
 	const { loadSolutionForDependency } = useInputExerciseData()
 	const needsHistoricalSolutions = Boolean(definition.updateInputDependency && definition.getSolution && options?.fields)
-	
-	// Track the solutions per history event. If the list of events changes, update this list of solutions too.
-	const [historical, setHistorical] = useState<{ events: readonly StepInputEvent[], loader: typeof loadSolutionForDependency, solutions: Map<number, TSolution | undefined> }>()
+
+	// Retain the solutions for earlier input dependencies when new submissions arrive.
+	const [historical, setHistorical] = useState<{ loader: typeof loadSolutionForDependency, solutions: Map<string | undefined, TSolution | undefined> }>()
+	const historicalSolutions = historical && historical.loader === loadSolutionForDependency ? historical.solutions : undefined
 	useEffect(() => {
 		if (!needsHistoricalSolutions || !loadSolutionForDependency) return
+		const missing = new Map<string | undefined, unknown>()
+		for (const event of events) {
+			if (!('state' in event.event) || !getReport(event)) continue
+			const dependency = getDependency(event)
+			const key = JSON.stringify(dependency)
+			if (!historicalSolutions?.has(key)) missing.set(key, dependency)
+		}
+		if (missing.size === 0) return
 		let active = true
-		void Promise.all(events.flatMap(event => {
-			if (!('state' in event.event) || !getReport(event)) return []
-			const state = event.event.state
-			const dependency = event.mode === 'solo' ? state.inputDependency : state.inputDependencies?.[event.userId]
-			return [loadSolutionForDependency(dependency).then(solution => [event.eventIndex, solution as TSolution | undefined] as const, () => [event.eventIndex, undefined] as const)]
-		})).then(results => {
-			if (active) setHistorical({ events, loader: loadSolutionForDependency, solutions: new Map(results) })
+		void Promise.all(Array.from(missing, ([key, dependency]) => loadSolutionForDependency(dependency).then(solution => [key, solution as TSolution | undefined] as const, () => [key, undefined] as const))).then(results => {
+			if (active) setHistorical({ loader: loadSolutionForDependency, solutions: new Map([...(historicalSolutions ?? []), ...results]) })
 		})
 		return () => { active = false }
-	}, [events, needsHistoricalSolutions, loadSolutionForDependency])
+	}, [events, needsHistoricalSolutions, loadSolutionForDependency, historicalSolutions])
 
-	// Based on the list of solutions, apply feedback to every step based on its report.
-	return useMemo(() => {
-		const snapshots = new Map<number, GradingFeedbackSnapshot>()
-		const historicalSolutions = historical?.events === events && historical.loader === loadSolutionForDependency ? historical.solutions : undefined
-
-		// Walk through the events, updating feedback as we go.
-		let inputValues: InputValueMap = {}
-		let previousStep = 0
-		for (const event of events) {
-			if (!('state' in event.event)) continue
-
-			// Accumulate the input (start anew when splitting), gather the report and get the current solution.
-			if (event.step > 0 && previousStep === 0) inputValues = {}
-			inputValues = { ...inputValues, ...event.action.input }
-			const report = getReport(event)
-			previousStep = event.step
-			const solution = needsHistoricalSolutions ? historicalSolutions?.get(event.eventIndex) : currentSolution
+	// Set up a handler that resolves feedback for an event, while keeping feedback from earlier events.
+	const resolveEventFeedback = useMemo(() => {
+		const cache = new WeakMap<StepInputEvent, Map<TSolution | undefined, GradingFeedbackSnapshot>>()
+		return (event: StepInputEvent, solution: TSolution | undefined): GradingFeedbackSnapshot => {
+			// Retrieve cached feedback.
+			let feedbackBySolution = cache.get(event)
+			if (!feedbackBySolution) {
+				feedbackBySolution = new Map()
+				cache.set(event, feedbackBySolution)
+			}
+			const cached = feedbackBySolution.get(solution)
+			if (cached) return cached
 
 			// Gather all data and call the feedback function.
+			const report = getReport(event)
 			const checkData = report && options?.fields && (!definition.getSolution || solution !== undefined) ? {
 				parameters,
 				step: event.step,
@@ -75,12 +80,33 @@ export function useStepFeedback<TParameters extends InputExerciseParameters, TSo
 				correct: Object.values(report).every(entry => entry.correct),
 			} : undefined
 			const snapshot = resolveGradingFeedback(event.action.input, report, options, checkData, strictFeedback)
-			
+			feedbackBySolution.set(solution, snapshot)
+			return snapshot
+		}
+	}, [definition, parameters, options, strictFeedback, valueOperations, loadSolutionForDependency])
+
+	// Based on the list of solutions, apply feedback to every step based on its report.
+	return useMemo(() => {
+		const snapshots = new Map<number, GradingFeedbackSnapshot>()
+
+		// Walk through the events, updating feedback as we go.
+		let inputValues: InputValueMap = {}
+		let previousStep = 0
+		for (const event of events) {
+			if (!('state' in event.event)) continue
+
+			// Accumulate the input (start anew when splitting) and retrieve the feedback for this submission.
+			if (event.step > 0 && previousStep === 0) inputValues = {}
+			inputValues = { ...inputValues, ...event.action.input }
+			previousStep = event.step
+			const solution = needsHistoricalSolutions ? historicalSolutions?.get(JSON.stringify(getDependency(event))) : options?.fields ? currentSolution : undefined
+			const snapshot = resolveEventFeedback(event, solution)
+
 			// Keep feedback for completed substeps and replace feedback for submitted fields.
 			const feedback = { ...snapshots.get(event.step)?.feedback }
 			for (const id of Object.keys(event.action.input)) delete feedback[id]
 			snapshots.set(event.step, { inputValues, feedback: { ...feedback, ...snapshot.feedback } })
 		}
 		return snapshots
-	}, [definition, parameters, events, options, currentSolution, strictFeedback, historical, needsHistoricalSolutions, valueOperations, loadSolutionForDependency])
+	}, [events, options, currentSolution, historicalSolutions, needsHistoricalSolutions, resolveEventFeedback])
 }

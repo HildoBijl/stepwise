@@ -98,7 +98,8 @@ function MonoExerciseBody<TParameters, TSolution extends InputExerciseSolution, 
 	// Determine the most recent group event if we're in group mode.
 	const groupEvent = attempt.mode === 'group' ? attempt.history.at(-1) : undefined
 	const pendingGroupEvent = groupEvent && !('state' in groupEvent) ? groupEvent : undefined
-	const lastAction = canReadHistory ? getLastAction(attempt, participantId) : undefined
+	const latestAction = canReadHistory ? getLastAction(attempt, participantId) : undefined
+	const lastAction = latestAction?.type === 'overrideState' ? undefined : latestAction
 
 	// Determine the feedback based on the last graded input.
 	const gradedValues = gradedInput?.action.input

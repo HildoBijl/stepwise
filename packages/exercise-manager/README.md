@@ -36,7 +36,7 @@ The session uses random instance generation from `@step-wise/exercise-bundling` 
 
 Set `mode` to `practice` for guest practice, `demo` for a sandbox, or `example` to pass `example: true` to parameter generation. The supplied `context` is available to the renderer and the local definition's generation and reducer functions.
 
-Set `allowStateOverrides` on a local session to expose `controls.overrideState(state)`. This creates a fresh attempt with the supplied initial state, the same generated parameters, an empty history and a new attempt ID. Subsequent submissions run through the regular reducer. This control is useful for navigating example exercises and for developer demos.
+Set `allowStateOverrides` on a local session to expose `controls.overrideState(state)`. This creates a fresh attempt with the supplied initial state, the same generated parameters, an empty history and a new attempt ID. Subsequent submissions run through the regular reducer. This control is useful for navigating example exercises and for developer demos. Supply `retainHistory` in the optional second argument to preserve the current attempt ID and that many events, then append a local state override checkpoint. Supplying an `action` in the same options submits it from the overridden state in one operation. These checkpoints are local to the session and are never passed to an exercise reducer.
 
 
 ## Connected practice
