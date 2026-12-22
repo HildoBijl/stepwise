@@ -11,6 +11,7 @@
   "references": [
     { "path": "../exercise-bundling/tsconfig.build.json" },
     { "path": "../exercise-definition/tsconfig.build.json" },
+    { "path": "../fundamental-grading/tsconfig.build.json" },
     { "path": "../grading/tsconfig.build.json" },
     { "path": "../input-exercises/tsconfig.build.json" },
     { "path": "../interpolation/tsconfig.build.json" },

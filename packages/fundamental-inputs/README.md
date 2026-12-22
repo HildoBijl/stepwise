@@ -1,11 +1,11 @@
-# @step-wise/basic-inputs
+# @step-wise/fundamental-inputs
 
-`@step-wise/basic-inputs` provides basic React inputs that register with `@step-wise/form` and use the shared Step-Wise input components.
+`@step-wise/fundamental-inputs` provides fundamental React inputs that register with `@step-wise/form` and use the shared Step-Wise input components.
 
 
 ## Workspace usage
 
-This workspace package depends on the private `@step-wise/i18n` package. Run the repository's npm install from the workspace root and import from `@step-wise/basic-inputs` in consumers that declare it as a dependency.
+This workspace package depends on the private `@step-wise/i18n` package. Run the repository's npm install from the workspace root and import from `@step-wise/fundamental-inputs` in consumers that declare it as a dependency.
 
 
 ## IntegerInput
@@ -14,13 +14,13 @@ This workspace package depends on the private `@step-wise/i18n` package. Run the
 
 The entered number uses `KaTeX_Main` when the application loads the KaTeX stylesheet, with a serif fallback. The placeholder uses the theme's regular font. The editor displays a mathematical minus sign and stores it as an ASCII hyphen.
 
-`basicFeedbackTypes` is exported from `@step-wise/basic-inputs` and translates integer note codes produced by `gradeInteger`. Input exercise components use these feedback types by default.
+`fundamentalFeedbackTypes` is exported from `@step-wise/fundamental-inputs` and translates integer and multiple-choice note codes produced by `@step-wise/fundamental-grading`. Input exercise components use these feedback types by default.
 
 ```tsx
 import { Form } from '@step-wise/form'
 import { VirtualKeyboardProvider, useVirtualKeyboard } from '@step-wise/input-components'
 import { type IntegerInputValue, integerInputValueAdapter } from '@step-wise/value-types'
-import { IntegerInput } from '@step-wise/basic-inputs'
+import { IntegerInput } from '@step-wise/fundamental-inputs'
 
 type InputValues = { answer: IntegerInputValue }
 type DomainValues = { answer: number }
@@ -47,7 +47,7 @@ function KeyboardPanel() {
 
 Use `positive` to allow only non-negative integers, including zero. Place `IntegerInput` under a `VirtualKeyboardProvider` with an application-rendered panel. Editable fields activate the integer keypad on focus and use `inputMode="none"` to request suppression of the system keyboard. Physical keyboard input still works. Read-only and disabled fields leave the keypad inactive. The keypad uses one row from the Material UI theme's `sm` breakpoint and two rows on narrower screens.
 
-Provide a plain-text `placeholder` to override the default, and a `label` or `aria-label` to name the editor. The default placeholder and validation messages use the `integer` group of the `packages/inputs/basic` catalog. The icon-only keys take their accessible names from the shared `packages/inputs/keyboard` catalog. All of these strings fall back to English without an `I18nProvider`.
+Provide a plain-text `placeholder` to override the default, and a `label` or `aria-label` to name the editor. The default placeholder and validation messages use the `integer` group of the `packages/inputs/fundamental` catalog. The icon-only keys take their accessible names from the shared `packages/inputs/keyboard` catalog. All of these strings fall back to English without an `I18nProvider`.
 
 The keypad disables keys when they cannot change the text or selection. For example, at the start of the input, Backspace stays disabled until the caret moves right or text is selected.
 
@@ -78,7 +78,7 @@ Activate a selected radio option again to clear the answer. A required field the
 
 `mapping` gives the original choice indices to display, in order. In this example the first displayed option submits `2`. Use `generateMultipleChoiceMapping` from `@step-wise/value-types` when generating exercise parameters to make a random subset or order reproducible. The form interpreter can use `multipleChoiceInputValueAdapter.interpret` for the `MultipleChoice` envelope. Its value is an index for a radio selection, an array of indices for checkboxes, or `[]` when unanswered. Use `required={false}` to allow an empty submission.
 
-In `FeedbackProvider`, a multiple-choice entry can carry a group `message` and `subfields` keyed by original option index. Group messages appear in an alert beneath the choices. Each option message appears in smaller text under its own card. Feedback follows the graded selection and any `feedbackDependencies`. Form validation takes precedence and uses a warning alert. The default validation and grading messages use the `multipleChoice` group of the `packages/inputs/basic` catalog. The basic feedback types translate the per-option verdicts from `gradeMultipleChoice` and show a missing-choice message when at least one correct option was selected and other required options are missing.
+In `FeedbackProvider`, a multiple-choice entry can carry a group `message` and `subfields` keyed by original option index. Group messages appear in an alert beneath the choices. Each option message appears in smaller text under its own card. Feedback follows the graded selection and any `feedbackDependencies`. Form validation takes precedence and uses a warning alert. The default validation and grading messages use the `multipleChoice` group of the `packages/inputs/fundamental` catalog. The basic feedback types translate the per-option verdicts from `gradeMultipleChoice` and show a missing-choice message when at least one correct option was selected and other required options are missing.
 
 When the provider supplies a `revealedSolution` containing the correct selection, `MultipleChoiceInput` also highlights the correct options that had no grading feedback, without adding option messages.
 

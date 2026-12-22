@@ -3,7 +3,7 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 
-import { IntegerInput } from '@step-wise/basic-inputs'
+import { IntegerInput } from '@step-wise/fundamental-inputs'
 import { exercises as demoExercises } from '@step-wise/demo-exercises'
 import type { UserExerciseAction } from '@step-wise/exercise-definition'
 import { type ExerciseAttempt, type ExerciseCollection, ConnectedExerciseSession, ExerciseInspection, ExerciseOptionsProvider, LocalExerciseSession } from '@step-wise/exercise-manager'

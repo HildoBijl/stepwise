@@ -1,6 +1,6 @@
 import { Translation } from '@step-wise/i18n'
 import { M } from '@step-wise/math-display'
-import { IntegerInput } from '@step-wise/basic-inputs'
+import { IntegerInput } from '@step-wise/fundamental-inputs'
 import { exercises } from '@step-wise/exercises'
 import { type MonoExerciseComponentData, createMonoExerciseComponent } from '@step-wise/input-exercise-components'
 

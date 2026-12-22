@@ -10,7 +10,7 @@
 		"jsx": "react-jsx"
 	},
 	"references": [
-		{ "path": "../grading/tsconfig.build.json" },
+		{ "path": "../fundamental-grading/tsconfig.build.json" },
 		{ "path": "../form/tsconfig.build.json" },
 		{ "path": "../i18n/tsconfig.build.json" },
 		{ "path": "../input-components/tsconfig.build.json" },

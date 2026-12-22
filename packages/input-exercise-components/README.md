@@ -8,7 +8,7 @@ Render input exercises built with `@step-wise/input-exercises` in an `@step-wise
 Pair the existing definition with the problem, worked solution, and optional feedback settings. The factory infers the problem parameters and the solution type from the definition.
 
 ```tsx
-import { IntegerInput } from '@step-wise/basic-inputs'
+import { IntegerInput } from '@step-wise/fundamental-inputs'
 import { createMonoExerciseComponent } from '@step-wise/input-exercise-components'
 
 import enterInteger from './enterIntegerDefinition.ts'
@@ -48,7 +48,7 @@ The package exports `QuickPracticeIcon` for reuse in exercise-related buttons. I
 Use `createStepExerciseComponent` with a step exercise definition, the main problem, and an ordered array of step problems and solutions. Every step requires a `Solution` component. Derive argument types with `StepExerciseComponentData<typeof definition>` just as for mono exercises.
 
 ```tsx
-import { IntegerInput } from '@step-wise/basic-inputs'
+import { IntegerInput } from '@step-wise/fundamental-inputs'
 import { StepInputArea, Substep, createStepExerciseComponent } from '@step-wise/input-exercise-components'
 
 const component = createStepExerciseComponent(definition, {
@@ -81,7 +81,7 @@ To allow freely selecting a step in local example sessions, pass `allowStateOver
 
 ## Feedback and solutions
 
-The component reads the current participant's latest graded submission and its report from the attempt. Store each field's verdict under `report[fieldId]` to enable automatic field feedback. Basic feedback types are included automatically, and an integer report from `gradeInteger` supplies the default sign or direction hint.
+The component reads the current participant's latest graded submission and its report from the attempt. Store each field's verdict under `report[fieldId]` to enable automatic field feedback. Fundamental feedback types are included automatically, and an integer report from `gradeInteger` supplies the default sign or direction hint.
 
 Use the optional `feedback` property to configure feedback. The resolver runs `checks` for a field in order, then its type-specific feedback function, then `fallbackChecks`, and finally `getCorrectnessFeedback(correct)`. Each stage supplies feedback only when the earlier stages have supplied no message or presentation. The report always supplies the field verdict, and feedback stays tied to the submitted values.
 
@@ -135,4 +135,4 @@ Wrap localized exercises in the application's `TranslationCatalog` and exercise 
 
 Use `<FeedbackTranslation id="checkSign">Check the sign.</FeedbackTranslation>` for an authored hint. The helper resolves the message under the exercise's `feedback` group, including when a field renders the hint inside the problem. Add `shared` for hints used across exercises in a skill. Shared hints are resolved in a sibling `shared/feedback` group, so an exercise at `practice/enterInteger` uses `practice/shared/feedback`. An optional `group` adds a subgroup to either path.
 
-Package labels use the `packages/inputExerciseComponents` catalog, grouped first by attempt mode (shared, solo or group) and then by exercise type (shared, mono or step). Shared correctness feedback uses the `packages/inputComponents` catalog through `@step-wise/input-components`. Integer hints use the `packages/inputs/basic` catalog. These messages and `FeedbackTranslation` render in their source language without an `I18nProvider`. For authored problem and solution messages that also need to work standalone, add `allowMissingProvider` to their `<Translation>` tags.
+Package labels use the `packages/inputExerciseComponents` catalog, grouped first by attempt mode (shared, solo or group) and then by exercise type (shared, mono or step). Shared correctness feedback uses the `packages/inputComponents` catalog through `@step-wise/input-components`. Integer hints use the `packages/inputs/fundamental` catalog. These messages and `FeedbackTranslation` render in their source language without an `I18nProvider`. For authored problem and solution messages that also need to work standalone, add `allowMissingProvider` to their `<Translation>` tags.

@@ -35,6 +35,7 @@
 	"dependencies": {
 		"@step-wise/exercise-bundling": "^0.1.0",
 		"@step-wise/exercise-definition": "^0.3.0",
+		"@step-wise/fundamental-grading": "^0.1.0",
 		"@step-wise/grading": "^0.1.0",
 		"@step-wise/input-exercises": "^0.3.1",
 		"@step-wise/interpolation": "^0.1.0",

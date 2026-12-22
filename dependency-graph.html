@@ -51,6 +51,10 @@
 		#graph { display: block; }
 		.layer-band { fill: #f5f8f6; }
 		.layer-band.alternate { fill: #edf3f0; }
+		.browser-band { fill: #eff5f8; }
+		.browser-band.alternate { fill: #e7eff4; }
+		.region-heading { font-size: 15px; font-weight: 700; fill: #3a5a51; }
+		.region-heading.browser { fill: #295e7d; }
 		.layer-heading { font-size: 15px; font-weight: 700; fill: #3a5a51; }
 		.layer-count { font-size: 12px; fill: #73877f; }
 		.edge { fill: none; stroke: #adc1ba; stroke-width: 1.25; opacity: .8; }
@@ -88,7 +92,7 @@
 <body>
 	<main>
 		<h1>Step-Wise package dependencies</h1>
-		<p class="subtitle">Dependencies point upward. Packages within each layer are positioned near the packages they use.</p>
+		<p class="subtitle">Dependencies point upward. General packages are on the left, while browser-related packages are on the right.</p>
 		<section class="panel" aria-label="Dependency overview">
 			<div class="toolbar">
 				<div class="controls">
@@ -131,13 +135,21 @@
 		</section>
 		<p id="footer" class="footnote"></p>
 	</main>
-	<script type="application/json" id="package-data">[{"name":"basic-inputs","layer":6,"dependencies":["grading","input-components"],"react":true,"mui":true,"reactTransitive":true,"muiTransitive":true},{"name":"bernstein-polynomials","layer":2,"dependencies":["math-tools"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"browser-utils","layer":2,"dependencies":["geometry"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"cas","layer":2,"dependencies":["math-input-value","math-tools"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"course-analysis","layer":5,"dependencies":["course-definition","skill-tracking"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"course-definition","layer":4,"dependencies":["module-tree-definition"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"demo-exercises","layer":5,"dependencies":["exercise-bundling","input-exercises"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"drawing","layer":4,"dependencies":["react-utils"],"react":true,"mui":false,"reactTransitive":true,"muiTransitive":false},{"name":"drawing-inputs","layer":6,"dependencies":["drawing","input-components"],"react":true,"mui":true,"reactTransitive":true,"muiTransitive":true},{"name":"engineering-diagrams","layer":5,"dependencies":["drawing","engineering-mechanics"],"react":true,"mui":false,"reactTransitive":true,"muiTransitive":false},{"name":"engineering-mechanics","layer":2,"dependencies":["geometry"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"exercise-bundling","layer":4,"dependencies":["exercise-definition"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"exercise-definition","layer":3,"dependencies":["skill-setup"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"exercise-manager","layer":5,"dependencies":["exercise-bundling"],"react":true,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"exercise-selection","layer":5,"dependencies":["exercise-bundling","skill-tracking"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"exercises","layer":6,"dependencies":["demo-exercises","mathematics-exercises","mechanics-exercises","physics-exercises","module-tree"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"form","layer":4,"dependencies":["react-utils"],"react":true,"mui":false,"reactTransitive":true,"muiTransitive":false},{"name":"geometry","layer":1,"dependencies":["js-utils"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"grading","layer":3,"dependencies":["value-types"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"i18n","layer":1,"dependencies":["js-utils"],"react":true,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"input-components","layer":5,"dependencies":["form","i18n"],"react":true,"mui":true,"reactTransitive":true,"muiTransitive":false},{"name":"input-exercise-components","layer":7,"dependencies":["basic-inputs","exercise-manager","input-exercises"],"react":true,"mui":true,"reactTransitive":true,"muiTransitive":true},{"name":"input-exercises","layer":4,"dependencies":["exercise-definition","grading"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"input-interpretation","layer":1,"dependencies":["js-utils"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"interpolation","layer":1,"dependencies":["js-utils"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"js-utils","layer":0,"dependencies":[],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"math-display","layer":5,"dependencies":["i18n","react-components"],"react":true,"mui":true,"reactTransitive":true,"muiTransitive":true},{"name":"math-input-value","layer":1,"dependencies":["js-utils"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"math-tools","layer":1,"dependencies":["js-utils"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"mathematics-exercises","layer":5,"dependencies":["exercise-bundling","input-exercises","mathematics-grading","mathematics-value-types"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"mathematics-grading","layer":4,"dependencies":["cas","grading"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"mathematics-inputs","layer":6,"dependencies":["input-components","math-display","mathematics-grading"],"react":true,"mui":true,"reactTransitive":true,"muiTransitive":true},{"name":"mathematics-value-types","layer":3,"dependencies":["cas","value-types"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"mechanics-exercises","layer":5,"dependencies":["exercise-bundling","input-exercises","mathematics-value-types","mechanics-grading","mechanics-value-types","physics-value-types"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"mechanics-grading","layer":4,"dependencies":["engineering-mechanics","grading"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"mechanics-inputs","layer":7,"dependencies":["drawing-inputs","engineering-diagrams","math-display","mechanics-grading","mechanics-value-types"],"react":true,"mui":true,"reactTransitive":true,"muiTransitive":true},{"name":"mechanics-value-types","layer":3,"dependencies":["engineering-mechanics","value-types"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"module-tree","layer":4,"dependencies":["module-tree-definition"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"module-tree-definition","layer":3,"dependencies":["skill-setup"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"physics-core","layer":1,"dependencies":["js-utils"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"physics-data","layer":2,"dependencies":["interpolation","physics-core"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"physics-exercises","layer":5,"dependencies":["exercise-bundling","input-exercises","physics-data","physics-grading","physics-value-types"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"physics-grading","layer":4,"dependencies":["grading","physics-core"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"physics-inputs","layer":6,"dependencies":["input-components","physics-grading","physics-value-types"],"react":true,"mui":true,"reactTransitive":true,"muiTransitive":true},{"name":"physics-value-types","layer":3,"dependencies":["physics-core","value-types"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"polynomials","layer":1,"dependencies":["js-utils"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"react-components","layer":4,"dependencies":["react-utils"],"react":true,"mui":true,"reactTransitive":true,"muiTransitive":false},{"name":"react-utils","layer":3,"dependencies":["browser-utils"],"react":true,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"serialization","layer":1,"dependencies":["js-utils"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"settings","layer":0,"dependencies":[],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"skill-setup","layer":2,"dependencies":["polynomials"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"skill-tracking","layer":4,"dependencies":["bernstein-polynomials","module-tree-definition"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"value-equality","layer":1,"dependencies":["js-utils"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"value-types","layer":2,"dependencies":["input-interpretation","serialization","value-equality"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"api","layer":7,"dependencies":["course-definition","exercise-selection","exercises","settings"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"frontend","layer":8,"dependencies":["course-analysis","exercises","input-exercise-components","mathematics-inputs","mechanics-inputs","physics-inputs","settings"],"react":true,"mui":true,"reactTransitive":true,"muiTransitive":true}]</script>
+	<script type="application/json" id="package-data">[{"name":"bernstein-polynomials","layer":2,"dependencies":["math-tools"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"browser-utils","layer":2,"dependencies":["geometry"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"cas","layer":2,"dependencies":["math-input-value","math-tools"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"course-analysis","layer":5,"dependencies":["course-definition","skill-tracking"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"course-definition","layer":4,"dependencies":["module-tree-definition"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"demo-exercises","layer":5,"dependencies":["exercise-bundling","fundamental-grading","input-exercises"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"drawing","layer":4,"dependencies":["react-utils"],"react":true,"mui":false,"reactTransitive":true,"muiTransitive":false},{"name":"drawing-inputs","layer":6,"dependencies":["drawing","input-components"],"react":true,"mui":true,"reactTransitive":true,"muiTransitive":true},{"name":"engineering-diagrams","layer":5,"dependencies":["drawing","engineering-mechanics"],"react":true,"mui":false,"reactTransitive":true,"muiTransitive":false},{"name":"engineering-mechanics","layer":2,"dependencies":["geometry"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"exercise-bundling","layer":4,"dependencies":["exercise-definition"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"exercise-definition","layer":3,"dependencies":["skill-setup"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"exercise-manager","layer":5,"dependencies":["exercise-bundling"],"react":true,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"exercise-selection","layer":5,"dependencies":["exercise-bundling","skill-tracking"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"exercises","layer":6,"dependencies":["demo-exercises","mathematics-exercises","mechanics-exercises","physics-exercises","module-tree"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"form","layer":4,"dependencies":["react-utils"],"react":true,"mui":false,"reactTransitive":true,"muiTransitive":false},{"name":"fundamental-grading","layer":3,"dependencies":["grading","value-types"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"fundamental-inputs","layer":6,"dependencies":["fundamental-grading","input-components"],"react":true,"mui":true,"reactTransitive":true,"muiTransitive":true},{"name":"geometry","layer":1,"dependencies":["js-utils"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"grading","layer":1,"dependencies":["js-utils"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"i18n","layer":1,"dependencies":["js-utils"],"react":true,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"input-components","layer":5,"dependencies":["form","i18n"],"react":true,"mui":true,"reactTransitive":true,"muiTransitive":false},{"name":"input-exercise-components","layer":7,"dependencies":["fundamental-inputs","exercise-manager","input-exercises"],"react":true,"mui":true,"reactTransitive":true,"muiTransitive":true},{"name":"input-exercises","layer":4,"dependencies":["exercise-definition","grading","value-types"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"input-interpretation","layer":1,"dependencies":["js-utils"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"interpolation","layer":1,"dependencies":["js-utils"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"js-utils","layer":0,"dependencies":[],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"math-display","layer":5,"dependencies":["i18n","react-components"],"react":true,"mui":true,"reactTransitive":true,"muiTransitive":true},{"name":"math-input-value","layer":1,"dependencies":["js-utils"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"math-tools","layer":1,"dependencies":["js-utils"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"mathematics-exercises","layer":5,"dependencies":["exercise-bundling","input-exercises","mathematics-grading","mathematics-value-types"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"mathematics-grading","layer":3,"dependencies":["cas","grading"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"mathematics-inputs","layer":6,"dependencies":["input-components","math-display","mathematics-grading"],"react":true,"mui":true,"reactTransitive":true,"muiTransitive":true},{"name":"mathematics-value-types","layer":3,"dependencies":["cas","value-types"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"mechanics-exercises","layer":5,"dependencies":["exercise-bundling","input-exercises","mathematics-value-types","mechanics-grading","mechanics-value-types","physics-value-types"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"mechanics-grading","layer":3,"dependencies":["engineering-mechanics","grading"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"mechanics-inputs","layer":7,"dependencies":["drawing-inputs","engineering-diagrams","math-display","mechanics-grading","mechanics-value-types"],"react":true,"mui":true,"reactTransitive":true,"muiTransitive":true},{"name":"mechanics-value-types","layer":3,"dependencies":["engineering-mechanics","value-types"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"module-tree","layer":4,"dependencies":["module-tree-definition"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"module-tree-definition","layer":3,"dependencies":["skill-setup"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"physics-core","layer":1,"dependencies":["js-utils"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"physics-data","layer":2,"dependencies":["interpolation","physics-core"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"physics-exercises","layer":5,"dependencies":["exercise-bundling","fundamental-grading","input-exercises","physics-data","physics-grading","physics-value-types"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"physics-grading","layer":2,"dependencies":["grading","physics-core"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"physics-inputs","layer":6,"dependencies":["input-components","physics-grading","physics-value-types"],"react":true,"mui":true,"reactTransitive":true,"muiTransitive":true},{"name":"physics-value-types","layer":3,"dependencies":["physics-core","value-types"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"polynomials","layer":1,"dependencies":["js-utils"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"react-components","layer":4,"dependencies":["react-utils"],"react":true,"mui":true,"reactTransitive":true,"muiTransitive":false},{"name":"react-utils","layer":3,"dependencies":["browser-utils"],"react":true,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"serialization","layer":1,"dependencies":["js-utils"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"settings","layer":0,"dependencies":[],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"skill-setup","layer":2,"dependencies":["polynomials"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"skill-tracking","layer":4,"dependencies":["bernstein-polynomials","module-tree-definition"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"value-equality","layer":1,"dependencies":["js-utils"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"value-types","layer":2,"dependencies":["input-interpretation","serialization","value-equality"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"api","layer":7,"dependencies":["course-definition","exercise-selection","exercises","settings"],"react":false,"mui":false,"reactTransitive":false,"muiTransitive":false},{"name":"frontend","layer":8,"dependencies":["course-analysis","exercises","input-exercise-components","mathematics-inputs","mechanics-inputs","physics-inputs","settings"],"react":true,"mui":true,"reactTransitive":true,"muiTransitive":true}]</script>
 	<script>
 		'use strict'
 		const packages = JSON.parse(document.getElementById('package-data').textContent)
 		const byName = new Map(packages.map(pkg => [pkg.name, pkg]))
 		const maxLayer = Math.max(...packages.map(pkg => pkg.layer))
-		const layerOneOrder = ['math-tools', 'polynomials', 'serialization', 'input-interpretation', 'value-equality', 'math-input-value', 'physics-core', 'interpolation', 'geometry', 'i18n']
+		const preferredLayerOrder = {
+			1: ['math-tools', 'polynomials', 'serialization', 'input-interpretation', 'value-equality', 'grading', 'math-input-value', 'physics-core', 'interpolation', 'geometry', 'i18n'],
+			2: ['bernstein-polynomials', 'skill-setup', 'value-types', 'cas', 'physics-grading', 'physics-data', 'engineering-mechanics', 'browser-utils'],
+			3: ['module-tree-definition', 'exercise-definition', 'fundamental-grading', 'mathematics-value-types', 'mathematics-grading', 'physics-value-types', 'mechanics-value-types', 'mechanics-grading', 'react-utils'],
+			4: ['skill-tracking', 'course-definition', 'module-tree', 'exercise-bundling', 'input-exercises', 'form', 'react-components', 'drawing'],
+			5: ['course-analysis', 'exercise-selection', 'demo-exercises', 'mathematics-exercises', 'physics-exercises', 'mechanics-exercises', 'exercise-manager', 'input-components', 'math-display', 'engineering-diagrams'],
+			6: ['exercises', 'fundamental-inputs', 'mathematics-inputs', 'physics-inputs', 'drawing-inputs'],
+			7: ['api', 'input-exercise-components', 'mechanics-inputs'],
+		}
 		const rows = Array.from({ length: maxLayer + 1 }, (_, layer) => packages.filter(pkg => pkg.layer === layer))
 		const nodeWidth = 188
 		const nodeHeight = 58
@@ -146,9 +158,31 @@
 		const rowHeight = 105
 		const marginLeft = 104
 		const marginRight = 30
-		const rowWidth = Math.max(...rows.map(row => row.length)) * stride - gap
-		const width = marginLeft + rowWidth + marginRight
-		const height = rows.length * rowHeight + 20
+		const headingHeight = 32
+		const regionGap = 48
+		const isBrowserRelated = pkg => pkg.react || pkg.reactTransitive || pkg.mui || pkg.muiTransitive || pkg.name === 'browser-utils'
+		const generalColumns = Math.max(...rows.map(row => row.filter(pkg => !isBrowserRelated(pkg)).length))
+		const browserColumns = Math.max(...rows.map(row => row.filter(isBrowserRelated).length))
+		const generalWidth = generalColumns * stride - gap
+		const browserWidth = browserColumns * stride - gap
+		const browserLeft = marginLeft + generalWidth + regionGap
+		const width = browserLeft + browserWidth + marginRight
+		const height = headingHeight + rows.length * rowHeight + 20
+		const preferredPositions = {
+			settings: marginLeft,
+			'js-utils': marginLeft + (generalWidth - nodeWidth) / 2,
+			api: marginLeft + 3 * stride,
+			exercises: marginLeft + 5 * stride,
+			'module-tree-definition': marginLeft + stride,
+			'exercise-definition': marginLeft + 2.5 * stride,
+			i18n: browserLeft + 2 * stride,
+			'browser-utils': browserLeft + stride,
+			'react-utils': browserLeft + stride,
+			form: browserLeft + stride,
+			'react-components': browserLeft + 2 * stride,
+			'exercise-manager': browserLeft - stride / 2,
+			drawing: browserLeft + browserWidth - nodeWidth,
+		}
 		const positions = new Map()
 		const svg = document.getElementById('graph')
 		const viewport = document.getElementById('graph-viewport')
@@ -164,52 +198,54 @@
 			return node
 		}
 
-		// Prefer the layer-one sequence requested for the overview. On later layers,
-		// anchor each package to its dependencies, with more weight on the rightmost
-		// dependency so groups with multiple dependencies remain in dependency order.
-		// Move overlapping packages apart while preserving the resulting order.
+		// Respect the chosen order within each layer to keep related packages together.
+		// Anchor package positions to their dependencies, with extra weight on the
+		// rightmost dependency. Move overlapping packages apart without changing the order.
 		function dependencyAnchor(pkg) {
 			const centers = pkg.dependencies.map(name => positions.get(name).x + nodeWidth / 2)
 			const mean = centers.reduce((sum, center) => sum + center, 0) / centers.length
 			return mean * .25 + Math.max(...centers) * .75
 		}
 
+		// Find the closest feasible positions to the dependency anchors using
+		// adjacent block averaging (minimum distance between package cards).
+		function arrangeRegion(row, left, regionWidth, y) {
+			const right = left + regionWidth - nodeWidth
+			const blocks = []
+			row.forEach((pkg, index) => {
+				const anchor = preferredPositions[pkg.name] ?? dependencyAnchor(pkg) - nodeWidth / 2
+				blocks.push({ start: index, end: index, sum: anchor - index * stride, count: 1 })
+				while (blocks.length > 1) {
+					const last = blocks[blocks.length - 1]
+					const previous = blocks[blocks.length - 2]
+					if (previous.sum / previous.count <= last.sum / last.count) break
+					blocks.splice(-2, 2, { start: previous.start, end: last.end, sum: previous.sum + last.sum, count: previous.count + last.count })
+				}
+			})
+			const maxStart = right - (row.length - 1) * stride
+			for (const block of blocks) {
+				const start = Math.max(left, Math.min(maxStart, block.sum / block.count))
+				for (let index = block.start; index <= block.end; index++) positions.set(row[index].name, { x: start + index * stride, y })
+			}
+		}
+
+		// The exercise manager sits half a column closer to the non-browser packages.
+		function browserRegionLeft(row) {
+			return row.some(pkg => pkg.name === 'exercise-manager') ? preferredPositions['exercise-manager'] : browserLeft
+		}
+
 		function arrange() {
-			rows[0].sort((a, b) => a.name === 'js-utils' ? -1 : b.name === 'js-utils' ? 1 : a.name.localeCompare(b.name))
-			rows[1].sort((a, b) => layerOneOrder.indexOf(a.name) - layerOneOrder.indexOf(b.name))
 			for (let layer = 0; layer < rows.length; layer++) {
 				const row = rows[layer]
-				if (layer > 1) row.sort((a, b) => dependencyAnchor(a) - dependencyAnchor(b) || a.name.localeCompare(b.name))
-				const y = layer * rowHeight + 24
-				const left = marginLeft
-				const right = marginLeft + rowWidth - nodeWidth
-				if (layer === 0) {
-					const jsUtilsX = marginLeft + rowWidth / 2 - nodeWidth / 2
-					row.forEach(pkg => positions.set(pkg.name, { x: pkg.name === 'js-utils' ? jsUtilsX : right, y }))
-					continue
-				}
-				if (layer === 1) {
-					row.forEach((pkg, index) => positions.set(pkg.name, { x: left + (right - left) * index / Math.max(1, row.length - 1), y }))
-					continue
-				}
-
-				// Find the closest feasible positions to the dependency anchors using
-				// adjacent block averaging (minimum distance between package cards).
-				const blocks = []
-				row.forEach((pkg, index) => {
-					blocks.push({ start: index, end: index, sum: dependencyAnchor(pkg) - nodeWidth / 2 - index * stride, count: 1 })
-					while (blocks.length > 1) {
-						const last = blocks[blocks.length - 1]
-						const previous = blocks[blocks.length - 2]
-						if (previous.sum / previous.count <= last.sum / last.count) break
-						blocks.splice(-2, 2, { start: previous.start, end: last.end, sum: previous.sum + last.sum, count: previous.count + last.count })
-					}
-				})
-				const maxStart = right - (row.length - 1) * stride
-				for (const block of blocks) {
-					const start = Math.max(left, Math.min(maxStart, block.sum / block.count))
-					for (let index = block.start; index <= block.end; index++) positions.set(row[index].name, { x: start + index * stride, y })
-				}
+				const order = new Map((preferredLayerOrder[layer] ?? ['settings', 'js-utils']).map((name, index) => [name, index]))
+				row.sort((a, b) => Number(isBrowserRelated(a)) - Number(isBrowserRelated(b))
+					|| (order.get(a.name) ?? Infinity) - (order.get(b.name) ?? Infinity)
+					|| dependencyAnchor(a) - dependencyAnchor(b) || a.name.localeCompare(b.name))
+				const y = headingHeight + layer * rowHeight + 24
+				const browserStart = browserRegionLeft(row)
+				const generalRegionWidth = Math.min(generalWidth, browserStart - marginLeft - regionGap)
+				arrangeRegion(row.filter(pkg => !isBrowserRelated(pkg)), marginLeft, generalRegionWidth, y)
+				arrangeRegion(row.filter(isBrowserRelated), browserStart, browserWidth + browserLeft - browserStart, y)
 			}
 		}
 
@@ -225,10 +261,16 @@
 				defs.append(marker)
 			}
 			svg.append(defs)
+			svg.append(element('text', { x: marginLeft, y: 22, class: 'region-heading' }, 'Non-browser packages'))
+			svg.append(element('text', { x: browserLeft, y: 22, class: 'region-heading browser' }, 'Browser-related packages'))
 			for (const [layer, row] of rows.entries()) {
-				svg.append(element('rect', { x: 0, y: layer * rowHeight + 5, width, height: rowHeight - 4, class: 'layer-band' + (layer % 2 ? ' alternate' : '') }))
-				svg.append(element('text', { x: 18, y: layer * rowHeight + 46, class: 'layer-heading' }, 'Layer ' + layer))
-				svg.append(element('text', { x: 18, y: layer * rowHeight + 64, class: 'layer-count' }, row.length + (row.length === 1 ? ' package' : ' packages')))
+				const y = headingHeight + layer * rowHeight
+				const browserBandLeft = browserRegionLeft(row) - regionGap / 2
+				const alternate = layer % 2 ? ' alternate' : ''
+				svg.append(element('rect', { x: 0, y: y + 5, width: browserBandLeft, height: rowHeight - 4, class: 'layer-band' + alternate }))
+				svg.append(element('rect', { x: browserBandLeft, y: y + 5, width: width - browserBandLeft, height: rowHeight - 4, class: 'browser-band' + alternate }))
+				svg.append(element('text', { x: 18, y: y + 46, class: 'layer-heading' }, 'Layer ' + layer))
+				svg.append(element('text', { x: 18, y: y + 64, class: 'layer-count' }, row.length + (row.length === 1 ? ' package' : ' packages')))
 			}
 			const edgeLayer = element('g', { 'aria-hidden': 'true' })
 			for (const pkg of packages) {

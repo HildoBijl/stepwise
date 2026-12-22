@@ -1,5 +1,5 @@
 import { Condition, Translation } from '@step-wise/i18n'
-import { IntegerInput } from '@step-wise/basic-inputs'
+import { IntegerInput } from '@step-wise/fundamental-inputs'
 import { type MonoExerciseComponentData, FeedbackTranslation, createMonoExerciseComponent } from '@step-wise/input-exercise-components'
 import { M } from '@step-wise/math-display'
 import { exercises as demoExercises } from '@step-wise/demo-exercises'

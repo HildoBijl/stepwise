@@ -1,6 +1,6 @@
 import type { InputValueMap } from '@step-wise/input-interpretation'
 import { type FieldGradingFeedback, type GradingFeedbackSnapshot, getCorrectnessFeedback } from '@step-wise/input-components'
-import { basicFeedbackTypes } from '@step-wise/basic-inputs'
+import { fundamentalFeedbackTypes } from '@step-wise/fundamental-inputs'
 import { readFieldGradeReport } from '@step-wise/grading'
 import type { InputExerciseReport } from '@step-wise/input-exercises'
 
@@ -17,7 +17,7 @@ export function resolveGradingFeedback<TData>(
 	strictFeedback = false,
 ): GradingFeedbackSnapshot {
 	const feedback = new Map<string, FieldGradingFeedback>()
-	const types: FeedbackTypes = { ...basicFeedbackTypes, ...options?.types }
+	const types: FeedbackTypes = { ...fundamentalFeedbackTypes, ...options?.types }
 	const fields = options?.fields
 
 	// Iterate over all input fields.

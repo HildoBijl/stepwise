@@ -1,6 +1,6 @@
 # @step-wise/grading
 
-Grade interpreted values and record verdicts for feedback. Graders receive domain values. The package does not interpret submissions or render feedback.
+Grade interpreted values and record verdicts for feedback. This package provides generic grading operations and report types. Use domain-specific graders, such as those in `@step-wise/fundamental-grading`, with these operations.
 
 
 ## Independent fields
@@ -8,7 +8,8 @@ Grade interpreted values and record verdicts for feedback. Graders receive domai
 Use `gradeFields` in an exercise's `gradeInput` function. Each key picks the submitted and solution values for its grader.
 
 ```ts
-import { gradeFields, gradeInteger } from '@step-wise/grading'
+import { gradeFields } from '@step-wise/grading'
+import { gradeInteger } from '@step-wise/fundamental-grading'
 
 function gradeInput(data: CallbackData['gradeInput']) {
 	return gradeFields(data, {
@@ -42,15 +43,6 @@ gradeInput: data => gradeUnorderedFields(data, ['firstRoot', 'secondRoot'], grad
 ```
 
 The helper finds the maximum number of one-to-one matches. If the expected roots are 2 and 6 and the learner enters 6 and 8, the report marks `firstRoot` correct and `secondRoot` incorrect. Each expected value can be used once. An unmatched field receives an incorrect verdict without a diagnosis tied to an arbitrary expected value.
-
-
-## Multiple choice
-
-Use `gradeMultipleChoice` with `gradeFields` for either a single option or an unordered array of selected options. The grader records the verdict for each selected option in `subfields`, keyed by its original index. A `missingOptions` note records when a multiple or empty selection omits required options. Unselected options have no subfield verdict.
-
-```ts
-gradeInput: data => gradeFields(data, { answer: gradeMultipleChoice })
-```
 
 
 ## Combining results

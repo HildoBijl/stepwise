@@ -1,7 +1,8 @@
 import { randomInteger } from '@step-wise/js-utils'
 import type { GenerateExerciseParametersInput } from '@step-wise/exercise-definition'
 import { type MonoExerciseCallbackData, type MonoExerciseMetadata, buildMonoExercise } from '@step-wise/input-exercises'
-import { gradeFields, gradeInteger } from '@step-wise/grading'
+import { gradeFields } from '@step-wise/grading'
+import { gradeInteger } from '@step-wise/fundamental-grading'
 
 // Metadata.
 const metadata = { skill: 'multiplication' } satisfies MonoExerciseMetadata

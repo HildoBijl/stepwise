@@ -1,7 +1,6 @@
 {
 	"files": [],
 	"references": [
-		{ "path": "./packages/basic-inputs/tsconfig.build.json" },
 		{ "path": "./packages/bernstein-polynomials/tsconfig.build.json" },
 		{ "path": "./packages/browser-utils/tsconfig.build.json" },
 		{ "path": "./packages/cas/tsconfig.build.json" },
@@ -18,6 +17,8 @@
 		{ "path": "./packages/exercise-selection/tsconfig.build.json" },
 		{ "path": "./packages/exercises/tsconfig.build.json" },
 		{ "path": "./packages/form/tsconfig.build.json" },
+		{ "path": "./packages/fundamental-grading/tsconfig.build.json" },
+		{ "path": "./packages/fundamental-inputs/tsconfig.build.json" },
 		{ "path": "./packages/geometry/tsconfig.build.json" },
 		{ "path": "./packages/grading/tsconfig.build.json" },
 		{ "path": "./packages/input-components/tsconfig.build.json" },

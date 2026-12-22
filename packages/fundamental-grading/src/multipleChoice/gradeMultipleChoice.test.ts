@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 
-import { isGradingReport, readFieldGradeReport } from '../report/index.ts'
+import { isGradingReport, readFieldGradeReport } from '@step-wise/grading'
 
 import { gradeMultipleChoice } from './gradeMultipleChoice.ts'
 

@@ -1,4 +1,4 @@
-import { MultipleChoiceInput } from '@step-wise/basic-inputs'
+import { MultipleChoiceInput } from '@step-wise/fundamental-inputs'
 import { type MonoExerciseComponentData, createMonoExerciseComponent } from '@step-wise/input-exercise-components'
 import { M, BM } from '@step-wise/math-display'
 import { exercises } from '@step-wise/exercises'

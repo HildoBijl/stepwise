@@ -21,6 +21,7 @@ Some useful entry points into the package ecosystem are:
 
 - [`@step-wise/skill-setup`](packages/skill-setup/) and [`@step-wise/module-tree-definition`](packages/module-tree-definition/) for defining, validating, and inspecting custom module trees;
 - [`@step-wise/exercise-definition`](packages/exercise-definition/), [`@step-wise/input-exercises`](packages/input-exercises/), and [`@step-wise/grading`](packages/grading/) for developing generated exercises and checking submitted answers;
+- [`@step-wise/fundamental-grading`](packages/fundamental-grading/) and [`@step-wise/fundamental-inputs`](packages/fundamental-inputs/) for integer and multiple-choice grading, input and feedback;
 - [`@step-wise/skill-tracking`](packages/skill-tracking/) and [`@step-wise/exercise-selection`](packages/exercise-selection/) for tracking student progress, recommending what to practise, and selecting exercises appropriate to a student's current level;
 - [`@step-wise/physics-core`](packages/physics-core/) and [`@step-wise/physics-data`](packages/physics-data/) for working with physical quantities, units, and related reference data;
 - [`@step-wise/math-input-value`](packages/math-input-value/) and [`@step-wise/cas`](packages/cas/) for intuitive mathematical input and for inspecting, transforming, evaluating, and comparing mathematical expressions and equations;

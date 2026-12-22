@@ -1,7 +1,8 @@
 import { randomInteger } from '@step-wise/js-utils'
 import { generateMultipleChoiceMapping } from '@step-wise/value-types'
 import type { MonoExerciseCallbackData, MonoExerciseMetadata } from '@step-wise/input-exercises'
-import { gradeFields, gradeMultipleChoice } from '@step-wise/grading'
+import { gradeFields } from '@step-wise/grading'
+import { gradeMultipleChoice } from '@step-wise/fundamental-grading'
 
 import { buildMonoExercise } from '#physicsExerciseBuilding'
 

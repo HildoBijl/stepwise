@@ -4,11 +4,11 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { Form } from '@step-wise/form'
-import { gradeMultipleChoice } from '@step-wise/grading'
+import { gradeMultipleChoice } from '@step-wise/fundamental-grading'
 import { type GradingFeedbackSnapshot, FeedbackProvider } from '@step-wise/input-components'
 import { type MultipleChoiceInputValue, multipleChoiceInputValueAdapter } from '@step-wise/value-types'
 
-import { basicFeedbackTypes } from '../feedback.ts'
+import { fundamentalFeedbackTypes } from '../feedback.ts'
 
 import { type MultipleChoiceInputProps, MultipleChoiceInput } from './index.ts'
 
@@ -32,7 +32,7 @@ describe('MultipleChoiceInput', () => {
 	it('shows selected-option feedback and a missing-options alert for a partial answer', () => {
 		const report = gradeMultipleChoice([1, 2], [0, 1])
 		const random = vi.spyOn(Math, 'random').mockReturnValue(0)
-		const feedback = basicFeedbackTypes.MultipleChoice(report)
+		const feedback = fundamentalFeedbackTypes.MultipleChoice(report)
 		random.mockRestore()
 		renderChoice({ multiple: true }, [1, 2], {
 			inputValues: { answer: { type: 'MultipleChoice', value: [1, 2] } },
@@ -50,7 +50,7 @@ describe('MultipleChoiceInput', () => {
 		const report = gradeMultipleChoice([2], [0, 1])
 		renderChoice({ multiple: true }, [2], {
 			inputValues: { answer: { type: 'MultipleChoice', value: [2] } },
-			feedback: { answer: { correct: report.correct, ...basicFeedbackTypes.MultipleChoice(report) } },
+			feedback: { answer: { correct: report.correct, ...fundamentalFeedbackTypes.MultipleChoice(report) } },
 		})
 		expect(screen.getByRole('img', { name: 'Incorrect option' })).toBeTruthy()
 		expect(screen.queryByRole('alert')).toBeNull()
@@ -62,7 +62,7 @@ describe('MultipleChoiceInput', () => {
 	])('shows an overall message when the permitted empty selection is graded', ({ expected, message, color }) => {
 		const report = gradeMultipleChoice([], expected)
 		const random = vi.spyOn(Math, 'random').mockReturnValue(0)
-		const feedback = basicFeedbackTypes.MultipleChoice(report)
+		const feedback = fundamentalFeedbackTypes.MultipleChoice(report)
 		random.mockRestore()
 		renderChoice({ multiple: true, required: false }, [], {
 			inputValues: { answer: { type: 'MultipleChoice', value: [] } },

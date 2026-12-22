@@ -1,6 +1,5 @@
 import { type NumberEqualityOptionsInput, checkNumberEquality, ensureInteger } from '@step-wise/js-utils'
-
-import type { FieldGradeReport, GradingNote } from '../report/index.ts'
+import type { FieldGradeReport, GradingNote } from '@step-wise/grading'
 
 export type IntegerNoteCode = 'missingMinusSign' | 'unnecessaryMinusSign' | 'tooHigh' | 'tooLow' | 'negativeTooHigh' | 'negativeTooLow'
 type IntegerGradeReport = FieldGradeReport<GradingNote<IntegerNoteCode>>

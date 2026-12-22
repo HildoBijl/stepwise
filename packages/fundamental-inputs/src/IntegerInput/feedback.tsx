@@ -1,8 +1,8 @@
-import type { FieldGradeReport, IntegerNoteCode } from '@step-wise/grading'
+import type { FieldGradeReport, IntegerNoteCode } from '@step-wise/fundamental-grading'
 import { Translation } from '@step-wise/i18n'
 import { type FeedbackMessage, type FeedbackPresentation, resolveFeedbackMessage } from '@step-wise/input-components'
 
-const address = { folder: ['packages', 'inputs'], catalog: 'basic', group: ['integer', 'feedback'], allowMissingProvider: true } as const
+const address = { folder: ['packages', 'inputs'], catalog: 'fundamental', group: ['integer', 'feedback'], allowMissingProvider: true } as const
 
 // Define standard messages.
 const messages = {

@@ -197,7 +197,7 @@ Reusable components that author English copy can opt in with `allowMissingProvid
 ```tsx
 const placeholder = useTextTranslation({
 	folder: ['packages', 'inputs'],
-	catalog: 'basic',
+	catalog: 'fundamental',
 	group: 'integer',
 	id: 'placeholder',
 	source: 'Enter an integer',

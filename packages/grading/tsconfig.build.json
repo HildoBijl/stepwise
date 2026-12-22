@@ -9,8 +9,7 @@
     "tsBuildInfoFile": "tsconfig.tsbuildinfo"
   },
   "references": [
-    { "path": "../js-utils/tsconfig.build.json" },
-    { "path": "../value-types/tsconfig.build.json" }
+    { "path": "../js-utils/tsconfig.build.json" }
   ],
   "include": ["src"]
 }

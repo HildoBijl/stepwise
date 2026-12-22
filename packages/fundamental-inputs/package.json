@@ -1,18 +1,18 @@
 {
-	"name": "@step-wise/basic-inputs",
+	"name": "@step-wise/fundamental-inputs",
 	"version": "0.1.0",
 	"private": true,
-	"description": "Basic React input fields for Step-Wise forms.",
+	"description": "Fundamental React input fields for Step-Wise forms.",
 	"license": "MIT",
 	"repository": {
 		"type": "git",
 		"url": "git+https://github.com/HildoBijl/stepwise.git",
-		"directory": "packages/basic-inputs"
+		"directory": "packages/fundamental-inputs"
 	},
 	"bugs": {
 		"url": "https://github.com/HildoBijl/stepwise/issues"
 	},
-	"homepage": "https://github.com/HildoBijl/stepwise/tree/main/packages/basic-inputs#readme",
+	"homepage": "https://github.com/HildoBijl/stepwise/tree/main/packages/fundamental-inputs#readme",
 	"engines": {
 		"node": ">=24.15.0"
 	},
@@ -37,8 +37,8 @@
 		"test:watch": "vitest"
 	},
 	"dependencies": {
-		"@step-wise/grading": "^0.1.0",
 		"@step-wise/form": "^0.1.0",
+		"@step-wise/fundamental-grading": "^0.1.0",
 		"@step-wise/i18n": "^0.1.0",
 		"@step-wise/input-components": "^0.1.0",
 		"@step-wise/value-types": "^0.1.0"

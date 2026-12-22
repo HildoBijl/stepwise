@@ -14,7 +14,7 @@ import { isPrime } from '@step-wise/math-tools'
 import { type PrecisionNumber, type Quantity, type Unit, unitsCompatible } from '@step-wise/physics-core'
 import { type PrecisionNumberInputValue, type QuantityInputValue, type UnitInputValue, PrecisionNumberType, QuantityType, precisionNumberInputValueAdapter, quantityInputValueAdapter, unitInputValueAdapter } from '@step-wise/physics-value-types'
 import { type IntegerInputValue, type MultipleChoiceInputValue, type MultipleChoiceSelection, IntegerType, MultipleChoiceType, integerInputValueAdapter, multipleChoiceInputValueAdapter } from '@step-wise/value-types'
-import { IntegerInput, MultipleChoiceInput } from '@step-wise/basic-inputs'
+import { IntegerInput, MultipleChoiceInput } from '@step-wise/fundamental-inputs'
 import { EquationInput, ExpressionInput, interpretEquationInputValue, interpretExpressionInputValue } from '@step-wise/mathematics-inputs'
 import { type PrecisionNumberDomainValidator, PrecisionNumberInput, QuantityInput, UnitInput } from '@step-wise/physics-inputs'
 

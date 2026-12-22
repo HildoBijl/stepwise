@@ -1,4 +1,4 @@
-import type { FieldGradeReport, GradingNote } from '../report/index.ts'
+import type { FieldGradeReport, GradingNote } from '@step-wise/grading'
 import { type MultipleChoiceSelection, areMultipleChoiceSelectionsEqual } from '@step-wise/value-types'
 
 export type MultipleChoiceNoteCode = 'missingOptions'
