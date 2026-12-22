@@ -51,13 +51,15 @@ const railStyle = {
 } as const
 
 // A display container in which to show a part of an input exercise. 
-export function ExercisePanel({ title, children, expanded = true, onToggle, refresh, refreshing, scrollIntoView }: PropsWithChildren<{
+export function ExercisePanel({ title, children, expanded = true, animateOnMount = false, onToggle, refresh, refreshing, scrollIntoView, focusToggle }: PropsWithChildren<{
 	title: ReactNode
 	expanded?: boolean
+	animateOnMount?: boolean
 	onToggle?: () => void
 	refresh?: () => Promise<boolean>
 	refreshing?: boolean
 	scrollIntoView?: boolean
+	focusToggle?: boolean
 }>) {
 	// Define IDs and labels for accessibility.
 	const headingId = useId()
@@ -67,10 +69,14 @@ export function ExercisePanel({ title, children, expanded = true, onToggle, refr
 
 	// Set up references for the panel and whether or not to scroll.
 	const panel = useRef<HTMLDivElement>(null)
+	const toggleButton = useRef<HTMLButtonElement>(null)
 	const scrollWhenOpened = useRef(false)
 	useLayoutEffect(() => {
 		if (scrollIntoView) panel.current?.scrollIntoView?.({ behavior: 'smooth', block: 'nearest' })
 	}, [scrollIntoView])
+	useLayoutEffect(() => {
+		if (focusToggle) toggleButton.current?.focus({ preventScroll: true })
+	}, [focusToggle])
 
 	// Set up a toggle function for opening/closing.
 	const toggle = () => {
@@ -94,9 +100,9 @@ export function ExercisePanel({ title, children, expanded = true, onToggle, refr
 	</>
 
 	// Render the panel with the header and the contents.
-	return <Box ref={panel} sx={{ mb: '0.5em', scrollMarginTop: '5rem' }}>
+	const contents = <Box ref={panel} sx={{ mb: '0.5em', scrollMarginTop: '5rem' }}>
 		<Box sx={{ ...rowStyle, color: onToggle ? 'success.main' : 'text.primary' }}>
-			{onToggle ? <ButtonBase type="button" onClick={toggle} aria-expanded={expanded} aria-controls={contentId}
+			{onToggle ? <ButtonBase ref={toggleButton} type="button" onClick={toggle} aria-expanded={expanded} aria-controls={contentId}
 				data-keyboard-focus={keyboardFocus || undefined}
 				onFocusVisible={() => setKeyboardFocus(true)}
 				onPointerDown={() => setKeyboardFocus(false)}
@@ -114,6 +120,9 @@ export function ExercisePanel({ title, children, expanded = true, onToggle, refr
 			</Box>
 		</Collapse>
 	</Box>
+
+	// On reveal, animate the entire panel, including its heading and already-expanded contents.
+	return animateOnMount ? <Collapse in appear>{contents}</Collapse> : contents
 }
 
 // A container for a row of exercise buttons.

@@ -9,6 +9,8 @@ import { type ExerciseCollection, ConnectedExerciseSession, ExerciseInspection, 
 import { VirtualKeyboardProvider } from '@step-wise/input-components'
 import { type InputExerciseAction, type StepExerciseState, type StepExerciseHistoryByMode, buildStepExercise, createStepExerciseMetadata } from '@step-wise/input-exercises'
 
+import { useExerciseSolution } from '../inputExercise/index.ts'
+
 import { createStepExerciseComponent } from './createStepExerciseComponent.tsx'
 import { StepInputArea, Substep } from './scope.tsx'
 import { getExampleStepOverride } from './history.ts'
@@ -18,11 +20,20 @@ const parameters = { a: 2, b: 3, c: 4, d: 5, mapping: [0, 1] }
 const original = demoExercises.stepExercises.summationAndMultiplication.exercises.summationAndMultiplication2
 const definition = { ...original, generateParameters: () => parameters }
 const checkFirstProduct = vi.fn((correct: boolean) => correct ? 'First product is correct.' : undefined)
+const firstStepSolutionStatus = vi.fn()
 const component = createStepExerciseComponent(definition, {
 	Problem: () => <StepInputArea><IntegerInput fieldId="ans" label="Main answer" /></StepInputArea>,
 	steps: [
 		{
-			Problem: () => <StepInputArea><MultipleChoiceInput fieldId="order" choices={['Addition', 'Multiplication']} /></StepInputArea>,
+			Problem: () => {
+				const solution = useExerciseSolution()
+				firstStepSolutionStatus(solution.status)
+				if (solution.status !== 'ready') return null
+				return <>
+					<p>Choose the first operation.</p>
+					<StepInputArea><MultipleChoiceInput fieldId="order" choices={['Addition', 'Multiplication']} /></StepInputArea>
+				</>
+			},
 			Solution: () => <p>Multiplication first.</p>,
 		},
 		{
@@ -104,10 +115,54 @@ it('allows a directly solved exercise to reveal all worked steps without registe
 	enter('Main answer', '26')
 	check()
 	await screen.findByRole('button', { name: 'Next exercise' })
-	fireEvent.click(screen.getByRole('button', { name: 'Solution' }))
+	const reveal = screen.getByRole('button', { name: 'Solution' })
+	expect(reveal.getAttribute('aria-expanded')).toBe('false')
+	expect(screen.queryByText('Step 1')).toBeNull()
+	firstStepSolutionStatus.mockClear()
+	fireEvent.click(reveal)
 	await screen.findByText('The products are 6 and 20.')
+	expect(screen.getByText('Choose the first operation.')).toBeTruthy()
+	expect(firstStepSolutionStatus).toHaveBeenCalled()
+	expect(firstStepSolutionStatus.mock.calls.every(([status]) => status === 'ready')).toBe(true)
+	const solutions = screen.getAllByRole('button', { name: 'Solution' })
+	expect(reveal.isConnected).toBe(false)
+	expect(solutions).toHaveLength(3)
+	expect(solutions.every(button => button.getAttribute('aria-expanded') === 'true' && !button.closest('[role="region"]'))).toBe(true)
+	expect(solutions.every(button => Boolean(button.closest('.MuiCollapse-root')))).toBe(true)
+	expect(screen.getByText('Step 1').closest('.MuiCollapse-root')).toBeTruthy()
+	expect(document.activeElement).toBe(solutions[0])
+	fireEvent.click(solutions[1])
+	expect(solutions[1].getAttribute('aria-expanded')).toBe('false')
 	expect(screen.getByRole('group', { name: 'Main answer' }).textContent).toBe('26')
 	expect(screen.queryByRole('group', { name: 'Final answer' })).toBeNull()
+})
+
+it('waits to reveal the worked steps until their solution has been loaded', async () => {
+	let releaseSolution!: () => void
+	const pendingSolution = new Promise<void>(resolve => { releaseSolution = resolve })
+	const getSolution = definition.getSolution!
+	const delayedSolution = vi.spyOn(definition, 'getSolution').mockImplementation(async data => {
+		await pendingSolution
+		return getSolution(data)
+	})
+	try {
+		render(<LocalExerciseSession context={undefined} exercises={exercises} mode="demo" />, { wrapper: VirtualKeyboardProvider })
+		await screen.findByRole('textbox', { name: 'Main answer' })
+		enter('Main answer', '26')
+		check()
+		await screen.findByRole('button', { name: 'Next exercise' })
+		firstStepSolutionStatus.mockClear()
+		fireEvent.click(screen.getByRole('button', { name: 'Solution' }))
+		expect(screen.queryByText('Step 1')).toBeNull()
+		expect(firstStepSolutionStatus).not.toHaveBeenCalled()
+		await act(async () => releaseSolution())
+		await screen.findByText('Choose the first operation.')
+		expect(firstStepSolutionStatus.mock.calls.every(([status]) => status === 'ready')).toBe(true)
+		expect(delayedSolution).toHaveBeenCalledOnce()
+	} finally {
+		releaseSolution()
+		delayedSolution.mockRestore()
+	}
 })
 
 it('opens the step selection menu from the keyboard and identifies the current step', async () => {

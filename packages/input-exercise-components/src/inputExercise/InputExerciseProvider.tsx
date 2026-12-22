@@ -14,13 +14,13 @@ type InputExerciseData = {
 	canSubmit: boolean
 	canInsertSolution: boolean
 	strictFeedback: boolean
-	loadSolution: SolutionLoader | undefined
+	solutionLoader: SolutionLoader | undefined
 	loadSolutionForDependency: DependencySolutionLoader | undefined
 	translationScope?: TranslationScope
 }
 
 // Set up the context and a hook that can access it.
-const InputExerciseContext = createContext<InputExerciseData>({ canSubmit: false, canInsertSolution: false, strictFeedback: false, loadSolution: undefined, loadSolutionForDependency: undefined })
+const InputExerciseContext = createContext<InputExerciseData>({ canSubmit: false, canInsertSolution: false, strictFeedback: false, solutionLoader: undefined, loadSolutionForDependency: undefined })
 export function useInputExerciseData(): InputExerciseData {
 	return useContext(InputExerciseContext)
 }
@@ -37,13 +37,14 @@ export function InputExerciseProvider<TParameters extends InputExerciseParameter
 	const canInsertSolution = teacherMode && canSubmit && attempt.mode === 'solo'
 
 	// Set up a loader for the solution object.
-	const { loadSolution, loadSolutionForDependency } = useSolutionLoader({ definition, parameters, storedDependency, context })
+	const { solutionLoader, loadSolutionForDependency } = useSolutionLoader({ definition, parameters, storedDependency, context })
 
 	// Bundle it all in a context value.
-	const value = useMemo(() => ({ canSubmit, canInsertSolution, strictFeedback: strictChecks, loadSolution, loadSolutionForDependency, translationScope }), [canSubmit, canInsertSolution, strictChecks, loadSolution, loadSolutionForDependency, translationScope])
+	const value = useMemo(() => ({ canSubmit, canInsertSolution, strictFeedback: strictChecks, solutionLoader, loadSolutionForDependency, translationScope }), [canSubmit, canInsertSolution, strictChecks, solutionLoader, loadSolutionForDependency, translationScope])
 	return <InputExerciseContext value={value}>{children}</InputExerciseContext>
 }
 
+// TranslationArea for this exercise: contents are wrapped in a TranslationArea if we're in a translation scope.
 export function ExerciseTranslationArea({ name, children }: PropsWithChildren<{ name: string }>) {
 	const { catalog } = useTranslationScope()
 	return catalog ? <TranslationArea name={name}>{children}</TranslationArea> : children

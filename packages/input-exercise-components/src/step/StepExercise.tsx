@@ -69,10 +69,10 @@ function StepExerciseBody<TParameters extends InputExerciseParameters, TSolution
 	const split = 'split' in state && state.split
 	const done = Boolean(state.done)
 	const retrying = example && done && canSubmit && Boolean(overrideState)
-	const showAllSteps = inspection || example || (done && !split)
+	const directlySolved = done && !split && !inspection && !example
 
 	// Set up states needed for display purposes.
-	const [solutionOpen, setSolutionOpen] = useState(false)
+	const [workedStepsRevealed, setWorkedStepsRevealed] = useState(false)
 	const [openedStepSolutions, setOpenedStepSolutions] = useState<Partial<Record<number, boolean>>>({})
 	const [confirmSplit, setConfirmSplit] = useState(false)
 
@@ -85,6 +85,7 @@ function StepExerciseBody<TParameters extends InputExerciseParameters, TSolution
 	// Set up the current solution and use it to determine the feedback.
 	const solution = useExerciseSolution<TSolution>(canInsertSolution || done || example || inspection || currentStep > 1 || Boolean((split || feedbackOptions?.fields) && events.length))
 	const solutionValue = solution.status === 'ready' ? solution.solution : undefined
+	const showAllSteps = inspection || example || (directlySolved && workedStepsRevealed && solution.status !== 'loading')
 	const feedback = useStepFeedback(definition, parameters, events, feedbackOptions, solutionValue, strictFeedback)
 
 	// Determine the current substeps that are active (not solved yet), and which section IDs correspond to it. It's what can be submitted.
@@ -134,7 +135,11 @@ function StepExerciseBody<TParameters extends InputExerciseParameters, TSolution
 		const showInput = active || events.some(event => event.step === step)
 		const canViewSolution = showAllSteps || Boolean(stateAtStep.done)
 		const stepSolutionOpen = openedStepSolutions[step] ?? (!example && (inspection || (done && !split) || Boolean(stateAtStep.givenUp)))
-		return <Step key={step} scope={{ step, active, showInput, state: active && retrying ? {} : stateAtStep }} title={getStepTitle(step)}
+		return <Step
+			key={step}
+			scope={{ step, active, showInput, state: active && retrying ? {} : stateAtStep }}
+			title={getStepTitle(step)}
+			animateOnMount={directlySolved}
 			problem={<StepProblem parameters={parameters} />}
 			solution={<Solution parameters={parameters} solution={solutionValue} />}
 			feedback={feedback.get(step)}
@@ -156,7 +161,7 @@ function StepExerciseBody<TParameters extends InputExerciseParameters, TSolution
 			return submitAction(action)
 		})}>
 			<Step scope={{ step: 0, active: canSubmit && !split, showInput: !split && (canSubmit || events.some(event => event.step === 0)), state: {} }} title={example ? messages.example : messages.practice} refresh={example ? controls.startNewExercise : undefined} refreshing={pending} problem={<Problem parameters={parameters} />} feedback={feedback.get(0)} solutionValue={solutionValue} revealSolution={done && !split && !retrying} canViewSolution={false} solutionOpen={false} actions={!split && actions} />
-			{done && !split && !inspection && !example ? <ExercisePanel title={messages.solution} expanded={solutionOpen} onToggle={() => setSolutionOpen(!solutionOpen)}>{renderedSteps}</ExercisePanel> : renderedSteps}
+			{directlySolved && !showAllSteps ? <ExercisePanel title={messages.solution} expanded={false} onToggle={() => setWorkedStepsRevealed(true)} /> : renderedSteps}
 		</ExerciseForm>
 		<Dialog open={confirmSplit} onClose={() => setConfirmSplit(false)}>
 			<DialogTitle sx={{ color: 'warning.main' }}>{messages.confirmSplitTitle}</DialogTitle>

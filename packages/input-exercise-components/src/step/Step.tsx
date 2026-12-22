@@ -11,9 +11,10 @@ import { ExercisePanel, messages } from '../presentation/index.ts'
 import { type StepScope, StepScopeContext, stepSectionId } from './scope.tsx'
 
 // A single Step in a StepExercise.
-export function Step({ scope, title, feedback, solutionValue, revealSolution, problem, solution, canViewSolution, solutionOpen, onSolutionToggle, actions, refresh, refreshing }: {
+export function Step({ scope, title, animateOnMount = false, feedback, solutionValue, revealSolution, problem, solution, canViewSolution, solutionOpen, onSolutionToggle, actions, refresh, refreshing }: {
 	scope: StepScope
 	title: ReactNode
+	animateOnMount?: boolean
 	feedback?: GradingFeedbackSnapshot
 	solutionValue?: InputExerciseSolution
 	revealSolution?: boolean
@@ -26,8 +27,9 @@ export function Step({ scope, title, feedback, solutionValue, revealSolution, pr
 	refresh?: () => Promise<boolean>
 	refreshing?: boolean
 }) {
+	const firstRevealedStep = animateOnMount && scope.step === 1
 	return <StepTranslationGroup step={scope.step}>
-		<ExercisePanel title={title} refresh={refresh} refreshing={refreshing} scrollIntoView={scope.step > 0 && scope.active}>
+		<ExercisePanel title={title} animateOnMount={animateOnMount} refresh={refresh} refreshing={refreshing} scrollIntoView={scope.step > 0 && (scope.active || firstRevealedStep)}>
 			<FormSection sectionId={stepSectionId(scope.step)} displayOnly={!scope.active}>
 				<StepScopeContext value={{ ...scope, feedback, solution: solutionValue }}>
 					<FeedbackProvider snapshot={feedback} revealedSolution={revealSolution ? solutionValue : undefined}>
@@ -37,7 +39,7 @@ export function Step({ scope, title, feedback, solutionValue, revealSolution, pr
 			</FormSection>
 			{actions}
 		</ExercisePanel>
-		{canViewSolution && <ExercisePanel title={messages.solution} expanded={solutionOpen} onToggle={onSolutionToggle}>
+		{canViewSolution && <ExercisePanel title={messages.solution} animateOnMount={animateOnMount} expanded={solutionOpen} onToggle={onSolutionToggle} focusToggle={firstRevealedStep}>
 			<ExerciseTranslationArea name="solution">
 				<StepSolution>{solution}</StepSolution>
 			</ExerciseTranslationArea>

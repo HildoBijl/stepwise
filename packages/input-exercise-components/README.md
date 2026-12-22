@@ -122,7 +122,7 @@ An indexed message can also be a function. These functions receive the usual fee
 
 When the definition supplies `getSolution`, the exercise runs its custom feedback checks after the solution resolves. Type feedback can use the grading report while the solution loads or if loading fails. For a definition without `getSolution`, checks and worked solution components receive `solution: undefined`. A worked solution can provide a textual explanation in this case.
 
-Solution resolution is shared within the attempt. It caches the static part separately from the result for the current input dependency. The worked solution, feedback, and solution insertion can use the same result. A problem can render while that data is loading. Descendants that need solution data directly can use `useExerciseSolution()`.
+Solution resolution is shared within the attempt. It caches the static part separately from the result for the current input dependency. The worked solution, feedback, and solution insertion can use the same result. A problem can render while that data is loading. Descendants that need solution data directly can use `useExerciseSolution()`, which returns a cached result immediately when it has already been resolved.
 
 The worked solution is available in examples, inspection, and finished attempts. The panel opens by default after giving up and in inspection.
 
