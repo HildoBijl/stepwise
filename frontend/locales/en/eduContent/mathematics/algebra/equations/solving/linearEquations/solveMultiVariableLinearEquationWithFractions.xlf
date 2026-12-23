@@ -37,7 +37,7 @@
 		</group>
 		<group id="practice">
 			<group id="multipleBasicFractions">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the equation <ph id="c1" type="ui" subType="swi18n:block-math"/> Solve it for <ph id="c2" type="ui" subType="swi18n:inline-math"/>. Simplify your result as much as possible.</source>
 					</segment>
@@ -68,7 +68,7 @@
 				</group>
 			</group>
 			<group id="extraFractionInNumerator">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the equation <ph id="c1" type="ui" subType="swi18n:block-math"/> Solve it for <ph id="c2" type="ui" subType="swi18n:inline-math"/>. Simplify your result as much as possible.</source>
 					</segment>
@@ -111,7 +111,7 @@
 				</group>
 			</group>
 			<group id="extraFractionInDenominator">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the equation <ph id="c1" type="ui" subType="swi18n:block-math"/> Solve it for <ph id="c2" type="ui" subType="swi18n:inline-math"/>. Simplify your result as much as possible.</source>
 					</segment>
@@ -157,7 +157,7 @@
 				<group id="feedback">
 					<unit id="rightSideChanged">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Leave the right side of the equation unchanged!</pc></source>
+							<source>Leave the right side of the equation unchanged!</source>
 						</segment>
 					</unit>
 				</group>

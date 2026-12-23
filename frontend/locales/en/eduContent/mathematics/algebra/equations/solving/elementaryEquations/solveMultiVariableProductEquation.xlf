@@ -37,7 +37,7 @@
 		</group>
 		<group id="practice">
 			<group id="inNumerator">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the equation <ph id="c1" type="ui" subType="swi18n:block-math"/> Solve this equation for <ph id="c2" type="ui" subType="swi18n:inline-math"/> and simplify the result as much as possible.</source>
 					</segment>
@@ -80,7 +80,7 @@
 				</group>
 			</group>
 			<group id="inDenominator">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the equation <ph id="c1" type="ui" subType="swi18n:block-math"/> Solve this equation for <ph id="c2" type="ui" subType="swi18n:inline-math"/> and simplify the result as much as possible.</source>
 					</segment>
@@ -138,7 +138,7 @@
 				<group id="feedback">
 					<unit id="unbalancedEquation">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">The two sides of the equation should in the end be the same. This value is not equal to the other one.</pc></source>
+							<source>The two sides of the equation should in the end be the same. This value is not equal to the other one.</source>
 						</segment>
 					</unit>
 				</group>

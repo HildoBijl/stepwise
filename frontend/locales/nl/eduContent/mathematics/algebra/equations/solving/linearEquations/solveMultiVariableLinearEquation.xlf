@@ -37,7 +37,7 @@
 		</group>
 		<group id="practice">
 			<group id="basic">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the equation <ph id="c1" type="ui" subType="swi18n:block-math"/> Solve it for <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</source>
 						<target swi18n:sourceContentFingerprint="cafac74cfb4d9241" swi18n:sourceStructureFingerprint="8b584cd4999cb162">Bekijk de vergelijking <ph id="c1" type="ui" subType="swi18n:block-math"/> Los deze vergelijking op voor <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</target>
@@ -87,7 +87,7 @@
 				</group>
 			</group>
 			<group id="withBrackets">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the equation <ph id="c1" type="ui" subType="swi18n:block-math"/> Solve it for <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</source>
 						<target swi18n:sourceContentFingerprint="cafac74cfb4d9241" swi18n:sourceStructureFingerprint="8b584cd4999cb162">Bekijk de vergelijking <ph id="c1" type="ui" subType="swi18n:block-math"/> Los deze vergelijking op voor <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</target>
@@ -151,7 +151,7 @@
 				</group>
 			</group>
 			<group id="withFraction">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the equation <ph id="c1" type="ui" subType="swi18n:block-math"/> Solve it for <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</source>
 						<target swi18n:sourceContentFingerprint="cafac74cfb4d9241" swi18n:sourceStructureFingerprint="8b584cd4999cb162">Bekijk de vergelijking <ph id="c1" type="ui" subType="swi18n:block-math"/> Los deze vergelijking op voor <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</target>
@@ -204,56 +204,56 @@
 				<group id="feedback">
 					<unit id="variableOnBothSides">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Both sides of the equation still contain <ph id="c2" type="ui" subType="swi18n:inline-math"/>. Pull all terms with <ph id="c3" type="ui" subType="swi18n:inline-math"/> to the <pc id="c4" type="ui" subType="swi18n:em" swi18n:slot="children">same</pc> side.</pc></source>
-							<target swi18n:sourceContentFingerprint="2cecbd394cb75fd2" swi18n:sourceStructureFingerprint="1ef2829971c2d5c5"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Beide kanten van de vergelijking bevatten nog een <ph id="c2" type="ui" subType="swi18n:inline-math"/>. Haal alle termen met <ph id="c3" type="ui" subType="swi18n:inline-math"/> naar <pc id="c4" type="ui" subType="swi18n:em" swi18n:slot="children">dezelfde</pc> kant.</pc></target>
+							<source>Both sides of the equation still contain <ph id="c1" type="ui" subType="swi18n:inline-math"/>. Pull all terms with <ph id="c2" type="ui" subType="swi18n:inline-math"/> to the <pc id="c3" type="ui" subType="swi18n:em" swi18n:slot="children">same</pc> side.</source>
+							<target swi18n:sourceContentFingerprint="285ea5eacaac6943" swi18n:sourceStructureFingerprint="625661a632975d30">Beide kanten van de vergelijking bevatten nog een <ph id="c1" type="ui" subType="swi18n:inline-math"/>. Haal alle termen met <ph id="c2" type="ui" subType="swi18n:inline-math"/> naar <pc id="c3" type="ui" subType="swi18n:em" swi18n:slot="children">dezelfde</pc> kant.</target>
 						</segment>
 					</unit>
 					<unit id="missingVariable">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Your solution does not contain <ph id="c2" type="ui" subType="swi18n:inline-math"/>. Where did it go?</pc></source>
-							<target swi18n:sourceContentFingerprint="8ee645affaea321d" swi18n:sourceStructureFingerprint="902ab596e11695cf"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Je antwoord bevat helemaal geen <ph id="c2" type="ui" subType="swi18n:inline-math"/>. Waar is die heen?</pc></target>
+							<source>Your solution does not contain <ph id="c1" type="ui" subType="swi18n:inline-math"/>. Where did it go?</source>
+							<target swi18n:sourceContentFingerprint="7424f7c6a3bdbcb2" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Je antwoord bevat helemaal geen <ph id="c1" type="ui" subType="swi18n:inline-math"/>. Waar is die heen?</target>
 						</segment>
 					</unit>
 					<unit id="oneVariable">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">There were multiple terms with <ph id="c2" type="ui" subType="swi18n:inline-math"/>, but you only wrote down one.</pc></source>
-							<target swi18n:sourceContentFingerprint="8cb5c943bdb31fb8" swi18n:sourceStructureFingerprint="902ab596e11695cf"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Er waren meerdere termen met <ph id="c2" type="ui" subType="swi18n:inline-math"/>, maar je hebt er maar één opgeschreven.</pc></target>
+							<source>There were multiple terms with <ph id="c1" type="ui" subType="swi18n:inline-math"/>, but you only wrote down one.</source>
+							<target swi18n:sourceContentFingerprint="44807fe86d42d227" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Er waren meerdere termen met <ph id="c1" type="ui" subType="swi18n:inline-math"/>, maar je hebt er maar één opgeschreven.</target>
 						</segment>
 					</unit>
 					<unit id="termWithoutVariable">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">You did bring all terms with <ph id="c2" type="ui" subType="swi18n:inline-math"/> to one side, but there's also a term <ph id="c3" type="ui" subType="swi18n:inline-math"/> that does not contain <ph id="c4" type="ui" subType="swi18n:inline-math"/>.</pc></source>
-							<target swi18n:sourceContentFingerprint="dbda0a075f0159cb" swi18n:sourceStructureFingerprint="553d0cff4c8b717b"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Je hebt alle termen met <ph id="c2" type="ui" subType="swi18n:inline-math"/> wel naar de ene kant gehaald, maar hier staat ook nog een term <ph id="c3" type="ui" subType="swi18n:inline-math"/> bij waar geen <ph id="c4" type="ui" subType="swi18n:inline-math"/> in zit.</pc></target>
+							<source>You did bring all terms with <ph id="c1" type="ui" subType="swi18n:inline-math"/> to one side, but there's also a term <ph id="c2" type="ui" subType="swi18n:inline-math"/> that does not contain <ph id="c3" type="ui" subType="swi18n:inline-math"/>.</source>
+							<target swi18n:sourceContentFingerprint="5398f4d6e0f537a4" swi18n:sourceStructureFingerprint="29f4bdc3e3cb616a">Je hebt alle termen met <ph id="c1" type="ui" subType="swi18n:inline-math"/> wel naar de ene kant gehaald, maar hier staat ook nog een term <ph id="c2" type="ui" subType="swi18n:inline-math"/> bij waar geen <ph id="c3" type="ui" subType="swi18n:inline-math"/> in zit.</target>
 						</segment>
 					</unit>
 					<unit id="noSideWithoutVariable">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">You put the variable <ph id="c2" type="ui" subType="swi18n:inline-math"/> on both sides of the equation again. That was not supposed to happen.</pc></source>
-							<target swi18n:sourceContentFingerprint="646c76be1be9b243" swi18n:sourceStructureFingerprint="902ab596e11695cf"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Je hebt weer een <ph id="c2" type="ui" subType="swi18n:inline-math"/> aan beide kanten van de vergelijking gestopt. Dat was niet de bedoeling.</pc></target>
+							<source>You put the variable <ph id="c1" type="ui" subType="swi18n:inline-math"/> on both sides of the equation again. That was not supposed to happen.</source>
+							<target swi18n:sourceContentFingerprint="47080412c03d07ec" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Je hebt weer een <ph id="c1" type="ui" subType="swi18n:inline-math"/> aan beide kanten van de vergelijking gestopt. Dat was niet de bedoeling.</target>
 						</segment>
 					</unit>
 					<unit id="unequalSideWithoutVariable">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">The side without <ph id="c2" type="ui" subType="swi18n:inline-math"/> should remain the same!</pc></source>
-							<target swi18n:sourceContentFingerprint="b53e4d86ba220f46" swi18n:sourceStructureFingerprint="902ab596e11695cf"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">De kant zonder <ph id="c2" type="ui" subType="swi18n:inline-math"/> moet hetzelfde blijven!</pc></target>
+							<source>The side without <ph id="c1" type="ui" subType="swi18n:inline-math"/> should remain the same!</source>
+							<target swi18n:sourceContentFingerprint="358b1dadfa3cdedd" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">De kant zonder <ph id="c1" type="ui" subType="swi18n:inline-math"/> moet hetzelfde blijven!</target>
 						</segment>
 					</unit>
 					<unit id="disappearedVariable">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">You somehow let <ph id="c2" type="ui" subType="swi18n:inline-math"/> disappear entirely. That was not supposed to happen.</pc></source>
-							<target swi18n:sourceContentFingerprint="6e4f0306f67bb349" swi18n:sourceStructureFingerprint="902ab596e11695cf"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Je hebt <ph id="c2" type="ui" subType="swi18n:inline-math"/> in z'n geheel laten verdwijnen. Dat was niet de bedoeling.</pc></target>
+							<source>You somehow let <ph id="c1" type="ui" subType="swi18n:inline-math"/> disappear entirely. That was not supposed to happen.</source>
+							<target swi18n:sourceContentFingerprint="11693218d598600e" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Je hebt <ph id="c1" type="ui" subType="swi18n:inline-math"/> in z'n geheel laten verdwijnen. Dat was niet de bedoeling.</target>
 						</segment>
 					</unit>
 					<unit id="unequalSide">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">The side with <ph id="c2" type="ui" subType="swi18n:inline-math"/> is not equal to what it was before. Something went wrong during the rewriting.</pc></source>
-							<target swi18n:sourceContentFingerprint="2b7d8598a736c052" swi18n:sourceStructureFingerprint="902ab596e11695cf"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">De kant met <ph id="c2" type="ui" subType="swi18n:inline-math"/> is niet meer gelijk aan wat het hiervoor was. Bij het omschrijven ervan is iets fout gegaan.</pc></target>
+							<source>The side with <ph id="c1" type="ui" subType="swi18n:inline-math"/> is not equal to what it was before. Something went wrong during the rewriting.</source>
+							<target swi18n:sourceContentFingerprint="d37ceb7e828361b9" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">De kant met <ph id="c1" type="ui" subType="swi18n:inline-math"/> is niet meer gelijk aan wat het hiervoor was. Bij het omschrijven ervan is iets fout gegaan.</target>
 						</segment>
 					</unit>
 					<unit id="notOutsideOfBrackets">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">You did not pull <ph id="c2" type="ui" subType="swi18n:inline-math"/> outside of brackets. You should write the side containing <ph id="c3" type="ui" subType="swi18n:inline-math"/> as <ph id="c4" type="ui" subType="swi18n:inline-math"/>, with on the dots an expression that's as simple as possible.</pc></source>
-							<target swi18n:sourceContentFingerprint="545a62b79e4adaae" swi18n:sourceStructureFingerprint="553d0cff4c8b717b"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Je hebt <ph id="c2" type="ui" subType="swi18n:inline-math"/> niet buiten haakjes gehaald. Je moet de kant met <ph id="c3" type="ui" subType="swi18n:inline-math"/> schrijven als <ph id="c4" type="ui" subType="swi18n:inline-math"/>, met een zo simpel mogelijke uitdrukking op de puntjes.</pc></target>
+							<source>You did not pull <ph id="c1" type="ui" subType="swi18n:inline-math"/> outside of brackets. You should write the side containing <ph id="c2" type="ui" subType="swi18n:inline-math"/> as <ph id="c3" type="ui" subType="swi18n:inline-math"/>, with on the dots an expression that's as simple as possible.</source>
+							<target swi18n:sourceContentFingerprint="6fe57cd6e63d96a7" swi18n:sourceStructureFingerprint="29f4bdc3e3cb616a">Je hebt <ph id="c1" type="ui" subType="swi18n:inline-math"/> niet buiten haakjes gehaald. Je moet de kant met <ph id="c2" type="ui" subType="swi18n:inline-math"/> schrijven als <ph id="c3" type="ui" subType="swi18n:inline-math"/>, met een zo simpel mogelijke uitdrukking op de puntjes.</target>
 						</segment>
 					</unit>
 				</group>

@@ -43,7 +43,7 @@
 		</group>
 		<group id="practice">
 			<group id="inNumerator">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the equation <ph id="c1" type="ui" subType="swi18n:block-math"/> Solve this equation for <ph id="c2" type="ui" subType="swi18n:inline-math"/> and simplify the result as much as possible.</source>
 						<target swi18n:sourceContentFingerprint="3a9b038db181589e" swi18n:sourceStructureFingerprint="8b584cd4999cb162">Beachte die Gleichung <ph id="c1" type="ui" subType="swi18n:block-math"/> Löse diese Gleichung für <ph id="c2" type="ui" subType="swi18n:inline-math"/> und vereinfache das Ergebnis so weit wie möglich.</target>
@@ -93,7 +93,7 @@
 				</group>
 			</group>
 			<group id="inDenominator">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the equation <ph id="c1" type="ui" subType="swi18n:block-math"/> Solve this equation for <ph id="c2" type="ui" subType="swi18n:inline-math"/> and simplify the result as much as possible.</source>
 						<target swi18n:sourceContentFingerprint="3a9b038db181589e" swi18n:sourceStructureFingerprint="8b584cd4999cb162">Beachte die Gleichung <ph id="c1" type="ui" subType="swi18n:block-math"/> Löse diese Gleichung für <ph id="c2" type="ui" subType="swi18n:inline-math"/> und vereinfache das Ergebnis so weit wie möglich.</target>
@@ -160,8 +160,8 @@
 				<group id="feedback">
 					<unit id="unbalancedEquation">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">The two sides of the equation should in the end be the same. This value is not equal to the other one.</pc></source>
-							<target swi18n:sourceContentFingerprint="cf988947e92910ec" swi18n:sourceStructureFingerprint="beaa593419cd9789"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Die beiden Seiten der Gleichung müssen am Ende gleich groß sein. Dieser Wert ist nicht gleich dem anderen.</pc></target>
+							<source>The two sides of the equation should in the end be the same. This value is not equal to the other one.</source>
+							<target swi18n:sourceContentFingerprint="2aa77c19cd1c7633" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Die beiden Seiten der Gleichung müssen am Ende gleich groß sein. Dieser Wert ist nicht gleich dem anderen.</target>
 						</segment>
 					</unit>
 				</group>

@@ -43,7 +43,7 @@
 		</group>
 		<group id="practice">
 			<group id="multipleBasicFractions">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the equation <ph id="c1" type="ui" subType="swi18n:block-math"/> Solve it for <ph id="c2" type="ui" subType="swi18n:inline-math"/>. Simplify your result as much as possible.</source>
 						<target swi18n:sourceContentFingerprint="79c18573054e6f42" swi18n:sourceStructureFingerprint="8b584cd4999cb162">Betrachte die Gleichung <ph id="c1" type="ui" subType="swi18n:block-math"/> Löse sie für <ph id="c2" type="ui" subType="swi18n:inline-math"/> und vereinfache das Ergebnis so weit wie möglich.</target>
@@ -79,7 +79,7 @@
 				</group>
 			</group>
 			<group id="extraFractionInNumerator">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the equation <ph id="c1" type="ui" subType="swi18n:block-math"/> Solve it for <ph id="c2" type="ui" subType="swi18n:inline-math"/>. Simplify your result as much as possible.</source>
 						<target swi18n:sourceContentFingerprint="79c18573054e6f42" swi18n:sourceStructureFingerprint="8b584cd4999cb162">Betrachte die Gleichung <ph id="c1" type="ui" subType="swi18n:block-math"/> Löse sie für <ph id="c2" type="ui" subType="swi18n:inline-math"/> und vereinfache das Ergebnis so weit wie möglich.</target>
@@ -129,7 +129,7 @@
 				</group>
 			</group>
 			<group id="extraFractionInDenominator">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the equation <ph id="c1" type="ui" subType="swi18n:block-math"/> Solve it for <ph id="c2" type="ui" subType="swi18n:inline-math"/>. Simplify your result as much as possible.</source>
 						<target swi18n:sourceContentFingerprint="79c18573054e6f42" swi18n:sourceStructureFingerprint="8b584cd4999cb162">Betrachte die Gleichung <ph id="c1" type="ui" subType="swi18n:block-math"/> Löse sie für <ph id="c2" type="ui" subType="swi18n:inline-math"/> und vereinfache das Ergebnis so weit wie möglich.</target>
@@ -182,8 +182,8 @@
 				<group id="feedback">
 					<unit id="rightSideChanged">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Leave the right side of the equation unchanged!</pc></source>
-							<target swi18n:sourceContentFingerprint="feece742c73c8f08" swi18n:sourceStructureFingerprint="beaa593419cd9789"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Lass die rechte Seite der Gleichung unverändert!</pc></target>
+							<source>Leave the right side of the equation unchanged!</source>
+							<target swi18n:sourceContentFingerprint="ee95db213efd82ad" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Lass die rechte Seite der Gleichung unverändert!</target>
 						</segment>
 					</unit>
 				</group>
