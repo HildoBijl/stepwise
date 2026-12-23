@@ -44,6 +44,8 @@ gradeInput: data => gradeUnorderedFields(data, ['firstRoot', 'secondRoot'], grad
 
 The helper finds the maximum number of one-to-one matches. If the expected roots are 2 and 6 and the learner enters 6 and 8, the report marks `firstRoot` correct and `secondRoot` incorrect. Each expected value can be used once. An unmatched field receives an incorrect verdict without a diagnosis tied to an arbitrary expected value.
 
+Use `gradeUnorderedValues(answers, expected, grade)` when the number of submitted fields varies. Pass an object keyed by the submitted field IDs and an array of expected values. The result is correct only when all expected values have been matched and every submitted field is correct. When combining reports, grade the requested answer count as a separate field so missing answers are represented in the report.
+
 
 ## Combining results
 

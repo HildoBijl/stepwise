@@ -37,7 +37,7 @@
 		</group>
 		<group id="practice">
 			<group id="twoFractions">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the equation <ph id="c1" type="ui" subType="swi18n:block-math"/> Find all possible solutions for <ph id="c2" type="ui" subType="swi18n:inline-math"/> and simplify them as much as possible. (This includes pulling factors out of roots and canceling factors within fractions.)</source>
 						<target swi18n:sourceContentFingerprint="8771e1beff503bea" swi18n:sourceStructureFingerprint="8b584cd4999cb162">Beachte die Gleichung <ph id="c1" type="ui" subType="swi18n:block-math"/> Finde alle möglichen Lösungen für <ph id="c2" type="ui" subType="swi18n:inline-math"/> und vereinfache sie so weit wie möglich. (Dazu gehört das Ziehen von Faktoren aus Wurzeln und das Eliminieren von Bruchfaktoren.)</target>
@@ -73,7 +73,7 @@
 				</group>
 			</group>
 			<group id="oneFractionWithSquare">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the equation <ph id="c1" type="ui" subType="swi18n:block-math"/> Find all possible solutions for <ph id="c2" type="ui" subType="swi18n:inline-math"/> and simplify them as much as possible. (This includes pulling factors out of roots and canceling factors within fractions.)</source>
 						<target swi18n:sourceContentFingerprint="8771e1beff503bea" swi18n:sourceStructureFingerprint="8b584cd4999cb162">Beachte die Gleichung <ph id="c1" type="ui" subType="swi18n:block-math"/> Finde alle möglichen Lösungen für <ph id="c2" type="ui" subType="swi18n:inline-math"/> und vereinfache sie so weit wie möglich. (Dazu gehört das Ziehen von Faktoren aus Wurzeln und das Eliminieren von Bruchfaktoren.)</target>
@@ -120,14 +120,14 @@
 				<group id="feedback">
 					<unit id="numSolutionsIncorrect">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">That is not correct. You might want to check the discriminant of your equation.</pc></source>
-							<target swi18n:sourceContentFingerprint="673689e56f5f0b24" swi18n:sourceStructureFingerprint="beaa593419cd9789"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Das ist nicht richtig. Vielleicht solltest du noch einmal einen Blick auf die Diskriminante deiner Gleichung werfen.</pc></target>
+							<source>That is not correct. You might want to check the discriminant of your equation.</source>
+							<target swi18n:sourceContentFingerprint="7580baf78a997add" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Das ist nicht richtig. Vielleicht solltest du noch einmal einen Blick auf die Diskriminante deiner Gleichung werfen.</target>
 						</segment>
 					</unit>
 					<unit id="numSolutionsCorrect">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">That is correct!</pc></source>
-							<target swi18n:sourceContentFingerprint="612f769fb8dd3bf7" swi18n:sourceStructureFingerprint="beaa593419cd9789"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Das ist richtig!</pc></target>
+							<source>That is correct!</source>
+							<target swi18n:sourceContentFingerprint="0a3744fe44be2c24" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Das ist richtig!</target>
 						</segment>
 					</unit>
 				</group>

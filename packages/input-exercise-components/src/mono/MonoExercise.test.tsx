@@ -3,7 +3,8 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 
-import { IntegerInput } from '@step-wise/fundamental-inputs'
+import { useFieldDomainValue } from '@step-wise/form'
+import { IntegerInput, MultipleChoiceInput } from '@step-wise/fundamental-inputs'
 import { exercises as demoExercises } from '@step-wise/demo-exercises'
 import type { UserExerciseAction } from '@step-wise/exercise-definition'
 import { type ExerciseAttempt, type ExerciseCollection, ConnectedExerciseSession, ExerciseInspection, ExerciseOptionsProvider, LocalExerciseSession } from '@step-wise/exercise-manager'
@@ -38,6 +39,29 @@ function register(exercise = definition, teacherMode = false): ExerciseCollectio
 }
 
 afterEach(cleanup)
+
+it('inserts the solution into fields revealed by another solution value', async () => {
+	const definition = buildMonoExercise({
+		metadata: {},
+		getSolution: () => ({ count: 1, answer: 42 }),
+		gradeInput: ({ input }) => input.count === 1 && input.answer === 42,
+	})
+	function Problem() {
+		const count = useFieldDomainValue('count')
+		return <>
+			<MultipleChoiceInput fieldId="count" choices={['No answer', 'One answer']} />
+			{count === 1 && <IntegerInput fieldId="answer" label="Conditional answer" />}
+		</>
+	}
+	const Exercise = createMonoExerciseComponent(definition, { Problem, Solution: () => <p>42</p> })
+	const exercises = [{ exerciseId: 'conditional', definition, component: (props: Parameters<typeof Exercise>[0]) => <ExerciseOptionsProvider teacherMode><Exercise {...props} /></ExerciseOptionsProvider> }]
+	render(<LocalExerciseSession context={undefined} exercises={exercises} mode="demo" />, { wrapper: VirtualKeyboardProvider })
+	expect(screen.queryByRole('textbox', { name: 'Conditional answer' })).toBeNull()
+	fireEvent.click(await screen.findByRole('button', { name: 'Insert solution' }))
+	await waitFor(() => expect(screen.getByRole<HTMLInputElement>('textbox', { name: 'Conditional answer' }).value).toBe('42'))
+	fireEvent.click(screen.getByRole('button', { name: 'Submit and check' }))
+	await screen.findByRole('button', { name: 'Next exercise' })
+})
 
 it('validates, gives the minus-sign hint for the graded value, and accepts a correct answer', async () => {
 	render(<LocalExerciseSession context={undefined} exercises={register()} mode="demo" />, { wrapper: VirtualKeyboardProvider })

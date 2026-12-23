@@ -42,9 +42,13 @@ export function createFormStore<
 
 	// Register a field in the form store, initializing its input state and setting up validation. Returns an unregister function to remove the field from the store.
 	const registerField: FormStore<TInputValues, TDomainValues, TResult>['registerField'] = (fieldId, definition, sectionId) => {
-		// Register the field in the registry, initialize its input state, and emit the state change.
+		// Register the field in the registry, initialize its input state (also if it remounts, since hydration may be different) and emit the state change.
+		const previousDefinition = registry.getField(fieldId)?.definition
 		const unregister = registry.registerField(fieldId, definition as AnyFormFieldDefinition, sectionId)
-		inputManager.initializeField(fieldId)
+		if (previousDefinition && registry.requireField(fieldId).definition !== previousDefinition) {
+			inputManager.rehydrateFieldInput(fieldId)
+			validationManager.invalidateField(fieldId)
+		} else inputManager.initializeField(fieldId)
 		emit()
 
 		// Return an unregister function.

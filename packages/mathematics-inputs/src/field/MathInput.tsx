@@ -20,6 +20,7 @@ export interface MathInputProps<TKind extends MathInputKind> extends InputFieldF
 	readonly readOnly?: boolean
 	readonly displayOnly?: boolean
 	readonly disabled?: boolean
+	readonly retainOnUnmount?: boolean
 	readonly preset?: MathPreset
 	readonly features?: Partial<MathFeatures>
 	readonly liveValidation?: LiveValidation
@@ -27,14 +28,14 @@ export interface MathInputProps<TKind extends MathInputKind> extends InputFieldF
 	readonly validateDomainValue?: MathDomainValidator<TKind>
 }
 
-export function MathInput<TKind extends MathInputKind>({ kind, defaultPlaceholder, fieldId, sectionId, label, prefix, placeholder, 'aria-label': ariaLabel, fullWidth, readOnly: fieldReadOnly = false, displayOnly: fieldDisplayOnly = false, disabled = false, preset, features, interpretationSettings, expressionSettings, feedbackDependencies, liveValidation = false, staleFeedback, validateDomainValue }: MathInputProps<TKind> & { kind: TKind, defaultPlaceholder: string }) {
+export function MathInput<TKind extends MathInputKind>({ kind, defaultPlaceholder, fieldId, sectionId, label, prefix, placeholder, 'aria-label': ariaLabel, fullWidth, readOnly: fieldReadOnly = false, displayOnly: fieldDisplayOnly = false, disabled = false, retainOnUnmount = false, preset, features, interpretationSettings, expressionSettings, feedbackDependencies, liveValidation = false, staleFeedback, validateDomainValue }: MathInputProps<TKind> & { kind: TKind, defaultPlaceholder: string }) {
 	const equation = kind === 'Equation'
 	const math = useMathNotation()
 	const store = useFormStore()
 	const settings = { interpretationSettings, expressionSettings }
 	const options = useRef({ notation: math.notation, settings, validateDomainValue })
 	options.current = { notation: math.notation, settings, validateDomainValue }
-	const definition = useMemo(() => createMathFieldDefinition(kind, liveValidation, () => options.current), [kind, liveValidation])
+	const definition = useMemo(() => ({ ...createMathFieldDefinition(kind, liveValidation, () => options.current), retainOnUnmount }), [kind, liveValidation, retainOnUnmount])
 	const { inputState, readOnly, displayOnly, setInputState, feedback, validationState } = useInputField({ fieldId, sectionId, definition, readOnly: fieldReadOnly, displayOnly: fieldDisplayOnly, disabled, feedbackDependencies })
 
 	// Preserve the draft during editing and preserve the canonical value when refreshing loaded work.

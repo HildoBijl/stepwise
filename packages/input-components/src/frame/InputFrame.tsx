@@ -57,7 +57,7 @@ export function InputFrame({ children, sx, prefix, fullWidth = false, label, htm
 	return <Box sx={[
 		{
 			display: 'inline-flex', flexDirection: 'column', minWidth: 0, maxWidth: '100%',
-			boxSizing: 'border-box', width: fullWidth ? '100%' : { xs: '100%', sm: '300px' }, verticalAlign: 'middle',
+			boxSizing: 'border-box', width: fullWidth ? '100%' : { xs: '100%', sm: '300px' }, verticalAlign: 'middle', my: 0.5,
 		},
 		hasPrefix && { display: 'inline-grid', gridTemplateColumns: 'auto minmax(0, 1fr)', columnGap: 1 },
 		...(Array.isArray(sx) ? sx : [sx ?? {}]),

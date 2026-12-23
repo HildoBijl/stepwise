@@ -2,7 +2,7 @@ import { expect, it } from 'vitest'
 
 import { readFieldGradeReport } from '../report/index.ts'
 
-import { combineGrades, gradeFields, gradeUnorderedFields } from './index.ts'
+import { combineGrades, gradeFields, gradeUnorderedFields, gradeUnorderedValues } from './index.ts'
 
 it('retains the verdict for every independent field', () => {
 	const data = { input: { count: 7, name: 'Root' }, solution: { count: -7, name: 'root' } }
@@ -39,4 +39,13 @@ it('reassigns an earlier match when a tolerance permits more than one pairing', 
 	const data = { input: { first: 2, second: 1 }, solution: { first: 1, second: 3 } }
 	const result = gradeUnorderedFields(data, ['first', 'second'], (answer, expected) => ({ correct: Math.abs(answer - expected) <= 1 }))
 	expect(result.correct).toBe(true)
+})
+
+it('matches a variable number of submitted roots without counting duplicates', () => {
+	const grade = (answer: number, expected: number) => ({ correct: answer === expected })
+	expect(gradeUnorderedValues({ first: 6 }, [2, 6], grade)).toEqual({ correct: false, report: { first: { correct: true } } })
+	expect(gradeUnorderedValues({ first: 6, second: 6, third: 2 }, [2, 6], grade)).toEqual({
+		correct: false, report: { first: { correct: true }, second: { correct: false }, third: { correct: true } },
+	})
+	expect(gradeUnorderedValues({ first: 6 }, [], grade)).toEqual({ correct: false, report: { first: { correct: false } } })
 })

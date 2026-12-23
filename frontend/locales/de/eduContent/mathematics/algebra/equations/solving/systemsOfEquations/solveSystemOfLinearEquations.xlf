@@ -43,7 +43,7 @@
 		</group>
 		<group id="practice">
 			<group id="basicSystem">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the system of equations <ph id="c1" type="ui" subType="swi18n:math-list"/> Solve this system for <ph id="c2" type="ui" subType="swi18n:inline-math"/> and <ph id="c3" type="ui" subType="swi18n:inline-math"/>. Simplify your results as much as possible.</source>
 						<target swi18n:sourceContentFingerprint="0f4f512036b7cb24" swi18n:sourceStructureFingerprint="7c488e7fdf42f417">Betrachte das Gleichungssystem <ph id="c1" type="ui" subType="swi18n:math-list"/> Löse dieses System für <ph id="c2" type="ui" subType="swi18n:inline-math"/> und <ph id="c3" type="ui" subType="swi18n:inline-math"/>. Vereinfache dein Ergebnis so weit wie möglich.</target>

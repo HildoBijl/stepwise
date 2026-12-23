@@ -60,7 +60,7 @@ function MultipleChoiceInputBase({ fieldId, sectionId, 'aria-label': ariaLabel, 
 	}
 
 	// Render the input field by showing its options.
-	return <Box role={multiple ? 'group' : 'radiogroup'} aria-label={ariaLabel ?? defaultLabel} aria-invalid={invalid || undefined} aria-describedby={feedbackMessage ? messageId : undefined} sx={[{ width: '100%', my: 1 }, ...(Array.isArray(sx) ? sx : [sx ?? {}])]}>
+	return <Box role={multiple ? 'group' : 'radiogroup'} aria-label={ariaLabel ?? defaultLabel} aria-invalid={invalid || undefined} aria-describedby={feedbackMessage ? messageId : undefined} sx={[{ width: '100%', my: 2 }, ...(Array.isArray(sx) ? sx : [sx ?? {}])]}>
 		<Box component="ul" sx={{ display: 'grid', gap: '0.6rem', listStyleType: 'none', m: '2px 3px 4px', p: 0 }}>
 			{indices.map(index => <ChoiceOption
 				key={index}

@@ -126,7 +126,7 @@ Solution resolution is shared within the attempt. It caches the static part sepa
 
 The worked solution is available in examples, inspection, and finished attempts. The panel opens by default after giving up and in inspection.
 
-To offer **Insert solution**, wrap the rendered exercise or its session in `ExerciseOptionsProvider` with `teacherMode` enabled. The option defaults to `false` and applies to editable solo attempts. Insertion fills the matching fields without submitting them.
+To offer **Insert solution**, wrap the rendered exercise or its session in `ExerciseOptionsProvider` with `teacherMode` enabled. The option defaults to `false` and applies to editable solo attempts. Insertion fills the matching fields, including conditional fields revealed by the inserted values, without submitting them.
 
 
 ## Translations

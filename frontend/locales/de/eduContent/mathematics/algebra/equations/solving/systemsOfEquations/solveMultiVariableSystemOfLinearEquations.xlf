@@ -37,7 +37,7 @@
 		</group>
 		<group id="practice">
 			<group id="threeTerms">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the system of equations <ph id="c1" type="ui" subType="swi18n:math-list"/> Solve this system for <ph id="c2" type="ui" subType="swi18n:inline-math"/> and <ph id="c3" type="ui" subType="swi18n:inline-math"/>, expressing them both in <ph id="c4" type="ui" subType="swi18n:inline-math"/>. Simplify your results as much as possible.</source>
 						<target swi18n:sourceContentFingerprint="fe433c583f05529a" swi18n:sourceStructureFingerprint="85784fb56153c2fd">Betrachte das Gleichungssystem <ph id="c1" type="ui" subType="swi18n:math-list"/> Löse dieses System für <ph id="c2" type="ui" subType="swi18n:inline-math"/> und <ph id="c3" type="ui" subType="swi18n:inline-math"/> und drücke sie beide in <ph id="c4" type="ui" subType="swi18n:inline-math"/> aus. Vereinfache dein Ergebnis so weit wie möglich.</target>
@@ -101,7 +101,7 @@
 				</group>
 			</group>
 			<group id="fourVariables">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the system of equations <ph id="c1" type="ui" subType="swi18n:math-list"/> Solve this system for <ph id="c2" type="ui" subType="swi18n:inline-math"/> and <ph id="c3" type="ui" subType="swi18n:inline-math"/>, expressing them both in <ph id="c4" type="ui" subType="swi18n:inline-math"/> and <ph id="c5" type="ui" subType="swi18n:inline-math"/>. Simplify your results as much as possible.</source>
 						<target swi18n:sourceContentFingerprint="7f86d7b6667469a7" swi18n:sourceStructureFingerprint="b90e80caffaf4323">Betrachte das Gleichungssystem <ph id="c1" type="ui" subType="swi18n:math-list"/> Löse dieses System für <ph id="c2" type="ui" subType="swi18n:inline-math"/> und <ph id="c3" type="ui" subType="swi18n:inline-math"/> und drücke sie sowohl in <ph id="c4" type="ui" subType="swi18n:inline-math"/> als auch in <ph id="c5" type="ui" subType="swi18n:inline-math"/> aus. Vereinfache dein Ergebnis so weit wie möglich.</target>

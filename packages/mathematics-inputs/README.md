@@ -26,6 +26,8 @@ function Example() {
 
 Both fields accept separate `interpretationSettings` and `expressionSettings` for the stored value. Validation runs on submit by default. Supply `liveValidation` or `validateDomainValue` for additional checks.
 
+Use `retainOnUnmount` for conditional fields whose value should be restored when they become visible again. An unmounted field does not participate in validation or submission.
+
 Use `validateDomainValue={validateWithVariables(expression.collectVariables())}` on either field to allow only the given variables, including their subscripts and accents.
 
 Set `displayOnly` on either field or its enclosing form or section to keep the formatted mathematics outside the tab order. The value stays selectable, and copying a selection within the field writes canonical plain-text math.

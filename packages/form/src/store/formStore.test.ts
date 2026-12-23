@@ -71,6 +71,30 @@ describe('form store', () => {
 		expect(validateDomainValue).toHaveBeenCalledTimes(1)
 	})
 
+	it('remounts retained fields with new editor callbacks and validates them using the new definition', async () => {
+		const store = createStore()
+		const unregister = store.registerField('answer', createDefinition({
+			retainOnUnmount: true,
+			validateDomainValue: () => ({ valid: false, feedback: 'Old validation.' }),
+		}))
+		store.setFieldInputState('answer', { value: '7', cursor: 1 })
+		await store.validateField('answer')
+		unregister()
+		expect(store.getSnapshot().fieldIds).toEqual([])
+
+		store.registerField('answer', createDefinition({
+			retainOnUnmount: true,
+			hydrateInput: value => ({ value: value.value, cursor: 0 }),
+			validateDomainValue: () => ({ valid: true }),
+		}))
+		expect(store.getSnapshot()).toMatchObject({
+			inputValues: { answer: { type: 'Test', value: '7' } },
+			inputStates: { answer: { value: '7', cursor: 0 } },
+			validationStates: { answer: { status: 'unvalidated' } },
+		})
+		expect(await store.validateField('answer')).toMatchObject({ status: 'valid' })
+	})
+
 	it('debounces live checks, exposes stale feedback and ignores a late result after the value changes', async () => {
 		vi.useFakeTimers()
 		try {

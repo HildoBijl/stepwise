@@ -52,7 +52,7 @@
 		</group>
 		<group id="practice">
 			<group id="noSolutions">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the equation <ph id="c1" type="ui" subType="swi18n:block-math"/> Find all possible solutions for <ph id="c2" type="ui" subType="swi18n:inline-math"/> and simplify them as much as possible. (This includes pulling factors out of roots and canceling factors within fractions.)</source>
 					</segment>
@@ -107,7 +107,7 @@
 				</group>
 			</group>
 			<group id="oneSolution">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the equation <ph id="c1" type="ui" subType="swi18n:block-math"/> Find all possible solutions for <ph id="c2" type="ui" subType="swi18n:inline-math"/> and simplify them as much as possible. (This includes pulling factors out of roots and canceling factors within fractions.)</source>
 					</segment>
@@ -174,7 +174,7 @@
 				</group>
 			</group>
 			<group id="twoIntegerSolutions">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the equation <ph id="c1" type="ui" subType="swi18n:block-math"/> Find all possible solutions for <ph id="c2" type="ui" subType="swi18n:inline-math"/> and simplify them as much as possible. (This includes pulling factors out of roots and canceling factors within fractions.)</source>
 					</segment>
@@ -241,7 +241,7 @@
 				</group>
 			</group>
 			<group id="twoNonIntegerSolutions">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the equation <ph id="c1" type="ui" subType="swi18n:block-math"/> Find all possible solutions for <ph id="c2" type="ui" subType="swi18n:inline-math"/> and simplify them as much as possible. (This includes pulling factors out of roots and canceling factors within fractions.)</source>
 					</segment>
@@ -318,37 +318,37 @@
 				<group id="feedback">
 					<unit id="0Correct">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Exactly. The discriminant <ph id="c2" type="ui" subType="swi18n:inline-math"/> is negative, so the square root has no valid outcomes.</pc></source>
+							<source>Exactly. The discriminant <ph id="c1" type="ui" subType="swi18n:inline-math"/> is negative, so the square root has no valid outcomes.</source>
 						</segment>
 					</unit>
 					<unit id="0Incorrect">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">This is not correct. This would be the case when the discriminant <ph id="c2" type="ui" subType="swi18n:inline-math"/> is smaller than zero.</pc></source>
+							<source>This is not correct. This would be the case when the discriminant <ph id="c1" type="ui" subType="swi18n:inline-math"/> is smaller than zero.</source>
 						</segment>
 					</unit>
 					<unit id="1Correct">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Spot on! The discriminant <ph id="c2" type="ui" subType="swi18n:inline-math"/> is equal to zero.</pc></source>
+							<source>Spot on! The discriminant <ph id="c1" type="ui" subType="swi18n:inline-math"/> is equal to zero.</source>
 						</segment>
 					</unit>
 					<unit id="1Incorrect">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">That can't be true. This is only the case when the discriminant <ph id="c2" type="ui" subType="swi18n:inline-math"/> is equal to zero.</pc></source>
+							<source>That can't be true. This is only the case when the discriminant <ph id="c1" type="ui" subType="swi18n:inline-math"/> is equal to zero.</source>
 						</segment>
 					</unit>
 					<unit id="2Correct">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Exactly! After all, the discriminant <ph id="c2" type="ui" subType="swi18n:inline-math"/> is larger than zero.</pc></source>
+							<source>Exactly! After all, the discriminant <ph id="c1" type="ui" subType="swi18n:inline-math"/> is larger than zero.</source>
 						</segment>
 					</unit>
 					<unit id="2Incorrect">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">This doesn't add up. This would be the case when the discriminant <ph id="c2" type="ui" subType="swi18n:inline-math"/> is larger than zero.</pc></source>
+							<source>This doesn't add up. This would be the case when the discriminant <ph id="c1" type="ui" subType="swi18n:inline-math"/> is larger than zero.</source>
 						</segment>
 					</unit>
 					<unit id="3Incorrect">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">No, this cannot be the case. A quadratic equation never has more than two solutions.</pc></source>
+							<source>No, this cannot be the case. A quadratic equation never has more than two solutions.</source>
 						</segment>
 					</unit>
 				</group>

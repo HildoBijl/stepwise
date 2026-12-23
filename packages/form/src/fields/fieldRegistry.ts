@@ -16,11 +16,13 @@ export function createFieldRegistry(): FormFieldRegistry {
 		// Validate the field ID and check for existing definitions.
 		assertValidFieldId(fieldId)
 		const existingField = fields.get(fieldId)
-		if (existingField && !areFieldDefinitionsCompatible(existingField.definition, definition)) throw new Error(`Cannot register form field "${fieldId}": its definition differs from the definition already registered for this field ID.`)
+		const compatible = existingField && areFieldDefinitionsCompatible(existingField.definition, definition)
+		// Inactive retained fields can acquire new callbacks on remount. Their input value must still use the same format.
+		if (existingField && !compatible && (existingField.registrationCount > 0 || !deepEqual(existingField.definition.defaultInputValue, definition.defaultInputValue))) throw new Error(`Cannot register form field "${fieldId}": its definition differs from the definition already registered for this field ID.`)
 
-		// Create a new field entry if it doesn't exist, or use the existing one.
-		const field = existingField ?? { fieldId, definition, registrationCount: 0, sectionRegistrationCounts: new Map() }
-		if (!existingField) fields.set(fieldId, field)
+		// Reuse a compatible entry or register the new definition.
+		const field = compatible ? existingField : { fieldId, definition, registrationCount: 0, sectionRegistrationCounts: new Map() }
+		if (!compatible) fields.set(fieldId, field)
 		field.registrationCount++
 		if (sectionId !== undefined) field.sectionRegistrationCounts.set(sectionId, (field.sectionRegistrationCounts.get(sectionId) ?? 0) + 1)
 

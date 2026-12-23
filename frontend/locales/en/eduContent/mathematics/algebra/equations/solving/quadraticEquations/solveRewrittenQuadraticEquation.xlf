@@ -32,7 +32,7 @@
 		</group>
 		<group id="practice">
 			<group id="twoFractions">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the equation <ph id="c1" type="ui" subType="swi18n:block-math"/> Find all possible solutions for <ph id="c2" type="ui" subType="swi18n:inline-math"/> and simplify them as much as possible. (This includes pulling factors out of roots and canceling factors within fractions.)</source>
 					</segment>
@@ -63,7 +63,7 @@
 				</group>
 			</group>
 			<group id="oneFractionWithSquare">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the equation <ph id="c1" type="ui" subType="swi18n:block-math"/> Find all possible solutions for <ph id="c2" type="ui" subType="swi18n:inline-math"/> and simplify them as much as possible. (This includes pulling factors out of roots and canceling factors within fractions.)</source>
 					</segment>
@@ -104,12 +104,12 @@
 				<group id="feedback">
 					<unit id="numSolutionsIncorrect">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">That is not correct. You might want to check the discriminant of your equation.</pc></source>
+							<source>That is not correct. You might want to check the discriminant of your equation.</source>
 						</segment>
 					</unit>
 					<unit id="numSolutionsCorrect">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">That is correct!</pc></source>
+							<source>That is correct!</source>
 						</segment>
 					</unit>
 				</group>

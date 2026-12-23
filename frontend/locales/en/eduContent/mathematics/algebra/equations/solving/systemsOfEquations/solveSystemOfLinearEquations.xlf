@@ -37,7 +37,7 @@
 		</group>
 		<group id="practice">
 			<group id="basicSystem">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the system of equations <ph id="c1" type="ui" subType="swi18n:math-list"/> Solve this system for <ph id="c2" type="ui" subType="swi18n:inline-math"/> and <ph id="c3" type="ui" subType="swi18n:inline-math"/>. Simplify your results as much as possible.</source>
 					</segment>
