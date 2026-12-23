@@ -13,12 +13,17 @@ function getFailedRequirement<TValue>(answer: TValue, expected: TValue, requirem
 
 // Grade a mathematics value by checking prerequisites, the comparison, requirements, and finally the note checks.
 export function gradeMathematicsValue<TValue>(answer: TValue, expected: TValue, options: MathematicsGradingOptions<TValue>): FieldGradeReport {
+	// On incorrect answers, check if the answer equals the original. If so, prioritize giving this feedback.
+	const getOriginalNote = (): GradingNote | undefined => options.originalCheck && getFailedRequirement(answer, expected, [options.originalCheck])
+
 	// Check the prerequisites.
 	const prerequisiteNote = getFailedRequirement(answer, expected, options.prerequisites)
-	if (prerequisiteNote) return { correct: false, note: prerequisiteNote }
+	if (prerequisiteNote) return { correct: false, note: getOriginalNote() ?? prerequisiteNote }
 
 	// Run the comparison.
 	if (!options.comparison(answer, expected)) {
+		const originalNote = getOriginalNote()
+		if (originalNote) return { correct: false, note: originalNote }
 		for (const diagnose of options.diagnostics || []) {
 			const note = diagnose(answer, expected)
 			if (note) return { correct: false, note }
@@ -28,7 +33,7 @@ export function gradeMathematicsValue<TValue>(answer: TValue, expected: TValue, 
 
 	// Check the requirements.
 	const note = getFailedRequirement(answer, expected, options.requirements)
-	if (note) return { correct: false, note }
+	if (note) return { correct: false, note: getOriginalNote() ?? note }
 
 	// The answer is correct. Run the note checks.
 	const successNote = getFailedRequirement(answer, expected, options.noteChecks)

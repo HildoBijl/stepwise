@@ -37,7 +37,7 @@
 		</group>
 		<group id="practice">
 			<group id="twoFractions">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the expression <ph id="c1" type="ui" subType="swi18n:block-math"/> Write this as a single fraction and simplify the numerator as much as possible.</source>
 					</segment>

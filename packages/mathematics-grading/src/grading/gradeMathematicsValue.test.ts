@@ -56,6 +56,21 @@ describe('grading order', () => {
 		expect(later).not.toHaveBeenCalled()
 	})
 
+	it('prioritizes the original check on failed grading and skips it for correct answers', () => {
+		const originalCheck = { code: 'original', test: vi.fn(() => false) }
+		const diagnose = vi.fn(() => ({ code: 'diagnosis' }))
+		const check = { code: 'failedCheck', test: () => false }
+		const options = { originalCheck, comparison: () => true, diagnostics: [diagnose] }
+		const incorrect = { correct: false, note: { code: 'original' } }
+		expect(gradeMathematicsValue(1, 2, { ...options, prerequisites: [check] })).toEqual(incorrect)
+		expect(gradeMathematicsValue(1, 2, { ...options, comparison: () => false })).toEqual(incorrect)
+		expect(gradeMathematicsValue(1, 2, { ...options, requirements: [check] })).toEqual(incorrect)
+		expect(diagnose).not.toHaveBeenCalled()
+		expect(originalCheck.test).toHaveBeenCalledTimes(3)
+		expect(gradeMathematicsValue(1, 2, { ...options, noteChecks: [check] })).toEqual({ correct: true, note: { code: 'failedCheck' } })
+		expect(originalCheck.test).toHaveBeenCalledTimes(3)
+	})
+
 	it('allows disabling diagnostics and accepts a successful comparison', () => {
 		const diagnose = vi.fn(() => ({ code: 'diagnosis' }))
 		expect(gradeMathematicsValue(1, 2, { comparison: () => false })).toEqual({ correct: false })

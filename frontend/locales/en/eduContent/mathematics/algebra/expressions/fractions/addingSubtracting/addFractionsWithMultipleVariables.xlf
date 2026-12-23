@@ -32,7 +32,7 @@
 		</group>
 		<group id="practice">
 			<group id="mergeFractionsNumberInDenominator">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the expression <ph id="c1" type="ui" subType="swi18n:block-math"/> Write this as a single fraction and simplify the result as much as possible.</source>
 					</segment>
@@ -75,7 +75,7 @@
 				</group>
 			</group>
 			<group id="mergeFractionsSquareAppearing">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the expression <ph id="c1" type="ui" subType="swi18n:block-math"/> Write this as a single fraction and simplify the result as much as possible.</source>
 					</segment>
@@ -118,7 +118,7 @@
 				</group>
 			</group>
 			<group id="mergeFractionsVariableDenominator">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the expression <ph id="c1" type="ui" subType="swi18n:block-math"/> Write this as a single fraction and simplify the result as much as possible.</source>
 					</segment>
@@ -161,7 +161,7 @@
 				</group>
 			</group>
 			<group id="splitFractionsNumberInDenominator">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the expression <ph id="c1" type="ui" subType="swi18n:block-math"/> Split this fraction into separate fractions, each without any addition/subtraction inside of them. Simplify the result as much as possible.</source>
 					</segment>
@@ -204,7 +204,7 @@
 				</group>
 			</group>
 			<group id="splitFractionsSquareAppearing">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the expression <ph id="c1" type="ui" subType="swi18n:block-math"/> Split this fraction into separate fractions, each without any addition/subtraction inside of them. Simplify the result as much as possible.</source>
 					</segment>
@@ -247,7 +247,7 @@
 				</group>
 			</group>
 			<group id="splitFractionsVariableDenominator">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the expression <ph id="c1" type="ui" subType="swi18n:block-math"/> Split this fraction into separate fractions, each without any addition/subtraction inside of them. Simplify the result as much as possible.</source>
 					</segment>

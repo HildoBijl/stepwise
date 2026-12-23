@@ -37,7 +37,7 @@
 		</group>
 		<group id="practice">
 			<group id="mergeFractionsNumberInDenominator">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the expression <ph id="c1" type="ui" subType="swi18n:block-math"/> Write this as a single fraction and simplify the result as much as possible.</source>
 						<target swi18n:sourceContentFingerprint="866ef7e9143963e0" swi18n:sourceStructureFingerprint="918cf026eb35bd5c">Bekijk de uitdrukking <ph id="c1" type="ui" subType="swi18n:block-math"/> Schrijf dit als enkele breuk en vereenvoudig het resultaat zo veel als mogelijk.</target>
@@ -87,7 +87,7 @@
 				</group>
 			</group>
 			<group id="mergeFractionsSquareAppearing">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the expression <ph id="c1" type="ui" subType="swi18n:block-math"/> Write this as a single fraction and simplify the result as much as possible.</source>
 						<target swi18n:sourceContentFingerprint="866ef7e9143963e0" swi18n:sourceStructureFingerprint="918cf026eb35bd5c">Bekijk de uitdrukking <ph id="c1" type="ui" subType="swi18n:block-math"/> Schrijf dit als enkele breuk en vereenvoudig het resultaat zo veel als mogelijk.</target>
@@ -137,7 +137,7 @@
 				</group>
 			</group>
 			<group id="mergeFractionsVariableDenominator">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the expression <ph id="c1" type="ui" subType="swi18n:block-math"/> Write this as a single fraction and simplify the result as much as possible.</source>
 						<target swi18n:sourceContentFingerprint="866ef7e9143963e0" swi18n:sourceStructureFingerprint="918cf026eb35bd5c">Bekijk de uitdrukking <ph id="c1" type="ui" subType="swi18n:block-math"/> Schrijf dit als enkele breuk en vereenvoudig het resultaat zo veel als mogelijk.</target>
@@ -187,7 +187,7 @@
 				</group>
 			</group>
 			<group id="splitFractionsNumberInDenominator">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the expression <ph id="c1" type="ui" subType="swi18n:block-math"/> Split this fraction into separate fractions, each without any addition/subtraction inside of them. Simplify the result as much as possible.</source>
 						<target swi18n:sourceContentFingerprint="73ff95ae8eb146a8" swi18n:sourceStructureFingerprint="918cf026eb35bd5c">Bekijk de uitdrukking <ph id="c1" type="ui" subType="swi18n:block-math"/> Splits deze breuk op in twee losse breuken, elk zonder enige optelling/aftrekking erin. Vereenvoudig het resultaat zo veel als mogelijk.</target>
@@ -237,7 +237,7 @@
 				</group>
 			</group>
 			<group id="splitFractionsSquareAppearing">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the expression <ph id="c1" type="ui" subType="swi18n:block-math"/> Split this fraction into separate fractions, each without any addition/subtraction inside of them. Simplify the result as much as possible.</source>
 						<target swi18n:sourceContentFingerprint="73ff95ae8eb146a8" swi18n:sourceStructureFingerprint="918cf026eb35bd5c">Bekijk de uitdrukking <ph id="c1" type="ui" subType="swi18n:block-math"/> Splits deze breuk op in twee losse breuken, elk zonder enige optelling/aftrekking erin. Vereenvoudig het resultaat zo veel als mogelijk.</target>
@@ -287,7 +287,7 @@
 				</group>
 			</group>
 			<group id="splitFractionsVariableDenominator">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the expression <ph id="c1" type="ui" subType="swi18n:block-math"/> Split this fraction into separate fractions, each without any addition/subtraction inside of them. Simplify the result as much as possible.</source>
 						<target swi18n:sourceContentFingerprint="73ff95ae8eb146a8" swi18n:sourceStructureFingerprint="918cf026eb35bd5c">Bekijk de uitdrukking <ph id="c1" type="ui" subType="swi18n:block-math"/> Splits deze breuk op in twee losse breuken, elk zonder enige optelling/aftrekking erin. Vereenvoudig het resultaat zo veel als mogelijk.</target>

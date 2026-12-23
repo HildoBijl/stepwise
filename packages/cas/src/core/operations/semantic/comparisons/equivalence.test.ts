@@ -42,6 +42,16 @@ describe('equivalence comparisons', () => {
 		expectNotEquivalent(fraction(x, y), fraction(y, x))
 	})
 
+	test('compares rational expressions without overflowing during polynomial factor cancellation', () => {
+		const numerator = product(5, power(sum(x, -3), 3), sum(x, 2))
+		const denominator = product(2, power(sum(x, 4), 3))
+		const expression = fraction(numerator, denominator)
+		expectNotEquivalent(0, expression)
+		expectNotEquivalent(negative(expression), expression)
+		expectNotEquivalent(sum(expression, 1), expression)
+		expectEquivalent(fraction(product(numerator, sum(x, 1)), product(denominator, sum(x, 1))), expression)
+	})
+
 	test('handles equivalent plural expressions', () => {
 		expectEquivalent(plusMinus(x), plusMinus(x))
 		expectEquivalent(negative(plusMinus(x)), plusMinus(x))

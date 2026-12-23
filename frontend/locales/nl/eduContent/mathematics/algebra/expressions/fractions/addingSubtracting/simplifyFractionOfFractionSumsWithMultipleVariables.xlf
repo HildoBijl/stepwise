@@ -37,7 +37,7 @@
 		</group>
 		<group id="practice">
 			<group id="sumInDenominator">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the expression <ph id="c1" type="ui" subType="swi18n:block-math"/> Simplify this as much as possible.</source>
 						<target swi18n:sourceContentFingerprint="b9c8403552a85067" swi18n:sourceStructureFingerprint="918cf026eb35bd5c">Bekijk de uitdrukking <ph id="c1" type="ui" subType="swi18n:block-math"/> Vereenvoudig deze zo veel als mogelijk.</target>
@@ -73,7 +73,7 @@
 				</group>
 			</group>
 			<group id="sumInNumerator">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the expression <ph id="c1" type="ui" subType="swi18n:block-math"/> Simplify this as much as possible.</source>
 						<target swi18n:sourceContentFingerprint="b9c8403552a85067" swi18n:sourceStructureFingerprint="918cf026eb35bd5c">Bekijk de uitdrukking <ph id="c1" type="ui" subType="swi18n:block-math"/> Vereenvoudig deze zo veel als mogelijk.</target>
@@ -109,7 +109,7 @@
 				</group>
 			</group>
 			<group id="sumsWithIntegers">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the expression <ph id="c1" type="ui" subType="swi18n:block-math"/> Simplify this as much as possible.</source>
 						<target swi18n:sourceContentFingerprint="b9c8403552a85067" swi18n:sourceStructureFingerprint="918cf026eb35bd5c">Bekijk de uitdrukking <ph id="c1" type="ui" subType="swi18n:block-math"/> Vereenvoudig deze zo veel als mogelijk.</target>
@@ -159,7 +159,7 @@
 				</group>
 			</group>
 			<group id="sumsWithFractions">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the expression <ph id="c1" type="ui" subType="swi18n:block-math"/> Simplify this as much as possible.</source>
 						<target swi18n:sourceContentFingerprint="b9c8403552a85067" swi18n:sourceStructureFingerprint="918cf026eb35bd5c">Bekijk de uitdrukking <ph id="c1" type="ui" subType="swi18n:block-math"/> Vereenvoudig deze zo veel als mogelijk.</target>

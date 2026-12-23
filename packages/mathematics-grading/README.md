@@ -35,6 +35,8 @@ The grading order is as follows.
 
 All three lists use the same `GradingRequirement<TValue>` objects. A test receives the answer and expected value. Returning `true` passes the check, `false` fails it without additional data, and a plain data object fails it with diagnostic information. Tests run only when their stage is reached. A diagnostic explains a comparison failure without influencing the verdict.
 
+For rewriting exercises, pass `original` to `gradeExpression` or `gradeEquation` to prioritize the `originalExpression` or `originalEquation` note when an incorrect answer matches the original after flattening and allowing order changes. Equation comparisons preserve the side assignment. Correct answers retain their verdict and any note. Unchanged incorrect answers skip comparison diagnostics.
+
 For instance, an incorrectly copied sum can produce this field report:
 
 ```ts

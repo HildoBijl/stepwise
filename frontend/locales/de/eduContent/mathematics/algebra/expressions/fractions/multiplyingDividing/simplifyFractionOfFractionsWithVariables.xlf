@@ -43,7 +43,7 @@
 		</group>
 		<group id="practice">
 			<group id="basicForm">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the fraction <ph id="c1" type="ui" subType="swi18n:block-math"/> Simplify this fraction as much as possible. (Potential brackets do not have to be expanded.)</source>
 						<target swi18n:sourceContentFingerprint="14a5de2520951112" swi18n:sourceStructureFingerprint="918cf026eb35bd5c">Betrachte den Bruch <ph id="c1" type="ui" subType="swi18n:block-math"/> Vereinfache diesen Bruch so weit wie möglich. (Es ist nicht nötig, die Klammern auszumultiplizieren.)</target>
@@ -79,7 +79,7 @@
 				</group>
 			</group>
 			<group id="higherPowers">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the fraction <ph id="c1" type="ui" subType="swi18n:block-math"/> Simplify this fraction as much as possible. (Potential brackets do not have to be expanded.)</source>
 						<target swi18n:sourceContentFingerprint="14a5de2520951112" swi18n:sourceStructureFingerprint="918cf026eb35bd5c">Betrachte den Bruch <ph id="c1" type="ui" subType="swi18n:block-math"/> Vereinfache diesen Bruch so weit wie möglich. (Es ist nicht nötig, die Klammern auszumultiplizieren.)</target>
@@ -115,7 +115,7 @@
 				</group>
 			</group>
 			<group id="multipleFactors">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the fraction <ph id="c1" type="ui" subType="swi18n:block-math"/> Simplify this fraction as much as possible. (Potential brackets do not have to be expanded.)</source>
 						<target swi18n:sourceContentFingerprint="14a5de2520951112" swi18n:sourceStructureFingerprint="918cf026eb35bd5c">Betrachte den Bruch <ph id="c1" type="ui" subType="swi18n:block-math"/> Vereinfache diesen Bruch so weit wie möglich. (Es ist nicht nötig, die Klammern auszumultiplizieren.)</target>
@@ -151,7 +151,7 @@
 				</group>
 			</group>
 			<group id="multipleFactorsNegativePowers">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the fraction <ph id="c1" type="ui" subType="swi18n:block-math"/> Simplify this fraction as much as possible. (Potential brackets do not have to be expanded.)</source>
 						<target swi18n:sourceContentFingerprint="14a5de2520951112" swi18n:sourceStructureFingerprint="918cf026eb35bd5c">Betrachte den Bruch <ph id="c1" type="ui" subType="swi18n:block-math"/> Vereinfache diesen Bruch so weit wie möglich. (Es ist nicht nötig, die Klammern auszumultiplizieren.)</target>
@@ -180,8 +180,8 @@
 					</unit>
 					<unit id="solution">
 						<segment>
-							<source><pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition2"><pc id="x2" type="other" subType="swi18n:condition-true">When dividing by a fraction, we can also multiply by the inverse. This results in <ph id="c1" type="ui" subType="swi18n:block-math"/> <pc id="x3" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x4" type="other" subType="swi18n:condition-true">These two fractions can subsequently be merged together, multiplying the numerator by the numerator and the denominator by the denominator.</pc><pc id="x5" type="other" subType="swi18n:condition-false">We can merge this together, by pulling the multiplication on the left into the numerator.</pc></pc> This gives <ph id="c2" type="ui" subType="swi18n:block-math"/></pc><pc id="x6" type="other" subType="swi18n:condition-false">When dividing by a multiplication, this whole multiplication may also be put into the denominator. Doing so results in <ph id="c3" type="ui" subType="swi18n:block-math"/></pc></pc></source>
-							<target swi18n:sourceContentFingerprint="ff6ac3f484fc31f5" swi18n:sourceStructureFingerprint="8b5584c762dfee59"><pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition2"><pc id="x2" type="other" subType="swi18n:condition-true">Wenn wir durch einen Bruch dividieren, können wir auch mit dem Kehrwert multiplizieren. Dies ergibt <ph id="c1" type="ui" subType="swi18n:block-math"/> <pc id="x3" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x4" type="other" subType="swi18n:condition-true">Diese Brüche können dann zusammengezogen werden, wobei der Zähler mit dem Zähler und der Nenner mit dem Nenner multipliziert wird.</pc><pc id="x5" type="other" subType="swi18n:condition-false">Wir können dies zusammenfassen, indem wir die Multiplikation links in den Zähler ziehen.</pc></pc> So erhalten wir <ph id="c2" type="ui" subType="swi18n:block-math"/></pc><pc id="x6" type="other" subType="swi18n:condition-false">Wenn wir durch eine Multiplikation dividieren, darf diese gesamte Multiplikation auch in den Nenner aufgenommen werden. So erhalten wir <ph id="c3" type="ui" subType="swi18n:block-math"/></pc></pc></target>
+							<source><pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">When dividing by a fraction, we can also multiply by the inverse. This results in <ph id="c1" type="ui" subType="swi18n:block-math"/> <pc id="x3" type="other" subType="swi18n:condition" swi18n:variable="$condition2"><pc id="x4" type="other" subType="swi18n:condition-true">These two fractions can subsequently be merged together, multiplying the numerator by the numerator and the denominator by the denominator.</pc><pc id="x5" type="other" subType="swi18n:condition-false">We can merge this together, by pulling the multiplication on the left into the numerator.</pc></pc> This gives <ph id="c2" type="ui" subType="swi18n:block-math"/></pc><pc id="x6" type="other" subType="swi18n:condition-false">When dividing by a multiplication, this whole multiplication may also be put into the denominator. Doing so results in <ph id="c3" type="ui" subType="swi18n:block-math"/></pc></pc></source>
+							<target swi18n:sourceContentFingerprint="4ae42afd352b6277" swi18n:sourceStructureFingerprint="78f02d7721def5dd"><pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">Wenn wir durch einen Bruch dividieren, können wir auch mit dem Kehrwert multiplizieren. Dies ergibt <ph id="c1" type="ui" subType="swi18n:block-math"/> <pc id="x3" type="other" subType="swi18n:condition" swi18n:variable="$condition2"><pc id="x4" type="other" subType="swi18n:condition-true">Diese Brüche können dann zusammengezogen werden, wobei der Zähler mit dem Zähler und der Nenner mit dem Nenner multipliziert wird.</pc><pc id="x5" type="other" subType="swi18n:condition-false">Wir können dies zusammenfassen, indem wir die Multiplikation links in den Zähler ziehen.</pc></pc> So erhalten wir <ph id="c2" type="ui" subType="swi18n:block-math"/></pc><pc id="x6" type="other" subType="swi18n:condition-false">Wenn wir durch eine Multiplikation dividieren, darf diese gesamte Multiplikation auch in den Nenner aufgenommen werden. So erhalten wir <ph id="c3" type="ui" subType="swi18n:block-math"/></pc></pc></target>
 						</segment>
 					</unit>
 				</group>

@@ -20,6 +20,19 @@ it('gives precedence to an explicit prerequisite and makes simplification option
 	expect(gradeExpression(answer, expected, { noteChecks: [requirements.simplifiedFractionNumbers] })).toEqual({ correct: true, note: { code: 'unsimplifiedFractionNumbers' } })
 })
 
+it('prioritizes unchanged-expression feedback only for incorrect answers', () => {
+	const original = asExpression('x+(2+3)')
+	const answer = asExpression('3+x+2')
+	const expected = asExpression('x+5')
+	const note = { correct: false, note: { code: 'originalExpression' } }
+	expect(gradeExpression(answer, expected, { original, prerequisites: [requirements.isFraction] })).toEqual(note)
+	expect(gradeExpression(answer, expected, { original, comparison: expressionComparisons.areEqualExceptOrder })).toEqual(note)
+	expect(gradeExpression(answer, expected, { original, requirements: [requirements.noNumberSimplifications] })).toEqual(note)
+	expect(gradeExpression(answer, expected, { original })).toEqual({ correct: true })
+	expect(gradeExpression(answer, expected, { original, noteChecks: [requirements.noNumberSimplifications] })).toEqual({ correct: true, note: { code: 'hasNumberSimplifications' } })
+	expect(gradeExpression(asExpression('x+4'), expected, { original })).toEqual({ correct: false, note: { code: 'incorrectSumTerm', data: { index: 1 } } })
+})
+
 it.each([
 	['2x^2+4x+5', '2x^2+3x+5', { code: 'incorrectSumTerm', data: { index: 1 } }],
 	['x+x', 'x+y', { code: 'incorrectSumTerm', data: { index: 1 } }],

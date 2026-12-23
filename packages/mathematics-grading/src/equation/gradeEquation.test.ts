@@ -20,6 +20,17 @@ it('requires a changed equation independently of the equivalence comparison', ()
 	expect(gradeEquation(original.switchSides(), original.switchSides(), options)).toEqual({ correct: true })
 })
 
+it('prioritizes unchanged-equation feedback only for incorrect answers', () => {
+	const original = asEquation('x+(2+3)=7')
+	const answer = asEquation('3+x+2=7')
+	const expected = asEquation('x=2')
+	const incorrect = { correct: false, note: { code: 'originalEquation' } }
+	expect(gradeEquation(answer, expected, { original, comparison: equationComparisons.areEqualExceptOrder })).toEqual(incorrect)
+	expect(gradeEquation(answer, expected, { original, requirements: [equationRequirements.noNumberSimplifications] })).toEqual(incorrect)
+	expect(gradeEquation(answer, expected, { original })).toEqual({ correct: true })
+	expect(gradeEquation(answer.switchSides(), expected, { original, comparison: equationComparisons.areEqualExceptOrder }).note?.code).not.toBe('originalEquation')
+})
+
 it('identifies an incorrect term on the side that still needs work', () => {
 	expect(gradeEquation(asEquation('x+2=2'), asEquation('x+1=2'))).toEqual({ correct: false, note: { code: 'incorrectSumTerm', data: { index: 1, side: 'left' } } })
 	expect(gradeEquation(asEquation('x=3'), asEquation('x=2'))).toEqual({ correct: false, note: { code: 'oneSideCorrect', data: { side: 'left', expectedSide: 'left' } } })

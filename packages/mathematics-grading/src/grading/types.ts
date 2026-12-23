@@ -14,9 +14,10 @@ export type GradingComparison<TValue> = (answer: TValue, expected: TValue) => bo
 // A diagnostic looks at an answer, as compared to the expected answer, and tries to figure out why they are equal. Is a small thing wrong that can be given feedback on? Diagnostics determine their own code.
 export type GradingDiagnostic<TValue, TCode extends string = string> = (answer: TValue, expected: TValue) => GradingNote<TCode> | undefined
 
-// When grading mathematics values, we can add prerequisites, requirements, note checks and diagnostics.
+// When grading mathematics values, we can add prerequisites, requirements, note checks, diagnostics and an original-answer check.
 export type MathematicsGradingOptions<TValue> = {
 	comparison: GradingComparison<TValue>
+	originalCheck?: GradingRequirement<TValue>
 	prerequisites?: readonly GradingRequirement<TValue>[]
 	requirements?: readonly GradingRequirement<TValue>[]
 	noteChecks?: readonly GradingRequirement<TValue>[]
