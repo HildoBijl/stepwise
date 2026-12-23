@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" xmlns:swi18n="https://step-wise.com/ns/i18n" version="2.1" srcLang="en" trgLang="nl">
+	<file id="catalog">
+		<group id="practice">
+			<group id="applyChainRuleElementaryAndBasic">
+				<unit id="problem">
+					<segment>
+						<source>Consider the function <ph id="c1" type="ui" subType="swi18n:block-math"/> This function is the composition <ph id="c2" type="ui" subType="swi18n:inline-math"/> where <ph id="c3" type="ui" subType="swi18n:math-list"/> Find the derivative <ph id="c4" type="ui" subType="swi18n:inline-math"/></source>
+						<target swi18n:sourceContentFingerprint="b727da83bb77b2f9" swi18n:sourceStructureFingerprint="7b850e80bd1ec260">Gegeven is de functie <ph id="c1" type="ui" subType="swi18n:block-math"/> Deze functie is het resultaat van de ketening <ph id="c2" type="ui" subType="swi18n:inline-math"/> waarbij <ph id="c3" type="ui" subType="swi18n:math-list"/>Bepaal de afgeleide <ph id="c4" type="ui" subType="swi18n:inline-math"/></target>
+					</segment>
+				</unit>
+				<group id="step1">
+					<unit id="problem">
+						<segment>
+							<source>Find the individual derivatives of the functions <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/></source>
+							<target swi18n:sourceContentFingerprint="06e943d73cc77fae" swi18n:sourceStructureFingerprint="859be0f208dfd7b1">Vind los de afgeleiden van de functies <ph id="c1" type="ui" subType="swi18n:inline-math"/> en <ph id="c2" type="ui" subType="swi18n:inline-math"/></target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>The table of elementary derivatives directly gives <ph id="c1" type="ui" subType="swi18n:block-math"/> Using the sum and constant multiple rules and some rearranging, we also find <ph id="c2" type="ui" subType="swi18n:block-math"/></source>
+							<target swi18n:sourceContentFingerprint="f89236de38d85eca" swi18n:sourceStructureFingerprint="b44bdd9ade835acd">De tabel van basisafgeleiden zegt direct dat <ph id="c1" type="ui" subType="swi18n:block-math"/> Via de somregel en de constantenregel, en met wat herschrijven, vinden we verder ook nog dat <ph id="c2" type="ui" subType="swi18n:block-math"/></target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step2">
+					<unit id="problem">
+						<segment>
+							<source>Use the chain rule to construct the derivative <ph id="c1" type="ui" subType="swi18n:inline-math"/>.</source>
+							<target swi18n:sourceContentFingerprint="44146c92bb898cc1" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Stel via de kettingregel de afgeleide <ph id="c1" type="ui" subType="swi18n:inline-math"/> samen.</target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>The chain rule states that <ph id="c1" type="ui" subType="swi18n:block-math"/> Applying it directly, we substitute <ph id="c2" type="ui" subType="swi18n:inline-math"/> into the function <ph id="c3" type="ui" subType="swi18n:inline-math"/> and multiply the result by <ph id="c4" type="ui" subType="swi18n:inline-math"/> We find <ph id="c5" type="ui" subType="swi18n:block-math"/> This can be rewritten as <ph id="c6" type="ui" subType="swi18n:block-math"/></source>
+							<target swi18n:sourceContentFingerprint="f77d38bcf9d948c4" swi18n:sourceStructureFingerprint="ea38399d33c6d873">De kettingregel zegt dat <ph id="c1" type="ui" subType="swi18n:block-math"/> Als we dit letterlijk toepassen, dan vullen we <ph id="c2" type="ui" subType="swi18n:inline-math"/> in de functie <ph id="c3" type="ui" subType="swi18n:inline-math"/> in, en vermenigvuldigen het resultaat met <ph id="c4" type="ui" subType="swi18n:inline-math"/> Zo vinden we <ph id="c5" type="ui" subType="swi18n:block-math"/> Dit kan eventueel nog herschreven worden tot <ph id="c6" type="ui" subType="swi18n:block-math"/></target>
+						</segment>
+					</unit>
+				</group>
+			</group>
+			<group id="applyChainRuleTwoElementary">
+				<unit id="problem">
+					<segment>
+						<source>Consider the function <ph id="c1" type="ui" subType="swi18n:block-math"/> This function is the composition <ph id="c2" type="ui" subType="swi18n:inline-math"/> where <ph id="c3" type="ui" subType="swi18n:math-list"/> Find the derivative <ph id="c4" type="ui" subType="swi18n:inline-math"/></source>
+						<target swi18n:sourceContentFingerprint="b727da83bb77b2f9" swi18n:sourceStructureFingerprint="7b850e80bd1ec260">Gegeven is de functie <ph id="c1" type="ui" subType="swi18n:block-math"/> Deze functie is het resultaat van de ketening <ph id="c2" type="ui" subType="swi18n:inline-math"/> waarbij <ph id="c3" type="ui" subType="swi18n:math-list"/>Bepaal de afgeleide <ph id="c4" type="ui" subType="swi18n:inline-math"/></target>
+					</segment>
+				</unit>
+				<group id="step1">
+					<unit id="problem">
+						<segment>
+							<source>Find the individual derivatives of the functions <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/></source>
+							<target swi18n:sourceContentFingerprint="06e943d73cc77fae" swi18n:sourceStructureFingerprint="859be0f208dfd7b1">Vind los de afgeleiden van de functies <ph id="c1" type="ui" subType="swi18n:inline-math"/> en <ph id="c2" type="ui" subType="swi18n:inline-math"/></target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>Using our table of elementary derivatives (and the constant multiple rule for <ph id="c1" type="ui" subType="swi18n:inline-math"/>), we find <ph id="c2" type="ui" subType="swi18n:math-list"/></source>
+							<target swi18n:sourceContentFingerprint="0645616fa440f392" swi18n:sourceStructureFingerprint="69f33fe0bdc5afee">We kunnen in onze tabel van basisafgeleiden (samen met de constanteregel bij <ph id="c1" type="ui" subType="swi18n:inline-math"/>) vinden dat <ph id="c2" type="ui" subType="swi18n:math-list"/></target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step2">
+					<unit id="problem">
+						<segment>
+							<source>Use the chain rule to construct the derivative <ph id="c1" type="ui" subType="swi18n:inline-math"/>.</source>
+							<target swi18n:sourceContentFingerprint="44146c92bb898cc1" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Stel via de kettingregel de afgeleide <ph id="c1" type="ui" subType="swi18n:inline-math"/> samen.</target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>The chain rule states that <ph id="c1" type="ui" subType="swi18n:block-math"/> Applying it directly, we substitute <ph id="c2" type="ui" subType="swi18n:inline-math"/> into the function <ph id="c3" type="ui" subType="swi18n:inline-math"/> and multiply the result by <ph id="c4" type="ui" subType="swi18n:inline-math"/> We find <ph id="c5" type="ui" subType="swi18n:block-math"/> This can be rewritten as <ph id="c6" type="ui" subType="swi18n:block-math"/></source>
+							<target swi18n:sourceContentFingerprint="f77d38bcf9d948c4" swi18n:sourceStructureFingerprint="ea38399d33c6d873">De kettingregel zegt dat <ph id="c1" type="ui" subType="swi18n:block-math"/> Als we dit letterlijk toepassen, dan vullen we <ph id="c2" type="ui" subType="swi18n:inline-math"/> in de functie <ph id="c3" type="ui" subType="swi18n:inline-math"/> in, en vermenigvuldigen het resultaat met <ph id="c4" type="ui" subType="swi18n:inline-math"/> Zo vinden we <ph id="c5" type="ui" subType="swi18n:block-math"/> Dit kan eventueel nog herschreven worden tot <ph id="c6" type="ui" subType="swi18n:block-math"/></target>
+						</segment>
+					</unit>
+				</group>
+			</group>
+			<group id="shared">
+				<group id="feedback">
+					<unit id="checkChainRule">
+						<segment>
+							<source>Check whether you applied the chain rule correctly.</source>
+							<target swi18n:sourceContentFingerprint="84a3783778a17eaa" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Kijk goed of je de kettingregel correct hebt toegepast.</target>
+						</segment>
+					</unit>
+					<unit id="checkDerivative">
+						<segment>
+							<source>Check whether you applied the appropriate differentiation rules correctly.</source>
+							<target swi18n:sourceContentFingerprint="69b8ac200adce112" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Kijk goed of je de juiste regels voor het afleiden correct hebt toegepast.</target>
+						</segment>
+					</unit>
+					<unit id="checkElementaryDerivative">
+						<segment>
+							<source>Check the table of elementary derivatives.</source>
+							<target swi18n:sourceContentFingerprint="f0ea2193e67a3956" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Kijk goed in je tabel van basisafgeleiden.</target>
+						</segment>
+					</unit>
+					<unit id="constantFactor">
+						<segment>
+							<source>You are off by a constant multiplier. Check the factor in front of the function.</source>
+							<target swi18n:sourceContentFingerprint="2dab92ea635e705b" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Je zit er een constante vermenigvuldiging naast. Kijk goed naar de factor voor de functie.</target>
+						</segment>
+					</unit>
+				</group>
+			</group>
+		</group>
+	</file>
+</xliff>

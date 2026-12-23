@@ -1,0 +1,541 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" xmlns:swi18n="https://step-wise.com/ns/i18n" version="2.1" srcLang="en" trgLang="de">
+	<file id="catalog">
+		<group id="practice">
+			<group id="findAdvancedDerivativeChainOfFraction">
+				<unit id="problem">
+					<segment>
+						<source>Consider the function <ph id="c1" type="ui" subType="swi18n:block-math"/> Find the derivative <ph id="c2" type="ui" subType="swi18n:inline-math"/></source>
+						<target swi18n:sourceContentFingerprint="a51422930b18b288" swi18n:sourceStructureFingerprint="6545be3727a1fe3f">Gegeben ist die Funktion <ph id="c1" type="ui" subType="swi18n:block-math"/> Bestimme die Ableitung <ph id="c2" type="ui" subType="swi18n:inline-math"/></target>
+					</segment>
+				</unit>
+				<group id="step1">
+					<group id="problem">
+						<unit id="instruction">
+							<segment>
+								<source>Determine which rule to apply. For a given <ph id="c1" type="ui" subType="swi18n:inline-math"/> calculate the above function and determine the last operation according to the order of operations. (Ignore addition/subtraction and multiplication by constants.)</source>
+								<target swi18n:sourceContentFingerprint="848251383f04f1c2" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Bestimme die anzuwendende Regel. Angenommen, du berechnest die obige Funktion für ein gegebenes <ph id="c1" type="ui" subType="swi18n:inline-math"/> Bestimme die letzte Rechenoperation gemäß den Vorrangregeln. (Ignoriere dabei Addition/Subtraktion und Multiplikation mit Konstanten.)</target>
+							</segment>
+						</unit>
+						<unit id="productRule">
+							<segment>
+								<source>A multiplication of "something involving <ph id="c1" type="ui" subType="swi18n:inline-math"/>" by "something involving <ph id="c2" type="ui" subType="swi18n:inline-math"/>". Apply the product rule.</source>
+								<target swi18n:sourceContentFingerprint="9114a4d17ba40f77" swi18n:sourceStructureFingerprint="98f3255e641e5524">Eine Multiplikation von „etwas mit <ph id="c1" type="ui" subType="swi18n:inline-math"/>“ und „etwas mit <ph id="c2" type="ui" subType="swi18n:inline-math"/>“. Wende die Produktregel an.</target>
+							</segment>
+						</unit>
+						<unit id="quotientRule">
+							<segment>
+								<source>A division of "something involving <ph id="c1" type="ui" subType="swi18n:inline-math"/>" by "something involving <ph id="c2" type="ui" subType="swi18n:inline-math"/>". Apply the quotient rule.</source>
+								<target swi18n:sourceContentFingerprint="342a3d5d3f4947ce" swi18n:sourceStructureFingerprint="98f3255e641e5524">Eine Division von „etwas mit <ph id="c1" type="ui" subType="swi18n:inline-math"/>“ durch „etwas mit <ph id="c2" type="ui" subType="swi18n:inline-math"/>“. Wende die Quotientenregel an.</target>
+							</segment>
+						</unit>
+						<unit id="chainRule">
+							<segment>
+								<source>Another type of function applied to "something involving <ph id="c1" type="ui" subType="swi18n:inline-math"/>". Apply the chain rule.</source>
+								<target swi18n:sourceContentFingerprint="5402fd20e0ae8b08" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Eine andere Funktion, angewendet auf „etwas mit <ph id="c1" type="ui" subType="swi18n:inline-math"/>“. Wende die Kettenregel an.</target>
+							</segment>
+						</unit>
+					</group>
+					<unit id="solution">
+						<segment>
+							<source>Here the last operation is <ph id="c1" type="ui" subType="swi18n:inline-math"/> into which we substitute "something involving <ph id="c2" type="ui" subType="swi18n:inline-math"/>". This is another type of operation, so we apply the chain rule.</source>
+							<target swi18n:sourceContentFingerprint="79d0e5bf35646644" swi18n:sourceStructureFingerprint="98f3255e641e5524">Hier ist die letzte Rechenoperation <ph id="c1" type="ui" subType="swi18n:inline-math"/>, in die wir „etwas mit <ph id="c2" type="ui" subType="swi18n:inline-math"/>“ einsetzen. Dies ist eine andere Art von Rechenoperation, daher wenden wir die Kettenregel an.</target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step2">
+					<unit id="problem">
+						<segment>
+							<source>Determine functions <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/> such that <ph id="c3" type="ui" subType="swi18n:inline-math"/> (Make sure that <ph id="c4" type="ui" subType="swi18n:inline-math"/> and <ph id="c5" type="ui" subType="swi18n:inline-math"/> are easier to differentiate than <ph id="c6" type="ui" subType="swi18n:inline-math"/> itself.)</source>
+							<target swi18n:sourceContentFingerprint="25109093166ef19d" swi18n:sourceStructureFingerprint="8b63cd13237a325c">Bestimme die Funktionen <ph id="c1" type="ui" subType="swi18n:inline-math"/> und <ph id="c2" type="ui" subType="swi18n:inline-math"/>, sodass <ph id="c3" type="ui" subType="swi18n:inline-math"/> (Achte darauf, dass <ph id="c4" type="ui" subType="swi18n:inline-math"/> und <ph id="c5" type="ui" subType="swi18n:inline-math"/> leichter abzuleiten sind als <ph id="c6" type="ui" subType="swi18n:inline-math"/> selbst.)</target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>We know that <ph id="c1" type="ui" subType="swi18n:inline-math"/> is the last operation. The outer function <ph id="c2" type="ui" subType="swi18n:inline-math"/> must therefore contain this operation. What we substitute into it is <ph id="c3" type="ui" subType="swi18n:inline-math"/> We find <ph id="c4" type="ui" subType="swi18n:math-list"/> Checking the result confirms that <ph id="c5" type="ui" subType="swi18n:inline-math"/></source>
+							<target swi18n:sourceContentFingerprint="91f8d6fb36c06670" swi18n:sourceStructureFingerprint="91b626c94801bb28">Wir wissen, dass <ph id="c1" type="ui" subType="swi18n:inline-math"/> die letzte Rechenoperation ist. Die äußere Funktion <ph id="c2" type="ui" subType="swi18n:inline-math"/> muss diese Operation also enthalten. Was wir dort einsetzen, ist <ph id="c3" type="ui" subType="swi18n:inline-math"/> Wir erhalten <ph id="c4" type="ui" subType="swi18n:math-list"/> Die Probe bestätigt, dass <ph id="c5" type="ui" subType="swi18n:inline-math"/></target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step3">
+					<unit id="problem">
+						<segment>
+							<source>Find the individual derivatives of the functions <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/></source>
+							<target swi18n:sourceContentFingerprint="06e943d73cc77fae" swi18n:sourceStructureFingerprint="859be0f208dfd7b1">Bestimme einzeln die Ableitungen der Funktionen <ph id="c1" type="ui" subType="swi18n:inline-math"/> und <ph id="c2" type="ui" subType="swi18n:inline-math"/></target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>The derivative of <ph id="c1" type="ui" subType="swi18n:inline-math"/> follows directly from our table of elementary derivatives and the constant multiple rule: <ph id="c2" type="ui" subType="swi18n:block-math"/> The derivative of <ph id="c3" type="ui" subType="swi18n:inline-math"/> is more involved. We need the quotient rule. Following the usual steps gives <ph id="c4" type="ui" subType="swi18n:block-math"/></source>
+							<target swi18n:sourceContentFingerprint="8ce5cf89ddc36f6d" swi18n:sourceStructureFingerprint="c57c59fd097cdcbd">Die Ableitung von <ph id="c1" type="ui" subType="swi18n:inline-math"/> folgt direkt aus unserer Tabelle der elementaren Ableitungen und der Faktorregel: <ph id="c2" type="ui" subType="swi18n:block-math"/> Die Ableitung von <ph id="c3" type="ui" subType="swi18n:inline-math"/> ist etwas aufwendiger. Wir brauchen die Quotientenregel. Mit den üblichen Schritten erhalten wir <ph id="c4" type="ui" subType="swi18n:block-math"/></target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step4">
+					<unit id="problem">
+						<segment>
+							<source>Use the chain rule to find the derivative <ph id="c1" type="ui" subType="swi18n:inline-math"/></source>
+							<target swi18n:sourceContentFingerprint="2805caac9970cfe6" swi18n:sourceStructureFingerprint="1d03ee5e29fb06e3">Bestimme mit der Kettenregel die Ableitung <ph id="c1" type="ui" subType="swi18n:inline-math"/></target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>Applying the chain rule <ph id="c1" type="ui" subType="swi18n:inline-math"/> directly gives <ph id="c2" type="ui" subType="swi18n:block-math"/></source>
+							<target swi18n:sourceContentFingerprint="b3ed3f866030b6db" swi18n:sourceStructureFingerprint="fd2fba868566671b">Die direkte Anwendung der Kettenregel <ph id="c1" type="ui" subType="swi18n:inline-math"/> ergibt <ph id="c2" type="ui" subType="swi18n:block-math"/></target>
+						</segment>
+					</unit>
+				</group>
+			</group>
+			<group id="findAdvancedDerivativeChainOfProduct">
+				<unit id="problem">
+					<segment>
+						<source>Consider the function <ph id="c1" type="ui" subType="swi18n:block-math"/> Find the derivative <ph id="c2" type="ui" subType="swi18n:inline-math"/></source>
+						<target swi18n:sourceContentFingerprint="a51422930b18b288" swi18n:sourceStructureFingerprint="6545be3727a1fe3f">Gegeben ist die Funktion <ph id="c1" type="ui" subType="swi18n:block-math"/> Bestimme die Ableitung <ph id="c2" type="ui" subType="swi18n:inline-math"/></target>
+					</segment>
+				</unit>
+				<group id="step1">
+					<group id="problem">
+						<unit id="instruction">
+							<segment>
+								<source>Determine which rule to apply. For a given <ph id="c1" type="ui" subType="swi18n:inline-math"/> calculate the above function and determine the last operation according to the order of operations. (Ignore addition/subtraction and multiplication by constants.)</source>
+								<target swi18n:sourceContentFingerprint="848251383f04f1c2" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Bestimme die anzuwendende Regel. Angenommen, du berechnest die obige Funktion für ein gegebenes <ph id="c1" type="ui" subType="swi18n:inline-math"/> Bestimme die letzte Rechenoperation gemäß den Vorrangregeln. (Ignoriere dabei Addition/Subtraktion und Multiplikation mit Konstanten.)</target>
+							</segment>
+						</unit>
+						<unit id="productRule">
+							<segment>
+								<source>A multiplication of "something involving <ph id="c1" type="ui" subType="swi18n:inline-math"/>" by "something involving <ph id="c2" type="ui" subType="swi18n:inline-math"/>". Apply the product rule.</source>
+								<target swi18n:sourceContentFingerprint="9114a4d17ba40f77" swi18n:sourceStructureFingerprint="98f3255e641e5524">Eine Multiplikation von „etwas mit <ph id="c1" type="ui" subType="swi18n:inline-math"/>“ und „etwas mit <ph id="c2" type="ui" subType="swi18n:inline-math"/>“. Wende die Produktregel an.</target>
+							</segment>
+						</unit>
+						<unit id="quotientRule">
+							<segment>
+								<source>A division of "something involving <ph id="c1" type="ui" subType="swi18n:inline-math"/>" by "something involving <ph id="c2" type="ui" subType="swi18n:inline-math"/>". Apply the quotient rule.</source>
+								<target swi18n:sourceContentFingerprint="342a3d5d3f4947ce" swi18n:sourceStructureFingerprint="98f3255e641e5524">Eine Division von „etwas mit <ph id="c1" type="ui" subType="swi18n:inline-math"/>“ durch „etwas mit <ph id="c2" type="ui" subType="swi18n:inline-math"/>“. Wende die Quotientenregel an.</target>
+							</segment>
+						</unit>
+						<unit id="chainRule">
+							<segment>
+								<source>Another type of function applied to "something involving <ph id="c1" type="ui" subType="swi18n:inline-math"/>". Apply the chain rule.</source>
+								<target swi18n:sourceContentFingerprint="5402fd20e0ae8b08" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Eine andere Funktion, angewendet auf „etwas mit <ph id="c1" type="ui" subType="swi18n:inline-math"/>“. Wende die Kettenregel an.</target>
+							</segment>
+						</unit>
+					</group>
+					<unit id="solution">
+						<segment>
+							<source>Here the last operation is <ph id="c1" type="ui" subType="swi18n:inline-math"/> into which we substitute "something involving <ph id="c2" type="ui" subType="swi18n:inline-math"/>". This is another type of operation, so we apply the chain rule.</source>
+							<target swi18n:sourceContentFingerprint="79d0e5bf35646644" swi18n:sourceStructureFingerprint="98f3255e641e5524">Hier ist die letzte Rechenoperation <ph id="c1" type="ui" subType="swi18n:inline-math"/>, in die wir „etwas mit <ph id="c2" type="ui" subType="swi18n:inline-math"/>“ einsetzen. Dies ist eine andere Art von Rechenoperation, daher wenden wir die Kettenregel an.</target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step2">
+					<unit id="problem">
+						<segment>
+							<source>Determine functions <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/> such that <ph id="c3" type="ui" subType="swi18n:inline-math"/> (Make sure that <ph id="c4" type="ui" subType="swi18n:inline-math"/> and <ph id="c5" type="ui" subType="swi18n:inline-math"/> are easier to differentiate than <ph id="c6" type="ui" subType="swi18n:inline-math"/> itself.)</source>
+							<target swi18n:sourceContentFingerprint="25109093166ef19d" swi18n:sourceStructureFingerprint="8b63cd13237a325c">Bestimme die Funktionen <ph id="c1" type="ui" subType="swi18n:inline-math"/> und <ph id="c2" type="ui" subType="swi18n:inline-math"/>, sodass <ph id="c3" type="ui" subType="swi18n:inline-math"/> (Achte darauf, dass <ph id="c4" type="ui" subType="swi18n:inline-math"/> und <ph id="c5" type="ui" subType="swi18n:inline-math"/> leichter abzuleiten sind als <ph id="c6" type="ui" subType="swi18n:inline-math"/> selbst.)</target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>We know that <ph id="c1" type="ui" subType="swi18n:inline-math"/> is the last operation. The outer function <ph id="c2" type="ui" subType="swi18n:inline-math"/> must therefore contain this operation. What we substitute into it is <ph id="c3" type="ui" subType="swi18n:inline-math"/> We find <ph id="c4" type="ui" subType="swi18n:math-list"/> Checking the result confirms that <ph id="c5" type="ui" subType="swi18n:inline-math"/></source>
+							<target swi18n:sourceContentFingerprint="91f8d6fb36c06670" swi18n:sourceStructureFingerprint="91b626c94801bb28">Wir wissen, dass <ph id="c1" type="ui" subType="swi18n:inline-math"/> die letzte Rechenoperation ist. Die äußere Funktion <ph id="c2" type="ui" subType="swi18n:inline-math"/> muss diese Operation also enthalten. Was wir dort einsetzen, ist <ph id="c3" type="ui" subType="swi18n:inline-math"/> Wir erhalten <ph id="c4" type="ui" subType="swi18n:math-list"/> Die Probe bestätigt, dass <ph id="c5" type="ui" subType="swi18n:inline-math"/></target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step3">
+					<unit id="problem">
+						<segment>
+							<source>Find the individual derivatives of the functions <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/></source>
+							<target swi18n:sourceContentFingerprint="06e943d73cc77fae" swi18n:sourceStructureFingerprint="859be0f208dfd7b1">Bestimme einzeln die Ableitungen der Funktionen <ph id="c1" type="ui" subType="swi18n:inline-math"/> und <ph id="c2" type="ui" subType="swi18n:inline-math"/></target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>The derivative of <ph id="c1" type="ui" subType="swi18n:inline-math"/> follows directly from our table of elementary derivatives, with the constant multiplier preserved. We find <ph id="c2" type="ui" subType="swi18n:block-math"/> The derivative of <ph id="c3" type="ui" subType="swi18n:inline-math"/> is more involved. We need the product rule. Following the usual steps gives <ph id="c4" type="ui" subType="swi18n:block-math"/></source>
+							<target swi18n:sourceContentFingerprint="9028aad438b97af6" swi18n:sourceStructureFingerprint="c57c59fd097cdcbd">Die Ableitung von <ph id="c1" type="ui" subType="swi18n:inline-math"/> folgt direkt aus unserer Tabelle der elementaren Ableitungen, wobei der konstante Faktor erhalten bleibt. Wir erhalten <ph id="c2" type="ui" subType="swi18n:block-math"/> Die Ableitung von <ph id="c3" type="ui" subType="swi18n:inline-math"/> ist etwas aufwendiger. Wir brauchen die Produktregel. Mit den üblichen Schritten erhalten wir <ph id="c4" type="ui" subType="swi18n:block-math"/></target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step4">
+					<unit id="problem">
+						<segment>
+							<source>Use the chain rule to find the derivative <ph id="c1" type="ui" subType="swi18n:inline-math"/></source>
+							<target swi18n:sourceContentFingerprint="2805caac9970cfe6" swi18n:sourceStructureFingerprint="1d03ee5e29fb06e3">Bestimme mit der Kettenregel die Ableitung <ph id="c1" type="ui" subType="swi18n:inline-math"/></target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>Applying the chain rule <ph id="c1" type="ui" subType="swi18n:inline-math"/> directly gives <ph id="c2" type="ui" subType="swi18n:block-math"/></source>
+							<target swi18n:sourceContentFingerprint="b3ed3f866030b6db" swi18n:sourceStructureFingerprint="fd2fba868566671b">Die direkte Anwendung der Kettenregel <ph id="c1" type="ui" subType="swi18n:inline-math"/> ergibt <ph id="c2" type="ui" subType="swi18n:block-math"/></target>
+						</segment>
+					</unit>
+				</group>
+			</group>
+			<group id="findAdvancedDerivativeFractionOfChain">
+				<unit id="problem">
+					<segment>
+						<source>Consider the function <ph id="c1" type="ui" subType="swi18n:block-math"/> Find the derivative <ph id="c2" type="ui" subType="swi18n:inline-math"/></source>
+						<target swi18n:sourceContentFingerprint="a51422930b18b288" swi18n:sourceStructureFingerprint="6545be3727a1fe3f">Gegeben ist die Funktion <ph id="c1" type="ui" subType="swi18n:block-math"/> Bestimme die Ableitung <ph id="c2" type="ui" subType="swi18n:inline-math"/></target>
+					</segment>
+				</unit>
+				<group id="step1">
+					<group id="problem">
+						<unit id="instruction">
+							<segment>
+								<source>Determine which rule to apply. For a given <ph id="c1" type="ui" subType="swi18n:inline-math"/> calculate the above function and determine the last operation according to the order of operations. (Ignore addition/subtraction and multiplication by constants.)</source>
+								<target swi18n:sourceContentFingerprint="848251383f04f1c2" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Bestimme die anzuwendende Regel. Angenommen, du berechnest die obige Funktion für ein gegebenes <ph id="c1" type="ui" subType="swi18n:inline-math"/> Bestimme die letzte Rechenoperation gemäß den Vorrangregeln. (Ignoriere dabei Addition/Subtraktion und Multiplikation mit Konstanten.)</target>
+							</segment>
+						</unit>
+						<unit id="productRule">
+							<segment>
+								<source>A multiplication of "something involving <ph id="c1" type="ui" subType="swi18n:inline-math"/>" by "something involving <ph id="c2" type="ui" subType="swi18n:inline-math"/>". Apply the product rule.</source>
+								<target swi18n:sourceContentFingerprint="9114a4d17ba40f77" swi18n:sourceStructureFingerprint="98f3255e641e5524">Eine Multiplikation von „etwas mit <ph id="c1" type="ui" subType="swi18n:inline-math"/>“ und „etwas mit <ph id="c2" type="ui" subType="swi18n:inline-math"/>“. Wende die Produktregel an.</target>
+							</segment>
+						</unit>
+						<unit id="quotientRule">
+							<segment>
+								<source>A division of "something involving <ph id="c1" type="ui" subType="swi18n:inline-math"/>" by "something involving <ph id="c2" type="ui" subType="swi18n:inline-math"/>". Apply the quotient rule.</source>
+								<target swi18n:sourceContentFingerprint="342a3d5d3f4947ce" swi18n:sourceStructureFingerprint="98f3255e641e5524">Eine Division von „etwas mit <ph id="c1" type="ui" subType="swi18n:inline-math"/>“ durch „etwas mit <ph id="c2" type="ui" subType="swi18n:inline-math"/>“. Wende die Quotientenregel an.</target>
+							</segment>
+						</unit>
+						<unit id="chainRule">
+							<segment>
+								<source>Another type of function applied to "something involving <ph id="c1" type="ui" subType="swi18n:inline-math"/>". Apply the chain rule.</source>
+								<target swi18n:sourceContentFingerprint="5402fd20e0ae8b08" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Eine andere Funktion, angewendet auf „etwas mit <ph id="c1" type="ui" subType="swi18n:inline-math"/>“. Wende die Kettenregel an.</target>
+							</segment>
+						</unit>
+					</group>
+					<unit id="solution">
+						<segment>
+							<source>Here the last operation is a division of "something involving <ph id="c1" type="ui" subType="swi18n:inline-math"/>" by "something involving <ph id="c2" type="ui" subType="swi18n:inline-math"/>". So we apply the quotient rule.</source>
+							<target swi18n:sourceContentFingerprint="e933754c4c4e4362" swi18n:sourceStructureFingerprint="98f3255e641e5524">Hier ist die letzte Rechenoperation eine Division von „etwas mit <ph id="c1" type="ui" subType="swi18n:inline-math"/>“ durch „etwas mit <ph id="c2" type="ui" subType="swi18n:inline-math"/>“. Daher wenden wir die Quotientenregel an.</target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step2">
+					<unit id="problem">
+						<segment>
+							<source>Determine functions <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/> such that <ph id="c3" type="ui" subType="swi18n:inline-math"/> (Make sure that <ph id="c4" type="ui" subType="swi18n:inline-math"/> and <ph id="c5" type="ui" subType="swi18n:inline-math"/> are easier to differentiate than <ph id="c6" type="ui" subType="swi18n:inline-math"/> itself.)</source>
+							<target swi18n:sourceContentFingerprint="25109093166ef19d" swi18n:sourceStructureFingerprint="8b63cd13237a325c">Bestimme die Funktionen <ph id="c1" type="ui" subType="swi18n:inline-math"/> und <ph id="c2" type="ui" subType="swi18n:inline-math"/>, sodass <ph id="c3" type="ui" subType="swi18n:inline-math"/> (Achte darauf, dass <ph id="c4" type="ui" subType="swi18n:inline-math"/> und <ph id="c5" type="ui" subType="swi18n:inline-math"/> leichter abzuleiten sind als <ph id="c6" type="ui" subType="swi18n:inline-math"/> selbst.)</target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>Splitting the function <ph id="c1" type="ui" subType="swi18n:inline-math"/> at the division, we see that <ph id="c2" type="ui" subType="swi18n:math-list"/> satisfy the stated conditions.</source>
+							<target swi18n:sourceContentFingerprint="5be335a7744856e6" swi18n:sourceStructureFingerprint="7238654dc54f9575">Wenn wir die Funktion <ph id="c1" type="ui" subType="swi18n:inline-math"/> an der Division aufteilen, sehen wir, dass <ph id="c2" type="ui" subType="swi18n:math-list"/> die angegebenen Bedingungen erfüllen.</target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step3">
+					<unit id="problem">
+						<segment>
+							<source>Find the individual derivatives of the functions <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/></source>
+							<target swi18n:sourceContentFingerprint="06e943d73cc77fae" swi18n:sourceStructureFingerprint="859be0f208dfd7b1">Bestimme einzeln die Ableitungen der Funktionen <ph id="c1" type="ui" subType="swi18n:inline-math"/> und <ph id="c2" type="ui" subType="swi18n:inline-math"/></target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>For the derivative of <ph id="c1" type="ui" subType="swi18n:inline-math"/> we need the chain rule. Following the usual steps gives <ph id="c2" type="ui" subType="swi18n:block-math"/> The derivative of <ph id="c3" type="ui" subType="swi18n:inline-math"/> follows directly from our table of elementary derivatives: <ph id="c4" type="ui" subType="swi18n:block-math"/></source>
+							<target swi18n:sourceContentFingerprint="ff8a919e6712cc5c" swi18n:sourceStructureFingerprint="c57c59fd097cdcbd">Für die Ableitung von <ph id="c1" type="ui" subType="swi18n:inline-math"/> brauchen wir die Kettenregel. Mit den üblichen Schritten erhalten wir <ph id="c2" type="ui" subType="swi18n:block-math"/> Die Ableitung von <ph id="c3" type="ui" subType="swi18n:inline-math"/> folgt direkt aus unserer Tabelle der elementaren Ableitungen: <ph id="c4" type="ui" subType="swi18n:block-math"/></target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step4">
+					<unit id="problem">
+						<segment>
+							<source>Use the quotient rule to find the derivative <ph id="c1" type="ui" subType="swi18n:inline-math"/></source>
+							<target swi18n:sourceContentFingerprint="5d2edf66d6b02a22" swi18n:sourceStructureFingerprint="1d03ee5e29fb06e3">Bestimme mit der Quotientenregel die Ableitung <ph id="c1" type="ui" subType="swi18n:inline-math"/></target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>Applying the quotient rule <ph id="c1" type="ui" subType="swi18n:inline-math"/> directly gives <ph id="c2" type="ui" subType="swi18n:block-math"/></source>
+							<target swi18n:sourceContentFingerprint="9ef81edceb140a2d" swi18n:sourceStructureFingerprint="fd2fba868566671b">Die direkte Anwendung der Quotientenregel <ph id="c1" type="ui" subType="swi18n:inline-math"/> ergibt <ph id="c2" type="ui" subType="swi18n:block-math"/></target>
+						</segment>
+					</unit>
+				</group>
+			</group>
+			<group id="findAdvancedDerivativeFractionOfProduct">
+				<unit id="problem">
+					<segment>
+						<source>Consider the function <ph id="c1" type="ui" subType="swi18n:block-math"/> Find the derivative <ph id="c2" type="ui" subType="swi18n:inline-math"/></source>
+						<target swi18n:sourceContentFingerprint="a51422930b18b288" swi18n:sourceStructureFingerprint="6545be3727a1fe3f">Gegeben ist die Funktion <ph id="c1" type="ui" subType="swi18n:block-math"/> Bestimme die Ableitung <ph id="c2" type="ui" subType="swi18n:inline-math"/></target>
+					</segment>
+				</unit>
+				<group id="step1">
+					<group id="problem">
+						<unit id="instruction">
+							<segment>
+								<source>Determine which rule to apply. For a given <ph id="c1" type="ui" subType="swi18n:inline-math"/> calculate the above function and determine the last operation according to the order of operations. (Ignore addition/subtraction and multiplication by constants.)</source>
+								<target swi18n:sourceContentFingerprint="848251383f04f1c2" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Bestimme die anzuwendende Regel. Angenommen, du berechnest die obige Funktion für ein gegebenes <ph id="c1" type="ui" subType="swi18n:inline-math"/> Bestimme die letzte Rechenoperation gemäß den Vorrangregeln. (Ignoriere dabei Addition/Subtraktion und Multiplikation mit Konstanten.)</target>
+							</segment>
+						</unit>
+						<unit id="productRule">
+							<segment>
+								<source>A multiplication of "something involving <ph id="c1" type="ui" subType="swi18n:inline-math"/>" by "something involving <ph id="c2" type="ui" subType="swi18n:inline-math"/>". Apply the product rule.</source>
+								<target swi18n:sourceContentFingerprint="9114a4d17ba40f77" swi18n:sourceStructureFingerprint="98f3255e641e5524">Eine Multiplikation von „etwas mit <ph id="c1" type="ui" subType="swi18n:inline-math"/>“ und „etwas mit <ph id="c2" type="ui" subType="swi18n:inline-math"/>“. Wende die Produktregel an.</target>
+							</segment>
+						</unit>
+						<unit id="quotientRule">
+							<segment>
+								<source>A division of "something involving <ph id="c1" type="ui" subType="swi18n:inline-math"/>" by "something involving <ph id="c2" type="ui" subType="swi18n:inline-math"/>". Apply the quotient rule.</source>
+								<target swi18n:sourceContentFingerprint="342a3d5d3f4947ce" swi18n:sourceStructureFingerprint="98f3255e641e5524">Eine Division von „etwas mit <ph id="c1" type="ui" subType="swi18n:inline-math"/>“ durch „etwas mit <ph id="c2" type="ui" subType="swi18n:inline-math"/>“. Wende die Quotientenregel an.</target>
+							</segment>
+						</unit>
+						<unit id="chainRule">
+							<segment>
+								<source>Another type of function applied to "something involving <ph id="c1" type="ui" subType="swi18n:inline-math"/>". Apply the chain rule.</source>
+								<target swi18n:sourceContentFingerprint="5402fd20e0ae8b08" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Eine andere Funktion, angewendet auf „etwas mit <ph id="c1" type="ui" subType="swi18n:inline-math"/>“. Wende die Kettenregel an.</target>
+							</segment>
+						</unit>
+					</group>
+					<unit id="solution">
+						<segment>
+							<source>Here the last operation is a division of "something involving <ph id="c1" type="ui" subType="swi18n:inline-math"/>" by "something involving <ph id="c2" type="ui" subType="swi18n:inline-math"/>". So we apply the quotient rule.</source>
+							<target swi18n:sourceContentFingerprint="e933754c4c4e4362" swi18n:sourceStructureFingerprint="98f3255e641e5524">Hier ist die letzte Rechenoperation eine Division von „etwas mit <ph id="c1" type="ui" subType="swi18n:inline-math"/>“ durch „etwas mit <ph id="c2" type="ui" subType="swi18n:inline-math"/>“. Daher wenden wir die Quotientenregel an.</target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step2">
+					<unit id="problem">
+						<segment>
+							<source>Determine functions <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/> such that <ph id="c3" type="ui" subType="swi18n:inline-math"/> (Make sure that <ph id="c4" type="ui" subType="swi18n:inline-math"/> and <ph id="c5" type="ui" subType="swi18n:inline-math"/> are easier to differentiate than <ph id="c6" type="ui" subType="swi18n:inline-math"/> itself.)</source>
+							<target swi18n:sourceContentFingerprint="25109093166ef19d" swi18n:sourceStructureFingerprint="8b63cd13237a325c">Bestimme die Funktionen <ph id="c1" type="ui" subType="swi18n:inline-math"/> und <ph id="c2" type="ui" subType="swi18n:inline-math"/>, sodass <ph id="c3" type="ui" subType="swi18n:inline-math"/> (Achte darauf, dass <ph id="c4" type="ui" subType="swi18n:inline-math"/> und <ph id="c5" type="ui" subType="swi18n:inline-math"/> leichter abzuleiten sind als <ph id="c6" type="ui" subType="swi18n:inline-math"/> selbst.)</target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>Splitting the function <ph id="c1" type="ui" subType="swi18n:inline-math"/> at the division, we see that <ph id="c2" type="ui" subType="swi18n:math-list"/> satisfy the stated conditions.</source>
+							<target swi18n:sourceContentFingerprint="5be335a7744856e6" swi18n:sourceStructureFingerprint="7238654dc54f9575">Wenn wir die Funktion <ph id="c1" type="ui" subType="swi18n:inline-math"/> an der Division aufteilen, sehen wir, dass <ph id="c2" type="ui" subType="swi18n:math-list"/> die angegebenen Bedingungen erfüllen.</target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step3">
+					<unit id="problem">
+						<segment>
+							<source>Find the individual derivatives of the functions <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/></source>
+							<target swi18n:sourceContentFingerprint="06e943d73cc77fae" swi18n:sourceStructureFingerprint="859be0f208dfd7b1">Bestimme einzeln die Ableitungen der Funktionen <ph id="c1" type="ui" subType="swi18n:inline-math"/> und <ph id="c2" type="ui" subType="swi18n:inline-math"/></target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>For the derivative of <ph id="c1" type="ui" subType="swi18n:inline-math"/> we need the product rule. Following the usual steps gives <ph id="c2" type="ui" subType="swi18n:block-math"/> The derivative of <ph id="c3" type="ui" subType="swi18n:inline-math"/> follows directly from our table of elementary derivatives: <ph id="c4" type="ui" subType="swi18n:block-math"/></source>
+							<target swi18n:sourceContentFingerprint="786e5f1ea4ee0d0e" swi18n:sourceStructureFingerprint="c57c59fd097cdcbd">Für die Ableitung von <ph id="c1" type="ui" subType="swi18n:inline-math"/> brauchen wir die Produktregel. Mit den üblichen Schritten erhalten wir <ph id="c2" type="ui" subType="swi18n:block-math"/> Die Ableitung von <ph id="c3" type="ui" subType="swi18n:inline-math"/> folgt direkt aus unserer Tabelle der elementaren Ableitungen: <ph id="c4" type="ui" subType="swi18n:block-math"/></target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step4">
+					<unit id="problem">
+						<segment>
+							<source>Use the quotient rule to find the derivative <ph id="c1" type="ui" subType="swi18n:inline-math"/></source>
+							<target swi18n:sourceContentFingerprint="5d2edf66d6b02a22" swi18n:sourceStructureFingerprint="1d03ee5e29fb06e3">Bestimme mit der Quotientenregel die Ableitung <ph id="c1" type="ui" subType="swi18n:inline-math"/></target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>Applying the quotient rule <ph id="c1" type="ui" subType="swi18n:inline-math"/> directly gives <ph id="c2" type="ui" subType="swi18n:block-math"/></source>
+							<target swi18n:sourceContentFingerprint="9ef81edceb140a2d" swi18n:sourceStructureFingerprint="fd2fba868566671b">Die direkte Anwendung der Quotientenregel <ph id="c1" type="ui" subType="swi18n:inline-math"/> ergibt <ph id="c2" type="ui" subType="swi18n:block-math"/></target>
+						</segment>
+					</unit>
+				</group>
+			</group>
+			<group id="findAdvancedDerivativeProductOfChain">
+				<unit id="problem">
+					<segment>
+						<source>Consider the function <ph id="c1" type="ui" subType="swi18n:block-math"/> Find the derivative <ph id="c2" type="ui" subType="swi18n:inline-math"/></source>
+						<target swi18n:sourceContentFingerprint="a51422930b18b288" swi18n:sourceStructureFingerprint="6545be3727a1fe3f">Gegeben ist die Funktion <ph id="c1" type="ui" subType="swi18n:block-math"/> Bestimme die Ableitung <ph id="c2" type="ui" subType="swi18n:inline-math"/></target>
+					</segment>
+				</unit>
+				<group id="step1">
+					<group id="problem">
+						<unit id="instruction">
+							<segment>
+								<source>Determine which rule to apply. For a given <ph id="c1" type="ui" subType="swi18n:inline-math"/> calculate the above function and determine the last operation according to the order of operations. (Ignore addition/subtraction and multiplication by constants.)</source>
+								<target swi18n:sourceContentFingerprint="848251383f04f1c2" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Bestimme die anzuwendende Regel. Angenommen, du berechnest die obige Funktion für ein gegebenes <ph id="c1" type="ui" subType="swi18n:inline-math"/> Bestimme die letzte Rechenoperation gemäß den Vorrangregeln. (Ignoriere dabei Addition/Subtraktion und Multiplikation mit Konstanten.)</target>
+							</segment>
+						</unit>
+						<unit id="productRule">
+							<segment>
+								<source>A multiplication of "something involving <ph id="c1" type="ui" subType="swi18n:inline-math"/>" by "something involving <ph id="c2" type="ui" subType="swi18n:inline-math"/>". Apply the product rule.</source>
+								<target swi18n:sourceContentFingerprint="9114a4d17ba40f77" swi18n:sourceStructureFingerprint="98f3255e641e5524">Eine Multiplikation von „etwas mit <ph id="c1" type="ui" subType="swi18n:inline-math"/>“ und „etwas mit <ph id="c2" type="ui" subType="swi18n:inline-math"/>“. Wende die Produktregel an.</target>
+							</segment>
+						</unit>
+						<unit id="quotientRule">
+							<segment>
+								<source>A division of "something involving <ph id="c1" type="ui" subType="swi18n:inline-math"/>" by "something involving <ph id="c2" type="ui" subType="swi18n:inline-math"/>". Apply the quotient rule.</source>
+								<target swi18n:sourceContentFingerprint="342a3d5d3f4947ce" swi18n:sourceStructureFingerprint="98f3255e641e5524">Eine Division von „etwas mit <ph id="c1" type="ui" subType="swi18n:inline-math"/>“ durch „etwas mit <ph id="c2" type="ui" subType="swi18n:inline-math"/>“. Wende die Quotientenregel an.</target>
+							</segment>
+						</unit>
+						<unit id="chainRule">
+							<segment>
+								<source>Another type of function applied to "something involving <ph id="c1" type="ui" subType="swi18n:inline-math"/>". Apply the chain rule.</source>
+								<target swi18n:sourceContentFingerprint="5402fd20e0ae8b08" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Eine andere Funktion, angewendet auf „etwas mit <ph id="c1" type="ui" subType="swi18n:inline-math"/>“. Wende die Kettenregel an.</target>
+							</segment>
+						</unit>
+					</group>
+					<unit id="solution">
+						<segment>
+							<source>Here the last operation is a multiplication of "something involving <ph id="c1" type="ui" subType="swi18n:inline-math"/>" by "something involving <ph id="c2" type="ui" subType="swi18n:inline-math"/>". So we apply the product rule.</source>
+							<target swi18n:sourceContentFingerprint="6a63c128016f0ac7" swi18n:sourceStructureFingerprint="98f3255e641e5524">Hier ist die letzte Rechenoperation eine Multiplikation von „etwas mit <ph id="c1" type="ui" subType="swi18n:inline-math"/>“ und „etwas mit <ph id="c2" type="ui" subType="swi18n:inline-math"/>“. Daher wenden wir die Produktregel an.</target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step2">
+					<unit id="problem">
+						<segment>
+							<source>Determine functions <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/> such that <ph id="c3" type="ui" subType="swi18n:inline-math"/> (Make sure that <ph id="c4" type="ui" subType="swi18n:inline-math"/> and <ph id="c5" type="ui" subType="swi18n:inline-math"/> are easier to differentiate than <ph id="c6" type="ui" subType="swi18n:inline-math"/> itself.)</source>
+							<target swi18n:sourceContentFingerprint="25109093166ef19d" swi18n:sourceStructureFingerprint="8b63cd13237a325c">Bestimme die Funktionen <ph id="c1" type="ui" subType="swi18n:inline-math"/> und <ph id="c2" type="ui" subType="swi18n:inline-math"/>, sodass <ph id="c3" type="ui" subType="swi18n:inline-math"/> (Achte darauf, dass <ph id="c4" type="ui" subType="swi18n:inline-math"/> und <ph id="c5" type="ui" subType="swi18n:inline-math"/> leichter abzuleiten sind als <ph id="c6" type="ui" subType="swi18n:inline-math"/> selbst.)</target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>Splitting the function <ph id="c1" type="ui" subType="swi18n:inline-math"/> at the multiplication, we see that <ph id="c2" type="ui" subType="swi18n:math-list"/> satisfy the stated conditions.</source>
+							<target swi18n:sourceContentFingerprint="1003ccdd4d0393b1" swi18n:sourceStructureFingerprint="7238654dc54f9575">Wenn wir die Funktion <ph id="c1" type="ui" subType="swi18n:inline-math"/> an der Multiplikation aufteilen, sehen wir, dass <ph id="c2" type="ui" subType="swi18n:math-list"/> die angegebenen Bedingungen erfüllen.</target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step3">
+					<unit id="problem">
+						<segment>
+							<source>Find the individual derivatives of the functions <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/></source>
+							<target swi18n:sourceContentFingerprint="06e943d73cc77fae" swi18n:sourceStructureFingerprint="859be0f208dfd7b1">Bestimme einzeln die Ableitungen der Funktionen <ph id="c1" type="ui" subType="swi18n:inline-math"/> und <ph id="c2" type="ui" subType="swi18n:inline-math"/></target>
+						</segment>
+					</unit>
+					<group id="solution">
+						<unit id="switched">
+							<segment>
+								<source>The derivative of <ph id="c1" type="ui" subType="swi18n:inline-math"/> is more involved. We need the chain rule. Following the usual steps gives <ph id="c2" type="ui" subType="swi18n:block-math"/> The derivative of <ph id="c3" type="ui" subType="swi18n:inline-math"/> follows directly from our table of elementary derivatives: <ph id="c4" type="ui" subType="swi18n:block-math"/></source>
+								<target swi18n:sourceContentFingerprint="58af2432e66a816d" swi18n:sourceStructureFingerprint="c57c59fd097cdcbd">Die Ableitung von <ph id="c1" type="ui" subType="swi18n:inline-math"/> ist etwas aufwendiger. Wir brauchen die Kettenregel. Mit den üblichen Schritten erhalten wir <ph id="c2" type="ui" subType="swi18n:block-math"/> Die Ableitung von <ph id="c3" type="ui" subType="swi18n:inline-math"/> folgt direkt aus unserer Tabelle der elementaren Ableitungen: <ph id="c4" type="ui" subType="swi18n:block-math"/></target>
+							</segment>
+						</unit>
+						<unit id="regular">
+							<segment>
+								<source>The derivative of <ph id="c1" type="ui" subType="swi18n:inline-math"/> follows directly from our table of elementary derivatives: <ph id="c2" type="ui" subType="swi18n:block-math"/> The derivative of <ph id="c3" type="ui" subType="swi18n:inline-math"/> is more involved. We need the chain rule. Following the usual steps gives <ph id="c4" type="ui" subType="swi18n:block-math"/></source>
+								<target swi18n:sourceContentFingerprint="0f4f0973ff6392fd" swi18n:sourceStructureFingerprint="c57c59fd097cdcbd">Die Ableitung von <ph id="c1" type="ui" subType="swi18n:inline-math"/> folgt direkt aus unserer Tabelle der elementaren Ableitungen: <ph id="c2" type="ui" subType="swi18n:block-math"/> Die Ableitung von <ph id="c3" type="ui" subType="swi18n:inline-math"/> ist etwas aufwendiger. Wir brauchen die Kettenregel. Mit den üblichen Schritten erhalten wir <ph id="c4" type="ui" subType="swi18n:block-math"/></target>
+							</segment>
+						</unit>
+					</group>
+				</group>
+				<group id="step4">
+					<unit id="problem">
+						<segment>
+							<source>Use the product rule to find the derivative <ph id="c1" type="ui" subType="swi18n:inline-math"/></source>
+							<target swi18n:sourceContentFingerprint="54678f542bba386c" swi18n:sourceStructureFingerprint="1d03ee5e29fb06e3">Bestimme mit der Produktregel die Ableitung <ph id="c1" type="ui" subType="swi18n:inline-math"/></target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>Applying the product rule <ph id="c1" type="ui" subType="swi18n:inline-math"/> directly gives <ph id="c2" type="ui" subType="swi18n:block-math"/></source>
+							<target swi18n:sourceContentFingerprint="2ca1aa71ea80f239" swi18n:sourceStructureFingerprint="fd2fba868566671b">Die direkte Anwendung der Produktregel <ph id="c1" type="ui" subType="swi18n:inline-math"/> ergibt <ph id="c2" type="ui" subType="swi18n:block-math"/></target>
+						</segment>
+					</unit>
+				</group>
+			</group>
+			<group id="shared">
+				<group id="feedback">
+					<unit id="chainRuleCorrect">
+						<segment>
+							<source>Indeed, the last operation applies a function to another function of the variable.</source>
+							<target swi18n:sourceContentFingerprint="df4a5fd514bd6e00" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Genau, bei der letzten Rechenoperation wird eine Funktion auf eine andere Funktion der Variablen angewendet.</target>
+						</segment>
+					</unit>
+					<unit id="chainRuleIncorrect">
+						<segment>
+							<source>Check whether the last operation really applies a function to another function of the variable.</source>
+							<target swi18n:sourceContentFingerprint="283a45d615590599" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">?berpr?fe, ob bei der letzten Rechenoperation wirklich eine Funktion auf eine andere Funktion der Variablen angewendet wird.</target>
+						</segment>
+					</unit>
+					<unit id="checkBasicFunction">
+						<segment>
+							<source>Check which elementary function you need to substitute to obtain the original function.</source>
+							<target swi18n:sourceContentFingerprint="60bc44bf92857b1d" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">?berpr?fe, welche elementare Funktion du einsetzen musst, um die urspr?ngliche Funktion zu erhalten.</target>
+						</segment>
+					</unit>
+					<unit id="checkChainRule">
+						<segment>
+							<source>Check whether you applied the chain rule correctly.</source>
+							<target swi18n:sourceContentFingerprint="84a3783778a17eaa" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">?berpr?fe, ob du die Kettenregel richtig angewendet hast.</target>
+						</segment>
+					</unit>
+					<unit id="checkDenominator">
+						<segment>
+							<source>Check the expression in the denominator of the fraction.</source>
+							<target swi18n:sourceContentFingerprint="bde30ac21d2e1e4b" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">?berpr?fe den Ausdruck im Nenner des Bruchs.</target>
+						</segment>
+					</unit>
+					<unit id="checkDerivative">
+						<segment>
+							<source>Check whether you applied the appropriate differentiation rules correctly.</source>
+							<target swi18n:sourceContentFingerprint="69b8ac200adce112" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">?berpr?fe, ob du die passenden Ableitungsregeln richtig angewendet hast.</target>
+						</segment>
+					</unit>
+					<unit id="checkElementaryDerivative">
+						<segment>
+							<source>Check the table of elementary derivatives.</source>
+							<target swi18n:sourceContentFingerprint="f0ea2193e67a3956" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Schau noch einmal in die Tabelle der elementaren Ableitungen.</target>
+						</segment>
+					</unit>
+					<unit id="checkInnerFunction">
+						<segment>
+							<source>The inner function is what you substitute into the outer function.</source>
+							<target swi18n:sourceContentFingerprint="f571a0554defbbf4" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Die innere Funktion ist das, was du in die ?u?ere Funktion einsetzt.</target>
+						</segment>
+					</unit>
+					<unit id="checkNumerator">
+						<segment>
+							<source>Check the expression in the numerator of the fraction.</source>
+							<target swi18n:sourceContentFingerprint="f64a9ba78a70dcd8" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">?berpr?fe den Ausdruck im Z?hler des Bruchs.</target>
+						</segment>
+					</unit>
+					<unit id="checkOuterFunction">
+						<segment>
+							<source>The outer function contains the last operation you perform when calculating the original function.</source>
+							<target swi18n:sourceContentFingerprint="ed1530facf6b601c" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Die ?u?ere Funktion enth?lt die letzte Rechenoperation bei der Berechnung der urspr?nglichen Funktion.</target>
+						</segment>
+					</unit>
+					<unit id="checkProductRule">
+						<segment>
+							<source>Check whether you applied the product rule correctly.</source>
+							<target swi18n:sourceContentFingerprint="a76da49bb3a3472c" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">?berpr?fe, ob du die Produktregel richtig angewendet hast.</target>
+						</segment>
+					</unit>
+					<unit id="checkQuotientRule">
+						<segment>
+							<source>Check whether you applied the quotient rule correctly.</source>
+							<target swi18n:sourceContentFingerprint="c503a9ca93ee531e" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">?berpr?fe, ob du die Quotientenregel richtig angewendet hast.</target>
+						</segment>
+					</unit>
+					<unit id="constantFactor">
+						<segment>
+							<source>You are off by a constant multiplier. Check the factor in front of the function.</source>
+							<target swi18n:sourceContentFingerprint="2dab92ea635e705b" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Dein Ergebnis weicht um einen konstanten Faktor ab. ?berpr?fe den Faktor vor der Funktion.</target>
+						</segment>
+					</unit>
+					<unit id="productRuleCorrect">
+						<segment>
+							<source>Indeed, the last operation is a multiplication.</source>
+							<target swi18n:sourceContentFingerprint="25939543869e9694" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Genau, die letzte Rechenoperation ist eine Multiplikation.</target>
+						</segment>
+					</unit>
+					<unit id="productRuleIncorrect">
+						<segment>
+							<source>Check whether the last operation really multiplies two functions of the variable.</source>
+							<target swi18n:sourceContentFingerprint="f1b3ad2b675339cd" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">?berpr?fe, ob bei der letzten Rechenoperation wirklich zwei Funktionen der Variablen multipliziert werden.</target>
+						</segment>
+					</unit>
+					<unit id="quotientRuleCorrect">
+						<segment>
+							<source>Indeed, the last operation is a division.</source>
+							<target swi18n:sourceContentFingerprint="f20bf0a6e0820d4d" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Genau, die letzte Rechenoperation ist eine Division.</target>
+						</segment>
+					</unit>
+					<unit id="quotientRuleIncorrect">
+						<segment>
+							<source>Check whether the last operation really divides two functions of the variable.</source>
+							<target swi18n:sourceContentFingerprint="e9515afa409a89ab" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">?berpr?fe, ob bei der letzten Rechenoperation wirklich zwei Funktionen der Variablen dividiert werden.</target>
+						</segment>
+					</unit>
+				</group>
+			</group>
+		</group>
+	</file>
+</xliff>

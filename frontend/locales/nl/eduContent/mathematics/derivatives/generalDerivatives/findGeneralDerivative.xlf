@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" xmlns:swi18n="https://step-wise.com/ns/i18n" version="2.1" srcLang="en" trgLang="nl">
+	<file id="catalog">
+		<group id="practice">
+			<group id="findGeneralDerivativeChainRule">
+				<unit id="problem">
+					<segment>
+						<source>Consider the function <ph id="c1" type="ui" subType="swi18n:block-math"/> Find the derivative <ph id="c2" type="ui" subType="swi18n:inline-math"/></source>
+						<target swi18n:sourceContentFingerprint="a51422930b18b288" swi18n:sourceStructureFingerprint="6545be3727a1fe3f">Gegeven is de functie <ph id="c1" type="ui" subType="swi18n:block-math"/> Bepaal de afgeleide <ph id="c2" type="ui" subType="swi18n:inline-math"/></target>
+					</segment>
+				</unit>
+				<group id="step1">
+					<group id="problem">
+						<unit id="instruction">
+							<segment>
+								<source>Determine which rule to apply. For a given <ph id="c1" type="ui" subType="swi18n:inline-math"/> calculate the above function and determine the last operation according to the order of operations. (Ignore addition/subtraction and multiplication by constants.)</source>
+								<target swi18n:sourceContentFingerprint="848251383f04f1c2" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Bepaal de toe te passen regel. Stel dat je, voor gegeven <ph id="c1" type="ui" subType="swi18n:inline-math"/> de bovenstaande functie uitrekent. Bepaal de laatste operatie die je dan conform de voorrangsregels uitvoert. (Negeer hierbij optellen/aftrekken en constante vermenigvuldigingen.)</target>
+							</segment>
+						</unit>
+						<unit id="productRule">
+							<segment>
+								<source>A multiplication of "something involving <ph id="c1" type="ui" subType="swi18n:inline-math"/>" by "something involving <ph id="c2" type="ui" subType="swi18n:inline-math"/>". Apply the product rule.</source>
+								<target swi18n:sourceContentFingerprint="9114a4d17ba40f77" swi18n:sourceStructureFingerprint="98f3255e641e5524">Een vermenigvuldiging van "iets met <ph id="c1" type="ui" subType="swi18n:inline-math"/>" maal "iets met <ph id="c2" type="ui" subType="swi18n:inline-math"/>". We passen de productregel toe.</target>
+							</segment>
+						</unit>
+						<unit id="quotientRule">
+							<segment>
+								<source>A division of "something involving <ph id="c1" type="ui" subType="swi18n:inline-math"/>" by "something involving <ph id="c2" type="ui" subType="swi18n:inline-math"/>". Apply the quotient rule.</source>
+								<target swi18n:sourceContentFingerprint="342a3d5d3f4947ce" swi18n:sourceStructureFingerprint="98f3255e641e5524">Een deling van "iets met <ph id="c1" type="ui" subType="swi18n:inline-math"/>" gedeeld door "iets met <ph id="c2" type="ui" subType="swi18n:inline-math"/>". We passen de quotiëntregel toe.</target>
+							</segment>
+						</unit>
+						<unit id="chainRule">
+							<segment>
+								<source>Another type of function applied to "something involving <ph id="c1" type="ui" subType="swi18n:inline-math"/>". Apply the chain rule.</source>
+								<target swi18n:sourceContentFingerprint="5402fd20e0ae8b08" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Een ander soort functie toegepast op "iets met <ph id="c1" type="ui" subType="swi18n:inline-math"/>". We passen de kettingregel toe.</target>
+							</segment>
+						</unit>
+					</group>
+					<unit id="solution">
+						<segment>
+							<source>Here the last operation is <ph id="c1" type="ui" subType="swi18n:inline-math"/> into which we substitute "something involving <ph id="c2" type="ui" subType="swi18n:inline-math"/>". This is another type of operation, so we apply the chain rule.</source>
+							<target swi18n:sourceContentFingerprint="79d0e5bf35646644" swi18n:sourceStructureFingerprint="98f3255e641e5524">In dit geval is de laatste operatie de operatie <ph id="c1" type="ui" subType="swi18n:inline-math"/> waar we er "iets met <ph id="c2" type="ui" subType="swi18n:inline-math"/>" instoppen. Dit is geen product of deling maar een ander soort operatie. We gaan dus de kettingregel toepassen.</target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step2">
+					<unit id="problem">
+						<segment>
+							<source>Determine functions <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/> such that <ph id="c3" type="ui" subType="swi18n:inline-math"/> (Make sure that <ph id="c4" type="ui" subType="swi18n:inline-math"/> and <ph id="c5" type="ui" subType="swi18n:inline-math"/> are easier to differentiate than <ph id="c6" type="ui" subType="swi18n:inline-math"/> itself.)</source>
+							<target swi18n:sourceContentFingerprint="25109093166ef19d" swi18n:sourceStructureFingerprint="8b63cd13237a325c">Bepaal functies <ph id="c1" type="ui" subType="swi18n:inline-math"/> en <ph id="c2" type="ui" subType="swi18n:inline-math"/> zodat <ph id="c3" type="ui" subType="swi18n:inline-math"/> (Zorg tevens dat <ph id="c4" type="ui" subType="swi18n:inline-math"/> en <ph id="c5" type="ui" subType="swi18n:inline-math"/> makkelijker af te leiden zijn dan <ph id="c6" type="ui" subType="swi18n:inline-math"/> zelf.)</target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>We know that <ph id="c1" type="ui" subType="swi18n:inline-math"/> is the last operation. The outer function <ph id="c2" type="ui" subType="swi18n:inline-math"/> must therefore contain this operation. What we substitute into it is <ph id="c3" type="ui" subType="swi18n:inline-math"/> We find <ph id="c4" type="ui" subType="swi18n:math-list"/> Checking the result confirms that <ph id="c5" type="ui" subType="swi18n:inline-math"/></source>
+							<target swi18n:sourceContentFingerprint="91f8d6fb36c06670" swi18n:sourceStructureFingerprint="91b626c94801bb28">We weten dat we <ph id="c1" type="ui" subType="swi18n:inline-math"/> als laatste operatie toepassen. De buitenste functie <ph id="c2" type="ui" subType="swi18n:inline-math"/> moet dus in ieder geval deze operatie bevatten. Wat we in die operatie stoppen wordt dan <ph id="c3" type="ui" subType="swi18n:inline-math"/> Zo vinden we <ph id="c4" type="ui" subType="swi18n:math-list"/> Na controle zien we inderdaad dat hiermee geldt dat <ph id="c5" type="ui" subType="swi18n:inline-math"/></target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step3">
+					<unit id="problem">
+						<segment>
+							<source>Use the chain rule to find the derivative <ph id="c1" type="ui" subType="swi18n:inline-math"/></source>
+							<target swi18n:sourceContentFingerprint="2805caac9970cfe6" swi18n:sourceStructureFingerprint="1d03ee5e29fb06e3">Bepaal via de kettingregel de afgeleide <ph id="c1" type="ui" subType="swi18n:inline-math"/></target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>First find the individual derivatives of <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/> Using the standard rules we find <ph id="c3" type="ui" subType="swi18n:math-list"/> Applying the chain rule <ph id="c4" type="ui" subType="swi18n:inline-math"/> directly gives <ph id="c5" type="ui" subType="swi18n:block-math"/></source>
+							<target swi18n:sourceContentFingerprint="dfea95f9613608fb" swi18n:sourceStructureFingerprint="b0f58384b4317c04">We bepalen eerst los de afgeleiden van <ph id="c1" type="ui" subType="swi18n:inline-math"/> en <ph id="c2" type="ui" subType="swi18n:inline-math"/> Via de standaard regels vinden we <ph id="c3" type="ui" subType="swi18n:math-list"/> Letterlijk toepassen van de kettingregel <ph id="c4" type="ui" subType="swi18n:inline-math"/> geeft als oplossing <ph id="c5" type="ui" subType="swi18n:block-math"/></target>
+						</segment>
+					</unit>
+				</group>
+			</group>
+			<group id="findGeneralDerivativeProductRule">
+				<unit id="problem">
+					<segment>
+						<source>Consider the function <ph id="c1" type="ui" subType="swi18n:block-math"/> Find the derivative <ph id="c2" type="ui" subType="swi18n:inline-math"/></source>
+						<target swi18n:sourceContentFingerprint="a51422930b18b288" swi18n:sourceStructureFingerprint="6545be3727a1fe3f">Gegeven is de functie <ph id="c1" type="ui" subType="swi18n:block-math"/> Bepaal de afgeleide <ph id="c2" type="ui" subType="swi18n:inline-math"/></target>
+					</segment>
+				</unit>
+				<group id="step1">
+					<group id="problem">
+						<unit id="instruction">
+							<segment>
+								<source>Determine which rule to apply. For a given <ph id="c1" type="ui" subType="swi18n:inline-math"/> calculate the above function and determine the last operation according to the order of operations. (Ignore addition/subtraction and multiplication by constants.)</source>
+								<target swi18n:sourceContentFingerprint="848251383f04f1c2" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Bepaal de toe te passen regel. Stel dat je, voor gegeven <ph id="c1" type="ui" subType="swi18n:inline-math"/> de bovenstaande functie uitrekent. Bepaal de laatste operatie die je dan conform de voorrangsregels uitvoert. (Negeer hierbij optellen/aftrekken en constante vermenigvuldigingen.)</target>
+							</segment>
+						</unit>
+						<unit id="productRule">
+							<segment>
+								<source>A multiplication of "something involving <ph id="c1" type="ui" subType="swi18n:inline-math"/>" by "something involving <ph id="c2" type="ui" subType="swi18n:inline-math"/>". Apply the product rule.</source>
+								<target swi18n:sourceContentFingerprint="9114a4d17ba40f77" swi18n:sourceStructureFingerprint="98f3255e641e5524">Een vermenigvuldiging van "iets met <ph id="c1" type="ui" subType="swi18n:inline-math"/>" maal "iets met <ph id="c2" type="ui" subType="swi18n:inline-math"/>". We passen de productregel toe.</target>
+							</segment>
+						</unit>
+						<unit id="quotientRule">
+							<segment>
+								<source>A division of "something involving <ph id="c1" type="ui" subType="swi18n:inline-math"/>" by "something involving <ph id="c2" type="ui" subType="swi18n:inline-math"/>". Apply the quotient rule.</source>
+								<target swi18n:sourceContentFingerprint="342a3d5d3f4947ce" swi18n:sourceStructureFingerprint="98f3255e641e5524">Een deling van "iets met <ph id="c1" type="ui" subType="swi18n:inline-math"/>" gedeeld door "iets met <ph id="c2" type="ui" subType="swi18n:inline-math"/>". We passen de quotiëntregel toe.</target>
+							</segment>
+						</unit>
+						<unit id="chainRule">
+							<segment>
+								<source>Another type of function applied to "something involving <ph id="c1" type="ui" subType="swi18n:inline-math"/>". Apply the chain rule.</source>
+								<target swi18n:sourceContentFingerprint="5402fd20e0ae8b08" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Een ander soort functie toegepast op "iets met <ph id="c1" type="ui" subType="swi18n:inline-math"/>". We passen de kettingregel toe.</target>
+							</segment>
+						</unit>
+					</group>
+					<unit id="solution">
+						<segment>
+							<source>Here the last operation is a multiplication of "something involving <ph id="c1" type="ui" subType="swi18n:inline-math"/>" by "something involving <ph id="c2" type="ui" subType="swi18n:inline-math"/>". So we apply the product rule.</source>
+							<target swi18n:sourceContentFingerprint="6a63c128016f0ac7" swi18n:sourceStructureFingerprint="98f3255e641e5524">In dit geval is de laatste operatie een vermenigvuldiging van "iets met <ph id="c1" type="ui" subType="swi18n:inline-math"/>" maal "iets met <ph id="c2" type="ui" subType="swi18n:inline-math"/>". We gaan dus de productregel toepassen.</target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step2">
+					<unit id="problem">
+						<segment>
+							<source>Determine functions <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/> such that <ph id="c3" type="ui" subType="swi18n:inline-math"/> (Make sure that <ph id="c4" type="ui" subType="swi18n:inline-math"/> and <ph id="c5" type="ui" subType="swi18n:inline-math"/> are easier to differentiate than <ph id="c6" type="ui" subType="swi18n:inline-math"/> itself.)</source>
+							<target swi18n:sourceContentFingerprint="25109093166ef19d" swi18n:sourceStructureFingerprint="8b63cd13237a325c">Bepaal functies <ph id="c1" type="ui" subType="swi18n:inline-math"/> en <ph id="c2" type="ui" subType="swi18n:inline-math"/> zodat <ph id="c3" type="ui" subType="swi18n:inline-math"/> (Zorg tevens dat <ph id="c4" type="ui" subType="swi18n:inline-math"/> en <ph id="c5" type="ui" subType="swi18n:inline-math"/> makkelijker af te leiden zijn dan <ph id="c6" type="ui" subType="swi18n:inline-math"/> zelf.)</target>
+						</segment>
+					</unit>
+					<group id="solution">
+						<unit id="split">
+							<segment>
+								<source>Splitting the function <ph id="c1" type="ui" subType="swi18n:inline-math"/> at the multiplication, we see that <ph id="c2" type="ui" subType="swi18n:math-list"/> satisfy the stated conditions.</source>
+								<target swi18n:sourceContentFingerprint="1003ccdd4d0393b1" swi18n:sourceStructureFingerprint="7238654dc54f9575">Als we de functie <ph id="c1" type="ui" subType="swi18n:inline-math"/> opsplitsen bij de vermenigvuldiging, dan zien we direct dat <ph id="c2" type="ui" subType="swi18n:math-list"/> aan de gestelde voorwaarden voldoen.</target>
+							</segment>
+						</unit>
+						<unit id="constant">
+							<segment>
+								<source>The constant <ph id="c1" type="ui" subType="swi18n:inline-math"/> can be included in either <ph id="c2" type="ui" subType="swi18n:inline-math"/> or <ph id="c3" type="ui" subType="swi18n:inline-math"/>.</source>
+								<target swi18n:sourceContentFingerprint="63a6fb9ffaa956cd" swi18n:sourceStructureFingerprint="29f4bdc3e3cb616a">Het maakt hierbij overigens niet uit of de constante <ph id="c1" type="ui" subType="swi18n:inline-math"/> bij <ph id="c2" type="ui" subType="swi18n:inline-math"/> of bij <ph id="c3" type="ui" subType="swi18n:inline-math"/> gevoegd wordt.</target>
+							</segment>
+						</unit>
+					</group>
+				</group>
+				<group id="step3">
+					<unit id="problem">
+						<segment>
+							<source>Use the product rule to find the derivative <ph id="c1" type="ui" subType="swi18n:inline-math"/></source>
+							<target swi18n:sourceContentFingerprint="54678f542bba386c" swi18n:sourceStructureFingerprint="1d03ee5e29fb06e3">Bepaal via de productregel de afgeleide <ph id="c1" type="ui" subType="swi18n:inline-math"/></target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>First find the individual derivatives of <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/> Using the standard rules we find <ph id="c3" type="ui" subType="swi18n:math-list"/> Applying the product rule <ph id="c4" type="ui" subType="swi18n:inline-math"/> directly gives <ph id="c5" type="ui" subType="swi18n:block-math"/></source>
+							<target swi18n:sourceContentFingerprint="a25fb233b669b859" swi18n:sourceStructureFingerprint="b0f58384b4317c04">We bepalen eerst los de afgeleiden van <ph id="c1" type="ui" subType="swi18n:inline-math"/> en <ph id="c2" type="ui" subType="swi18n:inline-math"/> Via de standaard regels vinden we <ph id="c3" type="ui" subType="swi18n:math-list"/> Letterlijk toepassen van de productregel <ph id="c4" type="ui" subType="swi18n:inline-math"/> geeft als oplossing <ph id="c5" type="ui" subType="swi18n:block-math"/></target>
+						</segment>
+					</unit>
+				</group>
+			</group>
+			<group id="findGeneralDerivativeQuotientRule">
+				<unit id="problem">
+					<segment>
+						<source>Consider the function <ph id="c1" type="ui" subType="swi18n:block-math"/> Find the derivative <ph id="c2" type="ui" subType="swi18n:inline-math"/></source>
+						<target swi18n:sourceContentFingerprint="a51422930b18b288" swi18n:sourceStructureFingerprint="6545be3727a1fe3f">Gegeven is de functie <ph id="c1" type="ui" subType="swi18n:block-math"/> Bepaal de afgeleide <ph id="c2" type="ui" subType="swi18n:inline-math"/></target>
+					</segment>
+				</unit>
+				<group id="step1">
+					<group id="problem">
+						<unit id="instruction">
+							<segment>
+								<source>Determine which rule to apply. For a given <ph id="c1" type="ui" subType="swi18n:inline-math"/> calculate the above function and determine the last operation according to the order of operations. (Ignore addition/subtraction and multiplication by constants.)</source>
+								<target swi18n:sourceContentFingerprint="848251383f04f1c2" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Bepaal de toe te passen regel. Stel dat je, voor gegeven <ph id="c1" type="ui" subType="swi18n:inline-math"/> de bovenstaande functie uitrekent. Bepaal de laatste operatie die je dan conform de voorrangsregels uitvoert. (Negeer hierbij optellen/aftrekken en constante vermenigvuldigingen.)</target>
+							</segment>
+						</unit>
+						<unit id="productRule">
+							<segment>
+								<source>A multiplication of "something involving <ph id="c1" type="ui" subType="swi18n:inline-math"/>" by "something involving <ph id="c2" type="ui" subType="swi18n:inline-math"/>". Apply the product rule.</source>
+								<target swi18n:sourceContentFingerprint="9114a4d17ba40f77" swi18n:sourceStructureFingerprint="98f3255e641e5524">Een vermenigvuldiging van "iets met <ph id="c1" type="ui" subType="swi18n:inline-math"/>" maal "iets met <ph id="c2" type="ui" subType="swi18n:inline-math"/>". We passen de productregel toe.</target>
+							</segment>
+						</unit>
+						<unit id="quotientRule">
+							<segment>
+								<source>A division of "something involving <ph id="c1" type="ui" subType="swi18n:inline-math"/>" by "something involving <ph id="c2" type="ui" subType="swi18n:inline-math"/>". Apply the quotient rule.</source>
+								<target swi18n:sourceContentFingerprint="342a3d5d3f4947ce" swi18n:sourceStructureFingerprint="98f3255e641e5524">Een deling van "iets met <ph id="c1" type="ui" subType="swi18n:inline-math"/>" gedeeld door "iets met <ph id="c2" type="ui" subType="swi18n:inline-math"/>". We passen de quotiëntregel toe.</target>
+							</segment>
+						</unit>
+						<unit id="chainRule">
+							<segment>
+								<source>Another type of function applied to "something involving <ph id="c1" type="ui" subType="swi18n:inline-math"/>". Apply the chain rule.</source>
+								<target swi18n:sourceContentFingerprint="5402fd20e0ae8b08" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Een ander soort functie toegepast op "iets met <ph id="c1" type="ui" subType="swi18n:inline-math"/>". We passen de kettingregel toe.</target>
+							</segment>
+						</unit>
+					</group>
+					<unit id="solution">
+						<segment>
+							<source>Here the last operation is a division of "something involving <ph id="c1" type="ui" subType="swi18n:inline-math"/>" by "something involving <ph id="c2" type="ui" subType="swi18n:inline-math"/>". So we apply the quotient rule.</source>
+							<target swi18n:sourceContentFingerprint="e933754c4c4e4362" swi18n:sourceStructureFingerprint="98f3255e641e5524">In dit geval is de laatste operatie een deling van "iets met <ph id="c1" type="ui" subType="swi18n:inline-math"/>" gedeeld door "iets met <ph id="c2" type="ui" subType="swi18n:inline-math"/>". We gaan dus de quotiëntregel toepassen.</target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step2">
+					<unit id="problem">
+						<segment>
+							<source>Determine functions <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/> such that <ph id="c3" type="ui" subType="swi18n:inline-math"/> (Make sure that <ph id="c4" type="ui" subType="swi18n:inline-math"/> and <ph id="c5" type="ui" subType="swi18n:inline-math"/> are easier to differentiate than <ph id="c6" type="ui" subType="swi18n:inline-math"/> itself.)</source>
+							<target swi18n:sourceContentFingerprint="25109093166ef19d" swi18n:sourceStructureFingerprint="8b63cd13237a325c">Bepaal functies <ph id="c1" type="ui" subType="swi18n:inline-math"/> en <ph id="c2" type="ui" subType="swi18n:inline-math"/> zodat <ph id="c3" type="ui" subType="swi18n:inline-math"/> (Zorg tevens dat <ph id="c4" type="ui" subType="swi18n:inline-math"/> en <ph id="c5" type="ui" subType="swi18n:inline-math"/> makkelijker af te leiden zijn dan <ph id="c6" type="ui" subType="swi18n:inline-math"/> zelf.)</target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>Splitting the function <ph id="c1" type="ui" subType="swi18n:inline-math"/> at the division, we see that <ph id="c2" type="ui" subType="swi18n:math-list"/> satisfy the stated conditions.</source>
+							<target swi18n:sourceContentFingerprint="5be335a7744856e6" swi18n:sourceStructureFingerprint="7238654dc54f9575">Als we de functie <ph id="c1" type="ui" subType="swi18n:inline-math"/> opsplitsen bij de deling, dan zien we direct dat <ph id="c2" type="ui" subType="swi18n:math-list"/> aan de gestelde voorwaarden voldoen.</target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step3">
+					<unit id="problem">
+						<segment>
+							<source>Use the quotient rule to find the derivative <ph id="c1" type="ui" subType="swi18n:inline-math"/></source>
+							<target swi18n:sourceContentFingerprint="5d2edf66d6b02a22" swi18n:sourceStructureFingerprint="1d03ee5e29fb06e3">Bepaal via de quotiëntregel de afgeleide <ph id="c1" type="ui" subType="swi18n:inline-math"/></target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>First find the individual derivatives of <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/> Using the standard rules we find <ph id="c3" type="ui" subType="swi18n:math-list"/> Applying the quotient rule <ph id="c4" type="ui" subType="swi18n:inline-math"/> directly gives <ph id="c5" type="ui" subType="swi18n:block-math"/></source>
+							<target swi18n:sourceContentFingerprint="e6d7f4e0f19540cd" swi18n:sourceStructureFingerprint="b0f58384b4317c04">We bepalen eerst los de afgeleiden van <ph id="c1" type="ui" subType="swi18n:inline-math"/> en <ph id="c2" type="ui" subType="swi18n:inline-math"/> Via de standaard regels vinden we <ph id="c3" type="ui" subType="swi18n:math-list"/> Letterlijk toepassen van de quotiëntregel <ph id="c4" type="ui" subType="swi18n:inline-math"/> geeft als oplossing <ph id="c5" type="ui" subType="swi18n:block-math"/></target>
+						</segment>
+					</unit>
+				</group>
+			</group>
+			<group id="shared">
+				<group id="feedback">
+					<unit id="chainRuleCorrect">
+						<segment>
+							<source>Indeed, the last operation applies a function to another function of the variable.</source>
+							<target swi18n:sourceContentFingerprint="df4a5fd514bd6e00" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Er wordt inderdaad als laatste operatie een functie toegepast op een functie van de variabele.</target>
+						</segment>
+					</unit>
+					<unit id="chainRuleIncorrect">
+						<segment>
+							<source>Check whether the last operation really applies a function to another function of the variable.</source>
+							<target swi18n:sourceContentFingerprint="283a45d615590599" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Kijk goed of de laatste operatie echt een functie toepast op een andere functie van de variabele.</target>
+						</segment>
+					</unit>
+					<unit id="checkDerivative">
+						<segment>
+							<source>Check whether you applied the appropriate differentiation rules correctly.</source>
+							<target swi18n:sourceContentFingerprint="69b8ac200adce112" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Kijk goed of je de juiste regels voor het afleiden correct hebt toegepast.</target>
+						</segment>
+					</unit>
+					<unit id="checkInnerFunction">
+						<segment>
+							<source>The inner function is what you substitute into the outer function.</source>
+							<target swi18n:sourceContentFingerprint="f571a0554defbbf4" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">De binnenste functie is wat je invult in de buitenste functie.</target>
+						</segment>
+					</unit>
+					<unit id="checkOuterFunction">
+						<segment>
+							<source>The outer function contains the last operation you perform when calculating the original function.</source>
+							<target swi18n:sourceContentFingerprint="ed1530facf6b601c" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">De buitenste functie bevat de laatste operatie die je uitvoert bij het berekenen van de oorspronkelijke functie.</target>
+						</segment>
+					</unit>
+					<unit id="constantFactor">
+						<segment>
+							<source>You are off by a constant multiplier. Check the factor in front of the function.</source>
+							<target swi18n:sourceContentFingerprint="2dab92ea635e705b" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Je zit er een constante vermenigvuldiging naast. Kijk goed naar de factor voor de functie.</target>
+						</segment>
+					</unit>
+					<unit id="incorrectSplitFunction">
+						<segment>
+							<source>Check whether this function really is part of the original function.</source>
+							<target swi18n:sourceContentFingerprint="0e834b3bc73a440a" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Kijk goed of deze functie echt een deel van de oorspronkelijke functie is.</target>
+						</segment>
+					</unit>
+					<unit id="productRuleCorrect">
+						<segment>
+							<source>Indeed, the last operation is a multiplication.</source>
+							<target swi18n:sourceContentFingerprint="25939543869e9694" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Er is inderdaad sprake van een vermenigvuldiging als laatste operatie.</target>
+						</segment>
+					</unit>
+					<unit id="productRuleIncorrect">
+						<segment>
+							<source>Check whether the last operation really multiplies two functions of the variable.</source>
+							<target swi18n:sourceContentFingerprint="f1b3ad2b675339cd" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Kijk goed of de laatste operatie echt een vermenigvuldiging van twee functies van de variabele is.</target>
+						</segment>
+					</unit>
+					<unit id="quotientRuleCorrect">
+						<segment>
+							<source>Indeed, the last operation is a division.</source>
+							<target swi18n:sourceContentFingerprint="f20bf0a6e0820d4d" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Er is inderdaad sprake van een deling als laatste operatie.</target>
+						</segment>
+					</unit>
+					<unit id="quotientRuleIncorrect">
+						<segment>
+							<source>Check whether the last operation really divides two functions of the variable.</source>
+							<target swi18n:sourceContentFingerprint="e9515afa409a89ab" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Kijk goed of de laatste operatie echt een deling van twee functies van de variabele is.</target>
+						</segment>
+					</unit>
+					<unit id="splitMismatch">
+						<segment>
+							<source>This is a possible function, but it does not combine with the other function to give the original function.</source>
+							<target swi18n:sourceContentFingerprint="65939ce9e02d38c2" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Dit is een mogelijke functie, maar samen met de andere functie krijg je niet de oorspronkelijke functie.</target>
+						</segment>
+					</unit>
+					<unit id="splitTooComplex">
+						<segment>
+							<source>Your functions combine to give the original function, but they do not make differentiation easier.</source>
+							<target swi18n:sourceContentFingerprint="8c6478ee59ef2c42" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">De functies vormen samen de oorspronkelijke functie, maar maken het afleiden niet makkelijker.</target>
+						</segment>
+					</unit>
+				</group>
+			</group>
+		</group>
+	</file>
+</xliff>

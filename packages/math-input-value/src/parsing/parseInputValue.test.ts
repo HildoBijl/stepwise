@@ -67,6 +67,16 @@ describe('parseExpressionInputValue', () => {
 		expect(parseExpressionInputValue('log[2](x+1)')).toEqual(expression('', { type: 'Logarithm', alias: 'log(', base: ['2'] }, 'x+1)'))
 	})
 
+	test('keeps a fraction inside the external argument of a logarithm', () => {
+		expect(parseExpressionInputValue('log[2](x/y)')).toEqual(expression(
+			'',
+			{ type: 'Logarithm', alias: 'log(', base: ['2'] },
+			'',
+			{ type: 'Fraction', alias: '/', numerator: ['x'], denominator: ['y'] },
+			')',
+		))
+	})
+
 	test('fills in the default logarithm base', () => {
 		expect(parseExpressionInputValue('log(x)')).toEqual(expression('', { type: 'Logarithm', alias: 'log(', base: ['10'] }, 'x)'))
 	})

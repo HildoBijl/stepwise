@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" xmlns:swi18n="https://step-wise.com/ns/i18n" version="2.1" srcLang="en" trgLang="de">
+	<file id="catalog">
+		<group id="practice">
+			<group id="findBasicDerivativeThreeTerms">
+				<unit id="problem">
+					<segment>
+						<source>Consider the function <ph id="c1" type="ui" subType="swi18n:block-math"/> Find the derivative <ph id="c2" type="ui" subType="swi18n:inline-math"/></source>
+						<target swi18n:sourceContentFingerprint="a51422930b18b288" swi18n:sourceStructureFingerprint="6545be3727a1fe3f">Gegeben ist die Funktion <ph id="c1" type="ui" subType="swi18n:block-math"/> Bestimme die Ableitung <ph id="c2" type="ui" subType="swi18n:inline-math"/></target>
+					</segment>
+				</unit>
+				<group id="step1">
+					<unit id="problem">
+						<segment>
+							<source>The function <ph id="c1" type="ui" subType="swi18n:inline-math"/> can also be written as <ph id="c2" type="ui" subType="swi18n:block-math"/> for certain elementary functions <ph id="c3" type="ui" subType="swi18n:inline-math"/>, <ph id="c4" type="ui" subType="swi18n:inline-math"/> and <ph id="c5" type="ui" subType="swi18n:inline-math"/> Determine these elementary functions.</source>
+							<target swi18n:sourceContentFingerprint="d22de7bf275366e8" swi18n:sourceStructureFingerprint="6cf09ed61683f8c0">Die Funktion <ph id="c1" type="ui" subType="swi18n:inline-math"/> kann auch als <ph id="c2" type="ui" subType="swi18n:block-math"/> für bestimmte elementare Funktionen <ph id="c3" type="ui" subType="swi18n:inline-math"/>, <ph id="c4" type="ui" subType="swi18n:inline-math"/> und <ph id="c5" type="ui" subType="swi18n:inline-math"/> geschrieben werden. Bestimme diese elementaren Funktionen.</target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>For the functions <ph id="c1" type="ui" subType="swi18n:inline-math"/>, <ph id="c2" type="ui" subType="swi18n:inline-math"/> and <ph id="c3" type="ui" subType="swi18n:inline-math"/> we have <ph id="c4" type="ui" subType="swi18n:block-math"/></source>
+							<target swi18n:sourceContentFingerprint="e0cb7abfac5ac693" swi18n:sourceStructureFingerprint="c349a010fef3c387">Für die Funktionen <ph id="c1" type="ui" subType="swi18n:inline-math"/>, <ph id="c2" type="ui" subType="swi18n:inline-math"/> und <ph id="c3" type="ui" subType="swi18n:inline-math"/> gilt <ph id="c4" type="ui" subType="swi18n:block-math"/></target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step2">
+					<unit id="problem">
+						<segment>
+							<source>Find the individual derivatives of the elementary functions <ph id="c1" type="ui" subType="swi18n:inline-math"/>, <ph id="c2" type="ui" subType="swi18n:inline-math"/> and <ph id="c3" type="ui" subType="swi18n:inline-math"/></source>
+							<target swi18n:sourceContentFingerprint="15db50c6ae75f2d4" swi18n:sourceStructureFingerprint="ae6cead605386e77">Bestimme einzeln die Ableitungen der elementaren Funktionen <ph id="c1" type="ui" subType="swi18n:inline-math"/>, <ph id="c2" type="ui" subType="swi18n:inline-math"/> und <ph id="c3" type="ui" subType="swi18n:inline-math"/></target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>We can look up the derivatives directly in our table of elementary derivatives: <ph id="c1" type="ui" subType="swi18n:math-list"/></source>
+							<target swi18n:sourceContentFingerprint="6364d9b8ee818645" swi18n:sourceStructureFingerprint="11daaf341b435674">In unserer Tabelle der elementaren Ableitungen können wir direkt nachschlagen: <ph id="c1" type="ui" subType="swi18n:math-list"/></target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step3">
+					<unit id="problem">
+						<segment>
+							<source>Construct the derivative <ph id="c1" type="ui" subType="swi18n:inline-math"/> using the sum rule and the constant multiple rule as follows: <ph id="c2" type="ui" subType="swi18n:block-math"/></source>
+							<target swi18n:sourceContentFingerprint="989e9359d828045a" swi18n:sourceStructureFingerprint="fd2fba868566671b">Setze die Ableitung <ph id="c1" type="ui" subType="swi18n:inline-math"/> mithilfe der Summenregel und der Faktorregel wie folgt zusammen: <ph id="c2" type="ui" subType="swi18n:block-math"/></target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>Applying the rule directly gives <ph id="c1" type="ui" subType="swi18n:block-math"/> This can be rewritten as <ph id="c2" type="ui" subType="swi18n:block-math"/></source>
+							<target swi18n:sourceContentFingerprint="45816cad7f3c7ebd" swi18n:sourceStructureFingerprint="b44bdd9ade835acd">Die direkte Anwendung der Regel ergibt <ph id="c1" type="ui" subType="swi18n:block-math"/> Dies kann zu <ph id="c2" type="ui" subType="swi18n:block-math"/> umgeschrieben werden.</target>
+						</segment>
+					</unit>
+				</group>
+			</group>
+			<group id="findBasicDerivativeTwoTerms">
+				<unit id="problem">
+					<segment>
+						<source>Consider the function <ph id="c1" type="ui" subType="swi18n:block-math"/> Find the derivative <ph id="c2" type="ui" subType="swi18n:inline-math"/></source>
+						<target swi18n:sourceContentFingerprint="a51422930b18b288" swi18n:sourceStructureFingerprint="6545be3727a1fe3f">Gegeben ist die Funktion <ph id="c1" type="ui" subType="swi18n:block-math"/> Bestimme die Ableitung <ph id="c2" type="ui" subType="swi18n:inline-math"/></target>
+					</segment>
+				</unit>
+				<group id="step1">
+					<unit id="problem">
+						<segment>
+							<source>The function <ph id="c1" type="ui" subType="swi18n:inline-math"/> can also be written as <ph id="c2" type="ui" subType="swi18n:block-math"/> for certain elementary functions <ph id="c3" type="ui" subType="swi18n:inline-math"/> and <ph id="c4" type="ui" subType="swi18n:inline-math"/> Determine these elementary functions.</source>
+							<target swi18n:sourceContentFingerprint="70e4a10f547f8aa2" swi18n:sourceStructureFingerprint="32bd92eabd4b1e72">Die Funktion <ph id="c1" type="ui" subType="swi18n:inline-math"/> kann auch als <ph id="c2" type="ui" subType="swi18n:block-math"/> für bestimmte elementare Funktionen <ph id="c3" type="ui" subType="swi18n:inline-math"/> und <ph id="c4" type="ui" subType="swi18n:inline-math"/> geschrieben werden. Bestimme diese elementaren Funktionen.</target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>For the functions <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/> we have <ph id="c3" type="ui" subType="swi18n:block-math"/></source>
+							<target swi18n:sourceContentFingerprint="a7a1db364108d9e3" swi18n:sourceStructureFingerprint="48a11a365f442e35">Für die Funktionen <ph id="c1" type="ui" subType="swi18n:inline-math"/> und <ph id="c2" type="ui" subType="swi18n:inline-math"/> gilt <ph id="c3" type="ui" subType="swi18n:block-math"/></target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step2">
+					<unit id="problem">
+						<segment>
+							<source>Find the individual derivatives of the elementary functions <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/></source>
+							<target swi18n:sourceContentFingerprint="48d7f7620d0d97e6" swi18n:sourceStructureFingerprint="859be0f208dfd7b1">Bestimme einzeln die Ableitungen der elementaren Funktionen <ph id="c1" type="ui" subType="swi18n:inline-math"/> und <ph id="c2" type="ui" subType="swi18n:inline-math"/></target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>We can look up the derivatives directly in our table of elementary derivatives: <ph id="c1" type="ui" subType="swi18n:math-list"/></source>
+							<target swi18n:sourceContentFingerprint="6364d9b8ee818645" swi18n:sourceStructureFingerprint="11daaf341b435674">In unserer Tabelle der elementaren Ableitungen können wir direkt nachschlagen: <ph id="c1" type="ui" subType="swi18n:math-list"/></target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step3">
+					<unit id="problem">
+						<segment>
+							<source>Construct the derivative <ph id="c1" type="ui" subType="swi18n:inline-math"/> using the sum rule and the constant multiple rule as follows: <ph id="c2" type="ui" subType="swi18n:block-math"/></source>
+							<target swi18n:sourceContentFingerprint="989e9359d828045a" swi18n:sourceStructureFingerprint="fd2fba868566671b">Setze die Ableitung <ph id="c1" type="ui" subType="swi18n:inline-math"/> mithilfe der Summenregel und der Faktorregel wie folgt zusammen: <ph id="c2" type="ui" subType="swi18n:block-math"/></target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>Applying the rule directly gives <ph id="c1" type="ui" subType="swi18n:block-math"/> This can be rewritten as <ph id="c2" type="ui" subType="swi18n:block-math"/></source>
+							<target swi18n:sourceContentFingerprint="45816cad7f3c7ebd" swi18n:sourceStructureFingerprint="b44bdd9ade835acd">Die direkte Anwendung der Regel ergibt <ph id="c1" type="ui" subType="swi18n:block-math"/> Dies kann zu <ph id="c2" type="ui" subType="swi18n:block-math"/> umgeschrieben werden.</target>
+						</segment>
+					</unit>
+				</group>
+			</group>
+			<group id="shared">
+				<group id="feedback">
+					<unit id="checkBasicFunction">
+						<segment>
+							<source>Check which elementary function you need to substitute to obtain the original function.</source>
+							<target swi18n:sourceContentFingerprint="60bc44bf92857b1d" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">?berpr?fe, welche elementare Funktion du einsetzen musst, um die urspr?ngliche Funktion zu erhalten.</target>
+						</segment>
+					</unit>
+					<unit id="checkDerivative">
+						<segment>
+							<source>Check whether you applied the appropriate differentiation rules correctly.</source>
+							<target swi18n:sourceContentFingerprint="69b8ac200adce112" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">?berpr?fe, ob du die passenden Ableitungsregeln richtig angewendet hast.</target>
+						</segment>
+					</unit>
+					<unit id="checkElementaryDerivative">
+						<segment>
+							<source>Check the table of elementary derivatives.</source>
+							<target swi18n:sourceContentFingerprint="f0ea2193e67a3956" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Schau noch einmal in die Tabelle der elementaren Ableitungen.</target>
+						</segment>
+					</unit>
+					<unit id="constantFactor">
+						<segment>
+							<source>You are off by a constant multiplier. Check the factor in front of the function.</source>
+							<target swi18n:sourceContentFingerprint="2dab92ea635e705b" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Dein Ergebnis weicht um einen konstanten Faktor ab. ?berpr?fe den Faktor vor der Funktion.</target>
+						</segment>
+					</unit>
+				</group>
+			</group>
+		</group>
+	</file>
+</xliff>

@@ -79,7 +79,9 @@ export function findClosingBracket(value: InputValuePart[], cursor: ExpressionTe
 
 export function findEndOfFactor(value: InputValuePart[], cursor: ExpressionTextCursor, searchRight = true, skipStartingCursor = false): ExpressionTextCursor {
 	const endOfFactorCharacters = ['=', '+', '-', '±', '*', '/', ' ', searchRight ? ')' : '(']
-	return findCursorAtBracketDepthZero(value, cursor, endOfFactorCharacters, searchRight, skipStartingCursor)
+	return findCursorAtBracketDepthZero(value, cursor, symbol => typeof symbol === 'string'
+		? endOfFactorCharacters.includes(symbol)
+		: !searchRight && opensExternalBracketGroup(symbol.type), searchRight, skipStartingCursor)
 }
 
 export function findEndOfExponent(value: InputValuePart[], cursor: ExpressionTextCursor): ExpressionTextCursor {

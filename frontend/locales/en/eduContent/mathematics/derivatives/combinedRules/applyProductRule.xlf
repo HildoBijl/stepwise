@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" xmlns:swi18n="https://step-wise.com/ns/i18n" version="2.1" srcLang="en">
+	<file id="catalog">
+		<group id="practice">
+			<group id="applyProductRuleElementaryAndBasic">
+				<unit id="problem">
+					<segment>
+						<source>Consider the function <ph id="c1" type="ui" subType="swi18n:block-math"/> This function is the product of the two functions <ph id="c2" type="ui" subType="swi18n:math-list"/> Find the derivative <ph id="c3" type="ui" subType="swi18n:inline-math"/></source>
+					</segment>
+				</unit>
+				<group id="step1">
+					<unit id="problem">
+						<segment>
+							<source>Find the individual derivatives of the functions <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/></source>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>The table of elementary derivatives directly gives <ph id="c1" type="ui" subType="swi18n:block-math"/> Using the sum and constant multiple rules and some rearranging, we also find <ph id="c2" type="ui" subType="swi18n:block-math"/></source>
+						</segment>
+					</unit>
+				</group>
+				<group id="step2">
+					<unit id="problem">
+						<segment>
+							<source>Use the product rule to construct the derivative <ph id="c1" type="ui" subType="swi18n:inline-math"/>.</source>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>The product rule states that <ph id="c1" type="ui" subType="swi18n:block-math"/> Applying it directly gives <ph id="c2" type="ui" subType="swi18n:block-math"/> This can be rewritten as <ph id="c3" type="ui" subType="swi18n:block-math"/></source>
+						</segment>
+					</unit>
+				</group>
+			</group>
+			<group id="applyProductRuleTwoElementary">
+				<unit id="problem">
+					<segment>
+						<source>Consider the function <ph id="c1" type="ui" subType="swi18n:block-math"/> This function is the product of the two functions <ph id="c2" type="ui" subType="swi18n:math-list"/> Find the derivative <ph id="c3" type="ui" subType="swi18n:inline-math"/></source>
+					</segment>
+				</unit>
+				<group id="step1">
+					<unit id="problem">
+						<segment>
+							<source>Find the individual derivatives of the functions <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/></source>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>Using our table of elementary derivatives (and the constant multiple rule for <ph id="c1" type="ui" subType="swi18n:inline-math"/>), we find <ph id="c2" type="ui" subType="swi18n:math-list"/></source>
+						</segment>
+					</unit>
+				</group>
+				<group id="step2">
+					<unit id="problem">
+						<segment>
+							<source>Use the product rule to construct the derivative <ph id="c1" type="ui" subType="swi18n:inline-math"/>.</source>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>The product rule states that <ph id="c1" type="ui" subType="swi18n:block-math"/> Applying it directly gives <ph id="c2" type="ui" subType="swi18n:block-math"/> This can be rewritten as <ph id="c3" type="ui" subType="swi18n:block-math"/></source>
+						</segment>
+					</unit>
+				</group>
+			</group>
+			<group id="shared">
+				<group id="feedback">
+					<unit id="checkDerivative">
+						<segment>
+							<source>Check whether you applied the appropriate differentiation rules correctly.</source>
+						</segment>
+					</unit>
+					<unit id="checkElementaryDerivative">
+						<segment>
+							<source>Check the table of elementary derivatives.</source>
+						</segment>
+					</unit>
+					<unit id="checkProductRule">
+						<segment>
+							<source>Check whether you applied the product rule correctly.</source>
+						</segment>
+					</unit>
+					<unit id="constantFactor">
+						<segment>
+							<source>You are off by a constant multiplier. Check the factor in front of the function.</source>
+						</segment>
+					</unit>
+				</group>
+			</group>
+		</group>
+	</file>
+</xliff>

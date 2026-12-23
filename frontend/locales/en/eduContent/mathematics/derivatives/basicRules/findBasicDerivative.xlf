@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" xmlns:swi18n="https://step-wise.com/ns/i18n" version="2.1" srcLang="en">
+	<file id="catalog">
+		<group id="practice">
+			<group id="findBasicDerivativeThreeTerms">
+				<unit id="problem">
+					<segment>
+						<source>Consider the function <ph id="c1" type="ui" subType="swi18n:block-math"/> Find the derivative <ph id="c2" type="ui" subType="swi18n:inline-math"/></source>
+					</segment>
+				</unit>
+				<group id="step1">
+					<unit id="problem">
+						<segment>
+							<source>The function <ph id="c1" type="ui" subType="swi18n:inline-math"/> can also be written as <ph id="c2" type="ui" subType="swi18n:block-math"/> for certain elementary functions <ph id="c3" type="ui" subType="swi18n:inline-math"/>, <ph id="c4" type="ui" subType="swi18n:inline-math"/> and <ph id="c5" type="ui" subType="swi18n:inline-math"/> Determine these elementary functions.</source>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>For the functions <ph id="c1" type="ui" subType="swi18n:inline-math"/>, <ph id="c2" type="ui" subType="swi18n:inline-math"/> and <ph id="c3" type="ui" subType="swi18n:inline-math"/> we have <ph id="c4" type="ui" subType="swi18n:block-math"/></source>
+						</segment>
+					</unit>
+				</group>
+				<group id="step2">
+					<unit id="problem">
+						<segment>
+							<source>Find the individual derivatives of the elementary functions <ph id="c1" type="ui" subType="swi18n:inline-math"/>, <ph id="c2" type="ui" subType="swi18n:inline-math"/> and <ph id="c3" type="ui" subType="swi18n:inline-math"/></source>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>We can look up the derivatives directly in our table of elementary derivatives: <ph id="c1" type="ui" subType="swi18n:math-list"/></source>
+						</segment>
+					</unit>
+				</group>
+				<group id="step3">
+					<unit id="problem">
+						<segment>
+							<source>Construct the derivative <ph id="c1" type="ui" subType="swi18n:inline-math"/> using the sum rule and the constant multiple rule as follows: <ph id="c2" type="ui" subType="swi18n:block-math"/></source>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>Applying the rule directly gives <ph id="c1" type="ui" subType="swi18n:block-math"/> This can be rewritten as <ph id="c2" type="ui" subType="swi18n:block-math"/></source>
+						</segment>
+					</unit>
+				</group>
+			</group>
+			<group id="findBasicDerivativeTwoTerms">
+				<unit id="problem">
+					<segment>
+						<source>Consider the function <ph id="c1" type="ui" subType="swi18n:block-math"/> Find the derivative <ph id="c2" type="ui" subType="swi18n:inline-math"/></source>
+					</segment>
+				</unit>
+				<group id="step1">
+					<unit id="problem">
+						<segment>
+							<source>The function <ph id="c1" type="ui" subType="swi18n:inline-math"/> can also be written as <ph id="c2" type="ui" subType="swi18n:block-math"/> for certain elementary functions <ph id="c3" type="ui" subType="swi18n:inline-math"/> and <ph id="c4" type="ui" subType="swi18n:inline-math"/> Determine these elementary functions.</source>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>For the functions <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/> we have <ph id="c3" type="ui" subType="swi18n:block-math"/></source>
+						</segment>
+					</unit>
+				</group>
+				<group id="step2">
+					<unit id="problem">
+						<segment>
+							<source>Find the individual derivatives of the elementary functions <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/></source>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>We can look up the derivatives directly in our table of elementary derivatives: <ph id="c1" type="ui" subType="swi18n:math-list"/></source>
+						</segment>
+					</unit>
+				</group>
+				<group id="step3">
+					<unit id="problem">
+						<segment>
+							<source>Construct the derivative <ph id="c1" type="ui" subType="swi18n:inline-math"/> using the sum rule and the constant multiple rule as follows: <ph id="c2" type="ui" subType="swi18n:block-math"/></source>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>Applying the rule directly gives <ph id="c1" type="ui" subType="swi18n:block-math"/> This can be rewritten as <ph id="c2" type="ui" subType="swi18n:block-math"/></source>
+						</segment>
+					</unit>
+				</group>
+			</group>
+			<group id="shared">
+				<group id="feedback">
+					<unit id="checkBasicFunction">
+						<segment>
+							<source>Check which elementary function you need to substitute to obtain the original function.</source>
+						</segment>
+					</unit>
+					<unit id="checkDerivative">
+						<segment>
+							<source>Check whether you applied the appropriate differentiation rules correctly.</source>
+						</segment>
+					</unit>
+					<unit id="checkElementaryDerivative">
+						<segment>
+							<source>Check the table of elementary derivatives.</source>
+						</segment>
+					</unit>
+					<unit id="constantFactor">
+						<segment>
+							<source>You are off by a constant multiplier. Check the factor in front of the function.</source>
+						</segment>
+					</unit>
+				</group>
+			</group>
+		</group>
+	</file>
+</xliff>

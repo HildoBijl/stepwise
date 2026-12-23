@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" xmlns:swi18n="https://step-wise.com/ns/i18n" version="2.1" srcLang="en" trgLang="de">
+	<file id="catalog">
+		<group id="practice">
+			<group id="applyProductRuleElementaryAndBasic">
+				<unit id="problem">
+					<segment>
+						<source>Consider the function <ph id="c1" type="ui" subType="swi18n:block-math"/> This function is the product of the two functions <ph id="c2" type="ui" subType="swi18n:math-list"/> Find the derivative <ph id="c3" type="ui" subType="swi18n:inline-math"/></source>
+						<target swi18n:sourceContentFingerprint="76f2e39ba58f4f1a" swi18n:sourceStructureFingerprint="0712b218a01baf56">Gegeben ist die Funktion <ph id="c1" type="ui" subType="swi18n:block-math"/> Diese Funktion ist das Produkt der beiden Funktionen <ph id="c2" type="ui" subType="swi18n:math-list"/> Bestimme die Ableitung <ph id="c3" type="ui" subType="swi18n:inline-math"/></target>
+					</segment>
+				</unit>
+				<group id="step1">
+					<unit id="problem">
+						<segment>
+							<source>Find the individual derivatives of the functions <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/></source>
+							<target swi18n:sourceContentFingerprint="06e943d73cc77fae" swi18n:sourceStructureFingerprint="859be0f208dfd7b1">Bestimme einzeln die Ableitungen der Funktionen <ph id="c1" type="ui" subType="swi18n:inline-math"/> und <ph id="c2" type="ui" subType="swi18n:inline-math"/></target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>The table of elementary derivatives directly gives <ph id="c1" type="ui" subType="swi18n:block-math"/> Using the sum and constant multiple rules and some rearranging, we also find <ph id="c2" type="ui" subType="swi18n:block-math"/></source>
+							<target swi18n:sourceContentFingerprint="f89236de38d85eca" swi18n:sourceStructureFingerprint="b44bdd9ade835acd">Die Tabelle der elementaren Ableitungen liefert direkt <ph id="c1" type="ui" subType="swi18n:block-math"/> Mit der Summenregel, der Faktorregel und einigen Umformungen erhalten wir außerdem <ph id="c2" type="ui" subType="swi18n:block-math"/></target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step2">
+					<unit id="problem">
+						<segment>
+							<source>Use the product rule to construct the derivative <ph id="c1" type="ui" subType="swi18n:inline-math"/>.</source>
+							<target swi18n:sourceContentFingerprint="db3a3a7165673697" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Setze die Ableitung <ph id="c1" type="ui" subType="swi18n:inline-math"/> mithilfe der Produktregel zusammen.</target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>The product rule states that <ph id="c1" type="ui" subType="swi18n:block-math"/> Applying it directly gives <ph id="c2" type="ui" subType="swi18n:block-math"/> This can be rewritten as <ph id="c3" type="ui" subType="swi18n:block-math"/></source>
+							<target swi18n:sourceContentFingerprint="5c89e9d61888e3f6" swi18n:sourceStructureFingerprint="56d4a9c5fe21e789">Die Produktregel besagt, dass <ph id="c1" type="ui" subType="swi18n:block-math"/> Die direkte Anwendung ergibt <ph id="c2" type="ui" subType="swi18n:block-math"/> Dies kann umgeschrieben werden zu <ph id="c3" type="ui" subType="swi18n:block-math"/></target>
+						</segment>
+					</unit>
+				</group>
+			</group>
+			<group id="applyProductRuleTwoElementary">
+				<unit id="problem">
+					<segment>
+						<source>Consider the function <ph id="c1" type="ui" subType="swi18n:block-math"/> This function is the product of the two functions <ph id="c2" type="ui" subType="swi18n:math-list"/> Find the derivative <ph id="c3" type="ui" subType="swi18n:inline-math"/></source>
+						<target swi18n:sourceContentFingerprint="76f2e39ba58f4f1a" swi18n:sourceStructureFingerprint="0712b218a01baf56">Gegeben ist die Funktion <ph id="c1" type="ui" subType="swi18n:block-math"/> Diese Funktion ist das Produkt der beiden Funktionen <ph id="c2" type="ui" subType="swi18n:math-list"/> Bestimme die Ableitung <ph id="c3" type="ui" subType="swi18n:inline-math"/></target>
+					</segment>
+				</unit>
+				<group id="step1">
+					<unit id="problem">
+						<segment>
+							<source>Find the individual derivatives of the functions <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/></source>
+							<target swi18n:sourceContentFingerprint="06e943d73cc77fae" swi18n:sourceStructureFingerprint="859be0f208dfd7b1">Bestimme einzeln die Ableitungen der Funktionen <ph id="c1" type="ui" subType="swi18n:inline-math"/> und <ph id="c2" type="ui" subType="swi18n:inline-math"/></target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>Using our table of elementary derivatives (and the constant multiple rule for <ph id="c1" type="ui" subType="swi18n:inline-math"/>), we find <ph id="c2" type="ui" subType="swi18n:math-list"/></source>
+							<target swi18n:sourceContentFingerprint="0645616fa440f392" swi18n:sourceStructureFingerprint="69f33fe0bdc5afee">Mithilfe unserer Tabelle der elementaren Ableitungen (und der Faktorregel für <ph id="c1" type="ui" subType="swi18n:inline-math"/>) erhalten wir <ph id="c2" type="ui" subType="swi18n:math-list"/></target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step2">
+					<unit id="problem">
+						<segment>
+							<source>Use the product rule to construct the derivative <ph id="c1" type="ui" subType="swi18n:inline-math"/>.</source>
+							<target swi18n:sourceContentFingerprint="db3a3a7165673697" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Setze die Ableitung <ph id="c1" type="ui" subType="swi18n:inline-math"/> mithilfe der Produktregel zusammen.</target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>The product rule states that <ph id="c1" type="ui" subType="swi18n:block-math"/> Applying it directly gives <ph id="c2" type="ui" subType="swi18n:block-math"/> This can be rewritten as <ph id="c3" type="ui" subType="swi18n:block-math"/></source>
+							<target swi18n:sourceContentFingerprint="5c89e9d61888e3f6" swi18n:sourceStructureFingerprint="56d4a9c5fe21e789">Die Produktregel besagt, dass <ph id="c1" type="ui" subType="swi18n:block-math"/> Die direkte Anwendung ergibt <ph id="c2" type="ui" subType="swi18n:block-math"/> Dies kann umgeschrieben werden zu <ph id="c3" type="ui" subType="swi18n:block-math"/></target>
+						</segment>
+					</unit>
+				</group>
+			</group>
+			<group id="shared">
+				<group id="feedback">
+					<unit id="checkDerivative">
+						<segment>
+							<source>Check whether you applied the appropriate differentiation rules correctly.</source>
+							<target swi18n:sourceContentFingerprint="69b8ac200adce112" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">?berpr?fe, ob du die passenden Ableitungsregeln richtig angewendet hast.</target>
+						</segment>
+					</unit>
+					<unit id="checkElementaryDerivative">
+						<segment>
+							<source>Check the table of elementary derivatives.</source>
+							<target swi18n:sourceContentFingerprint="f0ea2193e67a3956" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Schau noch einmal in die Tabelle der elementaren Ableitungen.</target>
+						</segment>
+					</unit>
+					<unit id="checkProductRule">
+						<segment>
+							<source>Check whether you applied the product rule correctly.</source>
+							<target swi18n:sourceContentFingerprint="a76da49bb3a3472c" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">?berpr?fe, ob du die Produktregel richtig angewendet hast.</target>
+						</segment>
+					</unit>
+					<unit id="constantFactor">
+						<segment>
+							<source>You are off by a constant multiplier. Check the factor in front of the function.</source>
+							<target swi18n:sourceContentFingerprint="2dab92ea635e705b" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Dein Ergebnis weicht um einen konstanten Faktor ab. ?berpr?fe den Faktor vor der Funktion.</target>
+						</segment>
+					</unit>
+				</group>
+			</group>
+		</group>
+	</file>
+</xliff>

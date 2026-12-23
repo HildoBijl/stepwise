@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" xmlns:swi18n="https://step-wise.com/ns/i18n" version="2.1" srcLang="en">
+	<file id="catalog">
+		<group id="practice">
+			<group id="findGeneralDerivativeChainRule">
+				<unit id="problem">
+					<segment>
+						<source>Consider the function <ph id="c1" type="ui" subType="swi18n:block-math"/> Find the derivative <ph id="c2" type="ui" subType="swi18n:inline-math"/></source>
+					</segment>
+				</unit>
+				<group id="step1">
+					<group id="problem">
+						<unit id="instruction">
+							<segment>
+								<source>Determine which rule to apply. For a given <ph id="c1" type="ui" subType="swi18n:inline-math"/> calculate the above function and determine the last operation according to the order of operations. (Ignore addition/subtraction and multiplication by constants.)</source>
+							</segment>
+						</unit>
+						<unit id="productRule">
+							<segment>
+								<source>A multiplication of "something involving <ph id="c1" type="ui" subType="swi18n:inline-math"/>" by "something involving <ph id="c2" type="ui" subType="swi18n:inline-math"/>". Apply the product rule.</source>
+							</segment>
+						</unit>
+						<unit id="quotientRule">
+							<segment>
+								<source>A division of "something involving <ph id="c1" type="ui" subType="swi18n:inline-math"/>" by "something involving <ph id="c2" type="ui" subType="swi18n:inline-math"/>". Apply the quotient rule.</source>
+							</segment>
+						</unit>
+						<unit id="chainRule">
+							<segment>
+								<source>Another type of function applied to "something involving <ph id="c1" type="ui" subType="swi18n:inline-math"/>". Apply the chain rule.</source>
+							</segment>
+						</unit>
+					</group>
+					<unit id="solution">
+						<segment>
+							<source>Here the last operation is <ph id="c1" type="ui" subType="swi18n:inline-math"/> into which we substitute "something involving <ph id="c2" type="ui" subType="swi18n:inline-math"/>". This is another type of operation, so we apply the chain rule.</source>
+						</segment>
+					</unit>
+				</group>
+				<group id="step2">
+					<unit id="problem">
+						<segment>
+							<source>Determine functions <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/> such that <ph id="c3" type="ui" subType="swi18n:inline-math"/> (Make sure that <ph id="c4" type="ui" subType="swi18n:inline-math"/> and <ph id="c5" type="ui" subType="swi18n:inline-math"/> are easier to differentiate than <ph id="c6" type="ui" subType="swi18n:inline-math"/> itself.)</source>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>We know that <ph id="c1" type="ui" subType="swi18n:inline-math"/> is the last operation. The outer function <ph id="c2" type="ui" subType="swi18n:inline-math"/> must therefore contain this operation. What we substitute into it is <ph id="c3" type="ui" subType="swi18n:inline-math"/> We find <ph id="c4" type="ui" subType="swi18n:math-list"/> Checking the result confirms that <ph id="c5" type="ui" subType="swi18n:inline-math"/></source>
+						</segment>
+					</unit>
+				</group>
+				<group id="step3">
+					<unit id="problem">
+						<segment>
+							<source>Use the chain rule to find the derivative <ph id="c1" type="ui" subType="swi18n:inline-math"/></source>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>First find the individual derivatives of <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/> Using the standard rules we find <ph id="c3" type="ui" subType="swi18n:math-list"/> Applying the chain rule <ph id="c4" type="ui" subType="swi18n:inline-math"/> directly gives <ph id="c5" type="ui" subType="swi18n:block-math"/></source>
+						</segment>
+					</unit>
+				</group>
+			</group>
+			<group id="findGeneralDerivativeProductRule">
+				<unit id="problem">
+					<segment>
+						<source>Consider the function <ph id="c1" type="ui" subType="swi18n:block-math"/> Find the derivative <ph id="c2" type="ui" subType="swi18n:inline-math"/></source>
+					</segment>
+				</unit>
+				<group id="step1">
+					<group id="problem">
+						<unit id="instruction">
+							<segment>
+								<source>Determine which rule to apply. For a given <ph id="c1" type="ui" subType="swi18n:inline-math"/> calculate the above function and determine the last operation according to the order of operations. (Ignore addition/subtraction and multiplication by constants.)</source>
+							</segment>
+						</unit>
+						<unit id="productRule">
+							<segment>
+								<source>A multiplication of "something involving <ph id="c1" type="ui" subType="swi18n:inline-math"/>" by "something involving <ph id="c2" type="ui" subType="swi18n:inline-math"/>". Apply the product rule.</source>
+							</segment>
+						</unit>
+						<unit id="quotientRule">
+							<segment>
+								<source>A division of "something involving <ph id="c1" type="ui" subType="swi18n:inline-math"/>" by "something involving <ph id="c2" type="ui" subType="swi18n:inline-math"/>". Apply the quotient rule.</source>
+							</segment>
+						</unit>
+						<unit id="chainRule">
+							<segment>
+								<source>Another type of function applied to "something involving <ph id="c1" type="ui" subType="swi18n:inline-math"/>". Apply the chain rule.</source>
+							</segment>
+						</unit>
+					</group>
+					<unit id="solution">
+						<segment>
+							<source>Here the last operation is a multiplication of "something involving <ph id="c1" type="ui" subType="swi18n:inline-math"/>" by "something involving <ph id="c2" type="ui" subType="swi18n:inline-math"/>". So we apply the product rule.</source>
+						</segment>
+					</unit>
+				</group>
+				<group id="step2">
+					<unit id="problem">
+						<segment>
+							<source>Determine functions <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/> such that <ph id="c3" type="ui" subType="swi18n:inline-math"/> (Make sure that <ph id="c4" type="ui" subType="swi18n:inline-math"/> and <ph id="c5" type="ui" subType="swi18n:inline-math"/> are easier to differentiate than <ph id="c6" type="ui" subType="swi18n:inline-math"/> itself.)</source>
+						</segment>
+					</unit>
+					<group id="solution">
+						<unit id="split">
+							<segment>
+								<source>Splitting the function <ph id="c1" type="ui" subType="swi18n:inline-math"/> at the multiplication, we see that <ph id="c2" type="ui" subType="swi18n:math-list"/> satisfy the stated conditions.</source>
+							</segment>
+						</unit>
+						<unit id="constant">
+							<segment>
+								<source>The constant <ph id="c1" type="ui" subType="swi18n:inline-math"/> can be included in either <ph id="c2" type="ui" subType="swi18n:inline-math"/> or <ph id="c3" type="ui" subType="swi18n:inline-math"/>.</source>
+							</segment>
+						</unit>
+					</group>
+				</group>
+				<group id="step3">
+					<unit id="problem">
+						<segment>
+							<source>Use the product rule to find the derivative <ph id="c1" type="ui" subType="swi18n:inline-math"/></source>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>First find the individual derivatives of <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/> Using the standard rules we find <ph id="c3" type="ui" subType="swi18n:math-list"/> Applying the product rule <ph id="c4" type="ui" subType="swi18n:inline-math"/> directly gives <ph id="c5" type="ui" subType="swi18n:block-math"/></source>
+						</segment>
+					</unit>
+				</group>
+			</group>
+			<group id="findGeneralDerivativeQuotientRule">
+				<unit id="problem">
+					<segment>
+						<source>Consider the function <ph id="c1" type="ui" subType="swi18n:block-math"/> Find the derivative <ph id="c2" type="ui" subType="swi18n:inline-math"/></source>
+					</segment>
+				</unit>
+				<group id="step1">
+					<group id="problem">
+						<unit id="instruction">
+							<segment>
+								<source>Determine which rule to apply. For a given <ph id="c1" type="ui" subType="swi18n:inline-math"/> calculate the above function and determine the last operation according to the order of operations. (Ignore addition/subtraction and multiplication by constants.)</source>
+							</segment>
+						</unit>
+						<unit id="productRule">
+							<segment>
+								<source>A multiplication of "something involving <ph id="c1" type="ui" subType="swi18n:inline-math"/>" by "something involving <ph id="c2" type="ui" subType="swi18n:inline-math"/>". Apply the product rule.</source>
+							</segment>
+						</unit>
+						<unit id="quotientRule">
+							<segment>
+								<source>A division of "something involving <ph id="c1" type="ui" subType="swi18n:inline-math"/>" by "something involving <ph id="c2" type="ui" subType="swi18n:inline-math"/>". Apply the quotient rule.</source>
+							</segment>
+						</unit>
+						<unit id="chainRule">
+							<segment>
+								<source>Another type of function applied to "something involving <ph id="c1" type="ui" subType="swi18n:inline-math"/>". Apply the chain rule.</source>
+							</segment>
+						</unit>
+					</group>
+					<unit id="solution">
+						<segment>
+							<source>Here the last operation is a division of "something involving <ph id="c1" type="ui" subType="swi18n:inline-math"/>" by "something involving <ph id="c2" type="ui" subType="swi18n:inline-math"/>". So we apply the quotient rule.</source>
+						</segment>
+					</unit>
+				</group>
+				<group id="step2">
+					<unit id="problem">
+						<segment>
+							<source>Determine functions <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/> such that <ph id="c3" type="ui" subType="swi18n:inline-math"/> (Make sure that <ph id="c4" type="ui" subType="swi18n:inline-math"/> and <ph id="c5" type="ui" subType="swi18n:inline-math"/> are easier to differentiate than <ph id="c6" type="ui" subType="swi18n:inline-math"/> itself.)</source>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>Splitting the function <ph id="c1" type="ui" subType="swi18n:inline-math"/> at the division, we see that <ph id="c2" type="ui" subType="swi18n:math-list"/> satisfy the stated conditions.</source>
+						</segment>
+					</unit>
+				</group>
+				<group id="step3">
+					<unit id="problem">
+						<segment>
+							<source>Use the quotient rule to find the derivative <ph id="c1" type="ui" subType="swi18n:inline-math"/></source>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>First find the individual derivatives of <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/> Using the standard rules we find <ph id="c3" type="ui" subType="swi18n:math-list"/> Applying the quotient rule <ph id="c4" type="ui" subType="swi18n:inline-math"/> directly gives <ph id="c5" type="ui" subType="swi18n:block-math"/></source>
+						</segment>
+					</unit>
+				</group>
+			</group>
+			<group id="shared">
+				<group id="feedback">
+					<unit id="chainRuleCorrect">
+						<segment>
+							<source>Indeed, the last operation applies a function to another function of the variable.</source>
+						</segment>
+					</unit>
+					<unit id="chainRuleIncorrect">
+						<segment>
+							<source>Check whether the last operation really applies a function to another function of the variable.</source>
+						</segment>
+					</unit>
+					<unit id="checkDerivative">
+						<segment>
+							<source>Check whether you applied the appropriate differentiation rules correctly.</source>
+						</segment>
+					</unit>
+					<unit id="checkInnerFunction">
+						<segment>
+							<source>The inner function is what you substitute into the outer function.</source>
+						</segment>
+					</unit>
+					<unit id="checkOuterFunction">
+						<segment>
+							<source>The outer function contains the last operation you perform when calculating the original function.</source>
+						</segment>
+					</unit>
+					<unit id="constantFactor">
+						<segment>
+							<source>You are off by a constant multiplier. Check the factor in front of the function.</source>
+						</segment>
+					</unit>
+					<unit id="incorrectSplitFunction">
+						<segment>
+							<source>Check whether this function really is part of the original function.</source>
+						</segment>
+					</unit>
+					<unit id="productRuleCorrect">
+						<segment>
+							<source>Indeed, the last operation is a multiplication.</source>
+						</segment>
+					</unit>
+					<unit id="productRuleIncorrect">
+						<segment>
+							<source>Check whether the last operation really multiplies two functions of the variable.</source>
+						</segment>
+					</unit>
+					<unit id="quotientRuleCorrect">
+						<segment>
+							<source>Indeed, the last operation is a division.</source>
+						</segment>
+					</unit>
+					<unit id="quotientRuleIncorrect">
+						<segment>
+							<source>Check whether the last operation really divides two functions of the variable.</source>
+						</segment>
+					</unit>
+					<unit id="splitMismatch">
+						<segment>
+							<source>This is a possible function, but it does not combine with the other function to give the original function.</source>
+						</segment>
+					</unit>
+					<unit id="splitTooComplex">
+						<segment>
+							<source>Your functions combine to give the original function, but they do not make differentiation easier.</source>
+						</segment>
+					</unit>
+				</group>
+			</group>
+		</group>
+	</file>
+</xliff>
