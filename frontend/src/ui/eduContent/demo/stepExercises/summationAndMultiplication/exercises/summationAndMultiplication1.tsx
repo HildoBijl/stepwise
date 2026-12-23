@@ -17,44 +17,47 @@ function Problem({ parameters: { a, b, c } }: Content['Problem']) {
 }
 
 // Step 1.
-function OrderProblem({ parameters: { mapping } }: Content['Problem']) {
-	return <>
-		<p><Translation id="text">Determine which operation must be applied first.</Translation></p>
-		<StepInputArea><MultipleChoiceInput fieldId="order" mapping={mapping} choices={[
-			<Translation id="addition">Addition comes first, before multiplication.</Translation>,
-			<Translation id="multiplication">Multiplication comes first, before addition.</Translation>,
-		]} /></StepInputArea>
-	</>
-}
-
-function OrderSolution() {
-	return <p><Translation>Multiplication always comes before addition.</Translation></p>
+const chooseOrder = {
+	Problem({ parameters: { mapping } }: Content['Problem']) {
+		return <>
+			<p><Translation id="text">Determine which operation must be applied first.</Translation></p>
+			<StepInputArea><MultipleChoiceInput fieldId="order" mapping={mapping} choices={[
+				<Translation id="addition">Addition comes first, before multiplication.</Translation>,
+				<Translation id="multiplication">Multiplication comes first, before addition.</Translation>,
+			]} /></StepInputArea>
+		</>
+	},
+	Solution() {
+		return <p><Translation>Multiplication always comes before addition.</Translation></p>
+	},
 }
 
 // Step 2.
-function MultiplicationProblem({ parameters: { a, b } }: Content['Problem']) {
-	return <>
-		<p><Translation id="text">Calculate the multiplication.</Translation></p>
-		<StepInputArea>
-			<IntegerInput fieldId="ab" positive prefix={<M>{a} \cdot {b} =</M>} label={<Translation id="label">Step answer</Translation>} />
-		</StepInputArea>
-	</>
-}
-
-function MultiplicationSolution({ parameters: { a, b } }: Content['Solution']) {
-	return <p><Translation>The result of the multiplication is <M>{a} \cdot {b} = {a*b}</M>.</Translation></p>
+const multiply = {
+	Problem({ parameters: { a, b } }: Content['Problem']) {
+		return <>
+			<p><Translation id="text">Calculate the multiplication.</Translation></p>
+			<StepInputArea>
+				<IntegerInput fieldId="ab" positive prefix={<M>{a} \cdot {b} =</M>} label={<Translation id="label">Step answer</Translation>} />
+			</StepInputArea>
+		</>
+	},
+	Solution({ parameters: { a, b } }: Content['Solution']) {
+		return <p><Translation>The result of the multiplication is <M>{a} \cdot {b} = {a*b}</M>.</Translation></p>
+	},
 }
 
 // Step 3.
-function AdditionProblem({ parameters: { a, b, c } }: Content['Problem']) {
-	return <>
-		<p><Translation id="text">Calculate the addition.</Translation></p>
-		<StepInputArea><IntegerInput fieldId="ans" positive prefix={<M>{a*b} + {c} =</M>} label={<Translation id="label">Final answer</Translation>} /></StepInputArea>
-	</>
-}
-
-function AdditionSolution({ parameters: { a, b, c } }: Content['Solution']) {
-	return <p><Translation>After the multiplication we add everything together. This gets us the final result <M>{a*b} + {c} = {a*b+c}</M>.</Translation></p>
+const add = {
+	Problem({ parameters: { a, b, c } }: Content['Problem']) {
+		return <>
+			<p><Translation id="text">Calculate the addition.</Translation></p>
+			<StepInputArea><IntegerInput fieldId="ans" positive prefix={<M>{a*b} + {c} =</M>} label={<Translation id="label">Final answer</Translation>} /></StepInputArea>
+		</>
+	},
+	Solution({ parameters: { a, b, c } }: Content['Solution']) {
+		return <p><Translation>After the multiplication we add everything together. This gets us the final result <M>{a*b} + {c} = {a*b+c}</M>.</Translation></p>
+	},
 }
 
 // Feedback.
@@ -66,10 +69,6 @@ const orderFeedback = {
 // Build.
 export const exerciseComponent = createStepExerciseComponent(definition, {
 	Problem,
-	steps: [
-		{ Problem: OrderProblem, Solution: OrderSolution },
-		{ Problem: MultiplicationProblem, Solution: MultiplicationSolution },
-		{ Problem: AdditionProblem, Solution: AdditionSolution },
-	],
+	steps: [chooseOrder, multiply, add],
 	feedback: { fields: { order: orderFeedback } },
 })

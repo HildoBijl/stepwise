@@ -12,8 +12,7 @@ const definition = exercises.mathematics.algebra.expressions.powers.simplifyProd
 type Content = StepExerciseComponentData<typeof definition>
 
 // Main problem.
-function Problem({ solution }: Content['Problem']) {
-	const { expression } = solution
+function Problem({ solution: { expression } }: Content['Problem']) {
 	return <>
 		<Par><Translation>Consider the expression <BM>{expression}.</BM> Expand brackets and merge powers to simplify the result as much as possible.</Translation></Par>
 		<StepInputArea><ExpressionInput fieldId="ans" prefix={<M>{expression}=</M>} fullWidth preset="algebra" features={{ division: false, roots: false }} validateDomainValue={validateWithVariables(expression.collectVariables())} /></StepInputArea>
@@ -21,53 +20,46 @@ function Problem({ solution }: Content['Problem']) {
 }
 
 // Step 1.
-function BracketsExpandedProblem({ solution }: Content['Problem']) {
-	const { expression } = solution
-	return <>
-		<Par><Translation>Expand the outer brackets by pulling the power into the brackets. Use new brackets where needed.</Translation></Par>
-		<StepInputArea><ExpressionInput fieldId="bracketsExpanded" prefix={<M>{expression}=</M>} fullWidth preset="algebra" features={{ division: false, roots: false }} validateDomainValue={validateWithVariables(expression.collectVariables())} /></StepInputArea>
-	</>
-}
-
-function BracketsExpandedSolution({ solution }: Content['Solution']) {
-	const { expression, bracketsExpanded } = solution
-	return <Par><Translation>When we pull the exponent into the brackets (rule 2) we must apply them to every factor separately. This results in <BM>{expression} = {bracketsExpanded}.</BM> Note that the new brackets here are very much needed.</Translation></Par>
+const expandBrackets = {
+	Problem({ solution: { expression } }: Content['Problem']) {
+		return <>
+			<Par><Translation>Expand the outer brackets by pulling the power into the brackets. Use new brackets where needed.</Translation></Par>
+			<StepInputArea><ExpressionInput fieldId="bracketsExpanded" prefix={<M>{expression}=</M>} fullWidth preset="algebra" features={{ division: false, roots: false }} validateDomainValue={validateWithVariables(expression.collectVariables())} /></StepInputArea>
+		</>
+	},
+	Solution({ solution: { expression, bracketsExpanded } }: Content['Solution']) {
+		return <Par><Translation>When we pull the exponent into the brackets (rule 2) we must apply them to every factor separately. This results in <BM>{expression} = {bracketsExpanded}.</BM> Note that the new brackets here are very much needed.</Translation></Par>
+	},
 }
 
 // Step 2.
-function NumbersSimplifiedProblem({ solution }: Content['Problem']) {
-	const { expression } = solution
-	return <>
-		<Par><Translation>Simplify all products and powers of numbers.</Translation></Par>
-		<StepInputArea><ExpressionInput fieldId="numbersSimplified" prefix={<M>{expression}=</M>} fullWidth preset="algebra" features={{ division: false, roots: false }} validateDomainValue={validateWithVariables(expression.collectVariables())} /></StepInputArea>
-	</>
-}
-
-function NumbersSimplifiedSolution({ solution }: Content['Solution']) {
-	const { bracketsExpanded, numbersSimplified } = solution
-	return <Par><Translation>By reducing <M>{bracketsExpanded.find(exp => exp.isPower() && exp.isNumeric())!}</M> to <M>{numbersSimplified.find(exp => exp.isNumeric())!}</M> we can write <BM>{bracketsExpanded} = {numbersSimplified}.</BM></Translation></Par>
+const simplifyNumbers = {
+	Problem({ solution: { expression } }: Content['Problem']) {
+		return <>
+			<Par><Translation>Simplify all products and powers of numbers.</Translation></Par>
+			<StepInputArea><ExpressionInput fieldId="numbersSimplified" prefix={<M>{expression}=</M>} fullWidth preset="algebra" features={{ division: false, roots: false }} validateDomainValue={validateWithVariables(expression.collectVariables())} /></StepInputArea>
+		</>
+	},
+	Solution({ solution: { bracketsExpanded, numbersSimplified } }: Content['Solution']) {
+		return <Par><Translation>By reducing <M>{bracketsExpanded.find(exp => exp.isPower() && exp.isNumeric())!}</M> to <M>{numbersSimplified.find(exp => exp.isNumeric())!}</M> we can write <BM>{bracketsExpanded} = {numbersSimplified}.</BM></Translation></Par>
+	},
 }
 
 // Step 3.
-function FinalAnswerProblem({ solution }: Content['Problem']) {
-	const { expression } = solution
-	return <>
-		<Par><Translation>Turn the power of a power into a single power and simplify the resulting exponent.</Translation></Par>
-		<StepInputArea><ExpressionInput fieldId="ans" prefix={<M>{expression}=</M>} fullWidth preset="algebra" features={{ division: false, roots: false }} validateDomainValue={validateWithVariables(expression.collectVariables())} /></StepInputArea>
-	</>
-}
-
-function FinalAnswerSolution({ solution }: Content['Solution']) {
-	const { expression, numbersSimplified, powersMerged, ans } = solution
-	return <Par><Translation>We can pull the outer power in <M>{numbersSimplified.find(exp => exp.isPower() && !exp.base.isPower())!}</M> into the exponent, where it becomes a multiplication <M>{powersMerged.find(exp => exp.isPower())!}</M> (rule 3), which in turn becomes <M>{ans.find(exp => exp.isPower())!}</M>. This leads us to the final result, <BM>{expression} = {ans}.</BM></Translation></Par>
+const reducePowers = {
+	Problem({ solution: { expression } }: Content['Problem']) {
+		return <>
+			<Par><Translation>Turn the power of a power into a single power and simplify the resulting exponent.</Translation></Par>
+			<StepInputArea><ExpressionInput fieldId="ans" prefix={<M>{expression}=</M>} fullWidth preset="algebra" features={{ division: false, roots: false }} validateDomainValue={validateWithVariables(expression.collectVariables())} /></StepInputArea>
+		</>
+	},
+	Solution({ solution: { expression, numbersSimplified, powersMerged, ans } }: Content['Solution']) {
+		return <Par><Translation>We can pull the outer power in <M>{numbersSimplified.find(exp => exp.isPower() && !exp.base.isPower())!}</M> into the exponent, where it becomes a multiplication <M>{powersMerged.find(exp => exp.isPower())!}</M> (rule 3), which in turn becomes <M>{ans.find(exp => exp.isPower())!}</M>. This leads us to the final result, <BM>{expression} = {ans}.</BM></Translation></Par>
+	},
 }
 
 // Build.
 export const exerciseComponent = createMathematicsStepExerciseComponent(definition, {
 	Problem,
-	steps: [
-		{ Problem: BracketsExpandedProblem, Solution: BracketsExpandedSolution },
-		{ Problem: NumbersSimplifiedProblem, Solution: NumbersSimplifiedSolution },
-		{ Problem: FinalAnswerProblem, Solution: FinalAnswerSolution },
-	],
+	steps: [expandBrackets, simplifyNumbers, reducePowers],
 })

@@ -14,8 +14,7 @@ const definition = exercises.mathematics.algebra.expressions.brackets.expandDoub
 type Content = StepExerciseComponentData<typeof definition>
 
 // Main problem.
-function Problem({ solution }: Content['Problem']) {
-	const { expression } = solution
+function Problem({ solution: { expression } }: Content['Problem']) {
 	return <>
 		<Par><Translation>Consider the expression <BM>{expression}.</BM> Expand the brackets and simplify the result as much as possible.</Translation></Par>
 		<StepInputArea><ExpressionInput fieldId="ans" prefix={<M>{expression}=</M>} fullWidth preset="algebra" features={{ division: false, roots: false }} validateDomainValue={validateWithVariables(expression.collectVariables())} /></StepInputArea>
@@ -23,73 +22,64 @@ function Problem({ solution }: Content['Problem']) {
 }
 
 // Step 1.
-function MultiplicationProblem({ solution }: Content['Problem']) {
-	const { expression } = solution
-	return <>
-		<Par><Translation>Use the definition of the square to rewrite <M>{expression}</M> as a multiplication <M>\left(\ldots\right)\left(\ldots\right)</M> without any square outside the brackets.</Translation></Par>
-		<StepInputArea><ExpressionInput fieldId="multiplication" prefix={<M>{expression}=</M>} fullWidth preset="algebra" features={{ division: false, roots: false }} validateDomainValue={validateWithVariables(expression.collectVariables())} /></StepInputArea>
-	</>
-}
-
-function MultiplicationSolution({ solution }: Content['Solution']) {
-	const { expression, multiplication } = solution
-	return <Par><Translation>A square simply means an expression multiplied by itself. So we can write <BM>{expression} = {multiplication}.</BM></Translation></Par>
+const rewriteMultiplication = {
+	Problem({ solution: { expression } }: Content['Problem']) {
+		return <>
+			<Par><Translation>Use the definition of the square to rewrite <M>{expression}</M> as a multiplication <M>\left(\ldots\right)\left(\ldots\right)</M> without any square outside the brackets.</Translation></Par>
+			<StepInputArea><ExpressionInput fieldId="multiplication" prefix={<M>{expression}=</M>} fullWidth preset="algebra" features={{ division: false, roots: false }} validateDomainValue={validateWithVariables(expression.collectVariables())} /></StepInputArea>
+		</>
+	},
+	Solution({ solution: { expression, multiplication } }: Content['Solution']) {
+		return <Par><Translation>A square simply means an expression multiplied by itself. So we can write <BM>{expression} = {multiplication}.</BM></Translation></Par>
+	},
 }
 
 // Step 2.
-function FirstExpandedProblem({ solution }: Content['Problem']) {
-	const { expression } = solution
-	return <>
-		<Par><Translation>Expand the left set of brackets, while keeping the right set of brackets intact. Treat the right set of brackets as a single number, which technically it is.</Translation></Par>
-		<StepInputArea><ExpressionInput fieldId="firstExpanded" prefix={<M>{expression}=</M>} fullWidth preset="algebra" features={{ division: false, roots: false }} validateDomainValue={validateWithVariables(expression.collectVariables())} /></StepInputArea>
-	</>
-}
-
-function FirstExpandedSolution({ solution }: Content['Solution']) {
-	const { factor, multiplication, firstExpanded } = solution
-	return <Par><Translation>We multiply each of the terms <M>{factor.terms[0]!}</M> and <M>{factor.terms[1]!}</M> in the left set of brackets by the full right brackets. This results in <BM>{multiplication} = {firstExpanded}.</BM></Translation></Par>
+const expandFirst = {
+	Problem({ solution: { expression } }: Content['Problem']) {
+		return <>
+			<Par><Translation>Expand the left set of brackets, while keeping the right set of brackets intact. Treat the right set of brackets as a single number, which technically it is.</Translation></Par>
+			<StepInputArea><ExpressionInput fieldId="firstExpanded" prefix={<M>{expression}=</M>} fullWidth preset="algebra" features={{ division: false, roots: false }} validateDomainValue={validateWithVariables(expression.collectVariables())} /></StepInputArea>
+		</>
+	},
+	Solution({ solution: { factor, multiplication, firstExpanded } }: Content['Solution']) {
+		return <Par><Translation>We multiply each of the terms <M>{factor.terms[0]!}</M> and <M>{factor.terms[1]!}</M> in the left set of brackets by the full right brackets. This results in <BM>{multiplication} = {firstExpanded}.</BM></Translation></Par>
+	},
 }
 
 // Step 3.
-function AllExpandedProblem({ solution }: Content['Problem']) {
-	const { expression } = solution
-	return <>
-		<Par><Translation>Expand all remaining brackets.</Translation></Par>
-		<StepInputArea><ExpressionInput fieldId="allExpanded" prefix={<M>{expression}=</M>} fullWidth preset="algebra" features={{ division: false, roots: false }} validateDomainValue={validateWithVariables(expression.collectVariables())} /></StepInputArea>
-	</>
-}
-
-function AllExpandedSolution({ solution }: Content['Solution']) {
-	const { firstExpanded, allExpanded } = solution
-	return <Par><Translation>Expanding the remaining brackets in the usual way results in <BM>{firstExpanded} = {allExpanded}.</BM></Translation></Par>
+const expandRemaining = {
+	Problem({ solution: { expression } }: Content['Problem']) {
+		return <>
+			<Par><Translation>Expand all remaining brackets.</Translation></Par>
+			<StepInputArea><ExpressionInput fieldId="allExpanded" prefix={<M>{expression}=</M>} fullWidth preset="algebra" features={{ division: false, roots: false }} validateDomainValue={validateWithVariables(expression.collectVariables())} /></StepInputArea>
+		</>
+	},
+	Solution({ solution: { firstExpanded, allExpanded } }: Content['Solution']) {
+		return <Par><Translation>Expanding the remaining brackets in the usual way results in <BM>{firstExpanded} = {allExpanded}.</BM></Translation></Par>
+	},
 }
 
 // Step 4.
-function FinalAnswerProblem({ solution }: Content['Problem']) {
-	const { variables, expression } = solution
-	return <>
-		<Par><Translation>Merge similar terms (with equal power of <M>{variables.x!}</M>) together to simplify the result as much as possible.</Translation></Par>
-		<StepInputArea><ExpressionInput fieldId="ans" prefix={<M>{expression}=</M>} fullWidth preset="algebra" features={{ division: false, roots: false }} validateDomainValue={validateWithVariables(expression.collectVariables())} /></StepInputArea>
-	</>
-}
-
-function FinalAnswerSolution({ solution }: Content['Solution']) {
-	const { jointFactor, expression, allExpanded, ans, xFactors, xFactorsMerged } = solution
-	return <Translation>
-		<Par>There are two terms that have <M>{jointFactor}</M> as a factor, being <M>{xFactors[0]!}</M> and again <M>{xFactors[1]!}</M>. Together these can be written as <M>{xFactorsMerged}</M>. The resulting expression then becomes <BM>{allExpanded} = {ans}.</BM> This is our final answer. In short, <M>{expression} = {ans}</M>.</Par>
-		<SubHead sx={undefined}>Short-cut</SubHead>
-		<Par>There is a possible short-cut for this question. A square of a sum, like <M>\left(a+b\right)^2</M>, always comes out as <M>a^2 + 2ab + b^2</M>. Using this knowledge, we could have also directly seen that <BM>{expression} = {ans}.</BM></Par>
-	</Translation>
+const mergeTerms = {
+	Problem({ solution: { variables, expression } }: Content['Problem']) {
+		return <>
+			<Par><Translation>Merge similar terms (with equal power of <M>{variables.x!}</M>) together to simplify the result as much as possible.</Translation></Par>
+			<StepInputArea><ExpressionInput fieldId="ans" prefix={<M>{expression}=</M>} fullWidth preset="algebra" features={{ division: false, roots: false }} validateDomainValue={validateWithVariables(expression.collectVariables())} /></StepInputArea>
+		</>
+	},
+	Solution({ solution: { jointFactor, expression, allExpanded, ans, xFactors, xFactorsMerged } }: Content['Solution']) {
+		return <Translation>
+			<Par>There are two terms that have <M>{jointFactor}</M> as a factor, being <M>{xFactors[0]!}</M> and again <M>{xFactors[1]!}</M>. Together these can be written as <M>{xFactorsMerged}</M>. The resulting expression then becomes <BM>{allExpanded} = {ans}.</BM> This is our final answer. In short, <M>{expression} = {ans}</M>.</Par>
+			<SubHead sx={undefined}>Short-cut</SubHead>
+			<Par>There is a possible short-cut for this question. A square of a sum, like <M>\left(a+b\right)^2</M>, always comes out as <M>a^2 + 2ab + b^2</M>. Using this knowledge, we could have also directly seen that <BM>{expression} = {ans}.</BM></Par>
+		</Translation>
+	},
 }
 
 // Build.
 export const exerciseComponent = createMathematicsStepExerciseComponent(definition, {
 	Problem,
-	steps: [
-		{ Problem: MultiplicationProblem, Solution: MultiplicationSolution },
-		{ Problem: FirstExpandedProblem, Solution: FirstExpandedSolution },
-		{ Problem: AllExpandedProblem, Solution: AllExpandedSolution },
-		{ Problem: FinalAnswerProblem, Solution: FinalAnswerSolution },
-	],
+	steps: [rewriteMultiplication, expandFirst, expandRemaining, mergeTerms],
 	feedback: { fields: { firstExpanded: [checkBracketProduct] } },
 })
