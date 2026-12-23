@@ -28,9 +28,9 @@
 						<source>Starting…</source>
 					</segment>
 				</unit>
-				<unit id="loadingSolution">
+				<unit id="loadingExercise">
 					<segment>
-						<source>Loading solution…</source>
+						<source>Loading exercise</source>
 					</segment>
 				</unit>
 				<unit id="solutionError">

@@ -6,11 +6,12 @@ import { last, repeat, count } from '@step-wise/js-utils'
 import { moduleTree } from '@step-wise/module-tree'
 import { hasExercises } from '@step-wise/exercises'
 import { Translation, TranslationCatalog, TranslationGroup } from '@step-wise/i18n'
+import { LoadingIndicator } from '@step-wise/react-components'
 
 import { useUserWithSkills } from 'api'
 
 import { RelativeTime } from 'i18n'
-import { Head, Par, LoadingIndicator, ErrorNote } from 'ui/components'
+import { Head, Par, ErrorNote } from 'ui/components'
 import { usePaths } from 'ui/routingTools'
 
 import { SkillFlask } from '../../skills'

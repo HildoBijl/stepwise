@@ -1,10 +1,11 @@
 import { useState, useCallback, useMemo } from 'react'
 import { useParams } from 'react-router-dom'
 
-import { useUserWithSkills } from 'api'
 import { Translation, TranslationCatalog, TranslationGroup } from '@step-wise/i18n'
+import { LoadingIndicator } from '@step-wise/react-components'
 
-import { Info, LoadingIndicator, ErrorNote } from 'ui/components'
+import { useUserWithSkills } from 'api'
+import { Info, ErrorNote } from 'ui/components'
 
 import { useSkillId } from '../../skills'
 import { processStudentForCourse } from '../../courses'

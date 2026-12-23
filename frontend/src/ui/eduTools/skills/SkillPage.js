@@ -4,8 +4,8 @@ import { lowerFirst, mapValues } from '@step-wise/js-utils'
 import { moduleTree } from '@step-wise/module-tree'
 import { hasExercises, hasExamples } from '@step-wise/exercises'
 import { useTextTranslation } from '@step-wise/i18n'
+import { LoadingIndicator } from '@step-wise/react-components'
 
-import { LoadingNote } from 'ui/components'
 import { TabPages, tabData } from 'ui/routingTools'
 
 import { ExamplePage, ExercisePage, ExercisePageForUser } from '../exercises'
@@ -22,7 +22,7 @@ export function SkillPage() {
 }
 
 export function SkillPageForSkill({ skillId, freePracticeMode = false, onNewExercise }) {
-	const loadingSkillPages = useTextTranslation({ folder: ['eduTools', 'pages'], catalog: 'skillPage', group: ['loadingNotes'], id: 'loadingSkillPages', source: 'Loading skill pages...' })
+	const loadingSkillPages = useTextTranslation({ folder: ['eduTools', 'pages'], catalog: 'skillPage', group: ['loadingNotes'], id: 'loadingSkillPages', source: 'Loading skill pages' })
 	const [loadedForSkillId, setLoadedForSkillId] = useState()
 	const Pages = useRef(null)
 
@@ -84,7 +84,7 @@ export function SkillPageForSkill({ skillId, freePracticeMode = false, onNewExer
 
 	// Upon loading, show a loading note.
 	if (!loadedForSkillId)
-		return <LoadingNote text={loadingSkillPages} />
+		return <LoadingIndicator message={loadingSkillPages} />
 
 	// When we need to filter tabs, like in the free practice mode, then do so.
 	const freePracticeModeTabs = ['practice', 'formulas', 'references']

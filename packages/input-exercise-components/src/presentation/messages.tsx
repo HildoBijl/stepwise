@@ -20,7 +20,7 @@ export const messages = {
 	submitting: <Translation {...sharedAddress} id="submitting">Submitting…</Translation>,
 	next: <Translation {...sharedAddress} id="next">Next exercise</Translation>,
 	starting: <Translation {...sharedAddress} id="starting">Starting…</Translation>,
-	loadingSolution: <Translation {...sharedAddress} id="loadingSolution">Loading solution…</Translation>,
+	loadingExercise: <Translation {...sharedAddress} id="loadingExercise">Loading exercise</Translation>,
 	solutionError: <Translation {...sharedAddress} id="solutionError">The solution could not be loaded.</Translation>,
 	operationError: <Translation {...sharedAddress} id="operationError">The exercise action failed. Try again.</Translation>,
 

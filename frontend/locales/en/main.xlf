@@ -13,11 +13,6 @@
 				</segment>
 			</unit>
 		</group>
-		<unit id="loading">
-			<segment>
-				<source>Loading ... <ph id="x1" type="ui" subType="xlf:var" swi18n:name="text"/></source>
-			</segment>
-		</unit>
 		<group id="errorNote">
 			<unit id="title">
 				<segment>

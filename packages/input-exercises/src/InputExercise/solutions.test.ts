@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 
-import { resolveSolution, resolveStaticSolution, resolveUpdatedInputDependency } from './solutions.ts'
+import { computeSolution, computeStaticSolution, resolveSolution, resolveStaticSolution, resolveUpdatedInputDependency } from './solutions.ts'
 import type { UpdateInputDependencyData } from './types.ts'
 
 describe('resolveUpdatedInputDependency', () => {
@@ -20,6 +20,19 @@ describe('resolveUpdatedInputDependency', () => {
 })
 
 describe('solution resolution', () => {
+	it('preserves synchronous solutions and combines static and dynamic fields immediately', () => {
+		const definition = { getStaticSolution: () => ({ base: 2 }), getSolution: () => ({ answer: 9 }) }
+		const staticSolution = computeStaticSolution(definition, {}, undefined)
+		expect(staticSolution).toEqual({ base: 2 })
+		expect(computeSolution(definition, {}, undefined, { base: 2 }, undefined)).toEqual({ base: 2, answer: 9 })
+	})
+
+	it('returns promises for asynchronous solution callbacks', async () => {
+		const definition = { getStaticSolution: async () => ({ base: 2 }), getSolution: async () => ({ answer: 9 }) }
+		await expect(computeStaticSolution(definition, {}, undefined)).resolves.toEqual({ base: 2 })
+		await expect(computeSolution(definition, {}, undefined, { base: 2 }, undefined)).resolves.toEqual({ base: 2, answer: 9 })
+	})
+
 	it('returns an empty static solution when no static generator is defined', async () => {
 		await expect(resolveStaticSolution({}, { value: 3 }, undefined)).resolves.toEqual({})
 	})

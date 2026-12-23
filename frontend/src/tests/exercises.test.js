@@ -102,7 +102,7 @@ describe('Check all exercises:', () => {
 									}
 									await queries.findByRole('button', { name: 'Next exercise' })
 								}
-								await waitFor(() => expect(queries.queryByText('Loading solution…')).toBeNull())
+								await waitFor(() => expect(queries.queryByText('Loading exercise')).toBeNull())
 								expect(queries.queryByText('The solution could not be loaded.')).toBeNull()
 								expect(container.querySelector('form')).toBeTruthy()
 							} finally {

@@ -122,7 +122,7 @@ An indexed message can also be a function. These functions receive the usual fee
 
 When the definition supplies `getSolution`, the exercise waits for it to resolve before rendering. All Problem and Solution components receive both `parameters` and `solution`, as do custom feedback checks. The inferred solution type is defined for these callbacks. For a definition without `getSolution`, `solution` is `undefined`, and a worked solution can provide a textual explanation in this case.
 
-Solution resolution is shared within the attempt. It caches the static part separately from the result for the current input dependency. The problem, worked solution, feedback, and solution insertion can use the same result. Loading and errors are displayed centrally. A change to the input dependency temporarily hides the exercise while its new solution loads, preserving mounted form state. Descendants that need solution data directly can use `useExerciseSolution()`, which returns the resolved solution or `undefined` for exercises without one.
+Solution resolution is shared within the attempt. It caches the static part separately from the result for the current input dependency. The problem, worked solution, feedback, and solution insertion can use the same result. Synchronous solutions render immediately. Asynchronous solutions use a fading loading indicator, preserving mounted form state while an input dependency changes. Errors are displayed centrally. Descendants that need solution data directly can use `useExerciseSolution()`, which returns the resolved solution or `undefined` for exercises without one.
 
 The worked solution is available in examples, inspection, and finished attempts. The panel opens by default after giving up and in inspection.
 

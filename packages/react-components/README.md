@@ -42,6 +42,11 @@ export function WideTable() {
 The component observes both its container and contents, so the scrollbar automatically appears, disappears, and resizes when their dimensions change.
 
 
+## LoadingIndicator
+
+`LoadingIndicator` displays a centered Material UI progress spinner, with optional text or React content passed as `message`. It fades in gradually after a short delay, so brief loading states cause minimal visual interruption.
+
+
 ## Related packages
 
 - `@step-wise/browser-utils` contains framework-independent browser and DOM primitives.

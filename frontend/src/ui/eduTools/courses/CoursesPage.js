@@ -3,10 +3,11 @@ import { Alert, AlertTitle, Box } from '@mui/material'
 
 import { count } from '@step-wise/js-utils'
 import { Translation, TranslationCatalog, TranslationGroup } from '@step-wise/i18n'
+import { LoadingIndicator } from '@step-wise/react-components'
 
 import { useSkillLevels, useMyCourses } from 'api'
 
-import { Head, LoadingIndicator, ErrorNote } from 'ui/components'
+import { Head, ErrorNote } from 'ui/components'
 
 import { analyzeCourseProgress } from './courseAnalysis'
 import { StudentTile, TeacherTile, AddCourseTile } from './Tile'

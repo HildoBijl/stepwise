@@ -232,6 +232,8 @@ The package exports focused helpers for consumers implementing the lifecycle:
 - `resolveStaticSolution(definition, parameters, context)`
 - `resolveSolution(definition, parameters, inputDependency, staticSolution, context)`
 
+The solution resolution helpers return promises. Consumers that need to preserve synchronous calculation can use `computeStaticSolution` and `computeSolution` with the same arguments. These return the solution directly when the underlying callback is synchronous, or a promise when it is asynchronous.
+
 
 ## Execution context
 

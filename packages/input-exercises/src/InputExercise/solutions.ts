@@ -1,3 +1,5 @@
+import type { Awaitable } from '@step-wise/js-utils'
+
 import type { InputDependency, InputExerciseMetadata, InputExerciseParameters, InputExerciseSolution, InputExerciseSpec, UpdateInputDependencyData } from './types.ts'
 
 type SolutionCallbacks<
@@ -7,7 +9,22 @@ type SolutionCallbacks<
 	TContext,
 > = Pick<InputExerciseSpec<InputExerciseMetadata, TParameters, TSolution, TInputDependency, TContext>, 'getStaticSolution' | 'updateInputDependency' | 'getSolution'>
 
-// Resolve the reusable input-independent portion of a solution.
+// Compute the reusable input-independent portion of a solution, preserving synchronous results.
+export function computeStaticSolution<
+	TParameters extends InputExerciseParameters = InputExerciseParameters,
+	TSolution extends InputExerciseSolution = InputExerciseSolution,
+	TInputDependency = InputDependency,
+	TContext = undefined,
+>(
+	definition: SolutionCallbacks<TParameters, TSolution, TInputDependency, TContext>,
+	parameters: TParameters,
+	context: TContext,
+): Awaitable<Partial<TSolution>> {
+	const solution = definition.getStaticSolution === undefined ? {} : definition.getStaticSolution({ parameters, context })
+	return isPromise(solution) ? Promise.resolve(solution) : solution
+}
+
+// Resolve the static solution through the asynchronous API.
 export async function resolveStaticSolution<
 	TParameters extends InputExerciseParameters = InputExerciseParameters,
 	TSolution extends InputExerciseSolution = InputExerciseSolution,
@@ -18,7 +35,7 @@ export async function resolveStaticSolution<
 	parameters: TParameters,
 	context: TContext,
 ): Promise<Partial<TSolution>> {
-	return definition.getStaticSolution === undefined ? {} : await definition.getStaticSolution({ parameters, context })
+	return computeStaticSolution(definition, parameters, context)
 }
 
 // Update the dependency with the input submitted for the current exercise step.
@@ -34,7 +51,26 @@ export async function resolveUpdatedInputDependency<
 	return definition.updateInputDependency === undefined ? data.previousInputDependency : await definition.updateInputDependency(data)
 }
 
-// Resolve the complete solution by combining its static and dynamic portions.
+// Compute the complete solution by combining its static and dynamic portions, preserving synchronous results.
+export function computeSolution<
+	TParameters extends InputExerciseParameters = InputExerciseParameters,
+	TSolution extends InputExerciseSolution = InputExerciseSolution,
+	TInputDependency = InputDependency,
+	TContext = undefined,
+>(
+	definition: SolutionCallbacks<TParameters, TSolution, TInputDependency, TContext>,
+	parameters: TParameters,
+	inputDependency: TInputDependency | undefined,
+	staticSolution: Partial<TSolution>,
+	context: TContext,
+): Awaitable<TSolution | undefined> {
+	if (definition.getSolution === undefined) return undefined
+	const dynamicSolution = definition.getSolution({ parameters, inputDependency, staticSolution, context })
+	const merge = (dynamic: Partial<TSolution>): TSolution => ({ ...staticSolution, ...dynamic }) as TSolution
+	return isPromise(dynamicSolution) ? Promise.resolve(dynamicSolution).then(merge) : merge(dynamicSolution)
+}
+
+// Resolve the complete solution through the asynchronous API.
 export async function resolveSolution<
 	TParameters extends InputExerciseParameters = InputExerciseParameters,
 	TSolution extends InputExerciseSolution = InputExerciseSolution,
@@ -47,7 +83,9 @@ export async function resolveSolution<
 	staticSolution: Partial<TSolution>,
 	context: TContext,
 ): Promise<TSolution | undefined> {
-	if (definition.getSolution === undefined) return undefined
-	const dynamicSolution = await definition.getSolution({ parameters, inputDependency, staticSolution, context })
-	return { ...staticSolution, ...dynamicSolution } as TSolution
+	return computeSolution(definition, parameters, inputDependency, staticSolution, context)
+}
+
+function isPromise<T>(value: Awaitable<T>): value is Promise<T> {
+	return typeof (value as Promise<T> | undefined)?.then === 'function'
 }

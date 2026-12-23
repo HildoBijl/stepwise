@@ -2,10 +2,11 @@ import { useEffect } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 
 import { useLocalStorageState } from '@step-wise/react-utils'
+import { LoadingIndicator } from '@step-wise/react-components'
 
 import { isStudentCourse, isTeacherCourse, useIsAdmin, useUser } from 'api'
 import { usePaths } from 'ui/routingTools'
-import { LoadingIndicator, ErrorNote } from 'ui/components'
+import { ErrorNote } from 'ui/components'
 
 import { useCourseData } from '../components'
 import { CoursePageForExternal } from './CoursePageForExternal'

@@ -4,8 +4,9 @@ import { Alert, Button } from '@mui/material'
 import { type ExerciseCollection, type ExerciseUnavailable, LocalExerciseSession } from '@step-wise/exercise-manager'
 import { Translation, TranslationGroup, useTextTranslation } from '@step-wise/i18n'
 import type { SkillId } from '@step-wise/module-tree-definition'
+import { LoadingIndicator } from '@step-wise/react-components'
 
-import { ErrorBoundary, ErrorNote, LoadingNote } from 'ui/components'
+import { ErrorBoundary, ErrorNote } from 'ui/components'
 import { PageVirtualKeyboard } from 'ui/layout/VirtualKeyboard/PageVirtualKeyboard'
 
 import { ModuleTranslationScope } from '../../skills/components'
@@ -23,7 +24,7 @@ export function ManagedExercise({ skillId, kind, children }: {
 }
 
 function RegisteredExercise({ skillId, kind, children }: Parameters<typeof ManagedExercise>[0]) {
-	const loading = useTextTranslation({ ...notes, id: 'loadingExerciseComponent', source: 'Loading exercise component...' })
+	const loading = useTextTranslation({ ...notes, id: 'loadingExerciseComponent', source: 'Loading exercise component' })
 	const crashed = useTextTranslation({ ...notes, id: 'exerciseCrashed', source: 'Oops ... the exercise crashed.' })
 	const [result, setResult] = useState<{ exercises: ExerciseCollection<undefined> } | { error: unknown }>()
 	useEffect(() => {
@@ -35,7 +36,7 @@ function RegisteredExercise({ skillId, kind, children }: Parameters<typeof Manag
 		return () => { active = false }
 	}, [skillId, kind])
 
-	if (!result) return <LoadingNote text={loading} />
+	if (!result) return <LoadingIndicator message={loading} />
 	if ('error' in result) return <ErrorNote error={result.error} />
 	if (result.exercises.length === 0) return <ExerciseUnavailableNote />
 	return <ErrorBoundary text={crashed}>
@@ -63,13 +64,13 @@ export function LocalExercisePage({ skillId, mode, exerciseId }: { skillId: Skil
 }
 
 export function GeneratingExercise() {
-	const text = useTextTranslation({ ...notes, id: 'generatingNewExercise', source: 'Generating new exercise...' })
-	return <LoadingNote text={text} />
+	const text = useTextTranslation({ ...notes, id: 'generatingNewExercise', source: 'Generating new exercise' })
+	return <LoadingIndicator message={text} />
 }
 
 export function ExerciseDataLoading() {
-	const text = useTextTranslation({ ...notes, id: 'loadingExerciseData', source: 'Loading exercise data...' })
-	return <LoadingNote text={text} />
+	const text = useTextTranslation({ ...notes, id: 'loadingExerciseData', source: 'Loading exercise data' })
+	return <LoadingIndicator message={text} />
 }
 
 function ExerciseUnavailableNote() {

@@ -4,22 +4,22 @@
 		<group id="loadingNotes">
 			<unit id="loadingUserData">
 				<segment>
-					<source>Loading user data...</source>
+					<source>Loading user data</source>
 				</segment>
 			</unit>
 			<unit id="loadingSkillPages">
 				<segment>
-					<source>Loading skill pages...</source>
+					<source>Loading skill pages</source>
 				</segment>
 			</unit>
 			<unit id="loadingExerciseData">
 				<segment>
-					<source>Loading exercise data...</source>
+					<source>Loading exercise data</source>
 				</segment>
 			</unit>
 			<unit id="generatingNewExercise">
 				<segment>
-					<source>Generating new exercise...</source>
+					<source>Generating new exercise</source>
 				</segment>
 			</unit>
 			<unit id="noExercises">
@@ -29,7 +29,7 @@
 			</unit>
 			<unit id="loadingExerciseComponent">
 				<segment>
-					<source>Loading exercise component...</source>
+					<source>Loading exercise component</source>
 				</segment>
 			</unit>
 			<unit id="exerciseCrashed">

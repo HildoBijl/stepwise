@@ -15,12 +15,6 @@
 				</segment>
 			</unit>
 		</group>
-		<unit id="loading">
-			<segment>
-				<source>Loading ... <ph id="x1" type="ui" subType="xlf:var" swi18n:name="text"/></source>
-				<target swi18n:sourceContentFingerprint="295ea2ebf4e23db5" swi18n:sourceStructureFingerprint="c0db093aa7a9c3b3">Laden ... <ph id="x1" type="ui" subType="xlf:var" swi18n:name="text"/></target>
-			</segment>
-		</unit>
 		<group id="errorNote">
 			<unit id="title">
 				<segment>

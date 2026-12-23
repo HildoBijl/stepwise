@@ -39,6 +39,7 @@
 		"@step-wise/input-components": "^0.1.0",
 		"@step-wise/input-exercises": "^0.3.1",
 		"@step-wise/input-interpretation": "^0.1.1",
+		"@step-wise/react-components": "^0.1.0",
 		"@step-wise/react-utils": "^0.1.2"
 	},
 	"peerDependencies": {

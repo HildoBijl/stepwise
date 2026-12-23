@@ -3,9 +3,11 @@ import { useNavigate } from 'react-router-dom'
 import { IconButton, useMediaQuery } from '@mui/material'
 import { Settings as SettingsIcon } from '@mui/icons-material'
 
+import { LoadingIndicator } from '@step-wise/react-components'
+
 import { isStudentCourse, isTeacherCourse, useIsAdmin } from 'api'
 import { usePaths } from 'ui/routingTools'
-import { LoadingIndicator, ErrorNote } from 'ui/components'
+import { ErrorNote } from 'ui/components'
 
 import { useCourseData } from '../components'
 

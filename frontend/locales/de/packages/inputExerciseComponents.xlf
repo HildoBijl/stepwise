@@ -33,10 +33,10 @@
 						<target swi18n:sourceContentFingerprint="6921d1a5e47547fa" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Wird gestartet…</target>
 					</segment>
 				</unit>
-				<unit id="loadingSolution">
+				<unit id="loadingExercise">
 					<segment>
-						<source>Loading solution…</source>
-						<target swi18n:sourceContentFingerprint="93f298eb0112aab1" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Lösung wird geladen…</target>
+						<source>Loading exercise</source>
+						<target swi18n:sourceContentFingerprint="c555b3c4aa21ecaa" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Die Übung wird geladen</target>
 					</segment>
 				</unit>
 				<unit id="solutionError">

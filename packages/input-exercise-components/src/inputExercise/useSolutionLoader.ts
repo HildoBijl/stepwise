@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 
-import { type InputExerciseMetadata, type InputExerciseParameters, type InputExerciseSolution, type InputExerciseSpec, type InputExerciseValueOperations, resolveSolution, resolveStaticSolution } from '@step-wise/input-exercises'
+import { type InputExerciseMetadata, type InputExerciseParameters, type InputExerciseSolution, type InputExerciseSpec, type InputExerciseValueOperations, computeSolution, computeStaticSolution } from '@step-wise/input-exercises'
 
 // Input: data needed to set up the solution loader function.
 export type SolutionLoaderOptions<TParameters extends InputExerciseParameters, TSolution extends InputExerciseSolution, TDependency, TContext> = {
@@ -15,17 +15,29 @@ type SolutionDefinition<TParameters extends InputExerciseParameters, TSolution e
 type SolutionLoadResult<TSolution> = { status: 'unavailable' } | { status: 'ready', solution: TSolution } | { status: 'error', error: unknown }
 export type SolutionLoader<TSolution extends InputExerciseSolution = InputExerciseSolution> = {
 	load: () => Promise<TSolution | undefined>
-	loadResult: () => Promise<SolutionLoadResult<TSolution>>
+	loadResult: () => SolutionLoadResult<TSolution> | Promise<SolutionLoadResult<TSolution>>
 }
 export type DependencySolutionLoader<TSolution extends InputExerciseSolution = InputExerciseSolution> = (storedDependency: unknown) => Promise<TSolution | undefined>
 
-// Create a loader for the solution. Share the same promise across all consumers.
-function createSolutionLoader<TSolution extends InputExerciseSolution>(load: () => Promise<TSolution | undefined>): SolutionLoader<TSolution> {
-	let request: Promise<SolutionLoadResult<TSolution>> | undefined
-	const loadResult = () => request ??= load().then<SolutionLoadResult<TSolution>, SolutionLoadResult<TSolution>>(
-		solution => solution === undefined ? { status: 'unavailable' } : { status: 'ready', solution },
-		error => ({ status: 'error', error }),
-	)
+// Create a loader for the solution. Share pending requests and completed results across all consumers.
+function createSolutionLoader<TSolution extends InputExerciseSolution>(load: () => TSolution | undefined | Promise<TSolution | undefined>): SolutionLoader<TSolution> {
+	// Set up memory.
+	let request: SolutionLoadResult<TSolution> | Promise<SolutionLoadResult<TSolution>> | undefined
+	const storeSolution = (solution: TSolution | undefined): SolutionLoadResult<TSolution> => request = solution === undefined ? { status: 'unavailable' } : { status: 'ready', solution }
+	const storeError = (error: unknown): SolutionLoadResult<TSolution> => request = { status: 'error', error }
+
+	// Set up a handler that loads the solution. On a synchronous getSolution function, return it instantly.
+	const loadResult = (): SolutionLoadResult<TSolution> | Promise<SolutionLoadResult<TSolution>> => {
+		if (request) return request
+		try {
+			const solution = load()
+			return solution instanceof Promise ? request = solution.then(storeSolution, storeError) : storeSolution(solution)
+		} catch (error) {
+			return storeError(error)
+		}
+	}
+
+	// Return handler functions.
 	return {
 		load: async () => {
 			const result = await loadResult()
@@ -43,23 +55,26 @@ export function useSolutionLoader<TParameters extends InputExerciseParameters, T
 		if (!definition.getSolution) return undefined
 
 		// Set up memory for the static solution and requests for the full solution.
-		let staticRequest: Promise<Partial<TSolution>> | undefined
+		const staticLoader = createSolutionLoader(() => computeStaticSolution(definition, parameters, context))
 		const requests = new Map<string | undefined, SolutionLoader<TSolution>>()
 
 		// Retrieve the shared solution loader for a given dependency.
 		return (dependency: unknown): SolutionLoader<TSolution> => {
-			// If this has been requested before, return the promise.
+			// If this has been requested before, return the cached loader.
 			const key = JSON.stringify(dependency)
 			const existing = requests.get(key)
 			if (existing) return existing
 
 			// Load the static solution, and then request the full solution when needed.
 			const request = createSolutionLoader(() => {
-				staticRequest ??= resolveStaticSolution(definition, parameters, context)
-				return staticRequest.then(staticSolution => {
+				const loadDynamicSolution = (result: SolutionLoadResult<Partial<TSolution>>) => {
+					if (result.status === 'error') throw result.error
+					const staticSolution = result.status === 'ready' ? result.solution : {}
 					const inputDependency = dependency === undefined ? undefined : definition.valueOperations.deserialize(dependency) as TDependency
-					return resolveSolution(definition, parameters, inputDependency, staticSolution, context)
-				})
+					return computeSolution(definition, parameters, inputDependency, staticSolution, context)
+				}
+				const result = staticLoader.loadResult()
+				return result instanceof Promise ? result.then(loadDynamicSolution) : loadDynamicSolution(result)
 			})
 
 			// Remember the request that was made.

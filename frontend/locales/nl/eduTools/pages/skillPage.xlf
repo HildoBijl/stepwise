@@ -4,26 +4,26 @@
 		<group id="loadingNotes">
 			<unit id="loadingUserData">
 				<segment>
-					<source>Loading user data...</source>
-					<target swi18n:sourceContentFingerprint="b84b73c8bfcf2483" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Gebruikersgegevens worden geladen...</target>
+					<source>Loading user data</source>
+					<target swi18n:sourceContentFingerprint="023ca3a960d8d287" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Gebruikersgegevens worden geladen</target>
 				</segment>
 			</unit>
 			<unit id="loadingSkillPages">
 				<segment>
-					<source>Loading skill pages...</source>
-					<target swi18n:sourceContentFingerprint="c114d40a5f609b5f" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Pagina's voor de vaardigheid worden geladen...</target>
+					<source>Loading skill pages</source>
+					<target swi18n:sourceContentFingerprint="ca9c03dac0ba7133" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Pagina's voor de vaardigheid worden geladen</target>
 				</segment>
 			</unit>
 			<unit id="loadingExerciseData">
 				<segment>
-					<source>Loading exercise data...</source>
-					<target swi18n:sourceContentFingerprint="43a9ffd40407aff4" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">De opgave wordt geladen...</target>
+					<source>Loading exercise data</source>
+					<target swi18n:sourceContentFingerprint="9f6851d070f71f3e" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">De opgave wordt geladen</target>
 				</segment>
 			</unit>
 			<unit id="generatingNewExercise">
 				<segment>
-					<source>Generating new exercise...</source>
-					<target swi18n:sourceContentFingerprint="d6e68055bc8a3c0a" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Nieuwe opgave wordt gegenereerd...</target>
+					<source>Generating new exercise</source>
+					<target swi18n:sourceContentFingerprint="9f984936b01780e4" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Nieuwe opgave wordt gegenereerd</target>
 				</segment>
 			</unit>
 			<unit id="noExercises">
@@ -34,8 +34,8 @@
 			</unit>
 			<unit id="loadingExerciseComponent">
 				<segment>
-					<source>Loading exercise component...</source>
-					<target swi18n:sourceContentFingerprint="936d4100ea23582f" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">De opgavecomponent wordt geladen...</target>
+					<source>Loading exercise component</source>
+					<target swi18n:sourceContentFingerprint="c098a40a7458c3e3" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">De opgavecomponent wordt geladen</target>
 				</segment>
 			</unit>
 			<unit id="exerciseCrashed">

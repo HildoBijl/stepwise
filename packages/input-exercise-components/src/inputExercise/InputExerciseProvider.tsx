@@ -3,6 +3,7 @@ import { type PropsWithChildren, createContext, Suspense, use, useContext, useMe
 import { useExercise, useExerciseOptions } from '@step-wise/exercise-manager'
 import { type TranslationScope, TranslationArea, useTranslationScope } from '@step-wise/i18n'
 import type { InputExerciseParameters, InputExerciseSolution } from '@step-wise/input-exercises'
+import { LoadingIndicator } from '@step-wise/react-components'
 
 import { messages } from '../presentation/index.ts'
 
@@ -43,17 +44,23 @@ export function InputExerciseProvider<TParameters extends InputExerciseParameter
 
 	// Bundle it all in a context value.
 	const value = useMemo(() => ({ canSubmit, canInsertSolution, strictFeedback: strictChecks, loadSolutionForDependency, translationScope }), [canSubmit, canInsertSolution, strictChecks, loadSolutionForDependency, translationScope])
-	return <Suspense fallback={<p role="status">{messages.loadingSolution}</p>}>
+	return <Suspense fallback={<LoadingIndicator message={messages.loadingExercise} />}>
 		<LoadedInputExercise value={value} solutionLoader={solutionLoader}>{children}</LoadedInputExercise>
 	</Suspense>
 }
 
 // Wait for the current solution before rendering exercise contents. Suspense preserves the mounted form when an input dependency changes.
 function LoadedInputExercise({ value, solutionLoader, children }: PropsWithChildren<{ value: Omit<InputExerciseData, 'solution'>, solutionLoader: SolutionLoader | undefined }>) {
-	const result = solutionLoader ? use(solutionLoader.loadResult()) : undefined
-	const solution = result?.status === 'ready' ? result.solution : undefined
-	const data = useMemo(() => ({ ...value, solution }), [value, solution])
+	const loaded = solutionLoader?.loadResult()
+	const result = loaded instanceof Promise ? use(loaded) : loaded
 	if (result?.status === 'error') return <p role="alert">{messages.solutionError}</p>
+	const solution = result?.status === 'ready' ? result.solution : undefined
+	return <ResolvedInputExercise value={value} solution={solution}>{children}</ResolvedInputExercise>
+}
+
+// Memoize the context after the potentially suspending component has resolved.
+function ResolvedInputExercise({ value, solution, children }: PropsWithChildren<{ value: Omit<InputExerciseData, 'solution'>, solution: InputExerciseSolution | undefined }>) {
+	const data = useMemo(() => ({ ...value, solution }), [value, solution])
 	return <InputExerciseContext value={data}>{children}</InputExerciseContext>
 }
 

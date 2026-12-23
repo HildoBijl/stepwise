@@ -132,6 +132,24 @@ const gradedAttempt: Attempt = {
 	...emptyAttempt, history: [{ action: wrongAction, state: { attempted: true }, report: { ans: { correct: false, note: { code: 'missingMinusSign' } } } }],
 }
 
+it('renders a synchronous solution without suspending', () => {
+	const getSolution = vi.fn(original.getSolution!)
+	const exercises = register({ ...definition, getSolution })
+	render(<ConnectedExerciseSession context={undefined} exercises={exercises} attempt={emptyAttempt} onSubmitAction={vi.fn()} />, { wrapper: VirtualKeyboardProvider })
+	expect(screen.getByRole('textbox', { name: 'Answer' })).toBeTruthy()
+	expect(screen.queryByRole('status')).toBeNull()
+	expect(getSolution).toHaveBeenCalledOnce()
+})
+
+it('shows a solution error immediately when a synchronous callback throws', () => {
+	const getSolution = vi.fn(() => { throw new Error('Solution could not be calculated.') })
+	const exercises = register({ ...definition, getSolution })
+	render(<ConnectedExerciseSession context={undefined} exercises={exercises} attempt={emptyAttempt} />, { wrapper: VirtualKeyboardProvider })
+	expect(screen.getByRole('alert').textContent).toBe('The solution could not be loaded.')
+	expect(screen.queryByRole('status')).toBeNull()
+	expect(getSolution).toHaveBeenCalledOnce()
+})
+
 it('passes strict feedback from the host to the exercise resolver', async () => {
 	const Exercise = createMonoExerciseComponent(definition, { Problem: () => <IntegerInput fieldId="ans" label="Answer" />, Solution: () => <p>Enter the requested number.</p> })
 	const exercises: ExerciseCollection<undefined> = [{ exerciseId: gradedAttempt.exerciseId, definition, component: props => <ExerciseOptionsProvider strictChecks><Exercise {...props} /></ExerciseOptionsProvider> }]
@@ -162,7 +180,7 @@ it('waits to render the problem and shows a central error if solution loading fa
 	await waitFor(() => expect(getSolution).toHaveBeenCalledOnce())
 	expect(onFeedback).not.toHaveBeenCalled()
 	expect(onProblem).not.toHaveBeenCalled()
-	expect(screen.getByRole('status').textContent).toContain('Loading solution')
+	expect(screen.getByRole('status').textContent).toBe('Loading exercise')
 	await act(async () => rejectSolution(new Error('Solution could not be calculated.')))
 	expect(onFeedback).not.toHaveBeenCalled()
 	expect(onProblem).not.toHaveBeenCalled()
@@ -223,12 +241,43 @@ it('preserves the form draft while recalculating an input-dependent solution', a
 	fireEvent.change(input, { target: { value: '12' } })
 	const updated: Attempt = { ...gradedAttempt, history: [{ action: wrongAction, state: { attempted: true, inputDependency: 2 }, report: { ans: { correct: false } } }] }
 	await act(async () => rerender(session(updated)))
-	expect(screen.getByRole('status').textContent).toContain('Loading solution')
+	expect(screen.getByRole('status').textContent).toBe('Loading exercise')
 	expect(screen.queryByRole('textbox', { name: 'Answer' })).toBeNull()
 	await act(async () => releaseSolution({ ans: 2 }))
 	await screen.findByText('Expected: 2')
 	expect(screen.getByRole('textbox', { name: 'Answer' })).toBe(input)
 	expect(input.value).toBe('12')
+})
+
+it('reuses an asynchronously loaded static solution for synchronous dependency changes', async () => {
+	let releaseStatic!: (solution: { base: number }) => void
+	const pendingStatic = new Promise<{ base: number }>(resolve => { releaseStatic = resolve })
+	type Solution = { base: number, ans: number }
+	const getStaticSolution = vi.fn(() => pendingStatic)
+	const getSolution = vi.fn(({ staticSolution, inputDependency }: { staticSolution: Partial<Solution>, inputDependency: number | undefined }) => ({ ans: staticSolution.base! + (inputDependency ?? 0) }))
+	const exercise = buildMonoExercise<{ x: number }, Solution, number>({
+		metadata: {}, getStaticSolution, getSolution,
+		updateInputDependency: ({ previousInputDependency }) => previousInputDependency,
+		gradeInput: () => false,
+	})
+	const component = createMonoExerciseComponent(exercise, {
+		Problem: ({ solution }) => <p>Expected: {solution.ans}</p>,
+		Solution: () => null,
+	})
+	const exercises = [{ exerciseId: emptyAttempt.exerciseId, definition: exercise, component }]
+	const session = (attempt: Attempt) => <ConnectedExerciseSession context={undefined} exercises={exercises} attempt={attempt} />
+	const { rerender } = await act(async () => render(session(emptyAttempt), { wrapper: VirtualKeyboardProvider }))
+	expect(screen.getByRole('status').textContent).toBe('Loading exercise')
+	await act(async () => releaseStatic({ base: 10 }))
+	await screen.findByText('Expected: 10')
+	const updated: Attempt = { ...gradedAttempt, history: [{ action: wrongAction, state: { attempted: true, inputDependency: 2 }, report: { ans: { correct: false } } }] }
+	rerender(session(updated))
+	expect(screen.getByText('Expected: 12')).toBeTruthy()
+	expect(screen.queryByRole('status')).toBeNull()
+	rerender(session(emptyAttempt))
+	expect(screen.getByText('Expected: 10')).toBeTruthy()
+	expect(getStaticSolution).toHaveBeenCalledOnce()
+	expect(getSolution).toHaveBeenCalledTimes(2)
 })
 
 it('registers problem, solution and feedback messages in their authoring scopes', async () => {
