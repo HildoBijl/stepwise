@@ -25,7 +25,6 @@ function Problem({ parameters: { medium } }: Content['Problem']) {
 
 // Solution.
 function Solution({ parameters: { medium }, solution }: Content['Solution']) {
-	if (!solution) return null
 	const { cv, cp } = solution
 	return <>
 		<Par>Voor {Dutch[medium]} geldt <M>c_v = {cv}</M> en <M>c_p = {cp}.</M> Merk op dat de exacte waarden iets kunnen verschillen, omdat ze toch een klein beetje variëren met bijvoorbeeld temperatuur.</Par>

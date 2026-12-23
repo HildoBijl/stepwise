@@ -26,7 +26,6 @@ function Problem({ parameters: { T, RH } }: Content['Problem']) {
 // Solution.
 function Solution({ parameters: { T, RH }, solution }: Content['Solution']) {
 	const color = useColor('primary')
-	if (!solution) return null
 	const { AHmax, AH } = solution
 	return <>
 		<Par>In het Mollier diagram kunnen we direct bij <M>T = {T}</M> en <M>RV = {RH.setUnit('%')}</M> opzoeken dat <M>AV = {AH}.</M></Par>

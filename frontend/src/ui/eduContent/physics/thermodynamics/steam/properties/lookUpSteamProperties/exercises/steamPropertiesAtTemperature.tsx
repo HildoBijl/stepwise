@@ -25,7 +25,6 @@ function Problem({ parameters: { T, type } }: Content['Problem']) {
 
 // Solution.
 function Solution({ parameters: { T, type }, solution }: Content['Solution']) {
-	if (!solution) return null
 	const { p, h, s } = solution
 	return <Par>In de stoomtabellen kunnen we opzoeken dat bij een kooktemperatuur van <M>{T}</M> een druk hoort van <M>{p}.</M> Tevens hebben we te maken met {type === 1 ? `verzadigde vloeistof` : `verzadigde damp`} waarmee we kunnen vinden dat <M>h = {h}</M> en <M>s = {s}.</M></Par>
 }

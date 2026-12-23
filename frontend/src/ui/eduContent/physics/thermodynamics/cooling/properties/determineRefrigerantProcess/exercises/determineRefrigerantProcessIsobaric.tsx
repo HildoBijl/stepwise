@@ -33,7 +33,6 @@ function Problem({ parameters: { refrigerant, phase1, T1, x1, p1, phase2, x2, T2
 
 // Solution.
 function Solution({ solution }: Content['Solution']) {
-	if (!solution) return null
 	const { refrigerant, p, phase1, T1, x1, h1, phase2, T2, x2, h2 } = solution
 	return <>
 		<Par>Deze opgave lossen we op met het log(p)-h diagram van {refrigerant}. We beginnen hierbij uiteraard bij het beginpunt van het proces.

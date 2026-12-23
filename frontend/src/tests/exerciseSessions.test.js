@@ -383,7 +383,7 @@ it('starts and resumes signed-in attempts and submits against the current event 
 	const { rerender } = render(page, { wrapper: Providers })
 	await waitFor(() => expect(api.start).toHaveBeenCalledOnce())
 	api.skill = { latestExercise: { ...attempt, eventIndex: 3 } }
-	rerender(<ExercisePage skillId={skillId} />)
+	await act(async () => rerender(<ExercisePage skillId={skillId} />))
 	const input = await screen.findByRole('textbox')
 	fireEvent.change(input, { target: { value: '7' } })
 	fireEvent.click(screen.getByRole('button', { name: 'Submit and check' }))

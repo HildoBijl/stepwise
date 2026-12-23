@@ -26,7 +26,6 @@ function Problem({ parameters: { type, TCond, TEvap, dTCold, dTWarm } }: Content
 
 // Solution.
 function Solution({ parameters: { type, dTCold, dTWarm, TEvap, TCond }, solution }: Content['Solution']) {
-	if (!solution) return null
 	const { TCold, TWarm } = solution
 	return <Par>We bekijken eerst de condensor. Deze zit op <M>{TCond}.</M> In de condensor gaat er warmte uit het koudemiddel (daarom condenseert het) en deze warmte wordt dus geleverd aan de {type === 'heatPump' ? 'huiskamer' : 'keuken'}. Om deze warmte te kunnen leveren moet deze ruimte dus kouder zijn dan de condensor. Zo vinden we
 		<BM>{type === 'heatPump' ? `T_(binnen)` : `T_(keuken)`} = T_c - \Delta T_c = {TCond.value} - {dTWarm.value} = {TWarm}.</BM>

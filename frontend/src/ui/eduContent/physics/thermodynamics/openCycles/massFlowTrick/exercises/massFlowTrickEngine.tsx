@@ -20,7 +20,6 @@ function Problem({ parameters: { rho, mdot } }: Content['Problem']) {
 
 // Solution.
 function Solution({ parameters: { mdot, rho }, solution }: Content['Solution']) {
-	if (!solution) return null
 	const { v, Vdot } = solution
 	return <Par>Er zijn tweede manieren om dit op te lossen. De ietwat lange manier is om eerst vanuit de dichtheid <M>\rho</M> het specifieke volume <M>v</M> van de lucht te berekenen. Dit kan via <BM>v = \frac(1)(\rho) = \frac(1){rho.value} = {v}.</BM> Vervolgens volgt de volumestroom als <BM>\dot(V) = \dot(m)v = {mdot.value} \cdot {v.value} = {Vdot}.</BM> De short-cut hier is om dit gelijk vanuit de dichtheid te berekenen als <BM>\dot(V) = \frac(\dot(m))(\rho) = \frac{mdot.value}{rho.value} = {Vdot}.</BM> Dit is een relatief hoge volumestroom, maar aangezien een vliegtuig ook relatief snel vliegt is dit prima haalbaar.</Par>
 }

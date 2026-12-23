@@ -22,7 +22,6 @@ function Problem({ parameters: { Ee, Eout } }: Content['Problem']) {
 
 // Solution.
 function Solution({ parameters: { Ee, Eout }, solution }: Content['Solution']) {
-	if (!solution) return null
 	const { Ef, epsilon } = solution
 	return <>
 		<Par>We berekenen de koudefactor via <M>\frac(\rm nuttig)(\rm invoer).</M> Het is hierbij belangrijk om te kijken welke energiestroom daadwerkelijk nuttig is. Dit is <em>niet</em> de warmte die aan de keuken toegevoerd wordt. Immers, het doel is om de koelkast koud te krijgen, en niet om de keuken warm te krijgen.</Par>

@@ -9,7 +9,6 @@ import { type ExerciseCollection, ConnectedExerciseSession, ExerciseInspection, 
 import { VirtualKeyboardProvider } from '@step-wise/input-components'
 import { type InputExerciseAction, type StepExerciseState, type StepExerciseHistoryByMode, buildStepExercise, createStepExerciseMetadata } from '@step-wise/input-exercises'
 
-import { useExerciseSolution } from '../inputExercise/index.ts'
 
 import { createStepExerciseComponent } from './createStepExerciseComponent.tsx'
 import { StepInputArea, Substep } from './scope.tsx'
@@ -20,15 +19,13 @@ const parameters = { a: 2, b: 3, c: 4, d: 5, mapping: [0, 1] }
 const original = demoExercises.stepExercises.summationAndMultiplication.exercises.summationAndMultiplication2
 const definition = { ...original, generateParameters: () => parameters }
 const checkFirstProduct = vi.fn((correct: boolean) => correct ? 'First product is correct.' : undefined)
-const firstStepSolutionStatus = vi.fn()
+const firstStepSolution = vi.fn()
 const component = createStepExerciseComponent(definition, {
 	Problem: () => <StepInputArea><IntegerInput fieldId="ans" label="Main answer" /></StepInputArea>,
 	steps: [
 		{
-			Problem: () => {
-				const solution = useExerciseSolution()
-				firstStepSolutionStatus(solution.status)
-				if (solution.status !== 'ready') return null
+			Problem: ({ solution }) => {
+				firstStepSolution(solution.ans)
 				return <>
 					<p>Choose the first operation.</p>
 					<StepInputArea><MultipleChoiceInput fieldId="order" choices={['Addition', 'Multiplication']} /></StepInputArea>
@@ -118,12 +115,11 @@ it('allows a directly solved exercise to reveal all worked steps without registe
 	const reveal = screen.getByRole('button', { name: 'Solution' })
 	expect(reveal.getAttribute('aria-expanded')).toBe('false')
 	expect(screen.queryByText('Step 1')).toBeNull()
-	firstStepSolutionStatus.mockClear()
+	firstStepSolution.mockClear()
 	fireEvent.click(reveal)
 	await screen.findByText('The products are 6 and 20.')
 	expect(screen.getByText('Choose the first operation.')).toBeTruthy()
-	expect(firstStepSolutionStatus).toHaveBeenCalled()
-	expect(firstStepSolutionStatus.mock.calls.every(([status]) => status === 'ready')).toBe(true)
+	expect(firstStepSolution).toHaveBeenCalledWith(26)
 	const solutions = screen.getAllByRole('button', { name: 'Solution' })
 	expect(reveal.isConnected).toBe(false)
 	expect(solutions).toHaveLength(3)
@@ -137,7 +133,7 @@ it('allows a directly solved exercise to reveal all worked steps without registe
 	expect(screen.queryByRole('group', { name: 'Final answer' })).toBeNull()
 })
 
-it('waits to reveal the worked steps until their solution has been loaded', async () => {
+it('waits to render the main problem and steps until the solution has been loaded', async () => {
 	let releaseSolution!: () => void
 	const pendingSolution = new Promise<void>(resolve => { releaseSolution = resolve })
 	const getSolution = definition.getSolution!
@@ -147,17 +143,18 @@ it('waits to reveal the worked steps until their solution has been loaded', asyn
 	})
 	try {
 		render(<LocalExerciseSession context={undefined} exercises={exercises} mode="demo" />, { wrapper: VirtualKeyboardProvider })
+		await screen.findByRole('status')
+		expect(screen.queryByRole('textbox', { name: 'Main answer' })).toBeNull()
+		expect(screen.queryByText('Step 1')).toBeNull()
+		firstStepSolution.mockClear()
+		await act(async () => releaseSolution())
 		await screen.findByRole('textbox', { name: 'Main answer' })
 		enter('Main answer', '26')
 		check()
 		await screen.findByRole('button', { name: 'Next exercise' })
-		firstStepSolutionStatus.mockClear()
 		fireEvent.click(screen.getByRole('button', { name: 'Solution' }))
-		expect(screen.queryByText('Step 1')).toBeNull()
-		expect(firstStepSolutionStatus).not.toHaveBeenCalled()
-		await act(async () => releaseSolution())
 		await screen.findByText('Choose the first operation.')
-		expect(firstStepSolutionStatus.mock.calls.every(([status]) => status === 'ready')).toBe(true)
+		expect(firstStepSolution).toHaveBeenCalledWith(26)
 		expect(delayedSolution).toHaveBeenCalledOnce()
 	} finally {
 		releaseSolution()
@@ -226,7 +223,7 @@ it('allows an example to reopen a completed step and keep its inputs and earlier
 	enter('Second product', '19')
 	check()
 	await screen.findByText('Your answer is too small.')
-	expect(screen.getByRole('group', { name: 'First product' }).textContent).toBe('6')
+	expect((await screen.findByRole('group', { name: 'First product' })).textContent).toBe('6')
 	enter('Second product', '20')
 	check()
 	expect((await screen.findByRole<HTMLInputElement>('textbox', { name: 'Final answer' })).value).toBe('')
@@ -282,14 +279,14 @@ it('restores partial submissions in inspection', async () => {
 		{ type: 'input', input: { cd: integer('20') } },
 	]
 	let state = initialState
-	const history = []
+	const history: StepExerciseHistoryByMode['solo'][number][] = []
 	for (const action of actions) {
 		const result = await definition.processSoloAction({ parameters, state, action, context: undefined })
 		state = result.state
 		history.push({ ...result, action })
 	}
-	render(<ExerciseInspection context={undefined} exercises={exercises} attempt={{ id: 'products', exerciseId: 'products', mode: 'solo', parameters, initialState, history }} />, { wrapper: VirtualKeyboardProvider })
-	expect(screen.getByRole('group', { name: 'First product' }).textContent).toBe('6')
+	await act(async () => render(<ExerciseInspection context={undefined} exercises={exercises} attempt={{ id: 'products', exerciseId: 'products', mode: 'solo', parameters, initialState, history }} />, { wrapper: VirtualKeyboardProvider }))
+	expect((await screen.findByRole('group', { name: 'First product' })).textContent).toBe('6')
 	expect(screen.getByRole('group', { name: 'Second product' }).textContent).toBe('20')
 	expect(screen.queryByRole('button', { name: 'Submit and check' })).toBeNull()
 })
@@ -312,8 +309,8 @@ it('adopts the earlier group history but submits only the remaining substep', as
 	const session = (pending = true) => <ConnectedExerciseSession context={undefined} participantId="alice" exercises={exercises}
 		attempt={{ id: 'products', exerciseId: 'products', mode: 'group', parameters, initialState, history: pending ? [...history, { actions: [{ userId: 'alice', action: alice }, { userId: 'bob', action: bob }] }] : history }}
 		onSubmitAction={onSubmitAction} group={{ members: [{ name: 'Alice', userId: 'alice', active: true }, { name: 'Bob', userId: 'bob', active: true }], canResolveEvent: true }} />
-	const { rerender } = render(session(), { wrapper: VirtualKeyboardProvider })
-	expect(screen.getByRole('group', { name: 'First product' }).textContent).toBe('5')
+	const { rerender } = await act(async () => render(session(), { wrapper: VirtualKeyboardProvider }))
+	expect((await screen.findByRole('group', { name: 'First product' })).textContent).toBe('5')
 	fireEvent.click(screen.getAllByRole('button', { name: 'View submission' })[1])
 	await waitFor(() => expect(screen.getByRole('group', { name: 'First product' }).textContent).toBe('6'))
 	expect(screen.getByRole<HTMLInputElement>('textbox', { name: 'Second product' }).value).toBe('20')
@@ -352,10 +349,10 @@ it('reconstructs the solution associated with each historical report and shares 
 			{ action: { type: 'input', input: { a: integer('1') } }, state: { split: true, step: 2, 1: { solved: true, done: true }, 2: {}, inputDependency: 1 }, report: { a: { correct: true } } },
 			{ action: { type: 'input', input: { b: integer('2') } }, state: { split: true, step: 2, 1: { solved: true, done: true }, 2: { solved: true, done: true }, done: true, inputDependency: 2 }, report: { b: { correct: true } } },
 		] }} />
-	const { rerender } = render(inspection(1), { wrapper: VirtualKeyboardProvider })
+	const { rerender } = await act(async () => render(inspection(1), { wrapper: VirtualKeyboardProvider }))
 	await screen.findByText('Step 1 solution: 1')
 	expect(checkA).toHaveBeenCalledOnce()
-	rerender(inspection())
+	await act(async () => rerender(inspection()))
 	await screen.findByText('Step 2 solution: 2')
 	expect(screen.getByText('Step 1 solution: 1')).toBeTruthy()
 	expect(checkA).toHaveBeenCalledOnce()

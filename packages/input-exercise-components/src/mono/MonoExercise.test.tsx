@@ -117,7 +117,7 @@ it('reveals the worked solution when the learner gives up', async () => {
 	const getSolution = vi.fn(original.getSolution!)
 	render(<LocalExerciseSession context={undefined} exercises={register({ ...definition, getSolution })} mode="practice" />, { wrapper: VirtualKeyboardProvider })
 	await screen.findByRole('textbox', { name: 'Answer' })
-	expect(getSolution).not.toHaveBeenCalled()
+	expect(getSolution).toHaveBeenCalledOnce()
 	expect(screen.queryByRole('button', { name: 'Insert solution' })).toBeNull()
 	fireEvent.click(screen.getByRole('button', { name: 'I give up' }))
 	await screen.findByText('Type -7 in the field.')
@@ -132,20 +132,24 @@ const gradedAttempt: Attempt = {
 	...emptyAttempt, history: [{ action: wrongAction, state: { attempted: true }, report: { ans: { correct: false, note: { code: 'missingMinusSign' } } } }],
 }
 
-it('passes strict feedback from the host to the exercise resolver', () => {
+it('passes strict feedback from the host to the exercise resolver', async () => {
 	const Exercise = createMonoExerciseComponent(definition, { Problem: () => <IntegerInput fieldId="ans" label="Answer" />, Solution: () => <p>Enter the requested number.</p> })
 	const exercises: ExerciseCollection<undefined> = [{ exerciseId: gradedAttempt.exerciseId, definition, component: props => <ExerciseOptionsProvider strictChecks><Exercise {...props} /></ExerciseOptionsProvider> }]
 	const attempt: Attempt = { ...gradedAttempt, history: [{ action: wrongAction, state: { attempted: true }, report: { ans: { correct: false, note: { code: 'unhandled' } } } }] }
-	expect(() => render(<ExerciseInspection context={undefined} exercises={exercises} attempt={attempt} />, { wrapper: VirtualKeyboardProvider })).toThrow(/Unhandled grading note "unhandled"/)
+	await expect(act(async () => { render(<ExerciseInspection context={undefined} exercises={exercises} attempt={attempt} />, { wrapper: VirtualKeyboardProvider }) })).rejects.toThrow(/Unhandled grading note "unhandled"/)
 })
 
-it('waits for the solution and keeps report feedback if solution loading fails', async () => {
+it('waits to render the problem and shows a central error if solution loading fails', async () => {
 	let rejectSolution!: (error: Error) => void
 	const getSolution = vi.fn(() => new Promise<{ ans: number }>((_resolve, reject) => { rejectSolution = reject }))
 	const exercise = { ...definition, getSolution }
 	const onFeedback = vi.fn()
+	const onProblem = vi.fn()
 	const component = createMonoExerciseComponent(exercise, {
-		Problem: () => <IntegerInput fieldId="ans" label="Answer" />,
+		Problem: ({ solution }) => {
+			onProblem(solution.ans)
+			return <IntegerInput fieldId="ans" label="Answer" />
+		},
 		Solution: () => <p>Enter the requested number.</p>,
 		feedback: { fields: { ans: [({ solution }) => {
 			onFeedback(solution.ans)
@@ -153,44 +157,89 @@ it('waits for the solution and keeps report feedback if solution loading fails',
 		}] } },
 	})
 	const exercises = [{ exerciseId: gradedAttempt.exerciseId, definition: exercise, component }]
-	render(<VirtualKeyboardProvider><ConnectedExerciseSession context={undefined} exercises={exercises} attempt={gradedAttempt} /></VirtualKeyboardProvider>)
+	await act(async () => render(<VirtualKeyboardProvider><ConnectedExerciseSession context={undefined} exercises={exercises} attempt={gradedAttempt} /></VirtualKeyboardProvider>))
 
 	await waitFor(() => expect(getSolution).toHaveBeenCalledOnce())
 	expect(onFeedback).not.toHaveBeenCalled()
+	expect(onProblem).not.toHaveBeenCalled()
+	expect(screen.getByRole('status').textContent).toContain('Loading solution')
 	await act(async () => rejectSolution(new Error('Solution could not be calculated.')))
 	expect(onFeedback).not.toHaveBeenCalled()
-	const answer = screen.getByRole('textbox', { name: 'Answer' })
-	expect(document.getElementById(answer.getAttribute('aria-describedby') ?? '')?.textContent).toBeTruthy()
+	expect(onProblem).not.toHaveBeenCalled()
+	expect((await screen.findByRole('alert')).textContent).toBe('The solution could not be loaded.')
 })
 
 it('passes undefined to feedback for an exercise defined without a solution', async () => {
 	const exercise = buildMonoExercise<{ x: number }>({ metadata: {}, gradeInput: () => false })
 	const onFeedback = vi.fn<(solution: undefined) => void>()
+	const onProblem = vi.fn<(solution: undefined) => void>()
+	const onSolution = vi.fn<(solution: undefined) => void>()
 	const component = createMonoExerciseComponent(exercise, {
-		Problem: () => <IntegerInput fieldId="ans" label="Answer" />,
-		Solution: () => <p>Enter the requested number.</p>,
+		Problem: ({ solution }) => {
+			onProblem(solution)
+			return <IntegerInput fieldId="ans" label="Answer" />
+		},
+		Solution: ({ solution }) => {
+			onSolution(solution)
+			return <p>Enter the requested number.</p>
+		},
 		feedback: { fields: { ans: [({ solution }) => {
 			onFeedback(solution)
 			return 'Check the answer format.'
 		}] } },
 	})
 	const exercises = [{ exerciseId: gradedAttempt.exerciseId, definition: exercise, component }]
-	render(<VirtualKeyboardProvider><ExerciseInspection context={undefined} exercises={exercises} attempt={gradedAttempt} /></VirtualKeyboardProvider>)
+	await act(async () => render(<VirtualKeyboardProvider><ExerciseInspection context={undefined} exercises={exercises} attempt={gradedAttempt} /></VirtualKeyboardProvider>))
 
 	await screen.findByText('Check the answer format.')
 	await screen.findByText('Enter the requested number.')
 	expect(onFeedback).toHaveBeenCalledWith(undefined)
+	expect(onProblem).toHaveBeenCalledWith(undefined)
+	expect(onSolution).toHaveBeenCalledWith(undefined)
+})
+
+it('preserves the form draft while recalculating an input-dependent solution', async () => {
+	let releaseSolution!: (solution: { ans: number }) => void
+	const pendingSolution = new Promise<{ ans: number }>(resolve => { releaseSolution = resolve })
+	const exercise = buildMonoExercise<{ x: number }, { ans: number }, number>({
+		metadata: {},
+		getSolution: ({ inputDependency }) => inputDependency === 2 ? pendingSolution : { ans: 1 },
+		updateInputDependency: ({ previousInputDependency }) => previousInputDependency,
+		gradeInput: () => false,
+	})
+	const component = createMonoExerciseComponent(exercise, {
+		Problem: ({ solution }) => <>
+			<p>Expected: {solution.ans}</p>
+			<IntegerInput fieldId="ans" label="Answer" />
+		</>,
+		Solution: () => null,
+	})
+	const exercises = [{ exerciseId: emptyAttempt.exerciseId, definition: exercise, component }]
+	const onSubmitAction = vi.fn()
+	const session = (attempt: Attempt) => <ConnectedExerciseSession context={undefined} exercises={exercises} attempt={attempt} onSubmitAction={onSubmitAction} />
+	const { rerender } = await act(async () => render(session(emptyAttempt), { wrapper: VirtualKeyboardProvider }))
+	const input = screen.getByRole<HTMLInputElement>('textbox', { name: 'Answer' })
+	expect(screen.getByText('Expected: 1')).toBeTruthy()
+	fireEvent.change(input, { target: { value: '12' } })
+	const updated: Attempt = { ...gradedAttempt, history: [{ action: wrongAction, state: { attempted: true, inputDependency: 2 }, report: { ans: { correct: false } } }] }
+	await act(async () => rerender(session(updated)))
+	expect(screen.getByRole('status').textContent).toContain('Loading solution')
+	expect(screen.queryByRole('textbox', { name: 'Answer' })).toBeNull()
+	await act(async () => releaseSolution({ ans: 2 }))
+	await screen.findByText('Expected: 2')
+	expect(screen.getByRole('textbox', { name: 'Answer' })).toBe(input)
+	expect(input.value).toBe('12')
 })
 
 it('registers problem, solution and feedback messages in their authoring scopes', async () => {
 	const registerSource = vi.fn()
-	render(<I18nProvider locale="en" sourceLocale="en" registerSource={registerSource}>
+	await act(async () => render(<I18nProvider locale="en" sourceLocale="en" registerSource={registerSource}>
 		<TranslationCatalog folder={['skills']} name="integer">
 			<TranslationGroup path={['practice', 'enterInteger']}>
 				<ExerciseInspection context={undefined} exercises={register()} attempt={gradedAttempt} />
 			</TranslationGroup>
 		</TranslationCatalog>
-	</I18nProvider>, { wrapper: VirtualKeyboardProvider })
+	</I18nProvider>, { wrapper: VirtualKeyboardProvider }))
 	await screen.findByText(minusHint)
 	await screen.findByText('Type -7 in the field.')
 	expect(registerSource.mock.calls.map(([address]) => address)).toEqual(expect.arrayContaining([
@@ -205,8 +254,8 @@ it('locks the input during a connected submission and shows feedback from the re
 	let finish!: () => void
 	const onSubmitAction = vi.fn(() => new Promise<void>(resolve => { finish = resolve }))
 	const exercises = register()
-	const { rerender } = render(<ConnectedExerciseSession context={undefined} exercises={exercises} attempt={emptyAttempt} onSubmitAction={onSubmitAction} />, { wrapper: VirtualKeyboardProvider })
-	const input = screen.getByRole<HTMLInputElement>('textbox', { name: 'Answer' })
+	const { rerender } = await act(async () => render(<ConnectedExerciseSession context={undefined} exercises={exercises} attempt={emptyAttempt} onSubmitAction={onSubmitAction} />, { wrapper: VirtualKeyboardProvider }))
+	const input = await screen.findByRole<HTMLInputElement>('textbox', { name: 'Answer' })
 	fireEvent.change(input, { target: { value: '7' } })
 	fireEvent.click(screen.getByRole('button', { name: 'Submit and check' }))
 	await waitFor(() => expect(input.readOnly).toBe(true))
@@ -222,8 +271,8 @@ it('locks the input during a connected submission and shows feedback from the re
 
 it('displays the selected answer in inspection', async () => {
 	const exercises = register(definition, true)
-	const { rerender } = render(<ExerciseInspection context={undefined} exercises={exercises} attempt={gradedAttempt} />, { wrapper: VirtualKeyboardProvider })
-	const answer = screen.getByRole('group', { name: 'Answer' })
+	const { rerender } = await act(async () => render(<ExerciseInspection context={undefined} exercises={exercises} attempt={gradedAttempt} />, { wrapper: VirtualKeyboardProvider }))
+	const answer = await screen.findByRole('group', { name: 'Answer' })
 	expect(answer.textContent).toBe('7')
 	expect(screen.queryByRole('textbox', { name: 'Answer' })).toBeNull()
 	expect(screen.queryByRole('button', { name: 'Submit and check' })).toBeNull()
@@ -249,15 +298,15 @@ it('uses the group participant ID to select the answer in practice and inspectio
 			report: { alice: { ans: { correct: false } }, bob: { ans: { correct: false } } },
 		}],
 	} as const
-	const { rerender } = render(<ConnectedExerciseSession
+	const { rerender } = await act(async () => render(<ConnectedExerciseSession
 		context={undefined} participantId="alice" exercises={exercises} attempt={attempt} onSubmitAction={vi.fn()}
-	/>, { wrapper: VirtualKeyboardProvider })
-	expect(screen.getByRole<HTMLInputElement>('textbox', { name: 'Answer' }).value).toBe('7')
+	/>, { wrapper: VirtualKeyboardProvider }))
+	expect((await screen.findByRole<HTMLInputElement>('textbox', { name: 'Answer' })).value).toBe('7')
 	await screen.findByText(minusHint)
 	expect(screen.getByRole('button', { name: 'Send submission' })).toBeTruthy()
 	expect(screen.queryByRole('button', { name: 'Insert solution' })).toBeNull()
 
-	rerender(<ExerciseInspection context={undefined} participantId="alice" exercises={exercises} attempt={attempt} />)
+	await act(async () => rerender(<ExerciseInspection context={undefined} participantId="alice" exercises={exercises} attempt={attempt} />))
 	await screen.findByText(minusHint)
 	rerender(<ExerciseInspection context={undefined} participantId="bob" exercises={exercises} attempt={attempt} />)
 	expect(screen.getByRole('group', { name: 'Answer' }).textContent).toBe('4')
@@ -277,8 +326,8 @@ it('uses group readiness and supports withdrawing, viewing, and copying pending 
 		context={undefined} participantId="alice" exercises={exercises} attempt={{ ...emptyAttempt, mode: 'group', history: [{ actions }] }}
 		group={{ members, canResolveEvent }} onSubmitAction={onSubmitAction} onResolveEvent={onResolveEvent} onCancelAction={onCancelAction}
 	/>
-	const { rerender } = render(session([alice], false), { wrapper: VirtualKeyboardProvider })
-	expect(screen.getByText('Missing:')).toBeTruthy()
+	const { rerender } = await act(async () => render(session([alice], false), { wrapper: VirtualKeyboardProvider }))
+	expect(await screen.findByText('Missing:')).toBeTruthy()
 	expect(screen.getByText('Bob')).toBeTruthy()
 	expect(screen.queryByText('The above input is not equal to your submitted solution.')).toBeNull()
 	const input = screen.getByRole<HTMLInputElement>('textbox', { name: 'Answer' })

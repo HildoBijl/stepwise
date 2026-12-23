@@ -26,7 +26,6 @@ function Problem({ parameters: { m, type, prefix } }: Content['Problem']) {
 
 // Solution.
 function Solution({ parameters: { m, type, prefix }, solution }: Content['Solution']) {
-	if (!solution) return null
 	const { ans } = solution
 	const fromPrefix = (type === 2 ? 'k' : prefix)
 	const toPrefix = (type === 2 ? prefix : 'k')

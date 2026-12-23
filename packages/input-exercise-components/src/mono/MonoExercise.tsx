@@ -8,13 +8,13 @@ import { useReferencePreservingValue } from '@step-wise/react-utils'
 
 import { ExerciseForm, GroupExerciseActions, SoloExerciseActions, useNextExerciseFocus } from '../exerciseForm/index.ts'
 import { resolveGradingFeedback } from '../feedback/resolveGradingFeedback.ts'
-import { ExerciseTranslationArea, InputExerciseProvider, useExerciseSolution, useInputExerciseData } from '../inputExercise/index.ts'
+import { type ExerciseSolutionValue, ExerciseTranslationArea, InputExerciseProvider, useInputExerciseData } from '../inputExercise/index.ts'
 import { ExercisePanel, NextExerciseButton, messages } from '../presentation/index.ts'
 
-import type { MonoExerciseContent, MonoFeedbackSolution } from './types.ts'
+import type { MonoExerciseContent } from './types.ts'
 
 // The props passed to the MonoExercise component.
-export type MonoExerciseProps<TParameters extends InputExerciseParameters, TSolution extends InputExerciseSolution, TDependency, TContext, TDefinition = MonoExerciseDefinition<TParameters, TSolution, TDependency, TContext>> = MonoExerciseContent<TParameters, TSolution, MonoFeedbackSolution<TDefinition, TSolution>> & {
+export type MonoExerciseProps<TParameters extends InputExerciseParameters, TSolution extends InputExerciseSolution, TDependency, TContext, TDefinition = MonoExerciseDefinition<TParameters, TSolution, TDependency, TContext>> = MonoExerciseContent<TParameters, TSolution, ExerciseSolutionValue<TDefinition, TSolution>> & {
 	definition: MonoExerciseDefinition<TParameters, TSolution, TDependency, TContext> & TDefinition
 }
 
@@ -42,9 +42,8 @@ export function MonoExercise<TParameters extends InputExerciseParameters, TSolut
 		parameters={parameters}
 		storedDependency={storedDependency}
 		context={context}>
-		<MonoExerciseBody<TParameters, TSolution, MonoFeedbackSolution<TDefinition, TSolution>>
+		<MonoExerciseBody<TParameters, TSolution, ExerciseSolutionValue<TDefinition, TSolution>>
 			{...content}
-			hasSolution={definition.getSolution !== undefined}
 			parameters={parameters}
 			valueOperations={valueOperations}
 			adoptedUserId={adoptedUserId}
@@ -53,8 +52,7 @@ export function MonoExercise<TParameters extends InputExerciseParameters, TSolut
 }
 
 // The props given to the MonoExercise body.
-type MonoBodyProps<TParameters, TSolution, TFeedbackSolution> = MonoExerciseContent<TParameters, TSolution, TFeedbackSolution> & {
-	hasSolution: boolean
+type MonoBodyProps<TParameters, TSolution, TContentSolution> = MonoExerciseContent<TParameters, TSolution, TContentSolution> & {
 	parameters: TParameters
 	valueOperations: InputExerciseValueOperations
 	adoptedUserId?: string
@@ -62,11 +60,12 @@ type MonoBodyProps<TParameters, TSolution, TFeedbackSolution> = MonoExerciseCont
 }
 
 // The inner part of the MonoExercise, where the actual components are rendered.
-function MonoExerciseBody<TParameters, TSolution extends InputExerciseSolution, TFeedbackSolution>({ Problem, Solution, feedback: feedbackOptions, hasSolution, parameters, valueOperations, adoptedUserId, onAdopt }: MonoBodyProps<TParameters, TSolution, TFeedbackSolution>) {
+function MonoExerciseBody<TParameters, TSolution extends InputExerciseSolution, TContentSolution>({ Problem, Solution, feedback: feedbackOptions, parameters, valueOperations, adoptedUserId, onAdopt }: MonoBodyProps<TParameters, TSolution, TContentSolution>) {
 	// Load in the exercise data.
 	const { attempt, state, mode, participantId, group, controls, pendingOperation, operationError } = useExercise<InputExerciseAction, MonoExerciseState>()
 	const { submitAction } = controls
-	const { canSubmit, canInsertSolution, strictFeedback } = useInputExerciseData()
+	const { canSubmit, canInsertSolution, strictFeedback, solution: solutionValue } = useInputExerciseData()
+	const contentProps = { parameters, solution: solutionValue as TContentSolution }
 
 	// Determine various status properties about how to show the solution.
 	const inspection = mode === 'inspection'
@@ -89,11 +88,7 @@ function MonoExerciseBody<TParameters, TSolution extends InputExerciseSolution, 
 	const report = gradedInput?.mode === 'solo' ? gradedInput.event.report : gradedInput && 'state' in gradedInput.event ? gradedInput.event.report?.[gradedInput.userId] : undefined
 	const correct = gradedInput?.mode === 'solo' ? Boolean(gradedInput.event.state.solved) : undefined
 
-	// Extract the solution object when it's needed.
-	const solutionRequested = Boolean(state.done) || showSolution || solutionOpen !== undefined
 	const hasFeedbackChecks = Boolean(feedbackOptions?.fields)
-	const solution = useExerciseSolution<TSolution>(solutionRequested || canInsertSolution || (hasFeedbackChecks && Boolean(gradedInput)))
-	const solutionValue = solution.status === 'ready' ? solution.solution : undefined
 
 	// Determine the most recent group event if we're in group mode.
 	const groupEvent = attempt.mode === 'group' ? attempt.history.at(-1) : undefined
@@ -105,9 +100,9 @@ function MonoExerciseBody<TParameters, TSolution extends InputExerciseSolution, 
 	const gradedValues = gradedInput?.action.input
 	const feedback = useMemo((): GradingFeedbackSnapshot | undefined => {
 		if (!gradedValues) return undefined
-		const checkData = hasFeedbackChecks && (!hasSolution || solutionValue !== undefined) ? { parameters, inputValues: gradedValues, input: valueOperations.interpretInput(gradedValues), solution: solutionValue as TFeedbackSolution, report, correct } : undefined
+		const checkData = hasFeedbackChecks ? { parameters, inputValues: gradedValues, input: valueOperations.interpretInput(gradedValues), solution: solutionValue as TContentSolution, report, correct } : undefined
 		return resolveGradingFeedback(gradedValues, report, feedbackOptions, checkData, strictFeedback)
-	}, [gradedValues, feedbackOptions, hasFeedbackChecks, hasSolution, parameters, valueOperations, solutionValue, report, correct, strictFeedback])
+	}, [gradedValues, feedbackOptions, hasFeedbackChecks, parameters, valueOperations, solutionValue, report, correct, strictFeedback])
 
 	// Render the MonoExercise.
 	return <>
@@ -118,7 +113,7 @@ function MonoExerciseBody<TParameters, TSolution extends InputExerciseSolution, 
 			})}>
 				<FeedbackProvider snapshot={feedback} revealedSolution={state.done ? solutionValue : undefined}>
 					<ExerciseTranslationArea name="problem">
-						<Problem parameters={parameters} />
+						<Problem {...contentProps} />
 					</ExerciseTranslationArea>
 					{canSubmit && (attempt.mode === 'solo' ?
 						<SoloExerciseActions pending={pending} submitting={pendingOperation === 'submitAction'} example={example} giveUp={() => void submitAction?.({ type: 'giveUp' })} solution={canInsertSolution ? solutionValue : undefined} valueOperations={valueOperations} gradedValues={lastAction?.type === 'input' ? lastAction.input : undefined} /> :
@@ -126,16 +121,11 @@ function MonoExerciseBody<TParameters, TSolution extends InputExerciseSolution, 
 				</FeedbackProvider>
 			</ExerciseForm>
 			{operationError && <p role="alert">{messages.operationError}</p>}
-			{canInsertSolution && !showSolution && solution.status === 'error' && <p role="alert">{messages.solutionError}</p>}
 		</ExercisePanel>
 		{canViewSolution && <ExercisePanel title={messages.solution} expanded={showSolution} onToggle={() => setSolutionOpen(!showSolution)}>
-			{solution.status === 'loading'
-				? <p role="status">{messages.loadingSolution}</p>
-				: solution.status === 'error'
-					? <p role="alert">{messages.solutionError}</p>
-					: <ExerciseTranslationArea name="solution">
-						<Solution parameters={parameters} solution={solutionValue} />
-					</ExerciseTranslationArea>}
+			<ExerciseTranslationArea name="solution">
+				<Solution {...contentProps} />
+			</ExerciseTranslationArea>
 		</ExercisePanel>}
 		{!inspection && controls.startNewExercise && state.done && <NextExerciseButton buttonRef={nextButton} start={controls.startNewExercise} pending={pending} starting={pendingOperation === 'startNewExercise'} />}
 	</>

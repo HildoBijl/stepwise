@@ -22,7 +22,6 @@ function Problem({ parameters: { Pe, Pin } }: Content['Problem']) {
 
 // Solution.
 function Solution({ parameters: { Pe, Pin }, solution }: Content['Solution']) {
-	if (!solution) return null
 	const { Pout, COP } = solution
 	return <>
 		<Par>We berekenen de warmtefactor via <M>\frac(\rm nuttig)(\rm invoer).</M> Het is hierbij belangrijk om te kijken welke energiestroom daadwerkelijk nuttig is. Dit is <em>niet</em> de warmte die uit de buitenlucht onttrokken wordt. Immers, het doel is om het gebouw te verwarmen, en niet om de buitenlucht af te koelen.</Par>

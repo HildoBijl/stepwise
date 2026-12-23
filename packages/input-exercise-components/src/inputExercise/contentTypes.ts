@@ -2,8 +2,7 @@ import type { InputExerciseInput, InputExerciseReport } from '@step-wise/input-e
 import type { InputValueMap } from '@step-wise/input-interpretation'
 
 // Props given to the problem and worked solution components.
-export type ExerciseProblemProps<TParameters> = { parameters: TParameters }
-export type ExerciseSolutionProps<TParameters, TSolution> = { parameters: TParameters, solution: TSolution | undefined }
+export type ExerciseContentProps<TParameters, TSolution> = { parameters: TParameters, solution: TSolution }
 
 // Data passed to exercise-specific feedback checks.
 export type ExerciseFeedbackData<TParameters, TSolution> = {
@@ -15,8 +14,8 @@ export type ExerciseFeedbackData<TParameters, TSolution> = {
 	correct: boolean | undefined
 }
 
-// Exercises with a solution only call feedback checks when that solution has loaded.
-export type ExerciseFeedbackSolution<TDefinition, TSolution> =
+// Exercises with a solution render their contents and call feedback checks only after it has loaded.
+export type ExerciseSolutionValue<TDefinition, TSolution> =
 	TDefinition extends { getSolution: (...args: never[]) => unknown } ? TSolution :
 	TDefinition extends { getSolution?: undefined } ? undefined :
 	TSolution | undefined

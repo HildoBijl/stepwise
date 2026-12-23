@@ -27,7 +27,6 @@ function Problem({ parameters: { T, type } }: Content['Problem']) {
 
 // Solution.
 function Solution({ parameters: { T, type }, solution }: Content['Solution']) {
-	if (!solution) return null
 	const { ans } = solution
 	const explanation = [
 		<Par>Om van Kelvin naar graden Celsius te gaan halen we <M>{TConversion.value}</M> ervan af. Hiermee krijgen we, rekening houdend met significante getallen, <BM>T = {T.value} - {TConversion.value} = {ans}.</BM></Par>,

@@ -8,7 +8,7 @@ import type { InputValueMap } from '@step-wise/input-interpretation'
 import { useReferencePreservingValue } from '@step-wise/react-utils'
 
 import { ExerciseForm, GroupExerciseActions, SoloExerciseActions, useNextExerciseFocus } from '../exerciseForm/index.ts'
-import { type ExerciseFeedbackSolution, InputExerciseProvider, useExerciseSolution, useInputExerciseData } from '../inputExercise/index.ts'
+import { type ExerciseSolutionValue, InputExerciseProvider, useInputExerciseData } from '../inputExercise/index.ts'
 import { ExercisePanel, NextExerciseButton, getStepTitle, messages } from '../presentation/index.ts'
 
 import type { StepExerciseContent } from './types.ts'
@@ -18,7 +18,7 @@ import { ExampleStepSelect } from './example.tsx'
 import { getStepHistory, getStepInputValues, getExampleStepOverride, reopenExampleStep } from './history.ts'
 import { useStepFeedback } from './useStepFeedback.ts'
 
-export type StepExerciseProps<TParameters extends InputExerciseParameters, TSolution extends InputExerciseSolution, TDependency, TContext, TDefinition = StepExerciseDefinition<TParameters, TSolution, TDependency, TContext>> = StepExerciseContent<TParameters, TSolution, ExerciseFeedbackSolution<TDefinition, TSolution>> & {
+export type StepExerciseProps<TParameters extends InputExerciseParameters, TSolution extends InputExerciseSolution, TDependency, TContext, TDefinition = StepExerciseDefinition<TParameters, TSolution, TDependency, TContext>> = StepExerciseContent<TParameters, TSolution, ExerciseSolutionValue<TDefinition, TSolution>> & {
 	definition: StepExerciseDefinition<TParameters, TSolution, TDependency, TContext> & TDefinition
 }
 
@@ -49,9 +49,9 @@ export function StepExercise<TParameters extends InputExerciseParameters, TSolut
 	</InputExerciseProvider>
 }
 
-function StepExerciseBody<TParameters extends InputExerciseParameters, TSolution extends InputExerciseSolution, TDependency, TContext, TFeedbackSolution>({
+function StepExerciseBody<TParameters extends InputExerciseParameters, TSolution extends InputExerciseSolution, TDependency, TContext, TContentSolution>({
 	definition, Problem, steps, feedback: feedbackOptions, parameters, adoptedUserId, historyUserId, onAdopt,
-}: StepExerciseContent<TParameters, TSolution, TFeedbackSolution> & {
+}: StepExerciseContent<TParameters, TSolution, TContentSolution> & {
 	definition: StepExerciseDefinition<TParameters, TSolution, TDependency, TContext>
 	parameters: TParameters
 	adoptedUserId?: string
@@ -60,7 +60,9 @@ function StepExerciseBody<TParameters extends InputExerciseParameters, TSolution
 }) {
 	// Gather data and determine some flags from them.
 	const { attempt, state, mode, participantId, group, controls, pendingOperation, operationError } = useExercise<InputExerciseAction, StepExerciseState, ExerciseParameters, InputExerciseReport, TContext>()
-	const { canSubmit, canInsertSolution, strictFeedback } = useInputExerciseData()
+	const { canSubmit, canInsertSolution, strictFeedback, solution } = useInputExerciseData()
+	const solutionValue = solution as TSolution | undefined
+	const contentProps = { parameters, solution: solutionValue as TContentSolution }
 	const { submitAction, overrideState } = controls
 	const inspection = mode === 'inspection'
 	const example = mode === 'example'
@@ -83,9 +85,7 @@ function StepExerciseBody<TParameters extends InputExerciseParameters, TSolution
 	const initialInputValues = useMemo((): InputValueMap => getStepInputValues(events, currentStep), [events, currentStep])
 
 	// Set up the current solution and use it to determine the feedback.
-	const solution = useExerciseSolution<TSolution>(canInsertSolution || done || example || inspection || currentStep > 1 || Boolean((split || feedbackOptions?.fields) && events.length))
-	const solutionValue = solution.status === 'ready' ? solution.solution : undefined
-	const showAllSteps = inspection || example || (directlySolved && workedStepsRevealed && solution.status !== 'loading')
+	const showAllSteps = inspection || example || (directlySolved && workedStepsRevealed)
 	const feedback = useStepFeedback(definition, parameters, events, feedbackOptions, solutionValue, strictFeedback)
 
 	// Determine the current substeps that are active (not solved yet), and which section IDs correspond to it. It's what can be submitted.
@@ -140,8 +140,8 @@ function StepExerciseBody<TParameters extends InputExerciseParameters, TSolution
 			scope={{ step, active, showInput, state: active && retrying ? {} : stateAtStep }}
 			title={getStepTitle(step)}
 			animateOnMount={directlySolved}
-			problem={<StepProblem parameters={parameters} />}
-			solution={<Solution parameters={parameters} solution={solutionValue} />}
+			problem={<StepProblem {...contentProps} />}
+			solution={<Solution {...contentProps} />}
 			feedback={feedback.get(step)}
 			solutionValue={solutionValue}
 			revealSolution={Boolean(stateAtStep.done) && !(active && retrying)}
@@ -160,7 +160,7 @@ function StepExerciseBody<TParameters extends InputExerciseParameters, TSolution
 			if (retrying && overrideState) return overrideState(reopenExampleStep(state, currentStep), { retainHistory: attempt.history.length, action })
 			return submitAction(action)
 		})}>
-			<Step scope={{ step: 0, active: canSubmit && !split, showInput: !split && (canSubmit || events.some(event => event.step === 0)), state: {} }} title={example ? messages.example : messages.practice} refresh={example ? controls.startNewExercise : undefined} refreshing={pending} problem={<Problem parameters={parameters} />} feedback={feedback.get(0)} solutionValue={solutionValue} revealSolution={done && !split && !retrying} canViewSolution={false} solutionOpen={false} actions={!split && actions} />
+			<Step scope={{ step: 0, active: canSubmit && !split, showInput: !split && (canSubmit || events.some(event => event.step === 0)), state: {} }} title={example ? messages.example : messages.practice} refresh={example ? controls.startNewExercise : undefined} refreshing={pending} problem={<Problem {...contentProps} />} feedback={feedback.get(0)} solutionValue={solutionValue} revealSolution={done && !split && !retrying} canViewSolution={false} solutionOpen={false} actions={!split && actions} />
 			{directlySolved && !showAllSteps ? <ExercisePanel title={messages.solution} expanded={false} onToggle={() => setWorkedStepsRevealed(true)} /> : renderedSteps}
 		</ExerciseForm>
 		<Dialog open={confirmSplit} onClose={() => setConfirmSplit(false)}>
@@ -172,7 +172,6 @@ function StepExerciseBody<TParameters extends InputExerciseParameters, TSolution
 			</DialogActions>
 		</Dialog>
 		{operationError && <p role="alert">{messages.operationError}</p>}
-		{canInsertSolution && solution.status === 'error' && <p role="alert">{messages.solutionError}</p>}
 		{!inspection && !example && controls.startNewExercise && done && <NextExerciseButton buttonRef={nextButton} start={controls.startNewExercise} pending={pending} starting={pendingOperation === 'startNewExercise'} />}
 	</>
 }

@@ -1,5 +1,5 @@
 export * from './feedback/index.ts'
-export { type ExerciseSolution, useExerciseSolution } from './inputExercise/index.ts'
+export { useExerciseSolution } from './inputExercise/index.ts'
 export * from './mono/index.ts'
 export { QuickPracticeIcon } from './presentation/index.ts'
 export * from './step/index.ts'

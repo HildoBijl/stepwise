@@ -28,7 +28,6 @@ function Problem({ parameters: { type, TCold, TWarm, dTCold, dTWarm } }: Content
 
 // Solution.
 function Solution({ parameters: { type, TCold, TWarm, dTCold, dTWarm }, solution }: Content['Solution']) {
-	if (!solution) return null
 	const { TEvap, TCond } = solution
 	if (type === 'heatPump') return <Par>We bekijken eerst het leveren van warmte aan de huiskamer. De huiskamer heeft een temperatuur van <M>{TWarm}.</M> Er wordt warmte geleverd aan de huiskamer, en die warmte komt uit het koudemiddel. Omdat het koudemiddel warmte kwijtraakt, zal het gaan condenseren. We hebben hier dus met de condensor te maken. De temperatuur in deze condensor moet hoger zijn dan de temperatuur in de huiskamer, want alleen dan wordt er warmte overgedragen aan de huiskamer. De temperatuur in de condensor is dus
 		<BM>T_c = T_(huis) + \Delta T_c = {TWarm.value} + {dTWarm.value} = {TCond}.</BM>

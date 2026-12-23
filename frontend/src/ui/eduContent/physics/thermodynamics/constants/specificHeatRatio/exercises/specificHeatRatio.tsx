@@ -21,7 +21,6 @@ function Problem({ parameters: { medium } }: Content['Problem']) {
 
 // Solution.
 function Solution({ parameters: { medium }, solution }: Content['Solution']) {
-	if (!solution) return null
 	const { k } = solution
 	return <>
 		<Par>De <M>k</M>-waarde (de verhouding van soortelijke warmten) van {Dutch[medium]} is <M>{k}.</M></Par>

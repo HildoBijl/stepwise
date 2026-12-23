@@ -21,7 +21,6 @@ function Problem({ parameters: { medium } }: Content['Problem']) {
 
 // Solution.
 function Solution({ parameters: { medium }, solution }: Content['Solution']) {
-	if (!solution) return null
 	const { Rs } = solution
 	return <Par>De specifieke gasconstante van {Dutch[medium]} is <M>{Rs}.</M></Par>
 }

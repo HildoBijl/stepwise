@@ -65,7 +65,7 @@ const component = createStepExerciseComponent(definition, {
 					<Substep substep={2}><IntegerInput fieldId="cd" label="Second product" /></Substep>
 				</StepInputArea>
 			</>,
-			Solution: ({ solution }) => <p>The products are {String(solution?.ab)} and {String(solution?.cd)}.</p>,
+			Solution: ({ solution }) => <p>The products are {String(solution.ab)} and {String(solution.cd)}.</p>,
 		},
 		// Additional steps ...
 	],
@@ -120,9 +120,9 @@ feedback: {
 
 An indexed message can also be a function. These functions receive the usual feedback check data, plus the original option `index` and its `optionCorrect` verdict. On completion, the exercise supplies its revealed solution to the shared feedback provider, and multiple-choice fields highlight the remaining correct options.
 
-When the definition supplies `getSolution`, the exercise runs its custom feedback checks after the solution resolves. Type feedback can use the grading report while the solution loads or if loading fails. For a definition without `getSolution`, checks and worked solution components receive `solution: undefined`. A worked solution can provide a textual explanation in this case.
+When the definition supplies `getSolution`, the exercise waits for it to resolve before rendering. All Problem and Solution components receive both `parameters` and `solution`, as do custom feedback checks. The inferred solution type is defined for these callbacks. For a definition without `getSolution`, `solution` is `undefined`, and a worked solution can provide a textual explanation in this case.
 
-Solution resolution is shared within the attempt. It caches the static part separately from the result for the current input dependency. The worked solution, feedback, and solution insertion can use the same result. A problem can render while that data is loading. Descendants that need solution data directly can use `useExerciseSolution()`, which returns a cached result immediately when it has already been resolved.
+Solution resolution is shared within the attempt. It caches the static part separately from the result for the current input dependency. The problem, worked solution, feedback, and solution insertion can use the same result. Loading and errors are displayed centrally. A change to the input dependency temporarily hides the exercise while its new solution loads, preserving mounted form state. Descendants that need solution data directly can use `useExerciseSolution()`, which returns the resolved solution or `undefined` for exercises without one.
 
 The worked solution is available in examples, inspection, and finished attempts. The panel opens by default after giving up and in inspection.
 

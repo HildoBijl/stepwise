@@ -21,7 +21,6 @@ function Problem({ parameters: { x, f, func } }: Content['Problem']) {
 
 // Solution.
 function Solution({ parameters: { f, x, func }, solution }: Content['Solution']) {
-	if (!solution) return null
 	const { derivative } = solution
 
 	// Check the various cases that we may have.

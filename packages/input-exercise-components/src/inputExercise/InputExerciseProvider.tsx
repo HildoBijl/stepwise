@@ -1,8 +1,10 @@
-import { type PropsWithChildren, createContext, useContext, useMemo } from 'react'
+import { type PropsWithChildren, createContext, Suspense, use, useContext, useMemo } from 'react'
 
 import { useExercise, useExerciseOptions } from '@step-wise/exercise-manager'
 import { type TranslationScope, TranslationArea, useTranslationScope } from '@step-wise/i18n'
 import type { InputExerciseParameters, InputExerciseSolution } from '@step-wise/input-exercises'
+
+import { messages } from '../presentation/index.ts'
 
 import { type DependencySolutionLoader, type SolutionLoader, type SolutionLoaderOptions, useSolutionLoader } from './useSolutionLoader.ts'
 
@@ -14,13 +16,13 @@ type InputExerciseData = {
 	canSubmit: boolean
 	canInsertSolution: boolean
 	strictFeedback: boolean
-	solutionLoader: SolutionLoader | undefined
+	solution: InputExerciseSolution | undefined
 	loadSolutionForDependency: DependencySolutionLoader | undefined
 	translationScope?: TranslationScope
 }
 
 // Set up the context and a hook that can access it.
-const InputExerciseContext = createContext<InputExerciseData>({ canSubmit: false, canInsertSolution: false, strictFeedback: false, solutionLoader: undefined, loadSolutionForDependency: undefined })
+const InputExerciseContext = createContext<InputExerciseData>({ canSubmit: false, canInsertSolution: false, strictFeedback: false, solution: undefined, loadSolutionForDependency: undefined })
 export function useInputExerciseData(): InputExerciseData {
 	return useContext(InputExerciseContext)
 }
@@ -40,8 +42,19 @@ export function InputExerciseProvider<TParameters extends InputExerciseParameter
 	const { solutionLoader, loadSolutionForDependency } = useSolutionLoader({ definition, parameters, storedDependency, context })
 
 	// Bundle it all in a context value.
-	const value = useMemo(() => ({ canSubmit, canInsertSolution, strictFeedback: strictChecks, solutionLoader, loadSolutionForDependency, translationScope }), [canSubmit, canInsertSolution, strictChecks, solutionLoader, loadSolutionForDependency, translationScope])
-	return <InputExerciseContext value={value}>{children}</InputExerciseContext>
+	const value = useMemo(() => ({ canSubmit, canInsertSolution, strictFeedback: strictChecks, loadSolutionForDependency, translationScope }), [canSubmit, canInsertSolution, strictChecks, loadSolutionForDependency, translationScope])
+	return <Suspense fallback={<p role="status">{messages.loadingSolution}</p>}>
+		<LoadedInputExercise value={value} solutionLoader={solutionLoader}>{children}</LoadedInputExercise>
+	</Suspense>
+}
+
+// Wait for the current solution before rendering exercise contents. Suspense preserves the mounted form when an input dependency changes.
+function LoadedInputExercise({ value, solutionLoader, children }: PropsWithChildren<{ value: Omit<InputExerciseData, 'solution'>, solutionLoader: SolutionLoader | undefined }>) {
+	const result = solutionLoader ? use(solutionLoader.loadResult()) : undefined
+	const solution = result?.status === 'ready' ? result.solution : undefined
+	const data = useMemo(() => ({ ...value, solution }), [value, solution])
+	if (result?.status === 'error') return <p role="alert">{messages.solutionError}</p>
+	return <InputExerciseContext value={data}>{children}</InputExerciseContext>
 }
 
 // TranslationArea for this exercise: contents are wrapped in a TranslationArea if we're in a translation scope.

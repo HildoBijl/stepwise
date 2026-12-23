@@ -11,42 +11,28 @@ export type SolutionLoaderOptions<TParameters extends InputExerciseParameters, T
 }
 type SolutionDefinition<TParameters extends InputExerciseParameters, TSolution extends InputExerciseSolution, TDependency, TContext> = Pick<InputExerciseSpec<InputExerciseMetadata, TParameters, TSolution, TDependency, TContext>, 'getStaticSolution' | 'getSolution' | 'updateInputDependency'> & { valueOperations: InputExerciseValueOperations }
 
-// Output: the cached solution and the functions used to load and observe it.
-export type ExerciseSolution<TSolution> = { status: 'unavailable' } | { status: 'loading' } | { status: 'ready', solution: TSolution } | { status: 'error', error: unknown }
+// Output: the cached result of loading a solution.
+type SolutionLoadResult<TSolution> = { status: 'unavailable' } | { status: 'ready', solution: TSolution } | { status: 'error', error: unknown }
 export type SolutionLoader<TSolution extends InputExerciseSolution = InputExerciseSolution> = {
 	load: () => Promise<TSolution | undefined>
-	getSnapshot: () => ExerciseSolution<TSolution>
-	subscribe: (listener: () => void) => () => void
+	loadResult: () => Promise<SolutionLoadResult<TSolution>>
 }
 export type DependencySolutionLoader<TSolution extends InputExerciseSolution = InputExerciseSolution> = (storedDependency: unknown) => Promise<TSolution | undefined>
 
-// Create a loader for the solution. Cache both the promise and the snapshot output if available, so output can be directly available for new components.
+// Create a loader for the solution. Share the same promise across all consumers.
 function createSolutionLoader<TSolution extends InputExerciseSolution>(load: () => Promise<TSolution | undefined>): SolutionLoader<TSolution> {
-	// Set up memory.
-	let request: Promise<TSolution | undefined> | undefined
-	let snapshot: ExerciseSolution<TSolution> = { status: 'loading' }
-
-	// Track listeners and inform them upon completion.
-	const listeners = new Set<() => void>()
-	const publish = (next: ExerciseSolution<TSolution>) => {
-		snapshot = next
-		listeners.forEach(listener => listener())
-	}
-
-	// Set up handlers for the solution loader.
+	let request: Promise<SolutionLoadResult<TSolution>> | undefined
+	const loadResult = () => request ??= load().then<SolutionLoadResult<TSolution>, SolutionLoadResult<TSolution>>(
+		solution => solution === undefined ? { status: 'unavailable' } : { status: 'ready', solution },
+		error => ({ status: 'error', error }),
+	)
 	return {
-		load: () => request ??= load().then(solution => {
-			publish(solution === undefined ? { status: 'unavailable' } : { status: 'ready', solution })
-			return solution
-		}, error => {
-			publish({ status: 'error', error })
-			throw error
-		}),
-		getSnapshot: () => snapshot,
-		subscribe: listener => {
-			listeners.add(listener)
-			return () => { listeners.delete(listener) }
+		load: async () => {
+			const result = await loadResult()
+			if (result.status === 'error') throw result.error
+			return result.status === 'ready' ? result.solution : undefined
 		},
+		loadResult,
 	}
 }
 

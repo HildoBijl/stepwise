@@ -20,7 +20,6 @@ function Problem({ parameters: { Q, m } }: Content['Problem']) {
 
 // Solution.
 function Solution({ parameters: { m }, solution }: Content['Solution']) {
-	if (!solution) return null
 	const { Qs, q } = solution
 	const qUnit = q.setUnit('kJ/kg')
 	return <Par>De specifieke warmte is simpelweg de warmte per kilogram medium. Hij is dus te vinden via <BM>q = \frac(Q)(m) = \frac{Qs.value}{m.value} = {q}.</BM> Het is bij specifieke warmte de gewoonte om deze te schrijven als <M>{qUnit}</M>, omdat hij vaak een grootte van enkele honderden <M>{qUnit.unit}</M> heeft.</Par>

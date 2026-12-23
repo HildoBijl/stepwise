@@ -27,7 +27,6 @@ function Problem({ parameters: { V, type } }: Content['Problem']) {
 
 // Solution.
 function Solution({ parameters: { V, type }, solution }: Content['Solution']) {
-	if (!solution) return null
 	const { ans } = solution
 	const prefix = V.unit.numerator[0]?.prefix
 	let conversion

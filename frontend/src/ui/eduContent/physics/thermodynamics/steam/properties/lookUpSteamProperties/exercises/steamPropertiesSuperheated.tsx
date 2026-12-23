@@ -24,7 +24,6 @@ function Problem({ parameters: { p, T } }: Content['Problem']) {
 
 // Solution.
 function Solution({ parameters: { p, T }, solution }: Content['Solution']) {
-	if (!solution) return null
 	const { h, s } = solution
 	return <Par>In de tabellen voor oververhitte stoom kunnen we opzoeken dat bij een druk van <M>{p}</M> en een temperatuur van <M>{T}</M> we een specifieke enthalpie hebben van <M>h = {h}</M> en een specifieke entropie van <M>s = {s}.</M></Par>
 }

@@ -27,7 +27,6 @@ function Problem({ parameters: { p, type } }: Content['Problem']) {
 
 // Solution.
 function Solution({ parameters: { p, type }, solution }: Content['Solution']) {
-	if (!solution) return null
 	const { ans } = solution
 	switch (type) {
 		case 0: return <Par>Een bar is <M>{pConversion.value}</M> Pascal. Om van Pascal naar bar te gaan delen we dus door <M>{pConversion}.</M> Hiermee krijgen we <BM>p = \frac{p}{pConversion} = {ans}.</BM></Par>

@@ -21,7 +21,6 @@ function Problem({ parameters: { equation } }: Content['Problem']) {
 
 // Solution.
 function Solution({ parameters: { equation }, solution }: Content['Solution']) {
-	if (!solution) return null
 	return <Par><Translation>There are many ways in which the equation <M>{equation}</M> can be adjusted. For instance, we can switch the left and the right side, resulting in <BM>{solution.ans}.</BM> Of course there are infinitely many other valid solutions too.</Translation></Par>
 }
 
