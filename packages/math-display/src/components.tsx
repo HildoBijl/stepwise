@@ -25,7 +25,7 @@ function BMListBase({ children }: { readonly children: ReactNode }) {
 		{children}
 	</HorizontalScroller>
 }
-export const BMList = withTranslation(BMListBase, { tag: 'math-list', canCopy: false, canDelete: false })
+export const BMList = withTranslation(BMListBase, { tag: 'math-list', translatedProps: [], canCopy: false, canDelete: false })
 
 function BMPartBase(props: Omit<MathContentProps, 'displayMode'>) {
 	return <MathContent {...props} displayMode={true} />

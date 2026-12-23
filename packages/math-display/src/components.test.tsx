@@ -3,7 +3,7 @@
 import { cleanup, render } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 
-import { reactToMessage } from '@step-wise/i18n'
+import { messageToReact, reactToMessage } from '@step-wise/i18n'
 
 import { BM, BMList, BMPart, M, MathContent } from './index.ts'
 
@@ -54,18 +54,16 @@ describe('mathematics components', () => {
 			{ type: 'component', id: 'c1', component: 'block-math', slots: {} },
 		])
 		expect(reactToMessage(<BMList><BMPart>x</BMPart><BMPart>y</BMPart></BMList>)).toEqual([
-			{
-				type: 'component',
-				id: 'c1',
-				component: 'math-list',
-				slots: {
-					children: [
-						{ type: 'component', id: 'c2', component: 'math-list-part', slots: {} },
-						{ type: 'component', id: 'c3', component: 'math-list-part', slots: {} },
-					],
-				},
-			},
+			{ type: 'component', id: 'c1', component: 'math-list', slots: {} },
 		])
+	})
+
+	it('preserves a variable number of equations inside translated lists', () => {
+		const message = reactToMessage(<BMList><BMPart>x</BMPart></BMList>)
+		const list = <BMList><BMPart>x</BMPart><BMPart>y</BMPart><BMPart>z</BMPart></BMList>
+		expect(reactToMessage(list)).toEqual(message)
+		const { container } = render(<>{messageToReact(message, list, 'nl')}</>)
+		expect(container.querySelectorAll('.katex-display')).toHaveLength(3)
 	})
 
 })

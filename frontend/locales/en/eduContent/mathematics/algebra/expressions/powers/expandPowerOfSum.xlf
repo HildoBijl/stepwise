@@ -55,7 +55,7 @@
 					</unit>
 					<unit id="solution">
 						<segment>
-							<source>We set up all the terms and simplify them as much as possible. This gives <pc id="c1" type="ui" subType="swi18n:math-list" swi18n:slot="children"><ph id="c2" type="ui" subType="swi18n:math-list-part"/><ph id="c3" type="ui" subType="swi18n:math-list-part"/><ph id="c4" type="ui" subType="swi18n:math-list-part"/><ph id="c5" type="ui" subType="swi18n:math-list-part"/><ph id="c6" type="ui" subType="swi18n:math-list-part"/></pc> These are the terms that will appear in our final expansion.</source>
+							<source>We set up all the terms and simplify them as much as possible. This gives <ph id="c1" type="ui" subType="swi18n:math-list"/> These are the terms that will appear in our final expansion.</source>
 						</segment>
 					</unit>
 				</group>

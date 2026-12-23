@@ -46,7 +46,7 @@ export function QuadraticSolutions() {
 | `BMPart` | Displays one equation within a `BMList`. |
 | `MathContent` | Low-level renderer supporting explicit inline or display mode without a scroller. |
 
-The authoring components are registered with `@step-wise/i18n` as mandatory, non-copyable components. Individual equations are opaque: translations can reposition them, but cannot alter their LaTeX. A `BMList` exposes its list of opaque `BMPart` children so those equations can be reordered.
+The authoring components are registered with `@step-wise/i18n` as mandatory, non-copyable components. Translations can reposition equations and mathematical lists as a whole. A `BMList` retains its original content and order, including lists with a variable number of equations.
 
 
 ## LaTeX content

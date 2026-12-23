@@ -78,8 +78,8 @@
 					</unit>
 					<unit id="solution">
 						<segment>
-							<source>By looking up row <ph id="c1" type="ui" subType="swi18n:inline-math"/> in Pascal's triangle, we can find the coefficients <ph id="c2" type="ui" subType="swi18n:word-list"/>, respectively.</source>
-							<target swi18n:sourceContentFingerprint="eb7c528c4efb5624" swi18n:sourceStructureFingerprint="35400d4c36393763">Durch Nachschlagen der Zeile <ph id="c1" type="ui" subType="swi18n:inline-math"/> im Pascalschen Dreieck finden wir die Koeffizienten <ph id="c2" type="ui" subType="swi18n:word-list"/>.</target>
+							<source>By looking up row <ph id="c1" type="ui" subType="swi18n:inline-math"/> in Pascal's triangle, we can find the coefficients <ph id="c2" type="ui" subType="swi18n:localized-list"/>, respectively.</source>
+							<target swi18n:sourceContentFingerprint="fc09aa984de1ad53" swi18n:sourceStructureFingerprint="b54d842476c5efa8">Durch Nachschlagen der Zeile <ph id="c1" type="ui" subType="swi18n:inline-math"/> im Pascalschen Dreieck finden wir die Koeffizienten <ph id="c2" type="ui" subType="swi18n:localized-list"/>.</target>
 						</segment>
 					</unit>
 				</group>
