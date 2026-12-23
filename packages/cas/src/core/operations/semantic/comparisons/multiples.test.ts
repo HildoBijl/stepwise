@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { Integer, namedConstants, variable, sum, product, power } from '../../../construction/index.ts'
+import { Integer, namedConstants, variable, sum, product, power, fraction } from '../../../construction/index.ts'
 
 import { isConstantMultiple, isIntegerMultiple } from './multiples.ts'
 
@@ -33,6 +33,25 @@ describe('multiple comparisons', () => {
 		expect(isConstantMultiple(power(x, 2), x)).toBe(false)
 		expect(isConstantMultiple(sum(x, 1), x)).toBe(false)
 		expect(isConstantMultiple(product(x, y), x)).toBe(false)
+	})
+
+	test('compares high-degree polynomial coefficients without factoring a quotient', () => {
+		const left = sum(product(32, power(x, 4)), product(28, power(x, 3)), product(-32, power(x, 2)), product(24, x))
+		const right = sum(product(-32, power(x, 4)), product(28, power(x, 3)), product(-32, power(x, 2)), product(-24, x))
+		expect(isConstantMultiple(left, right)).toBe(false)
+		expect(isConstantMultiple(product(3, left), product(2, left))).toBe(true)
+		expect(isIntegerMultiple(product(3, left), product(2, left))).toBe(false)
+		expect(isIntegerMultiple(product(-2, left), left)).toBe(true)
+	})
+
+	test('compares rational multiples without factoring the quotient', () => {
+		const denominator = product(7, power(x, 2))
+		const left = fraction(sum(product(5, power(x, 3)), product(4, power(x, 2)), product(-7, x), -8), denominator)
+		const right = fraction(sum(product(-5, power(x, 3)), product(4, power(x, 2)), product(-7, x), 8), denominator)
+		expect(isConstantMultiple(left, right)).toBe(false)
+		expect(isConstantMultiple(product(3, left), product(2, left))).toBe(true)
+		expect(isIntegerMultiple(product(3, left), product(2, left))).toBe(false)
+		expect(isIntegerMultiple(product(-2, left), left)).toBe(true)
 	})
 
 	test('rejects zero expressions', () => {

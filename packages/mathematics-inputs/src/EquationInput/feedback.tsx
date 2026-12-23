@@ -51,11 +51,11 @@ export function getEquationFeedback(report: FieldGradeReport): FeedbackPresentat
 	const equationMessage = resolveFeedbackMessage(messages, note?.code, note?.data)
 	if (equationMessage !== undefined) return { message: equationMessage }
 
-	// There is only feedback on expressions. Give this feedback, with a note on in which side it occurs.
+	// There is only feedback on expressions. Identify the affected side before giving this feedback.
 	const message = getExpressionFeedbackMessage(note)
 	if (message === undefined) return
 	const side = note?.data?.side
-	if (side === 'left') return { message: <>{message}{' '}<Translation {...address} id="checkLeftSide">Focus on the left side of the equation.</Translation></> }
-	if (side === 'right') return { message: <>{message}{' '}<Translation {...address} id="checkRightSide">Focus on the right side of the equation.</Translation></> }
+	if (side === 'left') return { message: <><Translation {...address} id="checkLeftSide">Take another look at the left side of your equation.</Translation>{' '}{message}</> }
+	if (side === 'right') return { message: <><Translation {...address} id="checkRightSide">Take another look at the right side of your equation.</Translation>{' '}{message}</> }
 	return { message }
 }

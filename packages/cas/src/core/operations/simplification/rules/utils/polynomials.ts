@@ -41,6 +41,23 @@ export function getPolynomialGCD(a: ExpressionNode, b: ExpressionNode, simplify:
 	}
 }
 
+// For two univariate polynomials, compare coefficient ratios directly to avoid expensive polynomial factor cancellation. Return false for non-multiples and undefined for unsupported expressions.
+export function getPolynomialMultiple(a: ExpressionNode, b: ExpressionNode, simplify: SimplifyPolynomial): ExpressionNode | false | undefined {
+	const variable = getSinglePolynomialVariable(a, b)
+	if (!variable) return undefined
+	const aCoefficients = polynomialToCoefficients(a, variable)
+	const bCoefficients = polynomialToCoefficients(b, variable)
+	if (!aCoefficients || !bCoefficients) return undefined
+	const left = trimCoefficients(simplifyCoefficients(aCoefficients, simplify))
+	const right = trimCoefficients(simplifyCoefficients(bCoefficients, simplify))
+	if (left.length !== right.length) return false
+	if (left.length === 0) return undefined
+	const aLeading = last(left)
+	const bLeading = last(right)
+	if (!left.every((coefficient, index) => isZero(simplify(subtract(multiply(coefficient, bLeading), multiply(right[index], aLeading)))))) return false
+	return simplify(divide(aLeading, bLeading))
+}
+
 // Check that the two expressions are both polynomial and share a single variable. If not, return undefined.
 function getSinglePolynomialVariable(a: ExpressionNode, b: ExpressionNode): Variable | undefined {
 	if (!isPolynomial(a) || !isPolynomial(b)) return undefined

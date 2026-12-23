@@ -37,7 +37,7 @@
 		</group>
 		<group id="practice">
 			<group id="divideTerms">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the equation <ph id="c1" type="ui" subType="swi18n:block-math"/> Divide all terms by <ph id="c2" type="ui" subType="swi18n:inline-math"/> and simplify each resulting term as much as possible.</source>
 					</segment>
@@ -80,7 +80,7 @@
 				</group>
 			</group>
 			<group id="multiplyTerms">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the equation <ph id="c1" type="ui" subType="swi18n:block-math"/> Multiply all terms by <ph id="c2" type="ui" subType="swi18n:inline-math"/> and simplify each resulting term as much as possible.</source>
 					</segment>
@@ -126,12 +126,12 @@
 				<group id="feedback">
 					<unit id="incorrectForm">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Both sides should be of the form <ph id="c2" type="ui" subType="swi18n:inline-math"/>. Your <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">left</pc><pc id="x3" type="other" subType="swi18n:condition-false">right</pc></pc> side is not set up this way.</pc></source>
+							<source>Both sides should be of the form <ph id="c1" type="ui" subType="swi18n:inline-math"/>. Your <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">left</pc><pc id="x3" type="other" subType="swi18n:condition-false">right</pc></pc> side is not set up this way.</source>
 						</segment>
 					</unit>
 					<unit id="incorrectCopy">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">It looks like you didn't copy the original equation properly on the <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">left</pc><pc id="x3" type="other" subType="swi18n:condition-false">right</pc></pc> side.</pc></source>
+							<source>It looks like you didn't copy the original equation properly on the <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">left</pc><pc id="x3" type="other" subType="swi18n:condition-false">right</pc></pc> side.</source>
 						</segment>
 					</unit>
 				</group>

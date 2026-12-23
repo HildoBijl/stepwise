@@ -573,14 +573,14 @@
 				</unit>
 				<unit id="checkLeftSide">
 					<segment>
-						<source>Focus on the left side of the equation.</source>
-						<target swi18n:sourceContentFingerprint="2d726c528f09f6fc" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Kijk vooral naar de linkerkant van de vergelijking.</target>
+						<source>Take another look at the left side of your equation.</source>
+						<target swi18n:sourceContentFingerprint="769fcfdead5204a1" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Kijk nog eens naar de linkerkant van je vergelijking.</target>
 					</segment>
 				</unit>
 				<unit id="checkRightSide">
 					<segment>
-						<source>Focus on the right side of the equation.</source>
-						<target swi18n:sourceContentFingerprint="6010ce28efc54fb1" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Kijk vooral naar de rechterkant van de vergelijking.</target>
+						<source>Take another look at the right side of your equation.</source>
+						<target swi18n:sourceContentFingerprint="406aa06755eb09d8" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Kijk nog eens naar de rechterkant van je vergelijking.</target>
 					</segment>
 				</unit>
 			</group>

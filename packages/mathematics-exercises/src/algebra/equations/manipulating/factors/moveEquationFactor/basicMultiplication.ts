@@ -1,48 +1,48 @@
 import { sample, randomInteger, randomBoolean } from '@step-wise/js-utils'
-import { asEquation, expressionComparisons } from '@step-wise/cas'
-import { unavailableGrading } from '@step-wise/input-exercises'
+import { asEquation } from '@step-wise/cas'
+import type { GetSolutionData, StepExerciseMetadata } from '@step-wise/input-exercises'
 
 import { buildStepExercise, createStepExerciseMetadata } from '#mathematicsExerciseBuilding'
 import { selectExpressionParameters } from '#generationTools'
 
 // a = b/x => ax = b.
+
+import { gradeBasicMultiplication } from './grading.ts'
+
+// a = b/x => ax = b.
+
+// Metadata.
+const metadata = {
+	skill: 'moveEquationFactor',
+	...createStepExerciseMetadata(['multiplyBothEquationSides', 'cancelFractionFactors']),
+} satisfies StepExerciseMetadata
+
+// Parameters.
 const variableSet = ['x', 'y', 'z']
 const usedVariables = ['x']
 const constants = ['a', 'b']
+function generateParameters() {
+	const a = randomInteger(-8, 8, { exclude: [-1, 0, 1] })
+	const b = randomInteger(-8, 8, { exclude: [-1, 0, 1, a, -a] })
+	return {
+		x: sample(variableSet),
+		a, b,
+		switchSides: randomBoolean(), // Do we switch equation sides?
+	}
+}
+type ExerciseParameters = ReturnType<typeof generateParameters>
 
-export default buildStepExercise({
-	metadata: {
-		skill: 'moveEquationFactor',
-		...createStepExerciseMetadata(['multiplyBothEquationSides', 'cancelFractionFactors']),
-		comparisons: {
-			bothSidesChanged: { compareSide: expressionComparisons.areEquivalent },
-		},
-	},
+// Solution.
+function getSolution({ parameters }: GetSolutionData<ExerciseParameters>) {
+	const variables = selectExpressionParameters(parameters, usedVariables, constants)
+	const factor = variables.x
+	const baseEquation = asEquation('a=b/x')
+	const equation = (parameters.switchSides ? baseEquation.switchSides() : baseEquation.self()).substitute(variables).removeTrivial()
+	const bothSidesChanged = equation.multiply(factor).removeTrivial(['combineProductFractions'])
+	const ans = bothSidesChanged.cancel(['combineLikeFactors', 'cancelFractionFactors'])
+	return { ...parameters, variables, factor, equation, bothSidesChanged, ans }
+}
+type ExerciseSolution = ReturnType<typeof getSolution>
 
-	generateParameters() {
-		const a = randomInteger(-8, 8, { exclude: [-1, 0, 1] })
-		const b = randomInteger(-8, 8, { exclude: [-1, 0, 1, a, -a] })
-		return {
-			x: sample(variableSet),
-			a, b,
-			switchSides: randomBoolean(), // Do we switch equation sides?
-		}
-	},
-
-	getSolution({ parameters }) {
-		const variables = selectExpressionParameters(parameters, usedVariables, constants)
-		const factor = variables.x
-		const baseEquation = asEquation('a=b/x')
-		const equation = (parameters.switchSides ? baseEquation.switchSides() : baseEquation.self()).substitute(variables).removeTrivial()
-		const bothSidesChanged = equation.multiply(factor).removeTrivial(['combineProductFractions'])
-		const ans = bothSidesChanged.cancel(['combineLikeFactors', 'cancelFractionFactors'])
-		return { ...parameters, variables, factor, equation, bothSidesChanged, ans }
-	},
-
-	gradeInput(data, step) {
-		switch (step) {
-			case 1: return unavailableGrading('bothSidesChanged')
-			default: return unavailableGrading('ans')
-		}
-	},
-})
+// Build.
+export default buildStepExercise<ExerciseParameters, ExerciseSolution>({ metadata, generateParameters, getSolution, gradeInput: gradeBasicMultiplication })

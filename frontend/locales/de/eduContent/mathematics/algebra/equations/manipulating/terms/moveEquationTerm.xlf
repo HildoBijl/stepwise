@@ -43,7 +43,7 @@
 		</group>
 		<group id="practice">
 			<group id="moveSingleTerm">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the equation <ph id="c1" type="ui" subType="swi18n:block-math"/> Move the term <ph id="c2" type="ui" subType="swi18n:inline-math"/> to the other side. Simplify the result as much as possible.</source>
 						<target swi18n:sourceContentFingerprint="b9c91acda5ad5c8a" swi18n:sourceStructureFingerprint="8b584cd4999cb162">Beachte die Gleichung <ph id="c1" type="ui" subType="swi18n:block-math"/> Bringe den Term <ph id="c2" type="ui" subType="swi18n:inline-math"/> auf die andere Seite. Vereinfache das Ergebnis so weit wie möglich.</target>
@@ -79,7 +79,7 @@
 				</group>
 			</group>
 			<group id="moveAllTerms">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the equation <ph id="c1" type="ui" subType="swi18n:block-math"/> Move all terms to the <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">left</pc><pc id="x3" type="other" subType="swi18n:condition-false">right</pc></pc> side. Simplify the result as much as possible.</source>
 						<target swi18n:sourceContentFingerprint="10f9104071903ba2" swi18n:sourceStructureFingerprint="544b47555f93ed66">Beachte die Gleichung <ph id="c1" type="ui" subType="swi18n:block-math"/> Bringe alle Terme auf die <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">linke</pc><pc id="x3" type="other" subType="swi18n:condition-false">rechte</pc></pc> Seite. Vereinfache das Ergebnis so weit wie möglich.</target>
@@ -118,20 +118,20 @@
 				<group id="feedback">
 					<unit id="termsNotCanceled">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">You <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">subtracted the correct term from</pc><pc id="x3" type="other" subType="swi18n:condition-false">added the correct term to</pc></pc> both sides, but you still have to cancel some terms.</pc></source>
-							<target swi18n:sourceContentFingerprint="f5d7f57a084d2c53" swi18n:sourceStructureFingerprint="98d6f0606d32c709"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children"><pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">Du hast den richtigen Term von beiden Seiten subtrahiert</pc><pc id="x3" type="other" subType="swi18n:condition-false">Du hast den richtigen Term bei beiden Seiten addiert</pc></pc>, aber du musst noch einige Terme entfernen.</pc></target>
+							<source>You <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">subtracted the correct term from</pc><pc id="x3" type="other" subType="swi18n:condition-false">added the correct term to</pc></pc> both sides, but you still have to cancel some terms.</source>
+							<target swi18n:sourceContentFingerprint="33456e37f95083b0" swi18n:sourceStructureFingerprint="0daa4730e2b78cda"><pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">Du hast den richtigen Term von beiden Seiten subtrahiert</pc><pc id="x3" type="other" subType="swi18n:condition-false">Du hast den richtigen Term bei beiden Seiten addiert</pc></pc>, aber du musst noch einige Terme entfernen.</target>
 						</segment>
 					</unit>
 					<unit id="termsLeft">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">There are still terms left on the <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">right</pc><pc id="x3" type="other" subType="swi18n:condition-false">left</pc></pc> side of the equation.</pc></source>
-							<target swi18n:sourceContentFingerprint="91323880ded5c3a5" swi18n:sourceStructureFingerprint="98d6f0606d32c709"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Es gibt immer noch Terme auf der <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">rechten</pc><pc id="x3" type="other" subType="swi18n:condition-false">linken</pc></pc> Seite der Gleichung.</pc></target>
+							<source>There are still terms left on the <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">right</pc><pc id="x3" type="other" subType="swi18n:condition-false">left</pc></pc> side of the equation.</source>
+							<target swi18n:sourceContentFingerprint="e478c7afe1a53e68" swi18n:sourceStructureFingerprint="0daa4730e2b78cda">Es gibt immer noch Terme auf der <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">rechten</pc><pc id="x3" type="other" subType="swi18n:condition-false">linken</pc></pc> Seite der Gleichung.</target>
 						</segment>
 					</unit>
 					<unit id="wrongSignUsed">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">If the term is <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">added (with plus sign)</pc><pc id="x3" type="other" subType="swi18n:condition-false">subtracted (with minus sign)</pc></pc> on one side, then when it's brought to the other side it should be <pc id="x4" type="other" subType="swi18n:condition" swi18n:variable="$condition2"><pc id="x5" type="other" subType="swi18n:condition-true">subtracted (with minus sign)</pc><pc id="x6" type="other" subType="swi18n:condition-false">added (with plus sign)</pc></pc>.</pc></source>
-							<target swi18n:sourceContentFingerprint="8291dbd98cbff9a3" swi18n:sourceStructureFingerprint="495daec44e9415c0"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Wenn der Term auf der einen Seite <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">addiert wird (mit Pluszeichen)</pc><pc id="x3" type="other" subType="swi18n:condition-false">subtrahiert wird (mit Minuszeichen)</pc></pc>, muss er auf der anderen Seite <pc id="x4" type="other" subType="swi18n:condition" swi18n:variable="$condition2"><pc id="x5" type="other" subType="swi18n:condition-true">subtrahiert werden (mit Minuszeichen)</pc><pc id="x6" type="other" subType="swi18n:condition-false">addiert werden (mit Pluszeichen)</pc></pc>.</pc></target>
+							<source>If the term is <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">added (with plus sign)</pc><pc id="x3" type="other" subType="swi18n:condition-false">subtracted (with minus sign)</pc></pc> on one side, then when it's brought to the other side it should be <pc id="x4" type="other" subType="swi18n:condition" swi18n:variable="$condition2"><pc id="x5" type="other" subType="swi18n:condition-true">subtracted (with minus sign)</pc><pc id="x6" type="other" subType="swi18n:condition-false">added (with plus sign)</pc></pc>.</source>
+							<target swi18n:sourceContentFingerprint="fe8948ec23797c94" swi18n:sourceStructureFingerprint="d9b11638280f3451">Wenn der Term auf der einen Seite <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">addiert wird (mit Pluszeichen)</pc><pc id="x3" type="other" subType="swi18n:condition-false">subtrahiert wird (mit Minuszeichen)</pc></pc>, muss er auf der anderen Seite <pc id="x4" type="other" subType="swi18n:condition" swi18n:variable="$condition2"><pc id="x5" type="other" subType="swi18n:condition-true">subtrahiert werden (mit Minuszeichen)</pc><pc id="x6" type="other" subType="swi18n:condition-false">addiert werden (mit Pluszeichen)</pc></pc>.</target>
 						</segment>
 					</unit>
 				</group>

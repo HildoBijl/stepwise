@@ -37,7 +37,7 @@
 		</group>
 		<group id="practice">
 			<group id="quadraticTwoFractions">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the equation <ph id="c1" type="ui" subType="swi18n:block-math"/> Bring this equation to the standard form and <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">normalize the result</pc><pc id="x3" type="other" subType="swi18n:condition-false">ensure that the coefficients are all integers that are as small as possible</pc></pc>.</source>
 					</segment>
@@ -92,7 +92,7 @@
 				</group>
 			</group>
 			<group id="cubicOneFraction">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the equation <ph id="c1" type="ui" subType="swi18n:block-math"/> Bring this equation to the standard form and <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">normalize the result</pc><pc id="x3" type="other" subType="swi18n:condition-false">ensure that the coefficients are all integers that are as small as possible</pc></pc>.</source>
 					</segment>

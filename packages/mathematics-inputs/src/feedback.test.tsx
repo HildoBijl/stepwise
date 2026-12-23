@@ -49,11 +49,11 @@ it('identifies the affected equation side when using expression feedback', () =>
 	const expected = asEquation('x+1=2')
 	const incorrectReport = gradeEquation(asEquation('x+2=2'), expected)
 	const view = render(<>{equationFeedback(incorrectReport)?.message}</>)
-	expect(view.container.textContent).toBe('There seems to be an error in the second term of your sum. Focus on the left side of the equation.')
+	expect(view.container.textContent).toBe('Take another look at the left side of your equation. There seems to be an error in the second term of your sum.')
 	const correctReport = gradeEquation(asEquation('3=2*(x+1)'), asEquation('3=2x+2'), { noteChecks: [equationRequirements.noUnexpandedBrackets] })
 	expect(correctReport.correct).toBe(true)
 	view.rerender(<>{equationFeedback(correctReport)?.message}</>)
-	expect(view.container.textContent).toBe('There are still brackets that can be expanded. Focus on the right side of the equation.')
+	expect(view.container.textContent).toBe('Take another look at the right side of your equation. There are still brackets that can be expanded.')
 })
 
 it('distinguishes a correct side from a side that needs rewriting', () => {

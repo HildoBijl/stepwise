@@ -479,12 +479,12 @@
 				</unit>
 				<unit id="checkLeftSide">
 					<segment>
-						<source>Focus on the left side of the equation.</source>
+						<source>Take another look at the left side of your equation.</source>
 					</segment>
 				</unit>
 				<unit id="checkRightSide">
 					<segment>
-						<source>Focus on the right side of the equation.</source>
+						<source>Take another look at the right side of your equation.</source>
 					</segment>
 				</unit>
 			</group>

@@ -43,7 +43,7 @@
 		</group>
 		<group id="practice">
 			<group id="divideTerms">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the equation <ph id="c1" type="ui" subType="swi18n:block-math"/> Divide all terms by <ph id="c2" type="ui" subType="swi18n:inline-math"/> and simplify each resulting term as much as possible.</source>
 						<target swi18n:sourceContentFingerprint="86fa2722f5077fd2" swi18n:sourceStructureFingerprint="8b584cd4999cb162">Beachte die Gleichung <ph id="c1" type="ui" subType="swi18n:block-math"/> Dividiere alle Terme durch <ph id="c2" type="ui" subType="swi18n:inline-math"/> und vereinfache jeden resultierenden Term so weit wie möglich.</target>
@@ -93,7 +93,7 @@
 				</group>
 			</group>
 			<group id="multiplyTerms">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the equation <ph id="c1" type="ui" subType="swi18n:block-math"/> Multiply all terms by <ph id="c2" type="ui" subType="swi18n:inline-math"/> and simplify each resulting term as much as possible.</source>
 						<target swi18n:sourceContentFingerprint="d6e85b30771a0ce7" swi18n:sourceStructureFingerprint="8b584cd4999cb162">Beachte die Gleichung <ph id="c1" type="ui" subType="swi18n:block-math"/> Multipliziere alle Terme mit <ph id="c2" type="ui" subType="swi18n:inline-math"/> und vereinfache jeden resultierenden Term so weit wie möglich.</target>
@@ -146,14 +146,14 @@
 				<group id="feedback">
 					<unit id="incorrectForm">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Both sides should be of the form <ph id="c2" type="ui" subType="swi18n:inline-math"/>. Your <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">left</pc><pc id="x3" type="other" subType="swi18n:condition-false">right</pc></pc> side is not set up this way.</pc></source>
-							<target swi18n:sourceContentFingerprint="aedcfdc1e014a118" swi18n:sourceStructureFingerprint="7639c0897d55ebf3"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Beide Seiten sollten die Form <ph id="c2" type="ui" subType="swi18n:inline-math"/> haben. Deine <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">linke</pc><pc id="x3" type="other" subType="swi18n:condition-false">rechte</pc></pc> Seite ist nicht auf diese Weise eingerichtet.</pc></target>
+							<source>Both sides should be of the form <ph id="c1" type="ui" subType="swi18n:inline-math"/>. Your <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">left</pc><pc id="x3" type="other" subType="swi18n:condition-false">right</pc></pc> side is not set up this way.</source>
+							<target swi18n:sourceContentFingerprint="dd049d8e228a5625" swi18n:sourceStructureFingerprint="f788f28fbe6384c4">Beide Seiten sollten die Form <ph id="c1" type="ui" subType="swi18n:inline-math"/> haben. Deine <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">linke</pc><pc id="x3" type="other" subType="swi18n:condition-false">rechte</pc></pc> Seite ist nicht auf diese Weise eingerichtet.</target>
 						</segment>
 					</unit>
 					<unit id="incorrectCopy">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">It looks like you didn't copy the original equation properly on the <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">left</pc><pc id="x3" type="other" subType="swi18n:condition-false">right</pc></pc> side.</pc></source>
-							<target swi18n:sourceContentFingerprint="34506ebd9a8ed5da" swi18n:sourceStructureFingerprint="98d6f0606d32c709"><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">Es scheint, dass du die ursprüngliche Gleichung auf der <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">linken</pc><pc id="x3" type="other" subType="swi18n:condition-false">rechten</pc></pc> Seite nicht korrekt kopiert hast.</pc></target>
+							<source>It looks like you didn't copy the original equation properly on the <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">left</pc><pc id="x3" type="other" subType="swi18n:condition-false">right</pc></pc> side.</source>
+							<target swi18n:sourceContentFingerprint="e156db776d1ebd6b" swi18n:sourceStructureFingerprint="0daa4730e2b78cda">Es scheint, dass du die ursprüngliche Gleichung auf der <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">linken</pc><pc id="x3" type="other" subType="swi18n:condition-false">rechten</pc></pc> Seite nicht korrekt kopiert hast.</target>
 						</segment>
 					</unit>
 				</group>

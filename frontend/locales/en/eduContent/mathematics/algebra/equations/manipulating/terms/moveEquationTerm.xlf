@@ -37,7 +37,7 @@
 		</group>
 		<group id="practice">
 			<group id="moveSingleTerm">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the equation <ph id="c1" type="ui" subType="swi18n:block-math"/> Move the term <ph id="c2" type="ui" subType="swi18n:inline-math"/> to the other side. Simplify the result as much as possible.</source>
 					</segment>
@@ -68,7 +68,7 @@
 				</group>
 			</group>
 			<group id="moveAllTerms">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the equation <ph id="c1" type="ui" subType="swi18n:block-math"/> Move all terms to the <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">left</pc><pc id="x3" type="other" subType="swi18n:condition-false">right</pc></pc> side. Simplify the result as much as possible.</source>
 					</segment>
@@ -102,17 +102,17 @@
 				<group id="feedback">
 					<unit id="termsNotCanceled">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">You <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">subtracted the correct term from</pc><pc id="x3" type="other" subType="swi18n:condition-false">added the correct term to</pc></pc> both sides, but you still have to cancel some terms.</pc></source>
+							<source>You <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">subtracted the correct term from</pc><pc id="x3" type="other" subType="swi18n:condition-false">added the correct term to</pc></pc> both sides, but you still have to cancel some terms.</source>
 						</segment>
 					</unit>
 					<unit id="termsLeft">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">There are still terms left on the <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">right</pc><pc id="x3" type="other" subType="swi18n:condition-false">left</pc></pc> side of the equation.</pc></source>
+							<source>There are still terms left on the <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">right</pc><pc id="x3" type="other" subType="swi18n:condition-false">left</pc></pc> side of the equation.</source>
 						</segment>
 					</unit>
 					<unit id="wrongSignUsed">
 						<segment>
-							<source><pc id="c1" type="ui" subType="swi18n:a" swi18n:slot="children">If the term is <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">added (with plus sign)</pc><pc id="x3" type="other" subType="swi18n:condition-false">subtracted (with minus sign)</pc></pc> on one side, then when it's brought to the other side it should be <pc id="x4" type="other" subType="swi18n:condition" swi18n:variable="$condition2"><pc id="x5" type="other" subType="swi18n:condition-true">subtracted (with minus sign)</pc><pc id="x6" type="other" subType="swi18n:condition-false">added (with plus sign)</pc></pc>.</pc></source>
+							<source>If the term is <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">added (with plus sign)</pc><pc id="x3" type="other" subType="swi18n:condition-false">subtracted (with minus sign)</pc></pc> on one side, then when it's brought to the other side it should be <pc id="x4" type="other" subType="swi18n:condition" swi18n:variable="$condition2"><pc id="x5" type="other" subType="swi18n:condition-true">subtracted (with minus sign)</pc><pc id="x6" type="other" subType="swi18n:condition-false">added (with plus sign)</pc></pc>.</source>
 						</segment>
 					</unit>
 				</group>

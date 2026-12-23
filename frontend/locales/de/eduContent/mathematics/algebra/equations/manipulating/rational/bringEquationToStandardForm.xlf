@@ -43,7 +43,7 @@
 		</group>
 		<group id="practice">
 			<group id="quadraticTwoFractions">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the equation <ph id="c1" type="ui" subType="swi18n:block-math"/> Bring this equation to the standard form and <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">normalize the result</pc><pc id="x3" type="other" subType="swi18n:condition-false">ensure that the coefficients are all integers that are as small as possible</pc></pc>.</source>
 						<target swi18n:sourceContentFingerprint="9fd51e2f80ae4ec6" swi18n:sourceStructureFingerprint="544b47555f93ed66">Betrachte die Gleichung <ph id="c1" type="ui" subType="swi18n:block-math"/> Bringe diese Gleichung in die Standardform und <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">normiere das Ergebnis</pc><pc id="x3" type="other" subType="swi18n:condition-false">stelle sicher, dass die Koeffizienten alle ganzzahlig und so klein wie möglich sind</pc></pc>.</target>
@@ -107,7 +107,7 @@
 				</group>
 			</group>
 			<group id="cubicOneFraction">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the equation <ph id="c1" type="ui" subType="swi18n:block-math"/> Bring this equation to the standard form and <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">normalize the result</pc><pc id="x3" type="other" subType="swi18n:condition-false">ensure that the coefficients are all integers that are as small as possible</pc></pc>.</source>
 						<target swi18n:sourceContentFingerprint="9fd51e2f80ae4ec6" swi18n:sourceStructureFingerprint="544b47555f93ed66">Betrachte die Gleichung <ph id="c1" type="ui" subType="swi18n:block-math"/> Bringe diese Gleichung in die Standardform und <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">normiere das Ergebnis</pc><pc id="x3" type="other" subType="swi18n:condition-false">stelle sicher, dass die Koeffizienten alle ganze Zahlen sind, die so klein wie möglich sind</pc></pc>.</target>

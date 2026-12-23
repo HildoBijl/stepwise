@@ -37,7 +37,7 @@
 		</group>
 		<group id="practice">
 			<group id="basicDivision">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the equation <ph id="c1" type="ui" subType="swi18n:block-math"/> Move the factor <ph id="c2" type="ui" subType="swi18n:inline-math"/> to the other side. (Also make sure that there are no fractions of fractions in the final result.)</source>
 					</segment>
@@ -68,7 +68,7 @@
 				</group>
 			</group>
 			<group id="basicMultiplication">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the equation <ph id="c1" type="ui" subType="swi18n:block-math"/> Move the factor <ph id="c2" type="ui" subType="swi18n:inline-math"/> to the other side. (Also make sure that there are no fractions of fractions in the final result.)</source>
 					</segment>
@@ -99,7 +99,7 @@
 				</group>
 			</group>
 			<group id="division">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the equation <ph id="c1" type="ui" subType="swi18n:block-math"/> Move the factor <ph id="c2" type="ui" subType="swi18n:inline-math"/> to the other side. (Also make sure that there are no fractions of fractions in the final result.)</source>
 					</segment>
@@ -142,7 +142,7 @@
 				</group>
 			</group>
 			<group id="multiplication">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the equation <ph id="c1" type="ui" subType="swi18n:block-math"/> Move the factor <ph id="c2" type="ui" subType="swi18n:inline-math"/> to the other side. (Also make sure that there are no fractions of fractions in the final result.)</source>
 					</segment>

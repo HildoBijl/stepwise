@@ -1,10 +1,12 @@
 import { hasOneToOneMatching } from '@step-wise/js-utils'
 import { type ExpressionSettingsOptions } from '@step-wise/math-input-value'
 
-import { type ExpressionNode, Integer, negative } from '../../../construction/index.ts'
+import type { ExpressionNode } from '../../../construction/index.ts'
 
-import { subtract, multiply, isZero, isMinus, isFraction, isPolynomial, isRational, expandToSingulars } from '../../structural/index.ts'
-import { simplify, normalizationRequirements, normalize } from '../../simplification/index.ts'
+import { subtract, multiply, isZero, isPolynomial, isRational, expandToSingulars } from '../../structural/index.ts'
+import { simplify, normalize } from '../../simplification/index.ts'
+
+import { getPolynomialFraction } from './polynomialFractions.ts'
 
 // Check if two expressions (possibly non-singular) are equivalent.
 export function areEquivalent(a: ExpressionNode, b: ExpressionNode, settings: ExpressionSettingsOptions = {}): boolean {
@@ -24,14 +26,4 @@ function equivalentSingular(a: ExpressionNode, b: ExpressionNode, settings: Expr
 
 	// On non-fractions, subtract and see if it becomes zero.
 	return isZero(simplify(subtract(a, b), settings, normalize))
-}
-
-// If we have a rational or polynomial expression, turn it into a fraction (numerator and denominator) for proper comparison.
-function getPolynomialFraction(node: ExpressionNode, settings: ExpressionSettingsOptions): { numerator: ExpressionNode, denominator: ExpressionNode } | undefined {
-	const combined = simplify(node, settings, normalizationRequirements)
-	if (isPolynomial(combined)) return { numerator: combined, denominator: Integer.one }
-	const unsigned = isMinus(combined) ? combined.node : combined
-	if (!isFraction(unsigned) || !isPolynomial(unsigned.numerator) || !isPolynomial(unsigned.denominator)) return undefined
-	if (isZero(simplify(unsigned.denominator, settings, normalize))) return undefined
-	return { numerator: isMinus(combined) ? negative(unsigned.numerator) : unsigned.numerator, denominator: unsigned.denominator }
 }

@@ -43,7 +43,7 @@
 		</group>
 		<group id="practice">
 			<group id="basicDivision">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the equation <ph id="c1" type="ui" subType="swi18n:block-math"/> Move the factor <ph id="c2" type="ui" subType="swi18n:inline-math"/> to the other side. (Also make sure that there are no fractions of fractions in the final result.)</source>
 						<target swi18n:sourceContentFingerprint="1bc0309b1f72cee5" swi18n:sourceStructureFingerprint="8b584cd4999cb162">Bekijk de vergelijking <ph id="c1" type="ui" subType="swi18n:block-math"/> Breng de factor <ph id="c2" type="ui" subType="swi18n:inline-math"/> naar de andere kant. (Zorg er ook voor dat er geen breuken van breuken in het eindresultaat zitten.)</target>
@@ -79,7 +79,7 @@
 				</group>
 			</group>
 			<group id="basicMultiplication">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the equation <ph id="c1" type="ui" subType="swi18n:block-math"/> Move the factor <ph id="c2" type="ui" subType="swi18n:inline-math"/> to the other side. (Also make sure that there are no fractions of fractions in the final result.)</source>
 						<target swi18n:sourceContentFingerprint="1bc0309b1f72cee5" swi18n:sourceStructureFingerprint="8b584cd4999cb162">Bekijk de vergelijking <ph id="c1" type="ui" subType="swi18n:block-math"/> Breng de factor <ph id="c2" type="ui" subType="swi18n:inline-math"/> naar de andere kant. (Zorg er ook voor dat er geen breuken van breuken in het eindresultaat zitten.)</target>
@@ -115,7 +115,7 @@
 				</group>
 			</group>
 			<group id="division">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the equation <ph id="c1" type="ui" subType="swi18n:block-math"/> Move the factor <ph id="c2" type="ui" subType="swi18n:inline-math"/> to the other side. (Also make sure that there are no fractions of fractions in the final result.)</source>
 						<target swi18n:sourceContentFingerprint="1bc0309b1f72cee5" swi18n:sourceStructureFingerprint="8b584cd4999cb162">Bekijk de vergelijking <ph id="c1" type="ui" subType="swi18n:block-math"/> Breng de factor <ph id="c2" type="ui" subType="swi18n:inline-math"/> naar de andere kant. (Zorg er ook voor dat er geen breuken van breuken in het eindresultaat zitten.)</target>
@@ -165,7 +165,7 @@
 				</group>
 			</group>
 			<group id="multiplication">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Consider the equation <ph id="c1" type="ui" subType="swi18n:block-math"/> Move the factor <ph id="c2" type="ui" subType="swi18n:inline-math"/> to the other side. (Also make sure that there are no fractions of fractions in the final result.)</source>
 						<target swi18n:sourceContentFingerprint="1bc0309b1f72cee5" swi18n:sourceStructureFingerprint="8b584cd4999cb162">Bekijk de vergelijking <ph id="c1" type="ui" subType="swi18n:block-math"/> Breng de factor <ph id="c2" type="ui" subType="swi18n:inline-math"/> naar de andere kant. (Zorg er ook voor dat er geen breuken van breuken in het eindresultaat zitten.)</target>

@@ -573,14 +573,14 @@
 				</unit>
 				<unit id="checkLeftSide">
 					<segment>
-						<source>Focus on the left side of the equation.</source>
-						<target swi18n:sourceContentFingerprint="2d726c528f09f6fc" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Konzentriere dich auf die linke Seite der Gleichung.</target>
+						<source>Take another look at the left side of your equation.</source>
+						<target swi18n:sourceContentFingerprint="769fcfdead5204a1" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Schau dir die linke Seite deiner Gleichung noch einmal an.</target>
 					</segment>
 				</unit>
 				<unit id="checkRightSide">
 					<segment>
-						<source>Focus on the right side of the equation.</source>
-						<target swi18n:sourceContentFingerprint="6010ce28efc54fb1" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Konzentriere dich auf die rechte Seite der Gleichung.</target>
+						<source>Take another look at the right side of your equation.</source>
+						<target swi18n:sourceContentFingerprint="406aa06755eb09d8" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Schau dir die rechte Seite deiner Gleichung noch einmal an.</target>
 					</segment>
 				</unit>
 			</group>
