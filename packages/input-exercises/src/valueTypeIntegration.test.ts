@@ -3,7 +3,6 @@ import { describe, expect, it } from 'vitest'
 import { hasOnlyKeys, isPlainObject, isString } from '@step-wise/js-utils'
 import type { SerializationAdapter } from '@step-wise/serialization'
 import type { InputValueAdapter } from '@step-wise/input-interpretation'
-import type { ValueEqualityAdapter } from '@step-wise/value-equality'
 import { type ValueTypes, IntegerType, MultipleChoiceType } from '@step-wise/value-types'
 
 import { getLastInput } from './support/history.ts'
@@ -34,16 +33,10 @@ const serializationAdapter = {
 	deserialize: value => new CustomValue(value.value),
 } satisfies SerializationAdapter<CustomValue, SerializedCustomValue>
 
-const equalityAdapter = {
-	isValue: (value: unknown): value is CustomValue => value instanceof CustomValue,
-	areEqual: (inputValue, expectedValue) => inputValue.value === expectedValue.value,
-} satisfies ValueEqualityAdapter<CustomValue>
-
 const valueTypes = {
 	[CustomType]: {
 		inputValue: inputValueAdapter,
 		serialization: serializationAdapter,
-		equality: equalityAdapter,
 	},
 } satisfies ValueTypes
 
@@ -60,10 +53,10 @@ describe('input-exercise value types', () => {
 			valueTypes,
 			generateParameters: () => ({ answer: new CustomValue('correct') }),
 			getSolution: ({ parameters }) => ({ answer: parameters.answer }),
-			gradeInput: ({ parameters, input, solution, areValuesEqual }) => {
+			gradeInput: ({ parameters, input, solution }) => {
 				expect(parameters.answer).toBeInstanceOf(CustomValue)
 				expect(input.answer).toBeInstanceOf(CustomValue)
-				expect(areValuesEqual(CustomType, input.answer, solution!.answer)).toBe(true)
+				expect(input.answer).toEqual(solution!.answer)
 				return true
 			},
 		})
@@ -80,7 +73,7 @@ describe('input-exercise value types', () => {
 			metadata: createStepExerciseMetadata(['custom-step']),
 			valueTypes,
 			generateParameters: () => ({ answer: new CustomValue('correct') }),
-			gradeInput: ({ parameters, input, areValuesEqual }) => parameters.answer instanceof CustomValue && input.answer instanceof CustomValue && areValuesEqual(CustomType, input.answer, parameters.answer),
+			gradeInput: ({ parameters, input }) => parameters.answer instanceof CustomValue && input.answer instanceof CustomValue && input.answer.value === parameters.answer.value,
 		})
 		const parameters = await exercise.generateParameters({ example: false, context: undefined })
 		expect((await exercise.processSoloAction({ parameters, context: undefined, state: {}, action: { type: 'input', input: rawInput('correct') } })).state).toMatchObject({ solved: true, done: true })

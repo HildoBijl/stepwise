@@ -20,7 +20,7 @@ describe('physics exercise value operations', () => {
 			expect(valueOperations.toInputValue(precisionNumber, PrecisionNumberType).type).toBe(PrecisionNumberType)
 			expect(valueOperations.toInputValue(unit, UnitType).type).toBe(UnitType)
 			expect(valueOperations.toInputValue(quantity, QuantityType).type).toBe(QuantityType)
-			expect(valueOperations.areValuesEqual(QuantityType, quantity, quantity)).toBe(true)
+			expect(valueOperations.interpretInput({ answer: valueOperations.toInputValue(quantity, QuantityType) })).toEqual({ answer: quantity })
 			expect(valueOperations.interpretInput({ answer: { type: IntegerType, value: '2' } })).toEqual({ answer: 2 })
 			expect(valueOperations.toInputValue([1], MultipleChoiceType)).toEqual({ type: MultipleChoiceType, value: [1] })
 		}

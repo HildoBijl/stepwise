@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 
-import { type InputExerciseMetadata, type InputExerciseParameters, type InputExerciseSolution, type InputExerciseSpec, type InputExerciseValueOperations, computeSolution, computeStaticSolution } from '@step-wise/input-exercises'
+import type { ExerciseMetadata } from '@step-wise/exercise-definition'
+import { type InputExerciseParameters, type InputExerciseSolution, type InputExerciseSpec, type InputExerciseValueOperations, computeSolution, computeStaticSolution } from '@step-wise/input-exercises'
 
 // Input: data needed to set up the solution loader function.
 export type SolutionLoaderOptions<TParameters extends InputExerciseParameters, TSolution extends InputExerciseSolution, TDependency, TContext> = {
@@ -9,7 +10,7 @@ export type SolutionLoaderOptions<TParameters extends InputExerciseParameters, T
 	parameters: TParameters
 	context: TContext
 }
-type SolutionDefinition<TParameters extends InputExerciseParameters, TSolution extends InputExerciseSolution, TDependency, TContext> = Pick<InputExerciseSpec<InputExerciseMetadata, TParameters, TSolution, TDependency, TContext>, 'getStaticSolution' | 'getSolution' | 'updateInputDependency'> & { valueOperations: InputExerciseValueOperations }
+type SolutionDefinition<TParameters extends InputExerciseParameters, TSolution extends InputExerciseSolution, TDependency, TContext> = Pick<InputExerciseSpec<ExerciseMetadata, TParameters, TSolution, TDependency, TContext>, 'getStaticSolution' | 'getSolution' | 'updateInputDependency'> & { valueOperations: InputExerciseValueOperations }
 
 // Output: the cached result of loading a solution.
 type SolutionLoadResult<TSolution> = { status: 'unavailable' } | { status: 'ready', solution: TSolution } | { status: 'error', error: unknown }

@@ -10,7 +10,7 @@ const exercise = {
 	processSoloAction: () => ({ state: {} }),
 	processGroupActions: () => ({ state: {} }),
 	gradeInput: () => true,
-	valueOperations: { serialize: (value: unknown) => value as never, deserialize: (value: unknown) => value, interpretInput: () => ({}), toInputValue: () => ({ type: 'Integer', value: '0' }), areValuesEqual: () => true },
+	valueOperations: { serialize: (value: unknown) => value as never, deserialize: (value: unknown) => value, interpretInput: () => ({}), toInputValue: () => ({ type: 'Integer', value: '0' }) },
 }
 
 describe('isMonoExercise', () => {

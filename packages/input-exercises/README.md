@@ -125,23 +125,22 @@ A submission report contains only the entries produced by its checks. The reduce
 
 ## Custom value types
 
-An exercise can opt into domain-specific behavior through its optional `valueTypes` registry. Each value type may provide input interpretation, parameter serialization, equality, or any combination of those capabilities.
+An exercise can opt into domain-specific behavior through its optional `valueTypes` registry. The exercise uses its input interpretation and parameter serialization adapters. Grading uses functions appropriate to the domain.
 
 ```ts
 import { gradeFields } from '@step-wise/grading'
+import { gradeExpression } from '@step-wise/mathematics-grading'
 
 const exercise = buildMonoExercise<{ expression: Expression }, { answer: Expression }>({
 	metadata: { skill: 'algebra' },
 	valueTypes: mathematicsValueTypes,
 	generateParameters: () => ({ expression: createExpression() }),
 	getSolution: ({ parameters }) => ({ answer: parameters.expression }),
-	gradeInput: data => gradeFields(data, {
-		answer: (input, expected) => ({ correct: data.areValuesEqual('Expression', input, expected) }),
-	}),
+	gradeInput: data => gradeFields(data, { answer: gradeExpression }),
 })
 ```
 
-The builders combine the supplied registry with the fundamental Integer and MultipleChoice value types, validate it, and capture its adapters privately. The built exercise exposes `valueOperations` with `serialize`, `deserialize`, `interpretInput`, `toInputValue`, and `areValuesEqual`; consumers never need the registry or its adapters. Generated parameters and submitted actions use the same captured operations internally. An omitted registry therefore still provides Integer and MultipleChoice interpretation and equality without exercise-level configuration.
+The builders combine the supplied registry with the fundamental Integer and MultipleChoice value types, validate it, and capture its adapters privately. The built exercise exposes `valueOperations` with `serialize`, `deserialize`, `interpretInput`, and `toInputValue`. Generated parameters and submitted actions use the same captured operations internally. An omitted registry still provides Integer and MultipleChoice interpretation without exercise-level configuration.
 
 Use `combineValueTypes` from [@step-wise/value-types](https://www.npmjs.com/package/@step-wise/value-types) when an exercise needs more than one domain. Duplicate type names and incomplete adapters throw instead of being silently overwritten.
 
@@ -297,7 +296,7 @@ The main author-facing types are:
 - `MonoExerciseSpec` and `MonoExercise` for single-stage exercises.
 - `StepExerciseSpec` and `StepExercise` for guided exercises. `StepExerciseCallbackData` provides the argument types for separately declared authoring functions.
 - `InputExerciseParameters`, `InputExerciseInput`, and `InputExerciseSolution` for exercise-specific data.
-- `GradeInputData` for the object supplied to `gradeInput`, including context and the exercise-bound `areValuesEqual` operation.
+- `GradeInputData` for the object supplied to `gradeInput`, including the parameters, raw and interpreted input, solution, input dependency, metadata and context.
 - `ValueTypes` for optional domain capabilities on an exercise specification, and `InputExerciseValueOperations` for the operations exposed by a built exercise.
 - `GetSolution`, `GetSolutionData`, `GetStaticSolution`, `GetStaticSolutionData`, and `UpdateInputDependency` for solution generation.
 - `StepExerciseSteps`, `StepExerciseState`, and `StepExerciseMetadata` for step structures.

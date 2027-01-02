@@ -1,13 +1,14 @@
 import type { Awaitable } from '@step-wise/js-utils'
+import type { ExerciseMetadata } from '@step-wise/exercise-definition'
 
-import type { InputDependency, InputExerciseMetadata, InputExerciseParameters, InputExerciseSolution, InputExerciseSpec, UpdateInputDependencyData } from './types.ts'
+import type { InputDependency, InputExerciseParameters, InputExerciseSolution, InputExerciseSpec, UpdateInputDependencyData } from './types.ts'
 
 type SolutionCallbacks<
 	TParameters extends InputExerciseParameters,
 	TSolution extends InputExerciseSolution,
 	TInputDependency,
 	TContext,
-> = Pick<InputExerciseSpec<InputExerciseMetadata, TParameters, TSolution, TInputDependency, TContext>, 'getStaticSolution' | 'updateInputDependency' | 'getSolution'>
+> = Pick<InputExerciseSpec<ExerciseMetadata, TParameters, TSolution, TInputDependency, TContext>, 'getStaticSolution' | 'updateInputDependency' | 'getSolution'>
 
 // Compute the reusable input-independent portion of a solution, preserving synchronous results.
 export function computeStaticSolution<

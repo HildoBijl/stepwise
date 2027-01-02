@@ -18,7 +18,7 @@ describe('mathematics exercise value operations', () => {
 			const { valueOperations } = exercise
 			expect(valueOperations.toInputValue(expression, ExpressionType).type).toBe(ExpressionType)
 			expect(valueOperations.toInputValue(equation, EquationType).type).toBe(EquationType)
-			expect(valueOperations.areValuesEqual(ExpressionType, expression, expression)).toBe(true)
+			expect(valueOperations.interpretInput({ answer: valueOperations.toInputValue(expression, ExpressionType) })).toEqual({ answer: expression })
 			expect(valueOperations.interpretInput({ answer: { type: IntegerType, value: '2' } })).toEqual({ answer: 2 })
 			expect(valueOperations.toInputValue([1], MultipleChoiceType)).toEqual({ type: MultipleChoiceType, value: [1] })
 		}

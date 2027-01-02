@@ -33,5 +33,4 @@ function isInputExerciseValueOperations(value: unknown): value is InputExerciseV
 		&& typeof value.deserialize === 'function'
 		&& typeof value.interpretInput === 'function'
 		&& typeof value.toInputValue === 'function'
-		&& typeof value.areValuesEqual === 'function'
 }

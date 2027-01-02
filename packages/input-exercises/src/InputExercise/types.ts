@@ -10,9 +10,6 @@ import type { GroupInputExerciseReport, InputExerciseReport } from '../report/in
  * Fundamentals
  */
 
-// Metadata: extend with comparison options.
-export type InputExerciseMetadata = ExerciseMetadata & { comparisons?: Record<string, unknown> }
-
 // Actions: only allow input and giveUp actions.
 export type InputExerciseAction = { type: 'input', input: InputValueMap, adoptUserHistory?: string } | { type: 'giveUp' }
 export type InputExerciseActionType = InputExerciseAction['type']
@@ -57,7 +54,7 @@ export type GetSolution<TParameters extends InputExerciseParameters = InputExerc
  */
 
 // Input exercise spec: what authors define before a concrete exercise builder adds the mode-specific reducers.
-export type InputExerciseSpec<TMetadata extends InputExerciseMetadata, TParameters extends InputExerciseParameters = InputExerciseParameters, TSolution extends InputExerciseSolution = InputExerciseSolution, TInputDependency = InputDependency, TContext = undefined> = {
+export type InputExerciseSpec<TMetadata extends ExerciseMetadata, TParameters extends InputExerciseParameters = InputExerciseParameters, TSolution extends InputExerciseSolution = InputExerciseSolution, TInputDependency = InputDependency, TContext = undefined> = {
 	metadata: TMetadata
 	valueTypes?: ValueTypes
 	generateParameters?: (input: GenerateExerciseParametersInput<TContext>) => Awaitable<TParameters>
@@ -72,11 +69,10 @@ export type InputExerciseValueOperations = {
 	deserialize: (value: unknown) => unknown
 	interpretInput: (input: InputValueMap) => InputExerciseInput
 	toInputValue: (value: unknown, type: string) => InputValue
-	areValuesEqual: (type: string, inputValue: unknown, expectedValue: unknown, options?: unknown) => boolean
 }
 
 // Input exercise: its public generator and reducer use stored data; author-facing callbacks use deserialized parameters.
-export type InputExercise<TMetadata extends InputExerciseMetadata, TAction extends InputExerciseAction, TState extends ExerciseState, TParameters extends InputExerciseParameters = InputExerciseParameters, TSolution extends InputExerciseSolution = InputExerciseSolution, TInputDependency = InputDependency, TContext = undefined> = Exercise<TMetadata, TAction, TState, PlainDataObject, InputExerciseReport, GroupInputExerciseReport, TContext> & Omit<InputExerciseSpec<TMetadata, TParameters, TSolution, TInputDependency, TContext>, 'generateParameters' | 'valueTypes'> & {
+export type InputExercise<TMetadata extends ExerciseMetadata, TAction extends InputExerciseAction, TState extends ExerciseState, TParameters extends InputExerciseParameters = InputExerciseParameters, TSolution extends InputExerciseSolution = InputExerciseSolution, TInputDependency = InputDependency, TContext = undefined> = Exercise<TMetadata, TAction, TState, PlainDataObject, InputExerciseReport, GroupInputExerciseReport, TContext> & Omit<InputExerciseSpec<TMetadata, TParameters, TSolution, TInputDependency, TContext>, 'generateParameters' | 'valueTypes'> & {
 	valueOperations: InputExerciseValueOperations
 	generateParameters: GenerateExerciseParameters<PlainDataObject, TContext>
 	getInitialState: GetInitialState<PlainDataObject, TState, TContext>
@@ -88,7 +84,7 @@ export type InputExercise<TMetadata extends InputExerciseMetadata, TAction exten
  * Input for the GradeInput function to be implemented by child components
  */
 
-export type GradeInputData<TMetadata extends InputExerciseMetadata = InputExerciseMetadata, TParameters extends InputExerciseParameters = InputExerciseParameters, TInputDependency = InputDependency, TSolution extends InputExerciseSolution = InputExerciseSolution, TContext = undefined> = {
+export type GradeInputData<TMetadata extends ExerciseMetadata = ExerciseMetadata, TParameters extends InputExerciseParameters = InputExerciseParameters, TInputDependency = InputDependency, TSolution extends InputExerciseSolution = InputExerciseSolution, TContext = undefined> = {
 	metadata: TMetadata
 	parameters: TParameters
 	rawInput: InputValueMap
@@ -96,5 +92,4 @@ export type GradeInputData<TMetadata extends InputExerciseMetadata = InputExerci
 	inputDependency: TInputDependency | undefined
 	solution?: TSolution
 	context: TContext
-	areValuesEqual: InputExerciseValueOperations['areValuesEqual']
 }

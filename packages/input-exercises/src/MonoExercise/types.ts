@@ -1,11 +1,11 @@
 import type { Awaitable } from '@step-wise/js-utils'
-import type { ExerciseMode, GroupExerciseHistory, SoloExerciseHistory } from '@step-wise/exercise-definition'
+import type { ExerciseMetadata, ExerciseMode, GroupExerciseHistory, SoloExerciseHistory } from '@step-wise/exercise-definition'
 
-import type { InputExerciseMetadata, InputExerciseAction, InputExerciseParameters, GradeInputData, GradeInputResult, InputDependency, InputExercise, InputExerciseSpec, InputExerciseSolution } from '../InputExercise/index.ts'
+import type { InputExerciseAction, InputExerciseParameters, GradeInputData, GradeInputResult, InputDependency, InputExercise, InputExerciseSpec, InputExerciseSolution } from '../InputExercise/index.ts'
 import type { GroupInputExerciseReport, InputExerciseReport } from '../report/index.ts'
 import type { InputExerciseAttemptState, InputExerciseDependencyState } from '../support/reducer.ts'
 
-export type MonoExerciseMetadata = InputExerciseMetadata
+export type MonoExerciseMetadata = ExerciseMetadata
 
 // Update the state to only allow specific values.
 export type MonoExerciseState = InputExerciseAttemptState & InputExerciseDependencyState & Partial<{ solved: true, givenUp: true, done: true }>

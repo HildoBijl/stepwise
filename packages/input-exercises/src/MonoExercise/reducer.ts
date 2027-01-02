@@ -64,7 +64,7 @@ async function reduceActions<TParameters extends InputExerciseParameters, TSolut
 		const previousInputDependency = getInputDependency<TInputDependency>(state, mode, valueOperations, mode === 'group' ? userAction.action.adoptUserHistory ?? userAction.userId : userAction.userId)
 		const inputDependency = await resolveUpdatedInputDependency(spec, { parameters, previousInputDependency, staticSolution, input: input, step: 0, context })
 		const solution = await resolveSolution(spec, parameters, inputDependency, staticSolution, context)
-		const result = normalizeGradeInputResult(await gradeInput({ metadata, parameters, rawInput: userAction.action.input, input, inputDependency, solution, context, areValuesEqual: valueOperations.areValuesEqual }))
+		const result = normalizeGradeInputResult(await gradeInput({ metadata, parameters, rawInput: userAction.action.input, input, inputDependency, solution, context }))
 		return { ...result, inputDependency }
 	}))
 	if (spec.updateInputDependency !== undefined) newState = setInputDependencies(newState, mode, results.flatMap((result, index) => 'inputDependency' in result ? [{ userId: actions[index].userId, value: result.inputDependency }] : []), valueOperations)

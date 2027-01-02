@@ -1,8 +1,8 @@
 import type { Awaitable } from '@step-wise/js-utils'
 import type { SkillSetupLike } from '@step-wise/skill-setup'
-import type { ExerciseMode, GroupExerciseHistory, SoloExerciseHistory } from '@step-wise/exercise-definition'
+import type { ExerciseMetadata, ExerciseMode, GroupExerciseHistory, SoloExerciseHistory } from '@step-wise/exercise-definition'
 
-import type { GradeInputData, GradeInputResult, InputDependency, InputExerciseAction, InputExerciseMetadata, InputExerciseParameters, InputExercise, InputExerciseSpec, InputExerciseSolution } from '../InputExercise/index.ts'
+import type { GradeInputData, GradeInputResult, InputDependency, InputExerciseAction, InputExerciseParameters, InputExercise, InputExerciseSpec, InputExerciseSolution } from '../InputExercise/index.ts'
 import type { GroupInputExerciseReport, InputExerciseReport } from '../report/index.ts'
 import type { InputExerciseAttemptState, InputExerciseDependencyState } from '../support/reducer.ts'
 
@@ -10,7 +10,7 @@ import type { InputExerciseAttemptState, InputExerciseDependencyState } from '..
 export type StepExerciseStep = SkillSetupLike | undefined
 export type StepExerciseSubsteps = StepExerciseStep[]
 export type StepExerciseSteps = (StepExerciseStep | StepExerciseSubsteps)[]
-export type StepExerciseMetadata = InputExerciseMetadata & { steps: StepExerciseSteps }
+export type StepExerciseMetadata = ExerciseMetadata & { steps: StepExerciseSteps }
 
 // Update the state to allow for steps and substeps.
 export type StepId = `${number}`

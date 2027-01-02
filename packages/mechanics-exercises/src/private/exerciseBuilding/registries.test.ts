@@ -16,7 +16,6 @@ describe('mechanics exercise value operations', () => {
 			expect(typeof exercise.valueOperations.deserialize).toBe('function')
 			expect(typeof exercise.valueOperations.interpretInput).toBe('function')
 			expect(typeof exercise.valueOperations.toInputValue).toBe('function')
-			expect(typeof exercise.valueOperations.areValuesEqual).toBe('function')
 		})
 	})
 

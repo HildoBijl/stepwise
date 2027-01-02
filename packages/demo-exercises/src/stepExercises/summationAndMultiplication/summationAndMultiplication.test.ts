@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import type { InputExerciseSolution, StepExerciseMetadata } from '@step-wise/input-exercises'
-import { areValuesEqualFromAdapter } from '@step-wise/value-equality'
-import { IntegerType, MultipleChoiceType, integerEqualityAdapter } from '@step-wise/value-types'
+import { IntegerType, MultipleChoiceType } from '@step-wise/value-types'
 
 import summationAndMultiplication1 from './summationAndMultiplication1.ts'
 import summationAndMultiplication2 from './summationAndMultiplication2.ts'
@@ -15,10 +14,7 @@ function createGradeInputData<TParameters extends Record<string, unknown>, TSolu
 		input: { [key]: value },
 		inputDependency: undefined,
 		solution,
-		areValuesEqual: (type: string, inputValue: unknown, expectedValue: unknown, options?: unknown) => {
-			if (type !== IntegerType) throw new Error(`Unknown value type: ${type}`)
-			return areValuesEqualFromAdapter(integerEqualityAdapter, inputValue, expectedValue, options)
-		},
+		context: undefined,
 	}
 }
 
