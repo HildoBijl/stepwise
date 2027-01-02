@@ -3,14 +3,12 @@ import { styled, useTheme } from '@mui/material'
 
 import { SvgGroup, useDrawing } from '@step-wise/drawing'
 import type { DrawingInputEditor } from '@step-wise/drawing-inputs'
-import { defaultEngineeringDiagramColors } from '@step-wise/engineering-diagrams'
+import { DiagramLoad, defaultEngineeringDiagramColors } from '@step-wise/engineering-diagrams'
 import type { Load } from '@step-wise/engineering-mechanics'
 import { type FreeBodyDiagramInputValue, freeBodyDiagramInputValueAdapter } from '@step-wise/mechanics-value-types'
 
 import { toggleLoadSelection } from '../editing/index.ts'
 import { getFeedbackIndices } from '../loadOrder.ts'
-
-import { DiagramLoad } from './DiagramLoad.tsx'
 
 const LoadTarget = styled(SvgGroup)({
 	'&[data-hovered]': { filter: 'drop-shadow(0 0 2px currentColor)' },

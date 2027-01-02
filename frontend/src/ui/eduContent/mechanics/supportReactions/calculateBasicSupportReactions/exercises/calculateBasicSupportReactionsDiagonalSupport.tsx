@@ -2,7 +2,7 @@ import { useTheme } from '@mui/material/styles'
 import { useMemo } from 'react'
 
 import { type DrawingView, type Position, DrawingFigure, SvgGroup as Group, CornerLabel, DistanceMarker as Distance, HtmlElement as Element, Label, Line as SvgLine } from '@step-wise/drawing'
-import { Beam, Hinge, HingeSupport, RollerHingeSupport, LoadLabel, renderEngineeringDiagram as render, defaultEngineeringDiagramColors as loadColors } from '@step-wise/engineering-diagrams'
+import { Beam, Hinge, HingeSupport, RollerHingeSupport, LoadLabel, DiagramLoad, defaultEngineeringDiagramColors as loadColors } from '@step-wise/engineering-diagrams'
 import type { Load } from '@step-wise/engineering-mechanics'
 import { Vector, Line } from '@step-wise/geometry'
 import { Translation, Condition } from '@step-wise/i18n'
@@ -164,8 +164,7 @@ function Diagram({ isInputField = false, showSupports = true, showSolution = fal
 
 	// Get all the required components.
 	const loadsToDisplay = isInputField ? [] : (showSolution ? loads : [loads[0]!])
-	const styledLoads = loadsToDisplay.map((load, index) => ({ ...load, color: showSolution && index > 0 ? loadColors.reaction : loadColors.external }))
-	const schematics = <Schematics {...solution} loads={styledLoads} showSupports={showSupports} />
+	const schematics = <Schematics {...solution} loads={loadsToDisplay} showSupports={showSupports} />
 
 	// Set up either a diagram or an input field with said diagram.
 	const snappers = [...Object.values(points), Line.fromPointAndAngle(points.C, -Math.PI / 2 + angleRad)]
@@ -201,7 +200,7 @@ function Schematics({ l1, l2, angle, angleRad, points, loads, externalLoad, load
 		<Label position={B} angle={-Math.PI / 2} distance={{ pixelDistance: 10 }}><M>B</M></Label>
 		<Label position={C} angle={Math.PI / 4} distance={{ pixelDistance: 10 }}><M>C</M></Label>
 
-		<Group>{render(loads)}</Group>
+		<Group>{loads.map((load, index) => <DiagramLoad key={index} load={load} color={index === 0 ? loadColors.external : loadColors.reaction} />)}</Group>
 		{loadNames.map((loadName, index) => <LoadLabel key={index} load={loadName.load}><M>{loadNameToVariable(loadName.name)}</M></LoadLabel>)}
 
 		{showSupports ? <>

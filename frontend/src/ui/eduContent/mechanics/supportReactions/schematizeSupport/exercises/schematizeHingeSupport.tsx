@@ -1,5 +1,5 @@
 import { type DrawingView, DrawingFigure, SvgGroup as Group } from '@step-wise/drawing'
-import { Beam, HingeSupport, renderEngineeringDiagram as render, defaultEngineeringDiagramColors as loadColors } from '@step-wise/engineering-diagrams'
+import { Beam, HingeSupport, DiagramLoad, defaultEngineeringDiagramColors as loadColors } from '@step-wise/engineering-diagrams'
 import { type Load } from '@step-wise/engineering-mechanics'
 import { MultipleChoiceInput } from '@step-wise/fundamental-inputs'
 import { Vector, Line } from '@step-wise/geometry'
@@ -136,7 +136,7 @@ function Schematics({ loads, showSupports = true }: { loads: Load[], showSupport
 
 		<HingeSupport position={points[0]!} angle={degreesToRadians(180 - wallRotation)} style={{ opacity: showSupports ? 1 : 0.1 }} />
 
-		<Group>{render(loads.map(load => ({ ...load, color: loadColors.reaction })))}</Group>
+		<Group>{loads.map((load, index) => <DiagramLoad key={index} load={load} color={loadColors.reaction} />)}</Group>
 	</>
 }
 

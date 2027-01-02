@@ -1,5 +1,5 @@
 import { DrawingFigure, CornerLabel, Circle, Rectangle as SvgRectangle, Line, DistanceMarker, HtmlElement, anchors } from '@step-wise/drawing'
-import { LoadLabel, renderEngineeringDiagram, defaultForceLengthInPixels, defaultEngineeringDiagramColors } from '@step-wise/engineering-diagrams'
+import { LoadLabel, DiagramLoad, defaultForceLengthInPixels, defaultEngineeringDiagramColors } from '@step-wise/engineering-diagrams'
 import { type Force } from '@step-wise/engineering-mechanics'
 import { MultipleChoiceInput } from '@step-wise/fundamental-inputs'
 import { Vector, Rectangle } from '@step-wise/geometry'
@@ -113,10 +113,10 @@ function Diagram({ decompose = false }) {
 		</>}
 
 		{(decompose ? decomposedLoadNames : loadNames).map(({ load, name }, index) => <LoadLabel key={index} load={load}><M>{loadNameToVariable(name)}</M></LoadLabel>)}
-		{renderEngineeringDiagram(decompose ?
-			decomposedLoads.map((load, index) => ({ ...load, color: (index <= 1 ? defaultEngineeringDiagramColors.input : index === 4 ? defaultEngineeringDiagramColors.external : defaultEngineeringDiagramColors.reaction) })) :
-			loads.map((load, index) => ({ ...load, color: (index === 0 ? defaultEngineeringDiagramColors.input : index === 3 ? defaultEngineeringDiagramColors.external : defaultEngineeringDiagramColors.reaction) }))
-		)}
+		{decompose ?
+			decomposedLoads.map((load, index) => <DiagramLoad key={index} load={load} color={index <= 1 ? defaultEngineeringDiagramColors.input : index === 4 ? defaultEngineeringDiagramColors.external : defaultEngineeringDiagramColors.reaction} />) :
+			loads.map((load, index) => <DiagramLoad key={index} load={load} color={index === 0 ? defaultEngineeringDiagramColors.input : index === 3 ? defaultEngineeringDiagramColors.external : defaultEngineeringDiagramColors.reaction} />)
+		}
 
 		<HtmlElement anchor={anchors.left} position={{ position: new Vector(4, 0.5), pixelOffset: new Vector(distanceShift + 6, 0) }}><M>{new Quantity('1.0 m')}</M></HtmlElement>
 		<DistanceMarker pixelOffset={new Vector(distanceShift, 0)} positions={[new Vector(4, 0), new Vector(4, 1)]} />

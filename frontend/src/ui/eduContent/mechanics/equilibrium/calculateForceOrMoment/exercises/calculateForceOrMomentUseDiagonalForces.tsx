@@ -1,5 +1,5 @@
 import { DrawingFigure, Circle, Rectangle as SvgRectangle, DistanceMarker, HtmlElement, anchors } from '@step-wise/drawing'
-import { LoadLabel, renderEngineeringDiagram, defaultEngineeringDiagramColors } from '@step-wise/engineering-diagrams'
+import { LoadLabel, DiagramLoad, defaultEngineeringDiagramColors } from '@step-wise/engineering-diagrams'
 import { MultipleChoiceInput } from '@step-wise/fundamental-inputs'
 import { Vector, Rectangle } from '@step-wise/geometry'
 import { type StepExerciseComponentData, StepInputArea, useExerciseSolution } from '@step-wise/input-exercise-components'
@@ -101,12 +101,9 @@ function Diagram({ decompose = false }) {
 		<SvgRectangle corners={[rectangle.min, rectangle.max]} cornerRadius={0.2} fill="#aaccff" stroke="#777" />
 		{grid.map((point, index) => <Circle key={index} center={point} fill="#777" radius={{ pixelDistance: 3 }} />)}
 
-		{renderEngineeringDiagram((decompose ? decomposedLoads : loads).map((load, index) => ({
-			...load,
-			color: decompose
+		{(decompose ? decomposedLoads : loads).map((load, index) => <DiagramLoad key={index} load={load} color={decompose
 				? (index === 0 ? defaultEngineeringDiagramColors.input : index >= 3 ? defaultEngineeringDiagramColors.external : defaultEngineeringDiagramColors.reaction)
-				: (index === 0 ? defaultEngineeringDiagramColors.input : index === 3 ? defaultEngineeringDiagramColors.external : defaultEngineeringDiagramColors.reaction),
-		})))}
+				: (index === 0 ? defaultEngineeringDiagramColors.input : index === 3 ? defaultEngineeringDiagramColors.external : defaultEngineeringDiagramColors.reaction)} />)}
 		{(decompose ? decomposedLoadNames : loadNames).map(({ load, name }, index) => <LoadLabel key={index} load={load}><M>{loadNameToVariable(name)}</M></LoadLabel>)}
 
 		<HtmlElement anchor={anchors.left} position={{ position: new Vector(4, 0.5), pixelOffset: new Vector(distanceShift + 6, 0) }}><M>{new Quantity('1.0 m')}</M></HtmlElement>

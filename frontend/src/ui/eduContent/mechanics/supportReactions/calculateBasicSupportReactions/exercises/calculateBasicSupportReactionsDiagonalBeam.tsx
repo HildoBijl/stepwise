@@ -3,7 +3,7 @@ import { useMemo } from 'react'
 
 import { type Expression } from '@step-wise/cas'
 import { type DrawingView, DrawingFigure, SvgGroup as Group, DistanceMarker as Distance, HtmlElement as Element, Label } from '@step-wise/drawing'
-import { Beam, Hinge, HingeSupport, RollerHingeSupport, LoadLabel, renderEngineeringDiagram as render, defaultEngineeringDiagramColors as loadColors, defaultMomentRadiusInPixels } from '@step-wise/engineering-diagrams'
+import { Beam, Hinge, HingeSupport, RollerHingeSupport, LoadLabel, DiagramLoad, defaultEngineeringDiagramColors as loadColors, defaultMomentRadiusInPixels } from '@step-wise/engineering-diagrams'
 import { type Load, isMoment } from '@step-wise/engineering-mechanics'
 import { Vector, Line } from '@step-wise/geometry'
 import { Translation, Condition } from '@step-wise/i18n'
@@ -172,8 +172,7 @@ function Diagram({ isInputField = false, showSupports = true, showSolution = fal
 
 	// Get all the required components.
 	const loadsToDisplay = isInputField ? [] : (showSolution ? loads : [loads[0]!])
-	const styledLoads = loadsToDisplay.map((load, index) => ({ ...load, color: showSolution && index > 0 ? loadColors.reaction : loadColors.external }))
-	const schematics = <Schematics {...solution} loads={styledLoads} showSupports={showSupports} />
+	const schematics = <Schematics {...solution} loads={loadsToDisplay} showSupports={showSupports} />
 
 	// Set up either a diagram or an input field with said diagram.
 	const snappers = [...Object.values(points), Line.fromPoints(points.A, points.C)]
@@ -204,7 +203,7 @@ function Schematics({ l1, l2, l3, clockwise, angle, points, Bx, Cx, loads, exter
 		<Label position={B} angle={-angle - (clockwise ? 1 : -1) * Math.PI / 2} distance={{ pixelDistance: loads.some(load => isMoment(load) && load.position.equals(B)) ? defaultMomentRadiusInPixels + 8 : 10 }}><M>B</M></Label>
 		<Label position={C} angle={Math.PI / 4} distance={{ pixelDistance: 10 }}><M>C</M></Label>
 
-		<Group>{render(loads)}</Group>
+		<Group>{loads.map((load, index) => <DiagramLoad key={index} load={load} color={index === 0 ? loadColors.external : loadColors.reaction} />)}</Group>
 		{loadNames.map((loadName, index) => <LoadLabel key={index} load={loadName.load}><M>{loadNameToVariable(loadName.name)}</M></LoadLabel>)}
 
 		<Distance lineSegment={{ start: horizontalDistancePoints[0]!, end: horizontalDistancePoints[1]! }} pixelOffset={new Vector(0, -distanceShift)} />

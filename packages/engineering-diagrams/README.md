@@ -49,6 +49,12 @@ Symbol dimensions are internal Drawing pixels by default. They therefore scale t
 <Moment position={[7, 2]} clockwise radius={{ pixelDistance: 30 }} />
 ```
 
+`DiagramLoad` renders a force or moment model directly and accepts optional color and opacity properties.
+
+```tsx
+<DiagramLoad load={load} color="crimson" />
+```
+
 `LoadLabel` only positions caller-provided React content. It intentionally has no CAS, KaTeX, Material UI, or application-theme dependency.
 
 ```tsx
@@ -58,21 +64,7 @@ Symbol dimensions are internal Drawing pixels by default. They therefore scale t
 
 ## Colors
 
-`defaultEngineeringDiagramColors` contains the package defaults for structures, ground, loads and feedback. Direct components accept ordinary color properties. Beams, beam-corner struts and support blocks use the shared opaque near-black `structural` color by default. Ground rectangles use the opaque light-gray `ground` color and a black ground-separation line. The compatibility renderer can override semantic load-source colors through its options.
-
-
-## Compatibility renderer
-
-`renderEngineeringDiagram` temporarily supports the existing data-object representation while applications migrate to explicit React components. `render` and `EngineeringDiagramElement` are deprecated compatibility aliases.
-
-```tsx
-renderEngineeringDiagram(
-	{ type: 'Force', position: [2, 3], angle: 0, source: 'reaction' },
-	{ colors: { reaction: '#175ea8' } },
-)
-```
-
-The renderer recognizes both engineering components and the common Drawing primitives used by existing diagrams. New code should normally use explicit components, which provide clearer TypeScript contracts and remove the runtime registry.
+`defaultEngineeringDiagramColors` contains the package defaults for structures, ground, loads and feedback. Direct components accept ordinary color properties. Beams, beam-corner struts and support blocks use the shared opaque near-black `structural` color by default. Ground rectangles use the opaque light-gray `ground` color and a black ground-separation line.
 
 
 ## Scope

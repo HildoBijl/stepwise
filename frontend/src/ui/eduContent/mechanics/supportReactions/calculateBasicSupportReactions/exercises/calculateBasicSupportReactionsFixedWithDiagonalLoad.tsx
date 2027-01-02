@@ -3,7 +3,7 @@ import { useMemo } from 'react'
 
 import { type Expression } from '@step-wise/cas'
 import { type DrawingView, DrawingFigure, SvgGroup as Group, CornerLabel, DistanceMarker as Distance, HtmlElement as Element, Label } from '@step-wise/drawing'
-import { Beam, FixedSupport, LoadLabel, renderEngineeringDiagram as render, defaultEngineeringDiagramColors as loadColors, defaultMomentRadiusInPixels, defaultForceLengthInPixels as defaultGraphicalForceLength } from '@step-wise/engineering-diagrams'
+import { Beam, FixedSupport, LoadLabel, DiagramLoad, defaultEngineeringDiagramColors as loadColors, defaultMomentRadiusInPixels, defaultForceLengthInPixels as defaultGraphicalForceLength } from '@step-wise/engineering-diagrams'
 import { type Load, type Force, loadsEqual, isMoment } from '@step-wise/engineering-mechanics'
 import { Vector, Line } from '@step-wise/geometry'
 import { Translation, Condition } from '@step-wise/i18n'
@@ -173,8 +173,7 @@ function Diagram({ isInputField = false, showSupports = true, showSolution = fal
 
 	// Get all the required components.
 	const loadsToDisplay = isInputField ? [] : (showSolution ? loads : [loads[0]!])
-	const styledLoads = loadsToDisplay.map((load, index) => ({ ...load, color: showSolution && index > 0 ? loadColors.reaction : loadColors.external }))
-	const schematics = <Schematics {...solution} loads={styledLoads} showSupports={showSupports} />
+	const schematics = <Schematics {...solution} loads={loadsToDisplay} showSupports={showSupports} />
 
 	// Set up either a diagram or an input field with said diagram.
 	const snappers = [...Object.values(points), Line.fromPointAndAngle(points.B, -angleRad)]
@@ -200,7 +199,7 @@ function Schematics({ l1, l2, angle, points, loads, externalLoad, loadNameDefini
 		<Label position={B} angle={-Math.PI / 2} distance={{ pixelDistance: 10 }}><M>B</M></Label>
 		<Label position={C} angle={0} distance={{ pixelDistance: 10 }}><M>C</M></Label>
 
-		<Group>{render(loads)}</Group>
+		<Group>{loads.map((load, index) => <DiagramLoad key={index} load={load} color={index === 0 ? loadColors.external : loadColors.reaction} />)}</Group>
 		{loadNames.map((loadName, index) => <LoadLabel key={index} load={loadName.load}><M>{loadNameToVariable(loadName.name)}</M></LoadLabel>)}
 
 		{displayedExternalLoad ? <CornerLabel positions={[B.subtract(Vector.fromPolar(defaultGraphicalForceLength / 70, -displayedExternalLoad.angle)), B, A]} size={{ pixelDistance: 32 }}><M>{angle}^\circ</M></CornerLabel> : null}

@@ -2,7 +2,7 @@ import { useTheme } from '@mui/material/styles'
 import { Fragment } from 'react'
 
 import { type DrawingView, DrawingFigure, SvgGroup as Group, HtmlElement as Element, DistanceMarker as Distance } from '@step-wise/drawing'
-import { Beam, FixedSupport, AdjacentFixedSupport, HingeSupport, HalfHingeSupport, RollerSupport, AdjacentRollerSupport, RollerHingeSupport, RollerHalfHingeSupport, renderEngineeringDiagram as render, defaultEngineeringDiagramColors as loadColors } from '@step-wise/engineering-diagrams'
+import { Beam, FixedSupport, AdjacentFixedSupport, HingeSupport, HalfHingeSupport, RollerSupport, AdjacentRollerSupport, RollerHingeSupport, RollerHalfHingeSupport, DiagramLoad, defaultEngineeringDiagramColors as loadColors } from '@step-wise/engineering-diagrams'
 import { type Load, isLoadAtPoint } from '@step-wise/engineering-mechanics'
 import { Vector } from '@step-wise/geometry'
 import { type StepExerciseComponentData, StepInputArea, useExerciseSolution } from '@step-wise/input-exercise-components'
@@ -107,10 +107,10 @@ function Diagram({ isInputField = false, id = 'loads', showSupports = true, show
 
 	// Get all the required components.
 	let loadsToDisplay = isInputField ? [] : showSolution
-		? loads.map((load, index) => ({ ...load, color: index === loads.length - 1 ? loadColors.external : loadColors.reaction }))
-		: [{ ...externalLoad, color: loadColors.external }]
+		? loads.map((load, index) => ({ load, color: index === loads.length - 1 ? loadColors.external : loadColors.reaction }))
+		: [{ load: externalLoad, color: loadColors.external }]
 	if (zoom)
-		loadsToDisplay = loadsToDisplay.filter(load => isLoadAtPoint(load, zoom))
+		loadsToDisplay = loadsToDisplay.filter(({ load }) => isLoadAtPoint(load, zoom))
 	const schematics = <Schematics loads={loadsToDisplay} showSupports={showSupports} zoom={zoom} />
 
 	// Set up either a diagram or an input field with said diagram.
@@ -120,7 +120,7 @@ function Diagram({ isInputField = false, id = 'loads', showSupports = true, show
 		<DrawingFigure view={view}>{schematics}</DrawingFigure>
 }
 
-function Schematics({ loads, showSupports = true, zoom }: { loads: Load[], showSupports?: boolean, zoom: Vector | undefined }) {
+function Schematics({ loads, showSupports = true, zoom }: { loads: { load: Load, color: string }[], showSupports?: boolean, zoom: Vector | undefined }) {
 	const { supportTypes, A, B, points, isAEnd, isBEnd } = useExerciseSolution<Content['Solution']['solution']>()!
 	const background = `var(--drawing-input-background, ${useTheme().palette.background.default})`
 	const distanceLabelStyle = { background, padding: '0.3rem' }
@@ -146,7 +146,7 @@ function Schematics({ loads, showSupports = true, zoom }: { loads: Load[], showS
 			</Fragment>
 		})}
 
-		{render(loads)}
+		{loads.map(({ load, color }, index) => <DiagramLoad key={index} load={load} color={color} />)}
 	</>
 }
 

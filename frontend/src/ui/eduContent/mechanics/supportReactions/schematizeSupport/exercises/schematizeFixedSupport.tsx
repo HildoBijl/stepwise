@@ -1,5 +1,5 @@
 import { type DrawingView, DrawingFigure, SvgGroup as Group } from '@step-wise/drawing'
-import { Beam, FixedSupport, renderEngineeringDiagram as render, defaultEngineeringDiagramColors as loadColors } from '@step-wise/engineering-diagrams'
+import { Beam, FixedSupport, DiagramLoad, defaultEngineeringDiagramColors as loadColors } from '@step-wise/engineering-diagrams'
 import { type Load } from '@step-wise/engineering-mechanics'
 import { MultipleChoiceInput } from '@step-wise/fundamental-inputs'
 import { Vector, Line } from '@step-wise/geometry'
@@ -136,7 +136,7 @@ function Schematics({ loads, showSupports = true }: { loads: Load[], showSupport
 			<Beam positions={[Vector.zero, Vector.fromPolar(3, degreesToRadians(wallRotation + beamRotation))]} />
 		</Group>
 
-		<Group>{render(loads.map(load => ({ ...load, color: loadColors.reaction })))}</Group>
+		<Group>{loads.map((load, index) => <DiagramLoad key={index} load={load} color={loadColors.reaction} />)}</Group>
 	</>
 }
 

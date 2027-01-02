@@ -5,11 +5,10 @@ import { cleanup, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 
 import { Drawing } from '@step-wise/drawing'
-import { ForceType, MomentType } from '@step-wise/engineering-mechanics'
+import { ForceType, createForce, createMoment } from '@step-wise/engineering-mechanics'
 
 import { defaultEngineeringDiagramColors } from './colors.ts'
-import { Force, LoadLabel, Moment } from './loads/index.ts'
-import { renderEngineeringDiagram } from './rendering/index.ts'
+import { DiagramLoad, Force, LoadLabel, Moment } from './loads/index.ts'
 import { Beam } from './structures/index.ts'
 import { FixedSupport, RollerHingeSupport } from './supports/index.ts'
 
@@ -61,12 +60,20 @@ describe('engineering diagram components', () => {
 		expect(screen.getByText('F_A').tagName).toBe('STRONG')
 	})
 
-	test('provides a temporary data renderer with semantic source colors', () => {
-		const { container } = renderDrawing(renderEngineeringDiagram([{ type: ForceType, position: [50, 50], angle: 0, source: 'reaction' }]))
-		expect(document.querySelector('.force')?.getAttribute('stroke')).toBe(defaultEngineeringDiagramColors.reaction)
-		expect(container.querySelector('svg > g')?.getAttribute('transform')).toBe('translate(0 0) rotate(0) scale(1)')
-		expect(() => renderEngineeringDiagram({ type: 'Unknown' })).toThrow('unknown type')
-		expect(() => renderEngineeringDiagram({ type: MomentType, position: [0, 0], clockwise: false, source: 'external' })).not.toThrow()
+	test('renders force and moment models with their supplied colors and opacity', () => {
+		const force = createForce({ position: [50, 50], angle: 0, relativeMagnitude: 0.5, applicationPointAt: 'start' })
+		const moment = createMoment({ position: [25, 25], clockwise: false, openingDirection: Math.PI / 2 })
+		const { container } = renderDrawing(<>
+			<DiagramLoad load={force} color={defaultEngineeringDiagramColors.reaction} opacity={0.65} />
+			<DiagramLoad load={moment} color={defaultEngineeringDiagramColors.external} />
+		</>)
+		const forceArrow = container.querySelector('.force')
+		const momentArrow = container.querySelector('.moment')
+		expect(forceArrow?.getAttribute('stroke')).toBe(defaultEngineeringDiagramColors.reaction)
+		expect(forceArrow?.getAttribute('opacity')).toBe('0.65')
+		expect(forceArrow?.getAttribute('d')).toBe('M50 50 L70 50')
+		expect(momentArrow?.getAttribute('stroke')).toBe(defaultEngineeringDiagramColors.external)
+		expect(momentArrow?.getAttribute('d')).toBeTruthy()
 	})
 })
 
