@@ -30,10 +30,10 @@ const getDefinitions = { practice: getExercises, example: getExamples, all: getA
 
 export async function loadExerciseRegistrations(skillId: SkillId, kind: ExerciseCollectionKind): Promise<ExerciseCollection<undefined>> {
 	const definitions = getDefinitions[kind](skillId) ?? {}
-	const registrations = await Promise.all(Object.entries(definitions).map(async ([exerciseId, definition]): Promise<ExerciseRegistration | undefined> => {
+	return Promise.all(Object.entries(definitions).map(async ([exerciseId, definition]): Promise<ExerciseRegistration> => {
 		const module = await loadExerciseModule(skillId, exerciseId)
 		const Exercise = module?.exerciseComponent
-		if (!Exercise) return undefined
+		if (!Exercise) throw new Error(`Missing frontend exercise component for "${skillId}/${exerciseId}".`)
 
 		const component = function RegisteredExerciseComponent(props: ExerciseProps) {
 			const isAdmin = useIsAdmin()
@@ -48,5 +48,4 @@ export async function loadExerciseRegistrations(skillId: SkillId, kind: Exercise
 
 		return { exerciseId, definition, component }
 	}))
-	return registrations.filter(registration => registration !== undefined)
 }

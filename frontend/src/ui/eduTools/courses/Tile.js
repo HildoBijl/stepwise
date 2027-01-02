@@ -4,10 +4,11 @@ import { Tooltip, Box, alpha } from '@mui/material'
 
 import { freePracticeRecommendation } from '@step-wise/course-analysis'
 import { Plural, Translation, useTextTranslation } from '@step-wise/i18n'
+import { QuickPracticeIcon } from '@step-wise/input-exercise-components'
 
 import { notSelectable, linkStyleReset } from 'ui/theme'
 import { usePaths } from 'ui/routingTools'
-import { Button, ProgressIndicator, QuickPractice } from 'ui/components'
+import { Button, ProgressIndicator } from 'ui/components'
 
 import { getOrganization } from '../organizations'
 import { CourseTranslation } from '../course/components/CourseTranslation'
@@ -97,7 +98,7 @@ export function StudentTile({ course, skillsTotal, skillsDone, recommendation })
 		<Box>
 			<Tooltip title={tooltip} arrow sx={{ maxWidth: '12rem', textAlign: 'center' }}>
 				<Button variant="contained" color="info" onMouseEnter={() => setButtonHover(true)} onMouseLeave={() => setButtonHover(false)} onClick={goToRecommendation} sx={{ borderRadius: '0.5rem', height: '3rem', minWidth: 0, padding: 0, width: '3rem' }}>
-					<QuickPractice />
+				<QuickPracticeIcon />
 				</Button>
 			</Tooltip>
 		</Box>

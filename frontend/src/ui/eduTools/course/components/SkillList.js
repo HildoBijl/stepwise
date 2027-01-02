@@ -7,11 +7,11 @@ import { getPracticeNeed } from '@step-wise/course-analysis'
 import { moduleTree } from '@step-wise/module-tree'
 import { hasExercises } from '@step-wise/exercises'
 import { Translation, useTextTranslation } from '@step-wise/i18n'
+import { QuickPracticeIcon } from '@step-wise/input-exercise-components'
 
 import { useSkillLevel } from 'api'
 import { notSelectable, linkStyleReset } from 'ui/theme'
 import { usePaths } from 'ui/routingTools'
-import { QuickPractice } from 'ui/components/icons'
 
 import { SkillFlask } from '../../skills'
 import { TranslatedSkillName } from '../../skills/components/TranslatedSkillName'
@@ -109,7 +109,7 @@ function SkillItem({ courseCode, skillId, isPriorKnowledge, recommend = false, p
 		</Tooltip> : null)}
 		{recommend ? <Tooltip title={practiceRecommendationText} arrow>
 			<Box sx={iconContainerStyle}>
-				<QuickPractice />
+				<QuickPracticeIcon />
 			</Box>
 		</Tooltip> : null}
 	</Box>

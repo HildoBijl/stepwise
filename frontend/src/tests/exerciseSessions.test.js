@@ -499,7 +499,7 @@ it.each([
 	await screen.findByText(hint)
 })
 
-it('shows an unavailable state for a skill with a legacy renderer', async () => {
+it('shows an unavailable state for a skill without example exercises', async () => {
 	render(<ExamplePage skillId="applyProductRule" />, { wrapper: Providers })
 	await screen.findByText('This exercise is currently unavailable.')
 	expect(screen.queryByRole('textbox')).toBeNull()

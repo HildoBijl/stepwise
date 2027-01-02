@@ -37,11 +37,6 @@
 					<source>Oops ... the exercise crashed.</source>
 				</segment>
 			</unit>
-			<unit id="noExamples">
-				<segment>
-					<source>Oh no ... no examples have been added yet for this skill. We will add them as soon as we can. Please check back later!</source>
-				</segment>
-			</unit>
 			<unit id="exerciseUnavailable">
 				<segment>
 					<source>This exercise is currently unavailable.</source>
@@ -55,11 +50,6 @@
 		</group>
 		<group id="notifications">
 			<group id="notPartOfCourse">
-				<unit id="noRecommendation">
-					<segment>
-						<source>The skill you are currently practising is not part of the course <pc id="c1" type="ui" subType="swi18n:link" swi18n:slot="children"><ph id="x1" type="ui" subType="xlf:var" swi18n:name="course"/></pc>.</source>
-					</segment>
-				</unit>
 				<unit id="freePracticeRecommendation">
 					<segment>
 						<source>The skill you are currently practising is not part of the course <pc id="c1" type="ui" subType="swi18n:link" swi18n:slot="children"><ph id="x1" type="ui" subType="xlf:var" swi18n:name="course"/></pc>. If you want to practice for this course, it's best to use the <pc id="c2" type="ui" subType="swi18n:link" swi18n:slot="children">free practice mode</pc>.</source>

@@ -13,8 +13,8 @@ This UI folder contains all the content to render Step-Wise. There are a few imp
 - [images](./images/) simply contains images that can be loaded onto the website.
 - [components](./components/) are general-purpose components that can be included anywhere in the website. This is very broad: from paragraphs and tables to react flow management components like error boundaries.
 - [figures](./figures/) is the image drawing library. Use it to generate dynamically rendered images. This includes shapes, plots and more. Everything can also be automated or made interactive.
-- [form](./form/) contains the legacy form and feedback components. Input focus and tab order use the browser.
-- [inputs](./inputs/) has all input fields that can be placed inside a form. After all, the specific input fields for every application is one of the things that makes the app intuitive to use.
+- [form](../../../packages/form/README.md) provides the form state, validation and feedback infrastructure. Input focus and tab order use the browser.
+- [input-components](../../../packages/input-components/README.md) provides shared input field presentation and virtual keyboards. The fundamental, mathematics, physics, drawing and mechanics input packages supply the corresponding fields.
 
 ## Contents
 

@@ -4,10 +4,10 @@ import { Box, Button, darken } from '@mui/material'
 
 import { freePracticeRecommendation } from '@step-wise/course-analysis'
 import { useTextTranslation } from '@step-wise/i18n'
+import { QuickPracticeIcon } from '@step-wise/input-exercise-components'
 
 import { linkStyleReset } from 'ui/theme'
 import { usePaths } from 'ui/routingTools'
-import { QuickPractice } from 'ui/components'
 
 import { TranslatedSkillName } from '../../skills/components/TranslatedSkillName'
 
@@ -32,7 +32,7 @@ export function SkillRecommender({ courseCode, recommendation }) {
 
 	// Show the button.
 	return <Link to={link} style={linkStyleReset}>
-		<Button variant="contained" color="info" startIcon={<QuickPractice />} sx={theme => ({
+		<Button variant="contained" color="info" startIcon={<QuickPracticeIcon />} sx={theme => ({
 			borderRadius: '0.5rem',
 			justifyContent: 'flex-start',
 			marginBottom: '0.6rem',
