@@ -1,4 +1,4 @@
-import { type PropsWithChildren, createContext, useContext } from 'react'
+import { type PropsWithChildren, type ReactNode, createContext, useContext } from 'react'
 
 import { FormSection } from '@step-wise/form'
 import { type GradingFeedbackSnapshot, FeedbackProvider } from '@step-wise/input-components'
@@ -20,8 +20,13 @@ function useStepScope() {
 }
 
 // Set up an input area for the given step. It determines whether it needs to be visible, depending on the exercise progress.
-export function StepInputArea({ children }: PropsWithChildren) {
-	return useStepScope().showInput ? children : null
+export function StepInputArea({ children, fallback = null }: PropsWithChildren<{ fallback?: ReactNode }>) {
+	return useStepScope().showInput ? children : fallback
+}
+
+// Only show hints while the problem can still be answered.
+export function StepHint({ children }: PropsWithChildren) {
+	return useStepScope().active ? children : null
 }
 
 // Each substep has its own form section so solved substeps are excluded from subsequent submissions.

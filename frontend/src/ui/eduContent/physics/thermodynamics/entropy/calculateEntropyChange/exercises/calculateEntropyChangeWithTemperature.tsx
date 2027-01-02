@@ -57,10 +57,8 @@ const step2 = {
 		</>
 	},
 	Solution({ solution: { type, medium, c } }: Content['Solution']) {
-		if (type === 0)
-			return <Par>Bij een isobaar proces geldt <M>c = c_p.</M> Verder geldt voor {Dutch[medium]} dat <M>c_p = {c}.</M></Par>
-		if (type === 1)
-			return <Par>Bij een isochoor proces geldt <M>c = c_v.</M> Verder geldt voor {Dutch[medium]} dat <M>c_v = {c}.</M></Par>
+		if (type === 0) return <Par>Bij een isobaar proces geldt <M>c = c_p.</M> Verder geldt voor {Dutch[medium]} dat <M>c_p = {c}.</M></Par>
+		if (type === 1) return <Par>Bij een isochoor proces geldt <M>c = c_v.</M> Verder geldt voor {Dutch[medium]} dat <M>c_v = {c}.</M></Par>
 		return <Par>Bij een isentroop proces is er geen warmte-uitwisseling. Dus geldt altijd <M>c=0.</M></Par>
 	},
 }
@@ -76,8 +74,7 @@ const step3 = {
 		</>
 	},
 	Solution({ solution: { type, m, c, T1, T2, dS } }: Content['Solution']) {
-		if (type === 2)
-			return <Par>De entropieverandering volgt direct uit de formule <BM>\Delta S = m c \ln\left(\frac(T_2)(T_1)\right) = {m.value} \cdot {c.value} \cdot \ln\left(\frac{T2.value}{T1.value}\right) = {dS}.</BM> Dit is logisch: bij een isentroop proces is er geen warmte-uitwisseling, waardoor dan altijd <M>Q = 0</M> geldt, en hiermee dus ook <M>\Delta S = 0.</M></Par>
+		if (type === 2) return <Par>De entropieverandering volgt direct uit de formule <BM>\Delta S = m c \ln\left(\frac(T_2)(T_1)\right) = {m.value} \cdot {c.value} \cdot \ln\left(\frac{T2.value}{T1.value}\right) = {dS}.</BM> Dit is logisch: bij een isentroop proces is er geen warmte-uitwisseling, waardoor dan altijd <M>Q = 0</M> geldt, en hiermee dus ook <M>\Delta S = 0.</M></Par>
 		return <>
 			<Par>De entropieverandering volgt direct uit de formule <BM>\Delta S = m c \ln\left(\frac(T_2)(T_1)\right) = {m.value} \cdot {c.value} \cdot \ln\left(\frac{T2.value}{T1.value}\right) = {dS}.</BM> Dit is negatief, wat logisch is: de temperatuur daalt en dus is het zeer waarschijnlijk dat er warmte afgevoerd wordt. Hiermee neemt de entropie dus af.</Par>
 			<Par>Deze entropie-afname is overigens geen overtreding van de tweede hoofdwet. De warmte stroomt immers ergens naar toe, en daar zal de entropie ongetwijfeld meer toenemen. Het is dus niet zo dat de totale entropieverandering in het universum negatief is.</Par>

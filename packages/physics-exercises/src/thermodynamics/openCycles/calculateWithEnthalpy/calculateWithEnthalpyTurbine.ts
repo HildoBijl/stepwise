@@ -1,35 +1,46 @@
-import { unavailableGrading } from '@step-wise/input-exercises'
+import { gradeFields } from '@step-wise/grading'
+import type { GetSolutionData, StepExerciseMetadata, StepExerciseCallbackData } from '@step-wise/input-exercises'
 import { Quantity, getRandomQuantity } from '@step-wise/physics-core'
 
 import { buildStepExercise, createStepExerciseMetadata } from '#physicsExerciseBuilding'
 
-export default buildStepExercise({
-	metadata: {
-		skill: 'calculateWithEnthalpy',
-		...createStepExerciseMetadata(['massFlowTrick', 'calculateSpecificHeatAndMechanicalWork', 'solveLinearEquation']),
-		comparisons: { Quantity: { value: { relativeTolerance: 0.01, significantDigitTolerance: 1 } } },
-	},
+import { gradeCalculatedQuantity } from '../../../grading.ts'
 
-	generateParameters() {
-		const mdot = getRandomQuantity({ min: 10, max: 50, decimals: 0, unit: 'kg/s' })
-		const wt = getRandomQuantity({ min: 600, max: 1200, unit: 'kJ/kg' })
-		const P = mdot.multiply(wt).setUnit('MW').roundToPrecision()
-		return { P, mdot }
-	},
+// Metadata.
+const metadata = {
+	skill: 'calculateWithEnthalpy',
+	...createStepExerciseMetadata(['massFlowTrick', 'calculateSpecificHeatAndMechanicalWork', 'solveLinearEquation']),
+} satisfies StepExerciseMetadata
 
-	getSolution({ parameters: { P, mdot } }) {
-		const Ps = P.simplify()
-		const wt = P.divide(mdot).setUnit('kJ/kg')
-		const q = new Quantity('0 kJ/kg')
-		const dh = q.subtract(wt)
-		return { Ps, q, wt, dh }
-	},
+// Parameters.
+function generateParameters() {
+	const mdot = getRandomQuantity({ min: 10, max: 50, decimals: 0, unit: 'kg/s' })
+	const wt = getRandomQuantity({ min: 600, max: 1200, unit: 'kJ/kg' })
+	const P = mdot.multiply(wt).setUnit('MW').roundToPrecision()
+	return { P, mdot }
+}
+type ExerciseParameters = ReturnType<typeof generateParameters>
 
-	gradeInput(data, step) {
-		switch (step) {
-			case 1: return unavailableGrading('wt')
-			case 2: return unavailableGrading('q')
-			default: return unavailableGrading('dh')
-		}
-	},
-})
+// Solution.
+function getSolution({ parameters }: GetSolutionData<ExerciseParameters>) {
+	const { P, mdot } = parameters
+	const Ps = P.simplify()
+	const wt = P.divide(mdot).setUnit('kJ/kg')
+	const q = new Quantity('0 kJ/kg')
+	const dh = q.subtract(wt)
+	return { ...parameters, Ps, q, wt, dh }
+}
+type ExerciseSolution = ReturnType<typeof getSolution>
+
+// Grading.
+type CallbackData = StepExerciseCallbackData<ExerciseParameters, ExerciseSolution>
+function gradeInput(data: CallbackData['gradeInput'], step: number) {
+	switch (step) {
+		case 1: return gradeFields(data, { wt: gradeCalculatedQuantity })
+		case 2: return gradeFields(data, { q: gradeCalculatedQuantity })
+		default: return gradeFields(data, { dh: gradeCalculatedQuantity })
+	}
+}
+
+// Build.
+export default buildStepExercise<ExerciseParameters, ExerciseSolution>({ metadata, generateParameters, getSolution, gradeInput })

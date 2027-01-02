@@ -21,6 +21,7 @@ export type StepExerciseContent<TParameters extends InputExerciseParameters, TSo
 	steps: readonly {
 		Problem: ComponentType<ExerciseContentProps<TParameters, TContentSolution>>
 		Solution: ComponentType<ExerciseContentProps<TParameters, TContentSolution>>
+		carryForward?: Readonly<Record<string, string>>
 	}[]
 	feedback?: FeedbackOptions<StepFeedbackData<TParameters, TContentSolution>>
 }

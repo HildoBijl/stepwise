@@ -82,7 +82,7 @@ function StepExerciseBody<TParameters extends InputExerciseParameters, TSolution
 	const history = attempt as InputExerciseHistoryData<StepExerciseState>
 	const events = useReferencePreservingValue(getStepHistory(history, historyUserId))
 	const ownEvents = attempt.mode === 'solo' ? events : getStepHistory(history, participantId)
-	const initialInputValues = useMemo((): InputValueMap => getStepInputValues(events, currentStep), [events, currentStep])
+	const initialInputValues = useMemo((): InputValueMap => getStepInputValues(events, currentStep, steps), [events, currentStep, steps])
 
 	// Set up the current solution and use it to determine the feedback.
 	const showAllSteps = inspection || example || (directlySolved && workedStepsRevealed)
@@ -120,7 +120,7 @@ function StepExerciseBody<TParameters extends InputExerciseParameters, TSolution
 		gradedValues={example && lastOwnInput ? getStepInputValues(ownEvents.filter(event => event.step === currentStep), currentStep) : lastOwnInput?.action.input}
 	/> : participantId && <GroupExerciseActions
 		sectionIds={sectionIds} giveUpLabel={giveUpLabel} solvingStepWise={currentStep === 0}
-		getPriorInput={userId => currentStep === 0 ? {} : getStepInputValues(getStepHistory(history, userId, { resolvedOnly: true }), currentStep)}
+		getPriorInput={userId => currentStep === 0 ? {} : getStepInputValues(getStepHistory(history, userId, { resolvedOnly: true }), currentStep, steps)}
 		participantId={participantId} group={group}
 		actions={pendingGroupEvent?.actions ?? []} lastAction={lastAction} adoptedUserId={adoptedUserId}
 		onAdopt={onAdopt} controls={controls} pending={pending} submitting={pendingOperation === 'submitAction'}

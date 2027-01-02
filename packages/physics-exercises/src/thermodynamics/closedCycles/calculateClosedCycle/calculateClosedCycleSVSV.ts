@@ -1,18 +1,21 @@
 import { randomNumber } from '@step-wise/js-utils'
-import { unavailableGrading } from '@step-wise/input-exercises'
+import { gradeFields } from '@step-wise/grading'
+import type { StepExerciseMetadata, StepExerciseCallbackData } from '@step-wise/input-exercises'
 import { getRandomQuantity } from '@step-wise/physics-core'
 import { gasProperties } from '@step-wise/physics-data'
 
 import { buildStepExercise, createStepExerciseMetadata } from '#physicsExerciseBuilding'
 
-const { air } = gasProperties
+import { gradeCycleQuantity } from '../../grading.ts'
 
+// Metadata.
 const metadata = {
 	skill: 'calculateClosedCycle',
 	...createStepExerciseMetadata(['calculateProcessStep', 'calculateProcessStep', 'calculateProcessStep']),
-	comparisons: { Quantity: { value: { relativeTolerance: 0.015, significantDigitTolerance: 1 } } },
-}
+} satisfies StepExerciseMetadata
 
+// Parameters.
+const { air } = gasProperties
 export function generateParameters() {
 		const p1o = getRandomQuantity({ min: 0.9, max: 1.0, decimals: 2, unit: 'bar' })
 		const V1o = getRandomQuantity({ min: 300, max: 600, significantDigits: 2, unit: 'cm^3' }).setDecimals(0)
@@ -23,8 +26,11 @@ export function generateParameters() {
 		const p3o = p2o.multiply(pressureFactor).setDecimals(0).roundToPrecision()
 		return { p1o, V1o, T1o, p2o, p3o }
 }
+type ExerciseParameters = ReturnType<typeof generateParameters>
 
-export function getSolution({ p1o, V1o, T1o, p2o, p3o }: ReturnType<typeof generateParameters>) {
+// Solution.
+export function getSolution(parameters: ExerciseParameters) {
+	const { p1o, V1o, T1o, p2o, p3o } = parameters
 		const { Rs, k } = air
 		const p1 = p1o.simplify()
 		const V1 = V1o.simplify()
@@ -40,19 +46,40 @@ export function getSolution({ p1o, V1o, T1o, p2o, p3o }: ReturnType<typeof gener
 		const V4 = V1
 		const p4 = p3.multiply(Math.pow(V3.number / V4.number, k.number))
 		const T4 = p4.multiply(V4).divide(mRs).setUnit('K')
-		return { m, Rs, k, p1, V1, T1, p2, V2, T2, p3, V3, T3, p4, V4, T4 }
+		return { ...parameters, m, Rs, k, p1, V1, T1, p2, V2, T2, p3, V3, T3, p4, V4, T4 }
+}
+type ExerciseSolution = ReturnType<typeof getSolution>
+
+// Grading.
+type CallbackData = StepExerciseCallbackData<ExerciseParameters, ExerciseSolution>
+function gradeInput(data: CallbackData['gradeInput'], step: number) {
+	switch (step) {
+		case 1: return gradeFields(data, {
+			p1: gradeCycleQuantity,
+			V1: gradeCycleQuantity,
+			T1: gradeCycleQuantity,
+			p2: gradeCycleQuantity,
+			V2: gradeCycleQuantity,
+			T2: gradeCycleQuantity,
+		})
+		case 2: return gradeFields(data, { p3: gradeCycleQuantity, V3: gradeCycleQuantity, T3: gradeCycleQuantity })
+		case 3: return gradeFields(data, { p4: gradeCycleQuantity, V4: gradeCycleQuantity, T4: gradeCycleQuantity })
+		default: return gradeFields(data, {
+			p1: gradeCycleQuantity,
+			V1: gradeCycleQuantity,
+			T1: gradeCycleQuantity,
+			p2: gradeCycleQuantity,
+			V2: gradeCycleQuantity,
+			T2: gradeCycleQuantity,
+			p3: gradeCycleQuantity,
+			V3: gradeCycleQuantity,
+			T3: gradeCycleQuantity,
+			p4: gradeCycleQuantity,
+			V4: gradeCycleQuantity,
+			T4: gradeCycleQuantity,
+		})
+	}
 }
 
-export default buildStepExercise({
-	metadata,
-	generateParameters: () => generateParameters(),
-	getSolution: ({ parameters }) => getSolution(parameters),
-	gradeInput(data, step) {
-		switch (step) {
-			case 1: return unavailableGrading(['p1', 'V1', 'T1', 'p2', 'V2', 'T2'])
-			case 2: return unavailableGrading(['p3', 'V3', 'T3'])
-			case 3: return unavailableGrading(['p4', 'V4', 'T4'])
-			default: return unavailableGrading(['p1', 'V1', 'T1', 'p2', 'V2', 'T2', 'p3', 'V3', 'T3', 'p4', 'V4', 'T4'])
-		}
-	},
-})
+// Build.
+export default buildStepExercise<ExerciseParameters, ExerciseSolution>({ metadata, generateParameters, getSolution: ({ parameters }) => getSolution(parameters), gradeInput })

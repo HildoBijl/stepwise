@@ -72,7 +72,7 @@ const component = createStepExerciseComponent(definition, {
 })
 ```
 
-Wrap the fields of each problem in `StepInputArea` so they are only rendered when that part has an active or historical answer. The main answer field can share its ID with a later step because the main input area is removed on splitting. Fields displayed simultaneously must have distinct IDs. Substep numbers start at 1 and correspond to the definition's substep metadata.
+Wrap the fields of each problem in `StepInputArea` so they are only rendered when that part has an active or historical answer. The main answer field can share its ID with a later step because the main input area is removed on splitting. Fields displayed simultaneously must have distinct IDs. A step can specify `carryForward: { newFieldId: earlierFieldId }` to initialize its new editable field using the latest submitted value from an earlier step. Later submissions for the new field take precedence, and the original field retains its own feedback. Substep numbers start at 1 and correspond to the definition's substep metadata. Use the optional `fallback` on `StepInputArea` for alternative problem text when the inputs are hidden. Use `StepHint` to show a hint while the step can be answered.
 
 The exercise maintains a shared form, submits only active sections, and makes previously completed steps and solved substeps display-only. Per-field feedback is reconstructed from the submission and report that graded it. Custom feedback checks receive the step number (0 for the main problem) alongside their usual feedback data. Worked solutions and custom feedback use the cached solution loader, including the dependencies recorded in historical states.
 

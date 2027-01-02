@@ -7,10 +7,30 @@ export function getStepHistory(history: InputExerciseHistoryData<StepExerciseSta
 	return getStepInputEvents(history, userId, options)
 }
 
-// Reconstruct the visible answers, excluding the main problem once it has been split.
-export function getStepInputValues(events: readonly StepInputEvent[], currentStep: number): InputValueMap {
+// Reconstruct the visible answers from the input.
+export function getStepInputValues(events: readonly StepInputEvent[], currentStep: number, steps: readonly { carryForward?: Readonly<Record<string, string>> }[] = []): InputValueMap {
+	// Find relevant events. Exclude the main step after the exercise has been split.
 	const visibleEvents = events.filter(({ step }) => currentStep === 0 ? step === 0 : step > 0 && step <= currentStep)
-	return Object.assign({}, ...visibleEvents.map(event => event.action.input))
+
+	// Reconstruct the input values based on the input. If there is a carry-forward, apply it (without overriding any potentially existing values).
+	const inputValues: InputValueMap = {}
+	let nextStep = 1
+	function carryForwardThrough(step: number) {
+		while (nextStep <= step) {
+			const fields = steps[nextStep - 1]?.carryForward ?? {}
+			for (const [target, source] of Object.entries(fields)) {
+				const value = inputValues[source]
+				if (value !== undefined && !Object.hasOwn(inputValues, target)) inputValues[target] = value
+			}
+			nextStep++
+		}
+	}
+	for (const event of visibleEvents) {
+		carryForwardThrough(event.step)
+		Object.assign(inputValues, event.action.input)
+	}
+	carryForwardThrough(currentStep)
+	return inputValues
 }
 
 // Reopen a step while preserving the previous steps and the dependency associated with the retained inputs.

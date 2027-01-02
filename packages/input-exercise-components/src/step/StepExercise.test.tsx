@@ -11,7 +11,7 @@ import { type InputExerciseAction, type StepExerciseState, type StepExerciseHist
 
 
 import { createStepExerciseComponent } from './createStepExerciseComponent.tsx'
-import { StepInputArea, Substep } from './scope.tsx'
+import { StepHint, StepInputArea, Substep } from './scope.tsx'
 import { getExampleStepOverride } from './history.ts'
 import { ExampleStepSelect } from './example.tsx'
 
@@ -21,14 +21,14 @@ const definition = { ...original, generateParameters: () => parameters }
 const checkFirstProduct = vi.fn((correct: boolean) => correct ? 'First product is correct.' : undefined)
 const firstStepSolution = vi.fn()
 const component = createStepExerciseComponent(definition, {
-	Problem: () => <StepInputArea><IntegerInput fieldId="ans" label="Main answer" /></StepInputArea>,
+	Problem: () => <StepInputArea><IntegerInput fieldId="ans" label="Main answer" /><StepHint><p>Remember the order of operations.</p></StepHint></StepInputArea>,
 	steps: [
 		{
 			Problem: ({ solution }) => {
 				firstStepSolution(solution.ans)
 				return <>
 					<p>Choose the first operation.</p>
-					<StepInputArea><MultipleChoiceInput fieldId="order" choices={['Addition', 'Multiplication']} /></StepInputArea>
+					<StepInputArea fallback={<p>Identify the operation that comes first.</p>}><MultipleChoiceInput fieldId="order" choices={['Addition', 'Multiplication']} /></StepInputArea>
 				</>
 			},
 			Solution: () => <p>Multiplication first.</p>,
@@ -109,9 +109,11 @@ it('splits the main problem and submits only the unsolved substeps, retaining th
 it('allows a directly solved exercise to reveal all worked steps without registering duplicate answer fields', async () => {
 	render(<LocalExerciseSession context={undefined} exercises={exercises} mode="demo" />, { wrapper: VirtualKeyboardProvider })
 	await screen.findByRole('textbox', { name: 'Main answer' })
+	expect(screen.getByText('Remember the order of operations.')).toBeTruthy()
 	enter('Main answer', '26')
 	check()
 	await screen.findByRole('button', { name: 'Next exercise' })
+	expect(screen.queryByText('Remember the order of operations.')).toBeNull()
 	const reveal = screen.getByRole('button', { name: 'Solution' })
 	expect(reveal.getAttribute('aria-expanded')).toBe('false')
 	expect(screen.queryByText('Step 1')).toBeNull()
@@ -119,6 +121,7 @@ it('allows a directly solved exercise to reveal all worked steps without registe
 	fireEvent.click(reveal)
 	await screen.findByText('The products are 6 and 20.')
 	expect(screen.getByText('Choose the first operation.')).toBeTruthy()
+	expect(screen.getByText('Identify the operation that comes first.')).toBeTruthy()
 	expect(firstStepSolution).toHaveBeenCalledWith(26)
 	const solutions = screen.getAllByRole('button', { name: 'Solution' })
 	expect(reveal.isConnected).toBe(false)
@@ -131,6 +134,43 @@ it('allows a directly solved exercise to reveal all worked steps without registe
 	expect(solutions[1].getAttribute('aria-expanded')).toBe('false')
 	expect(screen.getByRole('group', { name: 'Main answer' }).textContent).toBe('26')
 	expect(screen.queryByRole('group', { name: 'Final answer' })).toBeNull()
+})
+
+it('carries a submitted answer forward into an editable field with independent feedback', async () => {
+	const carryDefinition = buildStepExercise<Record<string, never>, { main: number, intermediate: number, final: number }>({
+		metadata: createStepExerciseMetadata([undefined, undefined]),
+		getSolution: () => ({ main: 6, intermediate: 6, final: 6 }),
+		gradeInput: ({ input }, step) => {
+			const fieldId = step === 1 ? 'intermediate' : step === 2 ? 'final' : 'main'
+			const correct = input[fieldId] === 6
+			return { correct, report: { [fieldId]: { correct } } }
+		},
+	})
+	const carryComponent = createStepExerciseComponent(carryDefinition, {
+		Problem: () => <StepInputArea><IntegerInput fieldId="main" label="Main answer" /></StepInputArea>,
+		steps: [
+			{ Problem: () => <StepInputArea><IntegerInput fieldId="intermediate" label="Intermediate answer" /></StepInputArea>, Solution: () => <p>The intermediate answer is 6.</p> },
+			{ carryForward: { final: 'intermediate' }, Problem: () => <StepInputArea><IntegerInput fieldId="final" label="Final answer" /></StepInputArea>, Solution: () => <p>The final answer is 6.</p> },
+		],
+	})
+	render(<LocalExerciseSession context={undefined} exercises={[{ exerciseId: 'carry', definition: carryDefinition, component: carryComponent }]} mode="demo" />, { wrapper: VirtualKeyboardProvider })
+	await screen.findByRole('textbox', { name: 'Main answer' })
+	fireEvent.click(screen.getByRole('button', { name: 'Solve this Step-Wise' }))
+	await screen.findByRole('textbox', { name: 'Intermediate answer' })
+	enter('Intermediate answer', '5')
+	check()
+	await waitFor(() => {
+		expect((screen.getByRole('button', { name: 'Submit and check' }) as HTMLButtonElement).disabled).toBe(true)
+		expect((screen.getByRole('button', { name: 'I give up this step' }) as HTMLButtonElement).disabled).toBe(false)
+	})
+	fireEvent.click(screen.getByRole('button', { name: 'I give up this step' }))
+	await waitFor(() => expect(screen.getByRole<HTMLInputElement>('textbox', { name: 'Final answer' }).value).toBe('5'))
+	expect(screen.getByRole('group', { name: 'Intermediate answer' }).textContent).toBe('5')
+	enter('Final answer', '6')
+	check()
+	await screen.findByRole('button', { name: 'Next exercise' })
+	expect(screen.getByRole('group', { name: 'Intermediate answer' }).textContent).toBe('5')
+	expect(screen.getByRole('group', { name: 'Final answer' }).textContent).toBe('6')
 })
 
 it('waits to render the main problem and steps until the solution has been loaded', async () => {

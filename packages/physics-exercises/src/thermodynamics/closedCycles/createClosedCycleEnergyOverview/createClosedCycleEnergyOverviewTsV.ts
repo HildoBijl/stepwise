@@ -1,18 +1,25 @@
 import { or } from '@step-wise/skill-setup'
-import { unavailableGrading } from '@step-wise/input-exercises'
+import { gradeFields } from '@step-wise/grading'
+import type { StepExerciseMetadata, StepExerciseCallbackData } from '@step-wise/input-exercises'
 import { Quantity } from '@step-wise/physics-core'
 import { gasProperties } from '@step-wise/physics-data'
 
 import { buildStepExercise, createStepExerciseMetadata } from '#physicsExerciseBuilding'
 
+import { gradeEnergyQuantity } from '../../grading.ts'
+
 import { generateParameters, getSolution as getCycleParametersRaw } from '../calculateClosedCycle/calculateClosedCycleTsV.ts'
 
+// Metadata.
 const metadata = {
 	skill: 'createClosedCycleEnergyOverview',
 	...createStepExerciseMetadata(['calculateHeatAndWork', 'calculateHeatAndWork', or('calculateHeatAndWork', 'calculateWithInternalEnergy')]),
-	comparisons: { Quantity: { value: { relativeTolerance: 0.02, significantDigitTolerance: 1 } } },
-}
+} satisfies StepExerciseMetadata
 
+// Parameters.
+type ExerciseParameters = ReturnType<typeof generateParameters>
+
+// Solution.
 function getCycleParameters(parameters: Parameters<typeof getCycleParametersRaw>[0]) {
 	let { m, p1, V1, T1, p2, V2, T2, p3, V3, T3 } = getCycleParametersRaw(parameters)
 	p1 = p1.setSignificantDigits(3); V1 = V1.setSignificantDigits(3); T1 = T1.setSignificantDigits(3)
@@ -21,7 +28,7 @@ function getCycleParameters(parameters: Parameters<typeof getCycleParametersRaw>
 	return { m, p1, V1, T1, p2, V2, T2, p3, V3, T3 }
 }
 
-export function getSolution(parameters: ReturnType<typeof generateParameters>) {
+export function getSolution(parameters: ExerciseParameters) {
 	const cycleParameters = getCycleParameters(parameters)
 	const { m, p1, V1, T1, V2, T2, T3 } = cycleParameters
 	const cv = gasProperties[parameters.medium].cv.simplify()
@@ -34,19 +41,27 @@ export function getSolution(parameters: ReturnType<typeof generateParameters>) {
 	const W31 = new Quantity('0 J')
 	const Qn = Q12.add(Q23).add(Q31).setMinimumSignificantDigits(2)
 	const Wn = W12.add(W23).add(W31).setMinimumSignificantDigits(2)
-	return { ...cycleParameters, cv, cp, Q12, W12, Q23, W23, Q31, W31, Qn, Wn }
+	return { ...parameters, ...cycleParameters, cv, cp, Q12, W12, Q23, W23, Q31, W31, Qn, Wn }
+}
+type ExerciseSolution = ReturnType<typeof getSolution>
+
+// Grading.
+type CallbackData = StepExerciseCallbackData<ExerciseParameters, ExerciseSolution>
+function gradeInput(data: CallbackData['gradeInput'], step: number) {
+	switch (step) {
+		case 1: return gradeFields(data, { Q12: gradeEnergyQuantity, W12: gradeEnergyQuantity })
+		case 2: return gradeFields(data, { Q23: gradeEnergyQuantity, W23: gradeEnergyQuantity })
+		case 3: return gradeFields(data, { Q31: gradeEnergyQuantity, W31: gradeEnergyQuantity })
+		default: return gradeFields(data, {
+			Q12: gradeEnergyQuantity,
+			W12: gradeEnergyQuantity,
+			Q23: gradeEnergyQuantity,
+			W23: gradeEnergyQuantity,
+			Q31: gradeEnergyQuantity,
+			W31: gradeEnergyQuantity,
+		})
+	}
 }
 
-export default buildStepExercise({
-	metadata,
-	generateParameters: () => generateParameters(),
-	getSolution: ({ parameters }) => getSolution(parameters),
-	gradeInput(data, step) {
-		switch (step) {
-			case 1: return unavailableGrading(['Q12', 'W12'])
-			case 2: return unavailableGrading(['Q23', 'W23'])
-			case 3: return unavailableGrading(['Q31', 'W31'])
-			default: return unavailableGrading(['Q12', 'W12', 'Q23', 'W23', 'Q31', 'W31'])
-		}
-	},
-})
+// Build.
+export default buildStepExercise<ExerciseParameters, ExerciseSolution>({ metadata, generateParameters, getSolution: ({ parameters }) => getSolution(parameters), gradeInput })

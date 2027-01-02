@@ -1,50 +1,80 @@
-import { unavailableGrading } from '@step-wise/input-exercises'
+import { gradeFields } from '@step-wise/grading'
+import type { GetSolutionData, StepExerciseMetadata, StepExerciseCallbackData } from '@step-wise/input-exercises'
 import { getRandomQuantity } from '@step-wise/physics-core'
 
 import { buildStepExercise, createStepExerciseMetadata } from '#physicsExerciseBuilding'
 
+import { gradeCalculatedQuantity } from '../../../grading.ts'
+
+import { gradeEnergyQuantity } from '../../grading.ts'
+
 import { generateParameters as generateParametersRaw, getSolution as getCycleParameters } from '../calculateOpenCycle/calculateOpenCycleNspsp.ts'
 import { getSolution as getEnergyParameters } from '../createOpenCycleEnergyOverview/createOpenCycleEnergyOverviewNspsp.ts'
 
-export default buildStepExercise({
-	metadata: {
-		skill: 'analyseOpenCycle',
-		...createStepExerciseMetadata(['calculateOpenCycle', 'createOpenCycleEnergyOverview', ['calculateWithCOP', 'massFlowTrick']]),
-		comparisons: {
-			Quantity: { value: { relativeTolerance: 0.01, significantDigitTolerance: 1 } },
-			epsilon: { value: { relativeTolerance: 0.02, significantDigitTolerance: 1 } },
-			COP: { value: { relativeTolerance: 0.02, significantDigitTolerance: 1 } },
-		},
-	},
+// Metadata.
+const metadata = {
+	skill: 'analyseOpenCycle',
+	...createStepExerciseMetadata(['calculateOpenCycle', 'createOpenCycleEnergyOverview', ['calculateWithCOP', 'massFlowTrick']]),
+} satisfies StepExerciseMetadata
 
-	generateParameters() {
-		const mdoto = getRandomQuantity({ min: 1, max: 9, significantDigits: 2, unit: 'g/s' })
-		return { ...generateParametersRaw(), mdoto }
-	},
+// Parameters.
+function generateParameters() {
+	const mdoto = getRandomQuantity({ min: 1, max: 9, significantDigits: 2, unit: 'g/s' })
+	return { ...generateParametersRaw(), mdoto }
+}
+type ExerciseParameters = ReturnType<typeof generateParameters>
 
-	getSolution({ parameters }) {
-		const cycleParameters = getCycleParameters(parameters)
-		const energyParameters = getEnergyParameters(parameters)
-		const { q23, q41, wn } = energyParameters
-		const mdot = parameters.mdoto.simplify()
-		const qin = q41
-		const qout = q23.abs()
-		const COP = qout.divide(wn.abs()).setUnit('').setMinimumSignificantDigits(2)
-		const epsilon = COP.subtract(1)
-		const Ph = qout.multiply(mdot).setUnit('W')
-		return { ...energyParameters, ...cycleParameters, mdot, qin, qout, epsilon, COP, Ph }
-	},
+// Solution.
+function getSolution({ parameters }: GetSolutionData<ExerciseParameters>) {
+	const cycleParameters = getCycleParameters(parameters)
+	const energyParameters = getEnergyParameters(parameters)
+	const { q23, q41, wn } = energyParameters
+	const mdot = parameters.mdoto.simplify()
+	const qin = q41
+	const qout = q23.abs()
+	const COP = qout.divide(wn.abs()).setUnit('').setMinimumSignificantDigits(2)
+	const epsilon = COP.subtract(1)
+	const Ph = qout.multiply(mdot).setUnit('W')
+	return { ...parameters, ...energyParameters, ...cycleParameters, mdot, qin, qout, epsilon, COP, Ph }
+}
+type ExerciseSolution = ReturnType<typeof getSolution>
 
-	gradeInput(data, step, substep) {
-		switch (step) {
-			case 1: return unavailableGrading(['p1', 'v1', 'T1', 'p2', 'v2', 'T2', 'p3', 'v3', 'T3', 'p4', 'v4', 'T4'])
-			case 2: return unavailableGrading(['q12', 'wt12', 'q23', 'wt23', 'q34', 'wt34', 'q41', 'wt41'])
-			case 3:
-				switch (substep) {
-					case 1: return unavailableGrading(['epsilon', 'COP'])
-					case 2: return unavailableGrading('Ph')
-				}
-			default: return unavailableGrading(['epsilon', 'COP', 'Ph'])
-		}
-	},
-})
+// Grading.
+type CallbackData = StepExerciseCallbackData<ExerciseParameters, ExerciseSolution>
+function gradeInput(data: CallbackData['gradeInput'], step: number, substep?: number) {
+	switch (step) {
+		case 1: return gradeFields(data, {
+			p1: gradeCalculatedQuantity,
+			v1: gradeCalculatedQuantity,
+			T1: gradeCalculatedQuantity,
+			p2: gradeCalculatedQuantity,
+			v2: gradeCalculatedQuantity,
+			T2: gradeCalculatedQuantity,
+			p3: gradeCalculatedQuantity,
+			v3: gradeCalculatedQuantity,
+			T3: gradeCalculatedQuantity,
+			p4: gradeCalculatedQuantity,
+			v4: gradeCalculatedQuantity,
+			T4: gradeCalculatedQuantity,
+		})
+		case 2: return gradeFields(data, {
+			q12: gradeCalculatedQuantity,
+			wt12: gradeCalculatedQuantity,
+			q23: gradeCalculatedQuantity,
+			wt23: gradeCalculatedQuantity,
+			q34: gradeCalculatedQuantity,
+			wt34: gradeCalculatedQuantity,
+			q41: gradeCalculatedQuantity,
+			wt41: gradeCalculatedQuantity,
+		})
+		case 3:
+			switch (substep) {
+				case 1: return gradeFields(data, { epsilon: gradeEnergyQuantity, COP: gradeEnergyQuantity })
+				case 2: return gradeFields(data, { Ph: gradeCalculatedQuantity })
+			}
+		default: return gradeFields(data, { epsilon: gradeEnergyQuantity, COP: gradeEnergyQuantity, Ph: gradeCalculatedQuantity })
+	}
+}
+
+// Build.
+export default buildStepExercise<ExerciseParameters, ExerciseSolution>({ metadata, generateParameters, getSolution, gradeInput })
