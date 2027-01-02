@@ -17,11 +17,11 @@ type ExerciseModule = {
 	exerciseComponent: ExerciseRegistration['component']
 }
 
-const exerciseModules = import.meta.glob<ExerciseModule>('/src/ui/eduContent/**/exercises/*.tsx')
+const exerciseModules = import.meta.glob<ExerciseModule>('/src/ui/modules/content/**/exercises/*.tsx')
 
 export function loadExerciseModule(skillId: SkillId, exerciseId: string) {
 	const skill = getSkill(skillId)
-	const path = `/src/ui/eduContent/${skill.groupPath.join('/')}/${skill.id}/exercises/${exerciseId}`
+	const path = `/src/ui/modules/content/${skill.groupPath.join('/')}/${skill.id}/exercises/${exerciseId}`
 	return exerciseModules[`${path}.tsx`]?.()
 }
 

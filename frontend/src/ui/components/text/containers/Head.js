@@ -5,6 +5,7 @@ import { withTranslation } from '@step-wise/i18n'
 
 import { startMarginFix } from 'ui/theme'
 
+/** @param {import('@mui/material').TypographyProps} props */
 function HeadBase({ children, sx, ...props }) {
 	return <Typography variant="h5"
 		sx={{

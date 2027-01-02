@@ -14,7 +14,13 @@ import { ModuleTranslationScope } from './components'
 import { useSkillId } from './util'
 import { MetaWrapper } from './MetaWrapper'
 
-const skillPageModules = import.meta.glob(['/src/ui/eduContent/**/index.js', '!/src/ui/eduContent/modulePresentation/index.js'])
+const skillPageModules = import.meta.glob('/src/ui/modules/content/**/index.ts')
+
+export function loadSkillPages(skillId) {
+	const { groupPath } = moduleTree[skillId]
+	const loadPages = skillPageModules[`/src/ui/modules/content/${groupPath.join('/')}/${skillId}/index.ts`]
+	return loadPages ? loadPages() : Promise.reject(new Error(`No skill page module found for skill "${skillId}".`))
+}
 
 export function SkillPage() {
 	const skillId = useSkillId()
@@ -30,11 +36,7 @@ export function SkillPageForSkill({ skillId, freePracticeMode = false, onNewExer
 	const reload = () => {
 		const { groupPath } = moduleTree[skillId]
 		setLoadedForSkillId(undefined)
-		const loadPages = skillPageModules[`/src/ui/eduContent/${groupPath.join('/')}/${skillId}/index.js`]
-		const pagesPromise = loadPages
-			? loadPages()
-			: Promise.reject(new Error(`No skill page module found for skill "${skillId}".`))
-		pagesPromise.then(pages => {
+		loadSkillPages(skillId).then(pages => {
 			if (pages === null)
 				throw new Error(`Invalid skill path: tried to find skill pages at "skills/contents/${groupPath}/${skillId}" but no files were found there. Could not render skill pages.`)
 			Pages.current = pages

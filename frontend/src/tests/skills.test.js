@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { moduleTree } from '@step-wise/module-tree'
 
-import { modulePresentation } from 'ui/eduContent/modulePresentation'
+import { modulePresentation } from 'ui/modules/presentation'
 
 describe('Check all skills:', () => {
 	Object.keys(moduleTree).forEach(key => {

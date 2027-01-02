@@ -24,6 +24,7 @@ export function useSkillPath() {
 }
 
 // SkillLink is an extension of the Link component that creates a link to a given skill. It does it context-dependent, using the useSkillPath function.
+/** @param {Omit<import('react-router-dom').LinkProps, 'to'> & { skillId?: string, tab?: string }} props */
 function SkillLinkBase({ skillId, tab, children, ...props }) {
 	// Determine the path for the link.
 	const { skillId: currentSkillId, tab: currentTab } = useParams()

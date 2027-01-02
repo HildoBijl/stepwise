@@ -1,5 +1,5 @@
 import { type CSSProperties, type ReactNode, useState, Fragment } from 'react'
-import { Box, alpha } from '@mui/material'
+import { type SxProps, type Theme, Box, alpha } from '@mui/material'
 
 import { HorizontalScroller } from '@step-wise/react-components'
 
@@ -13,12 +13,13 @@ type TableProps = {
 	colAlign?: string
 	className?: string
 	style?: CSSProperties
+	sx?: SxProps<Theme>
 }
 
 type CellIndex = number | 'head'
 type Hover = [CellIndex, CellIndex] | undefined
 
-export default function Table({ fields, rowHeads, colHeads, rowHeadAlign = 'l', colHeadAlign = 'c', rowAlign = 'c', colAlign = rowHeads ? 'c' : 'lc', className, style }: TableProps) {
+export default function Table({ fields, rowHeads, colHeads, rowHeadAlign = 'l', colHeadAlign = 'c', rowAlign = 'c', colAlign = rowHeads ? 'c' : 'lc', className, style, sx = [] }: TableProps) {
 	// Check what has been given.
 	const numRows = fields.length
 	const numCols = fields[0]?.length ?? 0
@@ -33,7 +34,7 @@ export default function Table({ fields, rowHeads, colHeads, rowHeadAlign = 'l', 
 
 	// Render the table.
 	return <HorizontalScroller>
-		<Box className={className} style={style} sx={theme => ({
+		<Box className={className} style={style} sx={[theme => ({
 			display: 'grid',
 			gridGap: '0.3rem',
 			margin: '0.5rem 0',
@@ -65,7 +66,7 @@ export default function Table({ fields, rowHeads, colHeads, rowHeadAlign = 'l', 
 				'&.hover1': { background: alpha(theme.palette.primary.main, 0.1) },
 				'&.hover2': { background: alpha(theme.palette.primary.main, 0.2) },
 			},
-		})}>
+		}), ...(Array.isArray(sx) ? sx : [sx])]}>
 			{colHeads && rowHeads ? <Cell row="head" col="head" /> : null}
 			{colHeads ? colHeads.map((head, col) => <Cell key={col} row="head" col={col} horizontalAlign={colAlign[col]} verticalAlign={colHeadAlign} hover={hover} setHover={setHover}>{head}</Cell>) : null}
 			{fields.map((rowFields, row) => <Fragment key={row}>

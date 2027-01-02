@@ -7,7 +7,7 @@ import { type ExerciseCollection, type ExerciseGroup, ConnectedExerciseSession, 
 import { TranslationGroup } from '@step-wise/i18n'
 import type { GroupInputExerciseReport, InputExerciseAction, MonoExerciseState } from '@step-wise/input-exercises'
 
-import { exerciseComponent as EnterInteger } from 'ui/eduContent/demo/inputs/enterInteger/exercises/enterInteger'
+import { exerciseComponent as EnterInteger } from 'ui/modules/content/demo/inputs/enterInteger/exercises/enterInteger'
 import { canResolveGroupEvent } from 'ui/eduTools/exercises/util/groupReadiness'
 import { ModuleTranslationScope } from 'ui/eduTools/skills/components'
 

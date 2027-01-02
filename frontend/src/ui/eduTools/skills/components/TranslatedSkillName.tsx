@@ -1,7 +1,7 @@
 import { useTextTranslation } from '@step-wise/i18n'
 import { moduleTree } from '@step-wise/module-tree'
 
-import { modulePresentation } from 'ui/eduContent/modulePresentation'
+import { modulePresentation } from 'ui/modules/presentation'
 
 export function useSkillName(skillId: string | undefined): string {
 	const module = skillId && moduleTree[skillId]
