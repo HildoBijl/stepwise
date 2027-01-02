@@ -1,27 +1,37 @@
-import { unavailableGrading } from '@step-wise/input-exercises'
+import { gradeFields } from '@step-wise/grading'
+import type { GetSolutionData, StepExerciseMetadata, StepExerciseCallbackData } from '@step-wise/input-exercises'
 
 import { buildStepExercise, createStepExerciseMetadata } from '#physicsExerciseBuilding'
 
 import { generateParameters, getSolution as getSolutionPrevious } from '../calculateEntropyChange/calculateEntropyChangeIsotherm.ts'
 
-export default buildStepExercise({
-	metadata: {
-		skill: 'calculateMissedWork',
-		...createStepExerciseMetadata(['calculateEntropyChange', 'solveLinearEquation']),
-		comparisons: { Quantity: { value: { relativeTolerance: 0.01, significantDigitTolerance: 1 } } },
-	},
+import { gradeCalculatedQuantity } from '../../../grading.ts'
 
-	generateParameters: () => generateParameters(),
-	getSolution({ parameters }) {
-		const solution = getSolutionPrevious(parameters)
-		const Wm = solution.dS.multiply(solution.Tc).setUnit('J')
-		return { ...solution, Wm }
-	},
+// Metadata.
+const metadata = {
+	skill: 'calculateMissedWork',
+	...createStepExerciseMetadata(['calculateEntropyChange', 'solveLinearEquation']),
+} satisfies StepExerciseMetadata
 
-	gradeInput(data, step) {
-		switch (step) {
-			case 1: return unavailableGrading('dS')
-			default: return unavailableGrading('Wm')
-		}
-	},
-})
+// Parameters.
+type ExerciseParameters = ReturnType<typeof generateParameters>
+
+// Solution.
+function getSolution({ parameters }: GetSolutionData<ExerciseParameters>) {
+	const solution = getSolutionPrevious(parameters)
+	const Wm = solution.dS.multiply(solution.Tc).setUnit('J')
+	return { ...parameters, ...solution, Wm }
+}
+type ExerciseSolution = ReturnType<typeof getSolution>
+
+// Grading.
+type CallbackData = StepExerciseCallbackData<ExerciseParameters, ExerciseSolution>
+function gradeInput(data: CallbackData['gradeInput'], step: number) {
+	switch (step) {
+		case 1: return gradeFields(data, { dS: gradeCalculatedQuantity })
+		default: return gradeFields(data, { Wm: gradeCalculatedQuantity })
+	}
+}
+
+// Build.
+export default buildStepExercise<ExerciseParameters, ExerciseSolution>({ metadata, generateParameters, getSolution, gradeInput })
