@@ -12,6 +12,7 @@ import { gradeCycleQuantity } from '../../grading.ts'
 
 // Metadata.
 const metadata = {
+	version: 2,
 	skill: 'calculateProcessStep',
 	...createStepExerciseMetadata(['gasLaw', 'recognizeProcessTypes', 'poissonsLaw', 'gasLaw']),
 } satisfies StepExerciseMetadata

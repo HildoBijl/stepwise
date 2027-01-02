@@ -12,6 +12,7 @@ const { buildStepExercise } = mechanicsExerciseBuilders.freeBodyDiagramPhysics
 
 // Metadata.
 const metadata = {
+	version: 2,
 	skill: 'calculateBasicSupportReactions',
 	...createStepExerciseMetadata(['drawFreeBodyDiagram', 'calculateForceOrMoment', undefined, 'calculateForceOrMoment']),
 } satisfies StepExerciseMetadata

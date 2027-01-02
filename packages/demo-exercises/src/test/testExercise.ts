@@ -4,7 +4,7 @@ import { gradeFields } from '@step-wise/grading'
 import { gradeInteger } from '@step-wise/fundamental-grading'
 
 // Metadata.
-const metadata = { skill: 'test' } satisfies MonoExerciseMetadata
+const metadata = { skill: 'test', version: 2 } satisfies MonoExerciseMetadata
 
 // Parameters.
 function generateParameters() {

@@ -8,6 +8,7 @@ import { selectRandomVariables, selectExpressionParameters } from '#generationTo
 
 // Metadata.
 const metadata = {
+	version: 2,
 	skill: 'determine2DAngles',
 	...createStepExerciseMetadata([undefined, undefined, undefined, undefined]),
 } satisfies StepExerciseMetadata

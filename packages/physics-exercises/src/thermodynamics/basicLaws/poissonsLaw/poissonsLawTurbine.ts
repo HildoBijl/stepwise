@@ -13,6 +13,7 @@ import { gradeCalculatedQuantity } from '../../../grading.ts'
 
 // Metadata.
 const metadata = {
+	version: 2,
 	skill: 'poissonsLaw',
 	...createStepExerciseMetadata([[undefined, 'calculateWithPressure'], 'specificHeatRatio', undefined, 'solveExponentEquation']),
 } satisfies StepExerciseMetadata

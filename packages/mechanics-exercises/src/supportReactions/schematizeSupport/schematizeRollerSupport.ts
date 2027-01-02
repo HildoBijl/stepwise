@@ -12,6 +12,7 @@ const { buildStepExercise } = mechanicsExerciseBuilders.freeBodyDiagram
 
 // Metadata.
 const metadata = {
+	version: 2,
 	skill: 'schematizeSupport',
 	...createStepExerciseMetadata([undefined, undefined, undefined, undefined]),
 } satisfies StepExerciseMetadata

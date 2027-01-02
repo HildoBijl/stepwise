@@ -11,6 +11,7 @@ import { gradeCalculatedQuantity } from '../../../grading.ts'
 
 // Metadata.
 const metadata = {
+	version: 2,
 	skill: 'calculateOpenProcessStep',
 	...createStepExerciseMetadata(['gasLaw', 'poissonsLaw', 'gasLaw']),
 } satisfies StepExerciseMetadata
