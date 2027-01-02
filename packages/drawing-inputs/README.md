@@ -35,6 +35,8 @@ Set `displayOnly` on the field or its enclosing form or section to show the draw
 
 The render function receives the typed input state and value, committed and preview selection, current feedback, and editor actions. Drawing overlays that only need pointer or gesture data can call `useDrawingInput()`. For example, `DragMarker` marks the start of a draw gesture. A custom `DrawingComponent` can replace `DrawingFigure` if it forwards the figure props and drawing handle.
 
+The drawing frame exposes its surface color as the CSS custom property `--drawing-input-background`. Drawing labels can use this property as their background, with a fallback color for standalone diagrams.
+
 Return an immutable update from `onDraw` or call `commit` for a tool-specific edit. Selection and previews stay in the editor. Each committed edit is one undo step. An external Form update clears the field's edit history.
 
 

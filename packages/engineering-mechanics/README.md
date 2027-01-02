@@ -214,7 +214,7 @@ namedLoads.map(({ name }) => name)
 
 A single force or moment at a point receives the point name directly. One horizontal and one vertical force receive `x` and `y` suffixes. Other groups are numbered in deterministic direction order. Loads not associated with a named point are named without a point component.
 
-Predefined named loads are matched first and at most once. `predefinedLoadComparison` controls their matching behavior, while `forceSymbol` and `momentSymbol` override the default `F` and `M`. Unmatched predefined loads are ignored. Duplicate point names, duplicate point positions and duplicate rendered load names throw instead of producing ambiguous output.
+Predefined named loads are matched first and at most once. `predefinedLoadComparison` controls their matching behavior, while `forceSymbol` and `momentSymbol` override the default `F` and `M`. Additional loads receive numbered suffixes when their generated names would collide with reserved or already assigned names. Duplicate point names, duplicate point positions and duplicate predefined rendered load names throw instead of producing ambiguous output.
 
 
 ## Serialization

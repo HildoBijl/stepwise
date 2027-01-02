@@ -13,6 +13,8 @@
     { "path": "../engineering-mechanics/tsconfig.build.json" },
     { "path": "../exercise-bundling/tsconfig.build.json" },
     { "path": "../geometry/tsconfig.build.json" },
+    { "path": "../fundamental-grading/tsconfig.build.json" },
+    { "path": "../physics-grading/tsconfig.build.json" },
     { "path": "../grading/tsconfig.build.json" },
     { "path": "../input-exercises/tsconfig.build.json" },
     { "path": "../physics-core/tsconfig.build.json" },

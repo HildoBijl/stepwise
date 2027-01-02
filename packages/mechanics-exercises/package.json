@@ -56,7 +56,9 @@
 		"@step-wise/mechanics-value-types": "^0.1.0",
 		"@step-wise/physics-value-types": "^0.1.0",
 		"@step-wise/serialization": "^0.1.0",
-		"@step-wise/value-types": "^0.1.0"
+		"@step-wise/value-types": "^0.1.0",
+		"@step-wise/fundamental-grading": "^0.1.0",
+		"@step-wise/physics-grading": "^0.1.0"
 	},
 	"devDependencies": {
 		"vitest": "^5.0.0"

@@ -58,6 +58,27 @@ describe('load-name derivation', () => {
 		expect(deriveLoadNames([force], [], [{ load: createForce({ position: [1, 0], angle: Math.PI / 2 }), name: { symbol: 'Q' } }])[0]?.name).toEqual({ symbol: 'F' })
 	})
 
+	it('names additional moments without reusing the predefined moment name', () => {
+		const moment = createMoment({ position: [1, 0], clockwise: true })
+		const extra = createMoment({ position: [2, 1], clockwise: false })
+		const predefined = [{ load: moment, name: { symbol: 'M' } }]
+		expect(deriveLoadNames([moment, extra], [{ name: 'B', position: [1, 0] }], predefined).map(({ name }) => name)).toEqual([
+			{ symbol: 'M' },
+			{ symbol: 'M', suffix: 1 },
+		])
+		expect(deriveLoadNames([extra], [], predefined)[0]?.name).toEqual({ symbol: 'M', suffix: 1 })
+	})
+
+	it('skips reserved indexed names when naming additional forces', () => {
+		const force = createForce({ position: [0, 0], angle: 0 })
+		const predefined = [{ load: force, name: { symbol: 'F', suffix: 1 } }]
+		expect(deriveLoadNames([force, force, force], [], predefined).map(({ name }) => name)).toEqual([
+			{ symbol: 'F', suffix: 1 },
+			{ symbol: 'F', suffix: 2 },
+			{ symbol: 'F', suffix: 3 },
+		])
+	})
+
 	it('rejects conflicting points and duplicate rendered names', () => {
 		const force = createForce({ position: [0, 0], angle: 0 })
 		expect(() => deriveLoadNames([force], [{ name: 'A', position: [0, 0] }, { name: 'B', position: [0, 0] }])).toThrow()

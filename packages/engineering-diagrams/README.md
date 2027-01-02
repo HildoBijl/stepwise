@@ -58,7 +58,7 @@ Symbol dimensions are internal Drawing pixels by default. They therefore scale t
 
 ## Colors
 
-`defaultEngineeringDiagramColors` contains neutral package defaults matching Step-Wise's current input, external, reaction, section, feedback, and selection colors. Direct components accept ordinary color properties. The compatibility renderer can override semantic load-source colors through its options.
+`defaultEngineeringDiagramColors` contains the package defaults for structures, ground, loads and feedback. Direct components accept ordinary color properties. Beams, beam-corner struts and support blocks use the shared opaque near-black `structural` color by default. Ground rectangles use the opaque light-gray `ground` color and a black ground-separation line. The compatibility renderer can override semantic load-source colors through its options.
 
 
 ## Compatibility renderer

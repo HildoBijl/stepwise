@@ -61,4 +61,6 @@ General package tools are collected behind the exact `#mechanicsTools` private i
 
 Place the definition under its corresponding skill directory and export its bundle through the surrounding index files. The registry path must match the skill's `groupPath` followed by its skill ID.
 
+Use the report-based graders from `@step-wise/mechanics-grading`, `@step-wise/physics-grading` and `@step-wise/fundamental-grading` for diagram, quantity and choice inputs, respectively.
+
 The central tests in `@step-wise/exercises` validate the registry and generate parameters, initial states and optional solutions for every exported mechanics exercise.

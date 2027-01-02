@@ -32,19 +32,28 @@ export function deriveLoadNames(loads: readonly Load[], points: readonly NamedPo
 		result.push({ load: loads[index], name: createLoadName(predefinedLoad.name) })
 	})
 
+	// Reserve predefined names and assign unique names to any additional loads.
+	const usedNames = new Set(canonicalPredefinedLoads.map(({ name }) => getLoadNameKey(name)))
+	const addGeneratedLoads = (generatedLoads: NamedLoad[]) => {
+		generatedLoads.forEach(({ load, name }) => {
+			let index = 0
+			while (usedNames.has(getLoadNameKey(name))) name = getIndexedName(name.symbol, name.point, index++)
+			usedNames.add(getLoadNameKey(name))
+			result.push({ load, name })
+		})
+	}
+
 	// Walk through points, find associated loads, and name them.
 	namedPoints.forEach(point => {
 		const loadIndicesAtPoint = loads.map((_, index) => index).filter(index => !named[index] && isLoadAtPoint(loads[index], point.position))
 		loadIndicesAtPoint.forEach(index => { named[index] = true })
-		result.push(...deriveNamesAtPoint(loadIndicesAtPoint.map(index => loads[index]), point.name, forceSymbol, momentSymbol))
+		addGeneratedLoads(deriveNamesAtPoint(loadIndicesAtPoint.map(index => loads[index]), point.name, forceSymbol, momentSymbol))
 	})
 
 	// Name remaining loads not connected to a point.
 	const remainingLoads = loads.filter((_, index) => !named[index])
-	result.push(...deriveNamesAtPoint(remainingLoads, undefined, forceSymbol, momentSymbol))
-	const canonicalResult = result.map(createNamedLoad)
-	ensureUniqueLoadNames(canonicalResult)
-	return canonicalResult
+	addGeneratedLoads(deriveNamesAtPoint(remainingLoads, undefined, forceSymbol, momentSymbol))
+	return result.map(createNamedLoad)
 }
 
 function ensureUniqueNamedPoints(points: readonly ReturnType<typeof createNamedPoint>[]): void {
@@ -55,8 +64,12 @@ function ensureUniqueNamedPoints(points: readonly ReturnType<typeof createNamedP
 }
 
 function ensureUniqueLoadNames(namedLoads: readonly NamedLoad[]): void {
-	const keys = namedLoads.map(({ name }) => JSON.stringify([name.symbol, `${name.point ?? ''}${name.suffix ?? ''}`]))
+	const keys = namedLoads.map(({ name }) => getLoadNameKey(name))
 	if (new Set(keys).size !== keys.length) throw new Error(`Invalid named loads: multiple loads received the same complete name.`)
+}
+
+function getLoadNameKey(name: LoadName): string {
+	return JSON.stringify([name.symbol, `${name.point ?? ''}${name.suffix ?? ''}`])
 }
 
 function deriveNamesAtPoint(loads: readonly Load[], point: string | undefined, forceSymbol: string, momentSymbol: string): NamedLoad[] {

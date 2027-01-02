@@ -113,8 +113,8 @@
 				</unit>
 				<unit id="incorrectMomentDirection">
 					<segment>
-						<source>Check the sense of rotation of the highlighted moment.</source>
-						<target swi18n:sourceContentFingerprint="9843e81c8334a9c7" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Überprüfe den Drehsinn des markierten Moments.</target>
+						<source>Check the direction of rotation of the highlighted moment.</source>
+						<target swi18n:sourceContentFingerprint="4ccd5ef7f7812704" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Überprüfe die Drehrichtung des markierten Moments.</target>
 					</segment>
 				</unit>
 				<unit id="incorrectApplicationPoint">

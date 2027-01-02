@@ -3,6 +3,7 @@
 import { createRef } from 'react'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
+import { createTheme } from '@mui/material/styles'
 
 import type { DrawingHandle, DrawingView } from '@step-wise/drawing'
 import { type FormFieldDefinition, FormProvider, createFormStore } from '@step-wise/form'
@@ -54,6 +55,11 @@ function renderDrawing(readOnly = false, selectionMode?: DrawingSelectionMode, f
 
 const mouse = { pointerId: 1, pointerType: 'mouse', isPrimary: true, button: 0 }
 const touch = { pointerId: 2, pointerType: 'touch', isPrimary: true, button: 0 }
+
+it('exposes the drawing surface color for labels inside the field', () => {
+	const { frame } = renderDrawing()
+	expect(getComputedStyle(frame).getPropertyValue('--drawing-input-background')).toBe(createTheme().palette.background.paper)
+})
 
 it('shows snap guides only where the pointer would start or continue a drawing gesture', () => {
 	const { surface, readGesturePreview } = renderDrawing(false, 'noDoubleSnap')

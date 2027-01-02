@@ -42,7 +42,8 @@ export function DrawingInputFrame({ children, controls, feedback, feedbackId, ac
 				border: '1px solid',
 				borderColor: color,
 				borderRadius: 1,
-				bgcolor: 'background.paper',
+				'--drawing-input-background': theme.palette.background.paper,
+				bgcolor: 'var(--drawing-input-background)',
 				outline: 0,
 				boxShadow: active ? `0 0 0.25em ${tone && !stale ? theme.palette[tone].main : theme.palette.text.secondary}` : undefined,
 			})}

@@ -3,9 +3,9 @@
 	<file id="catalog">
 		<group id="practice">
 			<group id="calculateBasicSupportReactionsDiagonalBeam">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">A beam is connected through a hinge on the left and a hinging slider on the right. It is subjected to a moment <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</pc><ph id="c3" type="ui" subType="swi18n:component-1"/><pc id="c4" type="ui" subType="swi18n:par" swi18n:slot="children">Draw the free body diagram.</pc><pc id="c5" type="ui" subType="swi18n:input-space" swi18n:slot="children"><ph id="c6" type="ui" subType="swi18n:component-1"/></pc><pc id="c7" type="ui" subType="swi18n:par" swi18n:slot="children">Calculate the unknown support reactions.</pc></source>
+						<source><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">A beam is connected through a hinge on the left and a hinging slider on the right. It is subjected to a moment <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</pc><ph id="c3" type="ui" subType="swi18n:component-1"/><pc id="c4" type="ui" subType="swi18n:par" swi18n:slot="children">Draw the free body diagram.</pc><pc id="c5" type="ui" subType="swi18n:component-2" swi18n:slot="children"><ph id="c6" type="ui" subType="swi18n:component-1"/></pc><pc id="c7" type="ui" subType="swi18n:par" swi18n:slot="children">Calculate the unknown support reactions.</pc></source>
 					</segment>
 				</unit>
 				<group id="step1">
@@ -58,9 +58,9 @@
 				</group>
 			</group>
 			<group id="calculateBasicSupportReactionsDiagonalSupport">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">A beam is connected through a hinge on the left and a hinging slider on the right. It is subjected to a load of <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</pc><ph id="c3" type="ui" subType="swi18n:component-1"/><pc id="c4" type="ui" subType="swi18n:par" swi18n:slot="children">Draw the free body diagram.</pc><pc id="c5" type="ui" subType="swi18n:input-space" swi18n:slot="children"><ph id="c6" type="ui" subType="swi18n:component-1"/></pc><pc id="c7" type="ui" subType="swi18n:par" swi18n:slot="children">Calculate the unknown support reactions.</pc></source>
+						<source><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">A beam is connected through a hinge on the left and a hinging slider on the right. It is subjected to a load of <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</pc><ph id="c3" type="ui" subType="swi18n:component-1"/><pc id="c4" type="ui" subType="swi18n:par" swi18n:slot="children">Draw the free body diagram.</pc><pc id="c5" type="ui" subType="swi18n:component-2" swi18n:slot="children"><ph id="c6" type="ui" subType="swi18n:component-1"/></pc><pc id="c7" type="ui" subType="swi18n:par" swi18n:slot="children">Calculate the unknown support reactions.</pc></source>
 					</segment>
 				</unit>
 				<group id="step1">
@@ -113,9 +113,9 @@
 				</group>
 			</group>
 			<group id="calculateBasicSupportReactionsFixedWithDiagonalLoad">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">A beam is clamped to a wall and subjected to a load of <ph id="c2" type="ui" subType="swi18n:inline-math"/>. The load is at an angle of <ph id="c3" type="ui" subType="swi18n:inline-math"/> with respect to the horizontal.</pc><ph id="c4" type="ui" subType="swi18n:component-1"/><pc id="c5" type="ui" subType="swi18n:par" swi18n:slot="children">Draw the free body diagram.</pc><pc id="c6" type="ui" subType="swi18n:input-space" swi18n:slot="children"><ph id="c7" type="ui" subType="swi18n:component-1"/></pc><pc id="c8" type="ui" subType="swi18n:par" swi18n:slot="children">Calculate the unknown support reactions.</pc></source>
+						<source><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">A beam is clamped to a wall and subjected to a load of <ph id="c2" type="ui" subType="swi18n:inline-math"/>. The load is at an angle of <ph id="c3" type="ui" subType="swi18n:inline-math"/> with respect to the horizontal.</pc><ph id="c4" type="ui" subType="swi18n:component-1"/><pc id="c5" type="ui" subType="swi18n:par" swi18n:slot="children">Draw the free body diagram.</pc><pc id="c6" type="ui" subType="swi18n:component-2" swi18n:slot="children"><ph id="c7" type="ui" subType="swi18n:component-1"/></pc><pc id="c8" type="ui" subType="swi18n:par" swi18n:slot="children">Calculate the unknown support reactions.</pc></source>
 					</segment>
 				</unit>
 				<group id="step1">
@@ -168,9 +168,9 @@
 				</group>
 			</group>
 			<group id="calculateBasicSupportReactionsFixedWithElevatedLoad">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
-						<source><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">A beam is clamped to a wall and subjected to a load of <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</pc><ph id="c3" type="ui" subType="swi18n:component-1"/><pc id="c4" type="ui" subType="swi18n:par" swi18n:slot="children">Draw the free body diagram.</pc><pc id="c5" type="ui" subType="swi18n:input-space" swi18n:slot="children"><ph id="c6" type="ui" subType="swi18n:component-1"/></pc><pc id="c7" type="ui" subType="swi18n:par" swi18n:slot="children">Calculate the unknown support reactions.</pc></source>
+						<source><pc id="c1" type="ui" subType="swi18n:par" swi18n:slot="children">A beam is clamped to a wall and subjected to a load of <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</pc><ph id="c3" type="ui" subType="swi18n:component-1"/><pc id="c4" type="ui" subType="swi18n:par" swi18n:slot="children">Draw the free body diagram.</pc><pc id="c5" type="ui" subType="swi18n:component-2" swi18n:slot="children"><ph id="c6" type="ui" subType="swi18n:component-1"/></pc><pc id="c7" type="ui" subType="swi18n:par" swi18n:slot="children">Calculate the unknown support reactions.</pc></source>
 					</segment>
 				</unit>
 				<group id="step1">

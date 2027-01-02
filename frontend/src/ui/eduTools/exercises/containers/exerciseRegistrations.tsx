@@ -14,16 +14,15 @@ import { useIsCourseTeacher } from '../../course/components/CourseProvider.js'
 type ExerciseRegistration = ExerciseCollection<undefined>[number]
 type ExerciseProps = ComponentProps<ExerciseRegistration['component']>
 type ExerciseModule = {
-	exerciseComponent?: ExerciseRegistration['component']
-	default?: ExerciseRegistration['component']
+	exerciseComponent: ExerciseRegistration['component']
 }
 
-const exerciseModules = import.meta.glob<ExerciseModule>('/src/ui/eduContent/**/exercises/*.{js,tsx}')
+const exerciseModules = import.meta.glob<ExerciseModule>('/src/ui/eduContent/**/exercises/*.tsx')
 
 export function loadExerciseModule(skillId: SkillId, exerciseId: string) {
 	const skill = getSkill(skillId)
 	const path = `/src/ui/eduContent/${skill.groupPath.join('/')}/${skill.id}/exercises/${exerciseId}`
-	return (exerciseModules[`${path}.tsx`] ?? exerciseModules[`${path}.js`])?.()
+	return exerciseModules[`${path}.tsx`]?.()
 }
 
 export type ExerciseCollectionKind = 'practice' | 'example' | 'all'
