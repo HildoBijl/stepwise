@@ -64,18 +64,49 @@ describe('InputFrame', () => {
 		expect(getComputedStyle(label).transition).toContain('transform 200ms')
 	})
 
-	it('places a wrapped label above the editor', () => {
-		vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(function (this: HTMLElement) {
-			return this.parentElement?.tagName === 'LABEL' ? 48 : 0
-		})
-		render(<InputFrame label="A very long label" htmlFor="answer" filled>
+	it('keeps long labels in the field and allows more space when floating', () => {
+		const text = 'A very long label'
+		vi.spyOn(HTMLElement.prototype, 'scrollWidth', 'get').mockReturnValue(300)
+		const clientWidth = vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(250)
+		const { rerender } = render(<InputFrame label={text} htmlFor="answer">
 			<input id="answer" />
 		</InputFrame>)
 
-		const label = screen.getByText('A very long label').closest('label')!
+		const label = screen.getByText(text).closest('label')!
+		const track = label.parentElement!
 		const slot = label.parentElement!.parentElement!
-		expect(getComputedStyle(slot).position).toBe('relative')
-		expect(slot.nextElementSibling?.contains(screen.getByRole('textbox', { name: 'A very long label' }))).toBe(true)
+		const restingWidth = getComputedStyle(track).maxWidth
+		expect(getComputedStyle(slot).position).toBe('absolute')
+		expect(getComputedStyle(slot).overflowX).toBe('clip')
+		expect(getComputedStyle(slot).overflowY).toBe('visible')
+		expect(getComputedStyle(label.firstElementChild!).whiteSpace).toBe('nowrap')
+		expect(getComputedStyle(label.firstElementChild!).textOverflow).toBe('ellipsis')
+		expect(label.getAttribute('data-truncated')).toBe('true')
+		expect(label.title).toBe(text)
+
+		clientWidth.mockReturnValue(333)
+		rerender(<InputFrame label={text} htmlFor="answer" filled>
+			<input id="answer" defaultValue="42" />
+		</InputFrame>)
+		expect(getComputedStyle(track).maxWidth).not.toBe(restingWidth)
+		expect(getComputedStyle(slot).position).toBe('absolute')
+		expect(label.hasAttribute('data-truncated')).toBe(false)
+		expect(label.title).toBe('')
+		expect(screen.getByRole('textbox', { name: text }).id).toBe('answer')
+	})
+
+	it('offers the full floating label when it is still truncated', () => {
+		const text = 'An exceptionally long label that cannot fit on the border'
+		vi.spyOn(HTMLElement.prototype, 'scrollWidth', 'get').mockReturnValue(500)
+		vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(333)
+		render(<InputFrame label={text} labelId="answer-label" filled>
+			<div role="textbox" aria-labelledby="answer-label" />
+		</InputFrame>)
+		const label = document.getElementById('answer-label')!
+		expect(label.getAttribute('data-truncated')).toBe('true')
+		expect(label.title).toBe(text)
+		expect(getComputedStyle(label).pointerEvents).toBe('auto')
+		expect(screen.getByRole('textbox', { name: text })).toBeTruthy()
 	})
 
 	it('uses a neutral outline and colors the outline and feedback together when a tone is provided', () => {

@@ -1,11 +1,9 @@
-import { type ReactNode, useRef, useState } from 'react'
+import { type ReactNode, useState } from 'react'
 import { type SxProps, type Theme, Box } from '@mui/material'
-
-import { useElementMeasurement } from '@step-wise/react-utils'
 
 import type { FeedbackTone } from '../feedback/FeedbackIcon.tsx'
 
-import { createInputFrameFieldStyles, labelOverhang, wrappedLabelGap } from './styles.ts'
+import { createInputFrameFieldStyles, labelOverhang } from './styles.ts'
 import { InputFrameEditor } from './InputFrameEditor.tsx'
 import { InputFrameFeedback } from './InputFrameFeedback.tsx'
 import { InputFrameLabel } from './InputFrameLabel.tsx'
@@ -47,12 +45,6 @@ export function InputFrame({ children, sx, prefix, fullWidth = false, label, htm
 	const feedbackColor = feedbackTone && !feedbackStale ? `${feedbackTone}.main` : 'text.secondary'
 	const feedbackOpacity = feedbackStale ? 0.3 : 1
 
-	// Label properties.
-	const labelRef = useRef<HTMLSpanElement>(null)
-	const wrappedLabelHeight = useElementMeasurement(labelRef, measureWrappedLabelHeight) ?? 0
-	const labelWraps = wrappedLabelHeight > 0
-	const inlineLabel = hasLabel && !labelWraps
-
 	// Render the input frame.
 	return <Box sx={[
 		{
@@ -63,14 +55,14 @@ export function InputFrame({ children, sx, prefix, fullWidth = false, label, htm
 		...(Array.isArray(sx) ? sx : [sx ?? {}]),
 	]}>
 		{hasPrefix && <Box sx={theme => {
-			const labelSpace = labelWraps ? `(${wrappedLabelHeight}px + ${theme.spacing(wrappedLabelGap)})` : theme.spacing(inlineLabel ? labelOverhang : 0)
+			const labelSpace = theme.spacing(hasLabel ? labelOverhang : 0)
 			return { gridColumn: 1, gridRow: 1, alignSelf: 'center', position: 'relative', top: `calc(1px + ${labelSpace} / 2)`, userSelect: 'none' }
 		}}>{prefix}</Box>}
-		<Box sx={createInputFrameFieldStyles({ hasPrefix, inlineLabel, labelWraps, hasLabelTarget: htmlFor !== undefined, filled, disabled, showFocus, feedbackColor, warningFlashKey: activeWarningFlashKey })}
+		<Box sx={createInputFrameFieldStyles({ hasPrefix, hasLabel, hasLabelTarget: htmlFor !== undefined, filled, disabled, showFocus, feedbackColor, warningFlashKey: activeWarningFlashKey })}
 			onAnimationEnd={event => {
 				if (event.target === event.currentTarget && activeWarningFlashKey !== undefined) setCompletedWarningFlashKey(activeWarningFlashKey)
 			}}>
-			{hasLabel && <InputFrameLabel htmlFor={htmlFor} labelId={labelId} labelRef={labelRef}>{label}</InputFrameLabel>}
+			{hasLabel && <InputFrameLabel htmlFor={htmlFor} labelId={labelId}>{label}</InputFrameLabel>}
 			<InputFrameEditor filled={filled} disabled={disabled} feedbackTone={showFeedback ? feedbackTone : undefined}
 				feedbackColor={disabled ? 'action.disabled' : feedbackColor} feedbackOpacity={feedbackOpacity} warningFlashKey={activeWarningFlashKey}>
 				{children}
@@ -81,9 +73,4 @@ export function InputFrame({ children, sx, prefix, fullWidth = false, label, htm
 			{feedback}
 		</InputFrameFeedback>}
 	</Box>
-}
-
-function measureWrappedLabelHeight(element: HTMLSpanElement): number {
-	const lineHeight = Number.parseFloat(getComputedStyle(element.parentElement!).lineHeight)
-	return element.offsetHeight > lineHeight + 1 ? element.offsetHeight : 0
 }
