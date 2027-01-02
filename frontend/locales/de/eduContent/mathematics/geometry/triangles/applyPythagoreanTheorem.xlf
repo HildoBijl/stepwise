@@ -3,7 +3,7 @@
 	<file id="catalog">
 		<group id="practice">
 			<group id="applyPythagoreanTheoremGeneral">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Given the triangle below, determine the unknown side <ph id="c1" type="ui" subType="swi18n:inline-math"/>.</source>
 						<target swi18n:sourceContentFingerprint="2519c97319e8cf18" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Gegeben ist das untenstehende Dreieck. Finde die unbekannte Seite <ph id="c1" type="ui" subType="swi18n:inline-math"/>.</target>
@@ -12,22 +12,22 @@
 				<group id="step1">
 					<unit id="problem">
 						<segment>
-							<source>Through the Pythagorean therom, set up an equation linking the three sides of the triangle. Use the values <ph id="c1" type="ui" subType="swi18n:inline-math"/>, <ph id="c2" type="ui" subType="swi18n:inline-math"/> and <ph id="c3" type="ui" subType="swi18n:inline-math"/>.</source>
-							<target swi18n:sourceContentFingerprint="7a18528a34620bf1" swi18n:sourceStructureFingerprint="29f4bdc3e3cb616a">Stelle mit Hilfe des Satzes von Pythagoras eine Gleichung für die Seiten des Dreiecks auf. Verwende die Werte <ph id="c1" type="ui" subType="swi18n:inline-math"/>, <ph id="c2" type="ui" subType="swi18n:inline-math"/> und <ph id="c3" type="ui" subType="swi18n:inline-math"/>.</target>
+							<source>Through the Pythagorean theorem, set up an equation linking the three sides of the triangle. Use the values <ph id="c1" type="ui" subType="swi18n:inline-math"/>, <ph id="c2" type="ui" subType="swi18n:inline-math"/> and <ph id="c3" type="ui" subType="swi18n:inline-math"/>.</source>
+							<target swi18n:sourceContentFingerprint="1621f0daf6e97d38" swi18n:sourceStructureFingerprint="29f4bdc3e3cb616a">Stelle mit Hilfe des Satzes von Pythagoras eine Gleichung für die Seiten des Dreiecks auf. Verwende die Werte <ph id="c1" type="ui" subType="swi18n:inline-math"/>, <ph id="c2" type="ui" subType="swi18n:inline-math"/> und <ph id="c3" type="ui" subType="swi18n:inline-math"/>.</target>
 						</segment>
 					</unit>
 					<unit id="solution">
 						<segment>
-							<source>We have the two legs <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/> and the hypothenuse <ph id="c3" type="ui" subType="swi18n:inline-math"/>. The Pythagorean theorem now directly states that <ph id="c4" type="ui" subType="swi18n:block-math"/></source>
-							<target swi18n:sourceContentFingerprint="fd8d4c783a32ef98" swi18n:sourceStructureFingerprint="c349a010fef3c387">Hier haben wir Katheten <ph id="c1" type="ui" subType="swi18n:inline-math"/> und <ph id="c2" type="ui" subType="swi18n:inline-math"/> und eine Hypotenuse <ph id="c3" type="ui" subType="swi18n:inline-math"/>. Der Satz des Pythagoras besagt nun direkt, dass x.<ph id="c4" type="ui" subType="swi18n:block-math"/></target>
+							<source>We have the two legs <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/> and the hypotenuse <ph id="c3" type="ui" subType="swi18n:inline-math"/>. The Pythagorean theorem now directly states that <ph id="c4" type="ui" subType="swi18n:block-math"/></source>
+							<target swi18n:sourceContentFingerprint="17af12e73316fa62" swi18n:sourceStructureFingerprint="c349a010fef3c387">Hier haben wir Katheten <ph id="c1" type="ui" subType="swi18n:inline-math"/> und <ph id="c2" type="ui" subType="swi18n:inline-math"/> und eine Hypotenuse <ph id="c3" type="ui" subType="swi18n:inline-math"/>. Der Satz des Pythagoras besagt nun direkt, dass x.<ph id="c4" type="ui" subType="swi18n:block-math"/></target>
 						</segment>
 					</unit>
 				</group>
 				<group id="step2">
 					<unit id="problem">
 						<segment>
-							<source>Solve these equation first for <ph id="c1" type="ui" subType="swi18n:inline-math"/>.</source>
-							<target swi18n:sourceContentFingerprint="055852c1124cc78f" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Löse zunächst diese Gleichung für <ph id="c1" type="ui" subType="swi18n:inline-math"/>.</target>
+							<source>Solve this equation first for <ph id="c1" type="ui" subType="swi18n:inline-math"/>.</source>
+							<target swi18n:sourceContentFingerprint="fd8902510b825300" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Löse zunächst diese Gleichung für <ph id="c1" type="ui" subType="swi18n:inline-math"/>.</target>
 						</segment>
 					</unit>
 					<unit id="solution">

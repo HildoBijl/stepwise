@@ -1,0 +1,583 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" xmlns:swi18n="https://step-wise.com/ns/i18n" version="2.1" srcLang="en" trgLang="de">
+	<file id="catalog">
+		<group id="practice">
+			<group id="calculateTriangleASAS">
+				<unit id="problem">
+					<segment>
+						<source>Consider a triangle with angles <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/> The side between these angles is <ph id="c3" type="ui" subType="swi18n:inline-math"/>. Calculate the length of side <ph id="c4" type="ui" subType="swi18n:inline-math"/> opposite the angle of <ph id="c5" type="ui" subType="swi18n:inline-math"/> Find all possible solutions and give your answer in mathematical notation.</source>
+						<target swi18n:sourceContentFingerprint="da70c4d07a85d1ae" swi18n:sourceStructureFingerprint="42dfb5320806b52e">Gegeben ist ein Dreieck mit den Winkeln <ph id="c1" type="ui" subType="swi18n:inline-math"/> und <ph id="c2" type="ui" subType="swi18n:inline-math"/> Die Seite zwischen diesen Winkeln ist <ph id="c3" type="ui" subType="swi18n:inline-math"/>. Berechne die Länge der Seite <ph id="c4" type="ui" subType="swi18n:inline-math"/> gegenüber dem Winkel von <ph id="c5" type="ui" subType="swi18n:inline-math"/> Bestimme alle möglichen Lösungen und gib dein Ergebnis in mathematischer Schreibweise an.</target>
+					</segment>
+				</unit>
+				<group id="step1">
+					<unit id="problem">
+						<segment>
+							<source>Calculate the remaining angle <ph id="c1" type="ui" subType="swi18n:inline-math"/> of the triangle. Give your answer in degrees.</source>
+							<target swi18n:sourceContentFingerprint="9993d6b9bb55d4cc" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Berechne den verbleibenden Winkel <ph id="c1" type="ui" subType="swi18n:inline-math"/> des Dreiecks. Gib dein Ergebnis in Grad an.</target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>The angles of a triangle always add up to <ph id="c1" type="ui" subType="swi18n:inline-math"/> so <ph id="c2" type="ui" subType="swi18n:block-math"/> The solution for <ph id="c3" type="ui" subType="swi18n:inline-math"/> is <ph id="c4" type="ui" subType="swi18n:block-math"/></source>
+							<target swi18n:sourceContentFingerprint="1c51c8a108017705" swi18n:sourceStructureFingerprint="c57c59fd097cdcbd">Die Winkelsumme eines Dreiecks beträgt immer <ph id="c1" type="ui" subType="swi18n:inline-math"/> daher gilt <ph id="c2" type="ui" subType="swi18n:block-math"/> Die Lösung für <ph id="c3" type="ui" subType="swi18n:inline-math"/> lautet <ph id="c4" type="ui" subType="swi18n:block-math"/></target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step2">
+					<unit id="problem">
+						<segment>
+							<source>Determine which rule we can apply here.</source>
+							<target swi18n:sourceContentFingerprint="995f27c64728b750" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Bestimme, welche Regel wir hier anwenden können.</target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>Only two sides are involved. The third side is unknown and unnecessary. We therefore use the sine rule.</source>
+							<target swi18n:sourceContentFingerprint="83b32d43576dbb42" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Nur zwei Seiten sind beteiligt. Die dritte Seite ist unbekannt und wird nicht benötigt. Daher verwenden wir den Sinussatz.</target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step3">
+					<unit id="problem">
+						<segment>
+							<source>Apply the rule directly using the sides <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/> Write down the equation.</source>
+							<target swi18n:sourceContentFingerprint="38f666698336f797" swi18n:sourceStructureFingerprint="98f3255e641e5524">Wende die Regel direkt an, mit den Seiten <ph id="c1" type="ui" subType="swi18n:inline-math"/> und <ph id="c2" type="ui" subType="swi18n:inline-math"/> Notiere die Gleichung.</target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>Apply the sine rule to sides <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/> Opposite side <ph id="c3" type="ui" subType="swi18n:inline-math"/> is angle <ph id="c4" type="ui" subType="swi18n:inline-math"/> Opposite side <ph id="c5" type="ui" subType="swi18n:inline-math"/> is angle <ph id="c6" type="ui" subType="swi18n:inline-math"/> The sine rule gives <ph id="c7" type="ui" subType="swi18n:block-math"/></source>
+							<target swi18n:sourceContentFingerprint="bf61c809abfab291" swi18n:sourceStructureFingerprint="9b1cc9893ca647cd">Wende den Sinussatz an, mit den Seiten <ph id="c1" type="ui" subType="swi18n:inline-math"/> und <ph id="c2" type="ui" subType="swi18n:inline-math"/> Gegenüber der Seite <ph id="c3" type="ui" subType="swi18n:inline-math"/> liegt der Winkel <ph id="c4" type="ui" subType="swi18n:inline-math"/> Gegenüber der Seite <ph id="c5" type="ui" subType="swi18n:inline-math"/> liegt der Winkel <ph id="c6" type="ui" subType="swi18n:inline-math"/> Der Sinussatz liefert <ph id="c7" type="ui" subType="swi18n:block-math"/></target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step4">
+					<unit id="problem">
+						<segment>
+							<source>Determine how many valid solutions this equation has.</source>
+							<target swi18n:sourceContentFingerprint="634cd9d55b917ff4" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Bestimme, wie viele gültige Lösungen diese Gleichung hat.</target>
+						</segment>
+					</unit>
+					<group id="solution">
+						<unit id="part1">
+							<segment>
+								<source>Geometrically, only one triangle satisfies the data. Drawing rays at the given angles from the endpoints of the known side gives exactly one intersection. Hence only one triangle is possible.</source>
+								<target swi18n:sourceContentFingerprint="c51ff600d81bb2cf" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Geometrisch gibt es nur ein Dreieck, das die Angaben erfüllt. Zeichnet man von den Endpunkten der bekannten Seite Strahlen mit den gegebenen Winkeln, erhält man genau einen Schnittpunkt. Daher ist nur ein Dreieck möglich.</target>
+							</segment>
+						</unit>
+						<unit id="part2">
+							<segment>
+								<source>Algebraically there is also only one solution. To find <ph id="c1" type="ui" subType="swi18n:inline-math"/> we need neither an inverse sine nor a quadratic equation. The equation is linear in <ph id="c2" type="ui" subType="swi18n:inline-math"/> Therefore there is exactly one solution for <ph id="c3" type="ui" subType="swi18n:inline-math"/></source>
+								<target swi18n:sourceContentFingerprint="9049236c5bd78d79" swi18n:sourceStructureFingerprint="ae6cead605386e77">Auch algebraisch gibt es nur eine Lösung. Um <ph id="c1" type="ui" subType="swi18n:inline-math"/> zu bestimmen, brauchen wir weder einen Arkussinus noch eine quadratische Gleichung. Die Gleichung ist linear in <ph id="c2" type="ui" subType="swi18n:inline-math"/> Daher gibt es genau eine Lösung für <ph id="c3" type="ui" subType="swi18n:inline-math"/></target>
+							</segment>
+						</unit>
+					</group>
+				</group>
+				<group id="step5">
+					<unit id="problem">
+						<segment>
+							<source>Solve the equation for <ph id="c1" type="ui" subType="swi18n:inline-math"/> Use mathematical notation. You may leave functions such as sin, cos or tan in your answer.</source>
+							<target swi18n:sourceContentFingerprint="b1ed613cdc17137e" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Bestimme die Lösung der Gleichung für <ph id="c1" type="ui" subType="swi18n:inline-math"/> Verwende mathematische Schreibweise. Funktionen wie sin, cos oder tan dürfen im Ergebnis stehen bleiben.</target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>To find <ph id="c1" type="ui" subType="swi18n:inline-math"/> multiply both sides of the equation by <ph id="c2" type="ui" subType="swi18n:inline-math"/> This gives <ph id="c3" type="ui" subType="swi18n:block-math"/> This is the requested side length. It corresponds to <ph id="c4" type="ui" subType="swi18n:inline-math"/> which agrees with the figure.</source>
+							<target swi18n:sourceContentFingerprint="e628240b4fe1405d" swi18n:sourceStructureFingerprint="39bf226c637a45de">Um <ph id="c1" type="ui" subType="swi18n:inline-math"/> zu bestimmen, multiplizieren wir beide Seiten der Gleichung mit <ph id="c2" type="ui" subType="swi18n:inline-math"/> Das ergibt <ph id="c3" type="ui" subType="swi18n:block-math"/> Das ist die gesuchte Seitenlänge. Sie entspricht <ph id="c4" type="ui" subType="swi18n:inline-math"/>, was mit der Abbildung übereinstimmt.</target>
+						</segment>
+					</unit>
+				</group>
+			</group>
+			<group id="calculateTriangleASSA">
+				<unit id="problem">
+					<segment>
+						<source>Consider a triangle with sides <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/> The angle opposite the side of length <ph id="c3" type="ui" subType="swi18n:inline-math"/> is <ph id="c4" type="ui" subType="swi18n:inline-math"/> Calculate the angle <ph id="c5" type="ui" subType="swi18n:inline-math"/> between the two given sides. Find all possible solutions and give your answer in mathematical notation.</source>
+						<target swi18n:sourceContentFingerprint="29eac1d5c548d004" swi18n:sourceStructureFingerprint="42dfb5320806b52e">Gegeben ist ein Dreieck mit den Seiten <ph id="c1" type="ui" subType="swi18n:inline-math"/> und <ph id="c2" type="ui" subType="swi18n:inline-math"/> Der Winkel gegenüber der Seite der Länge <ph id="c3" type="ui" subType="swi18n:inline-math"/> beträgt <ph id="c4" type="ui" subType="swi18n:inline-math"/> Berechne den Winkel <ph id="c5" type="ui" subType="swi18n:inline-math"/> zwischen den beiden gegebenen Seiten. Bestimme alle möglichen Lösungen und gib dein Ergebnis in mathematischer Schreibweise an.</target>
+					</segment>
+				</unit>
+				<group id="step1">
+					<unit id="problem">
+						<segment>
+							<source>Find all possible values of the remaining angle <ph id="c1" type="ui" subType="swi18n:inline-math"/> of the triangle.</source>
+							<target swi18n:sourceContentFingerprint="c7a17eacdbbeb386" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Bestimme alle möglichen Werte des verbleibenden Winkels <ph id="c1" type="ui" subType="swi18n:inline-math"/> des Dreiecks.</target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>We can find angle <ph id="c1" type="ui" subType="swi18n:inline-math"/> directly using the sine rule applied to sides <ph id="c2" type="ui" subType="swi18n:inline-math"/> and <ph id="c3" type="ui" subType="swi18n:inline-math"/> Opposite side <ph id="c4" type="ui" subType="swi18n:inline-math"/> is angle <ph id="c5" type="ui" subType="swi18n:inline-math"/> Opposite side <ph id="c6" type="ui" subType="swi18n:inline-math"/> is angle <ph id="c7" type="ui" subType="swi18n:inline-math"/> The sine rule gives <ph id="c8" type="ui" subType="swi18n:block-math"/> To solve this equation, first isolate <ph id="c9" type="ui" subType="swi18n:inline-math"/> We obtain <ph id="c10" type="ui" subType="swi18n:block-math"/> Applying the inverse sine to both sides gives the first solution <ph id="c11" type="ui" subType="swi18n:block-math"/> In this case a second solution is also possible, namely <ph id="c12" type="ui" subType="swi18n:block-math"/> We have now found both solutions for <ph id="c13" type="ui" subType="swi18n:inline-math"/>.</source>
+							<target swi18n:sourceContentFingerprint="63672815989bff76" swi18n:sourceStructureFingerprint="21538c33bbe49482">Wir können den Winkel <ph id="c1" type="ui" subType="swi18n:inline-math"/> direkt mit dem Sinussatz für die Seiten <ph id="c2" type="ui" subType="swi18n:inline-math"/> und <ph id="c3" type="ui" subType="swi18n:inline-math"/> bestimmen. Gegenüber der Seite <ph id="c4" type="ui" subType="swi18n:inline-math"/> liegt der Winkel <ph id="c5" type="ui" subType="swi18n:inline-math"/> Gegenüber der Seite <ph id="c6" type="ui" subType="swi18n:inline-math"/> liegt der Winkel <ph id="c7" type="ui" subType="swi18n:inline-math"/> Der Sinussatz liefert <ph id="c8" type="ui" subType="swi18n:block-math"/> Zum Lösen dieser Gleichung isolieren wir zuerst <ph id="c9" type="ui" subType="swi18n:inline-math"/> Wir erhalten <ph id="c10" type="ui" subType="swi18n:block-math"/> Anwenden des Arkussinus auf beiden Seiten ergibt die erste Lösung <ph id="c11" type="ui" subType="swi18n:block-math"/> In diesem Fall ist auch eine zweite Lösung möglich, nämlich <ph id="c12" type="ui" subType="swi18n:block-math"/> Damit sind beide Lösungen für <ph id="c13" type="ui" subType="swi18n:inline-math"/> bekannt.</target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step2">
+					<unit id="problem">
+						<segment>
+							<source>For each possible value of <ph id="c1" type="ui" subType="swi18n:inline-math"/> determine the corresponding value of <ph id="c2" type="ui" subType="swi18n:inline-math"/></source>
+							<target swi18n:sourceContentFingerprint="84f9062b6fdfb87d" swi18n:sourceStructureFingerprint="859be0f208dfd7b1">Bestimme für jeden möglichen Wert von <ph id="c1" type="ui" subType="swi18n:inline-math"/> den zugehörigen Wert von <ph id="c2" type="ui" subType="swi18n:inline-math"/></target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>The angles of a triangle always add up to <ph id="c1" type="ui" subType="swi18n:inline-math"/> This lets us find <ph id="c2" type="ui" subType="swi18n:inline-math"/> and <ph id="c3" type="ui" subType="swi18n:inline-math"/> directly as <ph id="c4" type="ui" subType="swi18n:math-list"/> We can also evaluate these two solutions numerically. This gives <ph id="c5" type="ui" subType="swi18n:inline-math"/> and <ph id="c6" type="ui" subType="swi18n:inline-math"/> The figure in the problem is based on <ph id="c7" type="ui" subType="swi18n:inline-math"/> We can also construct a triangle using <ph id="c8" type="ui" subType="swi18n:inline-math"/> as shown below.</source>
+							<target swi18n:sourceContentFingerprint="83c53b2805bf4466" swi18n:sourceStructureFingerprint="aef5c0a23a206da1">Die Winkelsumme eines Dreiecks beträgt immer <ph id="c1" type="ui" subType="swi18n:inline-math"/> Damit können wir <ph id="c2" type="ui" subType="swi18n:inline-math"/> und <ph id="c3" type="ui" subType="swi18n:inline-math"/> direkt bestimmen als <ph id="c4" type="ui" subType="swi18n:math-list"/> Wir können die beiden Lösungen auch numerisch berechnen. Das ergibt <ph id="c5" type="ui" subType="swi18n:inline-math"/> und <ph id="c6" type="ui" subType="swi18n:inline-math"/> Die Abbildung in der Aufgabe basiert auf <ph id="c7" type="ui" subType="swi18n:inline-math"/> Wir können auch mit <ph id="c8" type="ui" subType="swi18n:inline-math"/> ein Dreieck konstruieren, wie unten dargestellt.</target>
+						</segment>
+					</unit>
+				</group>
+			</group>
+			<group id="calculateTriangleSASA">
+				<unit id="problem">
+					<segment>
+						<source>Consider a triangle with sides <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/> The angle between these sides is <ph id="c3" type="ui" subType="swi18n:inline-math"/> Calculate the angle <ph id="c4" type="ui" subType="swi18n:inline-math"/> opposite the side of length <ph id="c5" type="ui" subType="swi18n:inline-math"/> Find all possible solutions and give your answer in mathematical notation.</source>
+						<target swi18n:sourceContentFingerprint="189a72af3d4df381" swi18n:sourceStructureFingerprint="42dfb5320806b52e">Gegeben ist ein Dreieck mit den Seiten <ph id="c1" type="ui" subType="swi18n:inline-math"/> und <ph id="c2" type="ui" subType="swi18n:inline-math"/> Der Winkel zwischen diesen Seiten beträgt <ph id="c3" type="ui" subType="swi18n:inline-math"/> Berechne den Winkel <ph id="c4" type="ui" subType="swi18n:inline-math"/> gegenüber der Seite der Länge <ph id="c5" type="ui" subType="swi18n:inline-math"/> Bestimme alle möglichen Lösungen und gib dein Ergebnis in mathematischer Schreibweise an.</target>
+					</segment>
+				</unit>
+				<group id="step1">
+					<unit id="problem">
+						<segment>
+							<source>Determine the remaining side <ph id="c1" type="ui" subType="swi18n:inline-math"/></source>
+							<target swi18n:sourceContentFingerprint="c0a81780d45f1b2c" swi18n:sourceStructureFingerprint="1d03ee5e29fb06e3">Bestimme die verbleibende Seite <ph id="c1" type="ui" subType="swi18n:inline-math"/></target>
+						</segment>
+					</unit>
+					<group id="solution">
+						<unit id="part1">
+							<segment>
+								<source>First note that only one triangle is possible. Knowing an angle and its two adjacent sides determines the entire triangle.</source>
+								<target swi18n:sourceContentFingerprint="ee779e0ce24c0424" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Zunächst stellen wir fest, dass nur ein Dreieck möglich ist. Ein Winkel und seine beiden anliegenden Seiten bestimmen das gesamte Dreieck.</target>
+							</segment>
+						</unit>
+						<unit id="part2">
+							<segment>
+								<source>Side <ph id="c1" type="ui" subType="swi18n:inline-math"/> can then be found using the cosine rule, since all three sides are involved. We find <ph id="c2" type="ui" subType="swi18n:block-math"/> This simplifies to <ph id="c3" type="ui" subType="swi18n:block-math"/> Solve for <ph id="c4" type="ui" subType="swi18n:inline-math"/> by taking the square root of both sides. The result is <ph id="c5" type="ui" subType="swi18n:block-math"/></source>
+								<target swi18n:sourceContentFingerprint="d1505b1814afb730" swi18n:sourceStructureFingerprint="a935466ab80b58d5">Die Seite <ph id="c1" type="ui" subType="swi18n:inline-math"/> kann anschließend mit dem Kosinussatz bestimmt werden, da alle drei Seiten beteiligt sind. Wir erhalten <ph id="c2" type="ui" subType="swi18n:block-math"/> Das vereinfacht sich zu <ph id="c3" type="ui" subType="swi18n:block-math"/> Ziehe auf beiden Seiten die Quadratwurzel, um <ph id="c4" type="ui" subType="swi18n:inline-math"/> zu bestimmen. Das Ergebnis lautet <ph id="c5" type="ui" subType="swi18n:block-math"/></target>
+							</segment>
+						</unit>
+					</group>
+				</group>
+				<group id="step2">
+					<unit id="problem">
+						<segment>
+							<source>Express <ph id="c1" type="ui" subType="swi18n:inline-math"/> in terms of <ph id="c2" type="ui" subType="swi18n:inline-math"/> Solve for <ph id="c3" type="ui" subType="swi18n:inline-math"/> as if <ph id="c4" type="ui" subType="swi18n:inline-math"/> were known, but leave <ph id="c5" type="ui" subType="swi18n:inline-math"/> as a variable. Do <pc id="c6" type="ui" subType="swi18n:em" swi18n:slot="children">not</pc> substitute its previously calculated value yet.</source>
+							<target swi18n:sourceContentFingerprint="c38b1e96f9a5b8e6" swi18n:sourceStructureFingerprint="f9a45a00ffc850e2">Gesucht ist <ph id="c1" type="ui" subType="swi18n:inline-math"/> in Abhängigkeit von <ph id="c2" type="ui" subType="swi18n:inline-math"/> Bestimme <ph id="c3" type="ui" subType="swi18n:inline-math"/> so, als wäre <ph id="c4" type="ui" subType="swi18n:inline-math"/> bekannt, aber lasse <ph id="c5" type="ui" subType="swi18n:inline-math"/> als Variable stehen. Setze den zuvor berechneten Wert noch <pc id="c6" type="ui" subType="swi18n:em" swi18n:slot="children">nicht</pc> ein.</target>
+						</segment>
+					</unit>
+					<group id="solution">
+						<unit id="part1">
+							<segment>
+								<source>We can use either the sine or cosine rule. The sine rule is less convenient because for angles greater than <ph id="c1" type="ui" subType="swi18n:inline-math"/> it can return the wrong angle. We would have to check whether <ph id="c2" type="ui" subType="swi18n:inline-math"/> is greater or less than <ph id="c3" type="ui" subType="swi18n:inline-math"/>. The cosine rule avoids this issue, so we use it.</source>
+								<target swi18n:sourceContentFingerprint="edd11188efed9e1d" swi18n:sourceStructureFingerprint="29f4bdc3e3cb616a">Wir können sowohl den Sinussatz als auch den Kosinussatz anwenden. Der Sinussatz ist weniger günstig, da bei Winkeln größer als <ph id="c1" type="ui" subType="swi18n:inline-math"/> der falsche Winkel herauskommen kann. Wir müssten prüfen, ob <ph id="c2" type="ui" subType="swi18n:inline-math"/> größer oder kleiner als <ph id="c3" type="ui" subType="swi18n:inline-math"/> ist. Beim Kosinussatz tritt dieses Problem nicht auf, daher verwenden wir ihn.</target>
+							</segment>
+						</unit>
+						<unit id="part2">
+							<segment>
+								<source>The cosine rule states that <ph id="c1" type="ui" subType="swi18n:block-math"/> Simplifying gives <ph id="c2" type="ui" subType="swi18n:block-math"/> We want to solve for <ph id="c3" type="ui" subType="swi18n:inline-math"/> First isolate <ph id="c4" type="ui" subType="swi18n:inline-math"/> to obtain <ph id="c5" type="ui" subType="swi18n:block-math"/> Applying the inverse cosine then gives <ph id="c6" type="ui" subType="swi18n:block-math"/></source>
+								<target swi18n:sourceContentFingerprint="c9ecdc04983d28ce" swi18n:sourceStructureFingerprint="a0f87d93c4f47551">Der Kosinussatz besagt, dass <ph id="c1" type="ui" subType="swi18n:block-math"/> Vereinfacht ergibt sich <ph id="c2" type="ui" subType="swi18n:block-math"/> Wir wollen nach <ph id="c3" type="ui" subType="swi18n:inline-math"/> auflösen. Zunächst isolieren wir <ph id="c4" type="ui" subType="swi18n:inline-math"/> und erhalten <ph id="c5" type="ui" subType="swi18n:block-math"/> Durch Anwenden des Arkuskosinus ergibt sich dann <ph id="c6" type="ui" subType="swi18n:block-math"/></target>
+							</segment>
+						</unit>
+					</group>
+				</group>
+				<group id="step3">
+					<unit id="problem">
+						<segment>
+							<source>Substitute the previously found solution for <ph id="c1" type="ui" subType="swi18n:inline-math"/>.</source>
+							<target swi18n:sourceContentFingerprint="f23778d7ec376445" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Setze die zuvor gefundene Lösung für <ph id="c1" type="ui" subType="swi18n:inline-math"/> ein.</target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>Substitute <ph id="c1" type="ui" subType="swi18n:inline-math"/> with <ph id="c2" type="ui" subType="swi18n:inline-math"/> The simplified result is <ph id="c3" type="ui" subType="swi18n:block-math"/> This corresponds to an angle of <ph id="c4" type="ui" subType="swi18n:inline-math"/> which agrees with the figure.</source>
+							<target swi18n:sourceContentFingerprint="ca99971022f49d75" swi18n:sourceStructureFingerprint="39bf226c637a45de">Ersetze <ph id="c1" type="ui" subType="swi18n:inline-math"/> durch <ph id="c2" type="ui" subType="swi18n:inline-math"/> Das leicht vereinfachte Ergebnis lautet <ph id="c3" type="ui" subType="swi18n:block-math"/> Dies entspricht einem Winkel von <ph id="c4" type="ui" subType="swi18n:inline-math"/>, was mit der Abbildung übereinstimmt.</target>
+						</segment>
+					</unit>
+				</group>
+			</group>
+			<group id="calculateTriangleSASS">
+				<unit id="problem">
+					<segment>
+						<source>Consider a triangle with sides <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/> The angle between these sides is <ph id="c3" type="ui" subType="swi18n:inline-math"/> Calculate the length <ph id="c4" type="ui" subType="swi18n:inline-math"/> of the remaining side. Find all possible solutions and give your answer in mathematical notation.</source>
+						<target swi18n:sourceContentFingerprint="124440af2b785bbf" swi18n:sourceStructureFingerprint="ac42ce3328a6b8f8">Gegeben ist ein Dreieck mit den Seiten <ph id="c1" type="ui" subType="swi18n:inline-math"/> und <ph id="c2" type="ui" subType="swi18n:inline-math"/> Der Winkel zwischen diesen Seiten beträgt <ph id="c3" type="ui" subType="swi18n:inline-math"/> Berechne die Länge <ph id="c4" type="ui" subType="swi18n:inline-math"/> der verbleibenden Seite. Bestimme alle möglichen Lösungen und gib dein Ergebnis in mathematischer Schreibweise an.</target>
+					</segment>
+				</unit>
+				<group id="step1">
+					<unit id="problem">
+						<segment>
+							<source>Determine which rule we can apply here.</source>
+							<target swi18n:sourceContentFingerprint="995f27c64728b750" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Bestimme, welche Regel wir hier anwenden können.</target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>All three sides are involved: two known sides and one unknown side. Only one angle is given. The cosine rule can therefore give the remaining side directly.</source>
+							<target swi18n:sourceContentFingerprint="397b2fd7c1d2e616" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Alle drei Seiten sind beteiligt: zwei bekannte und eine unbekannte Seite. Nur ein Winkel ist gegeben. Der Kosinussatz liefert daher direkt die verbleibende Seite.</target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step2">
+					<unit id="problem">
+						<segment>
+							<source>Apply the rule directly using the angle of <ph id="c1" type="ui" subType="swi18n:inline-math"/> Write down the equation.</source>
+							<target swi18n:sourceContentFingerprint="3444bed25d8fd3ec" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Wende die Regel direkt an, mit dem Winkel von <ph id="c1" type="ui" subType="swi18n:inline-math"/> Notiere die Gleichung.</target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>Apply the cosine rule relative to the angle of <ph id="c1" type="ui" subType="swi18n:inline-math"/> Opposite this angle is side <ph id="c2" type="ui" subType="swi18n:inline-math"/> The other sides are <ph id="c3" type="ui" subType="swi18n:inline-math"/> and <ph id="c4" type="ui" subType="swi18n:inline-math"/> The cosine rule gives <ph id="c5" type="ui" subType="swi18n:block-math"/> This can be simplified to <ph id="c6" type="ui" subType="swi18n:block-math"/></source>
+							<target swi18n:sourceContentFingerprint="7d768fdf5dd430c6" swi18n:sourceStructureFingerprint="c79c030a39f6f075">Wende den Kosinussatz an, bezogen auf des Winkels von <ph id="c1" type="ui" subType="swi18n:inline-math"/> Gegenüber diesem Winkel liegt die Seite <ph id="c2" type="ui" subType="swi18n:inline-math"/> Die anderen Seiten sind <ph id="c3" type="ui" subType="swi18n:inline-math"/> und <ph id="c4" type="ui" subType="swi18n:inline-math"/> Der Kosinussatz liefert <ph id="c5" type="ui" subType="swi18n:block-math"/> Dies lässt sich vereinfachen zu <ph id="c6" type="ui" subType="swi18n:block-math"/></target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step3">
+					<unit id="problem">
+						<segment>
+							<source>Determine how many valid solutions this equation has.</source>
+							<target swi18n:sourceContentFingerprint="634cd9d55b917ff4" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Bestimme, wie viele gültige Lösungen diese Gleichung hat.</target>
+						</segment>
+					</unit>
+					<group id="solution">
+						<unit id="part1">
+							<segment>
+								<source>Geometrically, only one triangle satisfies the data. Drawing rays at the given angles from the endpoints of the known side gives exactly one intersection. Hence only one triangle is possible.</source>
+								<target swi18n:sourceContentFingerprint="c51ff600d81bb2cf" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Geometrisch gibt es nur ein Dreieck, das die Angaben erfüllt. Zeichnet man von den Endpunkten der bekannten Seite Strahlen mit den gegebenen Winkeln, erhält man genau einen Schnittpunkt. Daher ist nur ein Dreieck möglich.</target>
+							</segment>
+						</unit>
+						<unit id="part2">
+							<segment>
+								<source>Algebraically there is also only one solution. To find <ph id="c1" type="ui" subType="swi18n:inline-math"/> we take a square root. This normally gives a second, negative solution, but a negative length is invalid. Hence there is only one suitable solution for <ph id="c2" type="ui" subType="swi18n:inline-math"/></source>
+								<target swi18n:sourceContentFingerprint="501e04baad0a88e1" swi18n:sourceStructureFingerprint="859be0f208dfd7b1">Auch algebraisch gibt es nur eine Lösung. Um <ph id="c1" type="ui" subType="swi18n:inline-math"/> zu bestimmen, ziehen wir die Quadratwurzel. Normalerweise gibt es eine zweite, negative Lösung, doch eine negative Länge ist ungültig. Daher gibt es nur eine passende Lösung für <ph id="c2" type="ui" subType="swi18n:inline-math"/></target>
+							</segment>
+						</unit>
+					</group>
+				</group>
+				<group id="step4">
+					<unit id="problem">
+						<segment>
+							<source>Solve the equation for <ph id="c1" type="ui" subType="swi18n:inline-math"/> Use mathematical notation. You may leave functions such as sin, cos or tan in your answer.</source>
+							<target swi18n:sourceContentFingerprint="b1ed613cdc17137e" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Bestimme die Lösung der Gleichung für <ph id="c1" type="ui" subType="swi18n:inline-math"/> Verwende mathematische Schreibweise. Funktionen wie sin, cos oder tan dürfen im Ergebnis stehen bleiben.</target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>To find <ph id="c1" type="ui" subType="swi18n:inline-math"/> take the square root of both sides. A plus/minus sign is unnecessary because the side length is positive. (Reflecting the triangle about the angle of <ph id="c2" type="ui" subType="swi18n:inline-math"/> does not give a new side length.) The result is <ph id="c3" type="ui" subType="swi18n:block-math"/> This is the requested side length. It corresponds to <ph id="c4" type="ui" subType="swi18n:inline-math"/> which agrees with the figure.</source>
+							<target swi18n:sourceContentFingerprint="63c3bad7f05809a6" swi18n:sourceStructureFingerprint="39bf226c637a45de">Um <ph id="c1" type="ui" subType="swi18n:inline-math"/> zu bestimmen, ziehen wir auf beiden Seiten die Quadratwurzel. Ein Plusminuszeichen ist nicht nötig, da die Seitenlänge positiv ist. (Bei Spiegelung am Winkel von <ph id="c2" type="ui" subType="swi18n:inline-math"/> ergibt sich keine neue Seitenlänge.) Das Ergebnis lautet <ph id="c3" type="ui" subType="swi18n:block-math"/> Das ist die gesuchte Seitenlänge. Sie entspricht <ph id="c4" type="ui" subType="swi18n:inline-math"/>, was mit der Abbildung übereinstimmt.</target>
+						</segment>
+					</unit>
+				</group>
+			</group>
+			<group id="calculateTriangleSSAA">
+				<unit id="problem">
+					<segment>
+						<source>Consider a triangle with sides <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/> The angle opposite the side of length <ph id="c3" type="ui" subType="swi18n:inline-math"/> is <ph id="c4" type="ui" subType="swi18n:inline-math"/> Calculate the angle <ph id="c5" type="ui" subType="swi18n:inline-math"/> opposite the side of length <ph id="c6" type="ui" subType="swi18n:inline-math"/> Find all possible solutions and give your answer in mathematical notation.</source>
+						<target swi18n:sourceContentFingerprint="09dbbdcaf71f1e2c" swi18n:sourceStructureFingerprint="8b63cd13237a325c">Gegeben ist ein Dreieck mit den Seiten <ph id="c1" type="ui" subType="swi18n:inline-math"/> und <ph id="c2" type="ui" subType="swi18n:inline-math"/> Der Winkel gegenüber der Seite der Länge <ph id="c3" type="ui" subType="swi18n:inline-math"/> beträgt <ph id="c4" type="ui" subType="swi18n:inline-math"/> Berechne den Winkel <ph id="c5" type="ui" subType="swi18n:inline-math"/> gegenüber der Seite der Länge <ph id="c6" type="ui" subType="swi18n:inline-math"/> Bestimme alle möglichen Lösungen und gib dein Ergebnis in mathematischer Schreibweise an.</target>
+					</segment>
+				</unit>
+				<group id="step1">
+					<unit id="problem">
+						<segment>
+							<source>Determine which rule we can apply here.</source>
+							<target swi18n:sourceContentFingerprint="995f27c64728b750" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Bestimme, welche Regel wir hier anwenden können.</target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>Only two sides are involved. The third side is unknown and unnecessary. We therefore use the sine rule.</source>
+							<target swi18n:sourceContentFingerprint="83b32d43576dbb42" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Nur zwei Seiten sind beteiligt. Die dritte Seite ist unbekannt und wird nicht benötigt. Daher verwenden wir den Sinussatz.</target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step2">
+					<unit id="problem">
+						<segment>
+							<source>Apply the rule directly using the sides <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/> Write down the equation.</source>
+							<target swi18n:sourceContentFingerprint="38f666698336f797" swi18n:sourceStructureFingerprint="98f3255e641e5524">Wende die Regel direkt an, mit den Seiten <ph id="c1" type="ui" subType="swi18n:inline-math"/> und <ph id="c2" type="ui" subType="swi18n:inline-math"/> Notiere die Gleichung.</target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>Apply the sine rule to sides <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/> Opposite side <ph id="c3" type="ui" subType="swi18n:inline-math"/> is angle <ph id="c4" type="ui" subType="swi18n:inline-math"/> Opposite side <ph id="c5" type="ui" subType="swi18n:inline-math"/> is angle <ph id="c6" type="ui" subType="swi18n:inline-math"/> The sine rule gives <ph id="c7" type="ui" subType="swi18n:block-math"/></source>
+							<target swi18n:sourceContentFingerprint="bf61c809abfab291" swi18n:sourceStructureFingerprint="9b1cc9893ca647cd">Wende den Sinussatz an, mit den Seiten <ph id="c1" type="ui" subType="swi18n:inline-math"/> und <ph id="c2" type="ui" subType="swi18n:inline-math"/> Gegenüber der Seite <ph id="c3" type="ui" subType="swi18n:inline-math"/> liegt der Winkel <ph id="c4" type="ui" subType="swi18n:inline-math"/> Gegenüber der Seite <ph id="c5" type="ui" subType="swi18n:inline-math"/> liegt der Winkel <ph id="c6" type="ui" subType="swi18n:inline-math"/> Der Sinussatz liefert <ph id="c7" type="ui" subType="swi18n:block-math"/></target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step3">
+					<unit id="problem">
+						<segment>
+							<source>Determine how many valid solutions this equation has.</source>
+							<target swi18n:sourceContentFingerprint="634cd9d55b917ff4" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Bestimme, wie viele gültige Lösungen diese Gleichung hat.</target>
+						</segment>
+					</unit>
+					<group id="solution">
+						<unit id="part1">
+							<segment>
+								<source>Geometrically, two triangles satisfy the data. We know the sides of length <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/> and the angle of <ph id="c3" type="ui" subType="swi18n:inline-math"/> Rotating the side of length <ph id="c4" type="ui" subType="swi18n:inline-math"/> so that the remaining side becomes smaller gives a second triangle, also with an angle of <ph id="c5" type="ui" subType="swi18n:inline-math"/> Hence two triangles are possible.</source>
+								<target swi18n:sourceContentFingerprint="c4849bc06e75d100" swi18n:sourceStructureFingerprint="42dfb5320806b52e">Geometrisch gibt es zwei Dreiecke, die die Angaben erfüllen. Bekannt sind die Seiten der Länge <ph id="c1" type="ui" subType="swi18n:inline-math"/> und <ph id="c2" type="ui" subType="swi18n:inline-math"/> sowie der Winkel von <ph id="c3" type="ui" subType="swi18n:inline-math"/> Dreht man die Seite der Länge <ph id="c4" type="ui" subType="swi18n:inline-math"/>, sodass die verbleibende Seite kleiner wird, entsteht ein zweites Dreieck, ebenfalls mit einem Winkel von <ph id="c5" type="ui" subType="swi18n:inline-math"/> Daher sind zwei Dreiecke möglich.</target>
+							</segment>
+						</unit>
+						<unit id="part2">
+							<segment>
+								<source>Algebraically there are also two solutions. To solve for <ph id="c1" type="ui" subType="swi18n:inline-math"/> we apply the inverse sine. A second solution lies in the range from <ph id="c2" type="ui" subType="swi18n:inline-math"/> to <ph id="c3" type="ui" subType="swi18n:inline-math"/> Therefore there are two possible solutions.</source>
+								<target swi18n:sourceContentFingerprint="1828e1ca7c8481a4" swi18n:sourceStructureFingerprint="29f4bdc3e3cb616a">Auch algebraisch gibt es zwei Lösungen. Um nach <ph id="c1" type="ui" subType="swi18n:inline-math"/> aufzulösen, wenden wir den Arkussinus an. Eine zweite Lösung liegt im Bereich von <ph id="c2" type="ui" subType="swi18n:inline-math"/> bis <ph id="c3" type="ui" subType="swi18n:inline-math"/> Daher gibt es zwei mögliche Lösungen.</target>
+							</segment>
+						</unit>
+					</group>
+				</group>
+				<group id="step4">
+					<unit id="problem">
+						<segment>
+							<source>Solve the equation for <ph id="c1" type="ui" subType="swi18n:inline-math"/> Use mathematical notation. You may leave functions such as sin, cos or tan in your answer.</source>
+							<target swi18n:sourceContentFingerprint="b1ed613cdc17137e" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Bestimme die Lösung der Gleichung für <ph id="c1" type="ui" subType="swi18n:inline-math"/> Verwende mathematische Schreibweise. Funktionen wie sin, cos oder tan dürfen im Ergebnis stehen bleiben.</target>
+						</segment>
+					</unit>
+					<group id="solution">
+						<unit id="part1">
+							<segment>
+								<source>To find <ph id="c1" type="ui" subType="swi18n:inline-math"/> first isolate <ph id="c2" type="ui" subType="swi18n:inline-math"/> This gives <ph id="c3" type="ui" subType="swi18n:block-math"/> Applying the inverse sine to both sides gives the first solution <ph id="c4" type="ui" subType="swi18n:block-math"/> In this case there is also a second solution, namely <ph id="c5" type="ui" subType="swi18n:block-math"/> We have now found both solutions.</source>
+								<target swi18n:sourceContentFingerprint="2465d5160f2b51cc" swi18n:sourceStructureFingerprint="05cc86e7da782018">Um <ph id="c1" type="ui" subType="swi18n:inline-math"/> zu bestimmen, isolieren wir zunächst <ph id="c2" type="ui" subType="swi18n:inline-math"/> Das ergibt <ph id="c3" type="ui" subType="swi18n:block-math"/> Anwenden des Arkussinus auf beiden Seiten liefert die erste Lösung <ph id="c4" type="ui" subType="swi18n:block-math"/> In diesem Fall gibt es auch eine zweite Lösung, nämlich <ph id="c5" type="ui" subType="swi18n:block-math"/> Damit sind beide Lösungen bekannt.</target>
+							</segment>
+						</unit>
+						<unit id="part2">
+							<segment>
+								<source>We can also evaluate the two solutions numerically. This gives <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/> The figure in the problem is based on <ph id="c3" type="ui" subType="swi18n:inline-math"/> We can also construct a triangle using <ph id="c4" type="ui" subType="swi18n:inline-math"/> as shown below.</source>
+								<target swi18n:sourceContentFingerprint="dbe10bcbdbfcb3b4" swi18n:sourceStructureFingerprint="ac42ce3328a6b8f8">Wir können die beiden Lösungen auch numerisch berechnen. Das ergibt <ph id="c1" type="ui" subType="swi18n:inline-math"/> und <ph id="c2" type="ui" subType="swi18n:inline-math"/> Die Abbildung in der Aufgabe basiert auf <ph id="c3" type="ui" subType="swi18n:inline-math"/> Wir können auch mit <ph id="c4" type="ui" subType="swi18n:inline-math"/> ein Dreieck konstruieren, wie unten dargestellt.</target>
+							</segment>
+						</unit>
+					</group>
+				</group>
+			</group>
+			<group id="calculateTriangleSSAS">
+				<unit id="problem">
+					<segment>
+						<source>Consider a triangle with sides <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/> The angle opposite the side of length <ph id="c3" type="ui" subType="swi18n:inline-math"/> is <ph id="c4" type="ui" subType="swi18n:inline-math"/> Calculate the length <ph id="c5" type="ui" subType="swi18n:inline-math"/> of the remaining side. Find all possible solutions and give your answer in mathematical notation.</source>
+						<target swi18n:sourceContentFingerprint="ae8ef4468a424946" swi18n:sourceStructureFingerprint="42dfb5320806b52e">Gegeben ist ein Dreieck mit den Seiten <ph id="c1" type="ui" subType="swi18n:inline-math"/> und <ph id="c2" type="ui" subType="swi18n:inline-math"/> Der Winkel gegenüber der Seite der Länge <ph id="c3" type="ui" subType="swi18n:inline-math"/> beträgt <ph id="c4" type="ui" subType="swi18n:inline-math"/> Berechne die Länge <ph id="c5" type="ui" subType="swi18n:inline-math"/> der verbleibenden Seite. Bestimme alle möglichen Lösungen und gib dein Ergebnis in mathematischer Schreibweise an.</target>
+					</segment>
+				</unit>
+				<group id="step1">
+					<unit id="problem">
+						<segment>
+							<source>Determine which rule we can apply here.</source>
+							<target swi18n:sourceContentFingerprint="995f27c64728b750" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Bestimme, welche Regel wir hier anwenden können.</target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>All three sides are involved: two known sides and one unknown side. Only one angle is given. The cosine rule can therefore give the remaining side directly.</source>
+							<target swi18n:sourceContentFingerprint="397b2fd7c1d2e616" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Alle drei Seiten sind beteiligt: zwei bekannte und eine unbekannte Seite. Nur ein Winkel ist gegeben. Der Kosinussatz liefert daher direkt die verbleibende Seite.</target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step2">
+					<unit id="problem">
+						<segment>
+							<source>Apply the rule directly using the angle of <ph id="c1" type="ui" subType="swi18n:inline-math"/> Write down the equation.</source>
+							<target swi18n:sourceContentFingerprint="3444bed25d8fd3ec" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Wende die Regel direkt an, mit dem Winkel von <ph id="c1" type="ui" subType="swi18n:inline-math"/> Notiere die Gleichung.</target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>Apply the cosine rule relative to the angle of <ph id="c1" type="ui" subType="swi18n:inline-math"/> Opposite this angle is side <ph id="c2" type="ui" subType="swi18n:inline-math"/> The other sides are <ph id="c3" type="ui" subType="swi18n:inline-math"/> and <ph id="c4" type="ui" subType="swi18n:inline-math"/> The cosine rule gives <ph id="c5" type="ui" subType="swi18n:block-math"/> This can be simplified to <ph id="c6" type="ui" subType="swi18n:block-math"/></source>
+							<target swi18n:sourceContentFingerprint="7d768fdf5dd430c6" swi18n:sourceStructureFingerprint="c79c030a39f6f075">Wende den Kosinussatz an, bezogen auf des Winkels von <ph id="c1" type="ui" subType="swi18n:inline-math"/> Gegenüber diesem Winkel liegt die Seite <ph id="c2" type="ui" subType="swi18n:inline-math"/> Die anderen Seiten sind <ph id="c3" type="ui" subType="swi18n:inline-math"/> und <ph id="c4" type="ui" subType="swi18n:inline-math"/> Der Kosinussatz liefert <ph id="c5" type="ui" subType="swi18n:block-math"/> Dies lässt sich vereinfachen zu <ph id="c6" type="ui" subType="swi18n:block-math"/></target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step3">
+					<unit id="problem">
+						<segment>
+							<source>Determine how many valid solutions this equation has.</source>
+							<target swi18n:sourceContentFingerprint="634cd9d55b917ff4" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Bestimme, wie viele gültige Lösungen diese Gleichung hat.</target>
+						</segment>
+					</unit>
+					<group id="solution">
+						<unit id="part1">
+							<segment>
+								<source>Geometrically, two triangles satisfy the data. We know the sides of length <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/> and the angle of <ph id="c3" type="ui" subType="swi18n:inline-math"/> Rotating the side of length <ph id="c4" type="ui" subType="swi18n:inline-math"/> so that <ph id="c5" type="ui" subType="swi18n:inline-math"/> becomes smaller gives a second triangle, also with an angle of <ph id="c6" type="ui" subType="swi18n:inline-math"/> Hence two triangles are possible.</source>
+								<target swi18n:sourceContentFingerprint="18f3f207e0a8a510" swi18n:sourceStructureFingerprint="8b63cd13237a325c">Geometrisch gibt es zwei Dreiecke, die die Angaben erfüllen. Bekannt sind die Seiten der Länge <ph id="c1" type="ui" subType="swi18n:inline-math"/> und <ph id="c2" type="ui" subType="swi18n:inline-math"/> sowie der Winkel von <ph id="c3" type="ui" subType="swi18n:inline-math"/> Dreht man die Seite der Länge <ph id="c4" type="ui" subType="swi18n:inline-math"/>, sodass <ph id="c5" type="ui" subType="swi18n:inline-math"/> kleiner wird, entsteht ein zweites Dreieck, ebenfalls mit einem Winkel von <ph id="c6" type="ui" subType="swi18n:inline-math"/> Daher sind zwei Dreiecke möglich.</target>
+							</segment>
+						</unit>
+						<unit id="part2">
+							<segment>
+								<source>Algebraically there are also two solutions. The given equation is quadratic in <ph id="c1" type="ui" subType="swi18n:inline-math"/> Its discriminant is positive, so it has two solutions. Evaluating them shows that both are positive and thus valid.</source>
+								<target swi18n:sourceContentFingerprint="c01426190e0f0cb7" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Auch algebraisch gibt es zwei Lösungen. Die gegebene Gleichung ist quadratisch in <ph id="c1" type="ui" subType="swi18n:inline-math"/> Ihre Diskriminante ist positiv, daher gibt es zwei Lösungen. Die Berechnung zeigt, dass beide positiv und somit gültig sind.</target>
+							</segment>
+						</unit>
+					</group>
+				</group>
+				<group id="step4">
+					<unit id="problem">
+						<segment>
+							<source>Solve the equation for <ph id="c1" type="ui" subType="swi18n:inline-math"/> Use mathematical notation. You may leave functions such as sin, cos or tan in your answer.</source>
+							<target swi18n:sourceContentFingerprint="b1ed613cdc17137e" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Bestimme die Lösung der Gleichung für <ph id="c1" type="ui" subType="swi18n:inline-math"/> Verwende mathematische Schreibweise. Funktionen wie sin, cos oder tan dürfen im Ergebnis stehen bleiben.</target>
+						</segment>
+					</unit>
+					<group id="solution">
+						<unit id="part1">
+							<segment>
+								<source>To find <ph id="c1" type="ui" subType="swi18n:inline-math"/> first put the equation in standard form. This gives <ph id="c2" type="ui" subType="swi18n:block-math"/> Applying the quadratic formula gives the two solutions <ph id="c3" type="ui" subType="swi18n:math-list"/> We can also evaluate these numerically, obtaining <ph id="c4" type="ui" subType="swi18n:inline-math"/> and <ph id="c5" type="ui" subType="swi18n:inline-math"/> Both numbers are positive and therefore valid lengths.</source>
+								<target swi18n:sourceContentFingerprint="845f82f8f84a0e1b" swi18n:sourceStructureFingerprint="94a8f87423cf29f9">Um <ph id="c1" type="ui" subType="swi18n:inline-math"/> zu bestimmen, bringen wir die Gleichung zuerst in Normalform. Das ergibt <ph id="c2" type="ui" subType="swi18n:block-math"/> Mit der Mitternachtsformel erhalten wir die beiden Lösungen <ph id="c3" type="ui" subType="swi18n:math-list"/> Wir können diese auch numerisch berechnen und erhalten <ph id="c4" type="ui" subType="swi18n:inline-math"/> und <ph id="c5" type="ui" subType="swi18n:inline-math"/> Beide Zahlen sind positiv und daher gültige Längen.</target>
+							</segment>
+						</unit>
+						<unit id="part2">
+							<segment>
+								<source>The figure in the problem is based on <ph id="c1" type="ui" subType="swi18n:inline-math"/> We can also construct a triangle using <ph id="c2" type="ui" subType="swi18n:inline-math"/> as shown below.</source>
+								<target swi18n:sourceContentFingerprint="d2b0e06fc7d7d095" swi18n:sourceStructureFingerprint="98f3255e641e5524">Die Abbildung in der Aufgabe basiert auf <ph id="c1" type="ui" subType="swi18n:inline-math"/> Wir können auch mit <ph id="c2" type="ui" subType="swi18n:inline-math"/> ein Dreieck konstruieren, wie unten dargestellt.</target>
+							</segment>
+						</unit>
+					</group>
+				</group>
+			</group>
+			<group id="calculateTriangleSSSA">
+				<unit id="problem">
+					<segment>
+						<source>Consider a triangle with sides <ph id="c1" type="ui" subType="swi18n:inline-math"/> <ph id="c2" type="ui" subType="swi18n:inline-math"/> and <ph id="c3" type="ui" subType="swi18n:inline-math"/> Calculate the angle <ph id="c4" type="ui" subType="swi18n:inline-math"/> (in degrees) between the sides of length <ph id="c5" type="ui" subType="swi18n:inline-math"/> and <ph id="c6" type="ui" subType="swi18n:inline-math"/> Find all possible solutions and give your answer in mathematical notation.</source>
+						<target swi18n:sourceContentFingerprint="dfc7956d2d79ec34" swi18n:sourceStructureFingerprint="8b63cd13237a325c">Gegeben ist ein Dreieck mit den Seiten <ph id="c1" type="ui" subType="swi18n:inline-math"/> <ph id="c2" type="ui" subType="swi18n:inline-math"/> und <ph id="c3" type="ui" subType="swi18n:inline-math"/> Berechne den Winkel <ph id="c4" type="ui" subType="swi18n:inline-math"/> (in Grad) zwischen den Seiten der Länge <ph id="c5" type="ui" subType="swi18n:inline-math"/> und <ph id="c6" type="ui" subType="swi18n:inline-math"/> Bestimme alle möglichen Lösungen und gib dein Ergebnis in mathematischer Schreibweise an.</target>
+					</segment>
+				</unit>
+				<group id="step1">
+					<unit id="problem">
+						<segment>
+							<source>Determine which rule we can apply here.</source>
+							<target swi18n:sourceContentFingerprint="995f27c64728b750" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Bestimme, welche Regel wir hier anwenden können.</target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>Three sides are given and no angles are known. The cosine rule can directly determine any required angle.</source>
+							<target swi18n:sourceContentFingerprint="294e813319f15295" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Drei Seiten sind gegeben und kein Winkel ist bekannt. Mit dem Kosinussatz lässt sich jeder gesuchte Winkel direkt bestimmen.</target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step2">
+					<unit id="problem">
+						<segment>
+							<source>Apply the rule directly using angle <ph id="c1" type="ui" subType="swi18n:inline-math"/> Write down the equation.</source>
+							<target swi18n:sourceContentFingerprint="ca3bde6c7c9cba54" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Wende die Regel direkt an, mit dem Winkel <ph id="c1" type="ui" subType="swi18n:inline-math"/> Notiere die Gleichung.</target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>Apply the cosine rule relative to angle <ph id="c1" type="ui" subType="swi18n:inline-math"/> Opposite this angle is side <ph id="c2" type="ui" subType="swi18n:inline-math"/> The other sides are <ph id="c3" type="ui" subType="swi18n:inline-math"/> and <ph id="c4" type="ui" subType="swi18n:inline-math"/> The cosine rule gives <ph id="c5" type="ui" subType="swi18n:block-math"/> This can be simplified to <ph id="c6" type="ui" subType="swi18n:block-math"/></source>
+							<target swi18n:sourceContentFingerprint="aff7ca46b708eb9a" swi18n:sourceStructureFingerprint="c79c030a39f6f075">Wende den Kosinussatz an, bezogen auf des Winkels <ph id="c1" type="ui" subType="swi18n:inline-math"/> Gegenüber diesem Winkel liegt die Seite <ph id="c2" type="ui" subType="swi18n:inline-math"/> Die anderen Seiten sind <ph id="c3" type="ui" subType="swi18n:inline-math"/> und <ph id="c4" type="ui" subType="swi18n:inline-math"/> Der Kosinussatz liefert <ph id="c5" type="ui" subType="swi18n:block-math"/> Dies lässt sich vereinfachen zu <ph id="c6" type="ui" subType="swi18n:block-math"/></target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step3">
+					<unit id="problem">
+						<segment>
+							<source>Determine how many valid solutions this equation has.</source>
+							<target swi18n:sourceContentFingerprint="634cd9d55b917ff4" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Bestimme, wie viele gültige Lösungen diese Gleichung hat.</target>
+						</segment>
+					</unit>
+					<group id="solution">
+						<unit id="part1">
+							<segment>
+								<source>Geometrically, only one triangle satisfies the data. Three known sides determine a unique triangle, provided the sum of any two sides is greater than the third. That condition is satisfied here.</source>
+								<target swi18n:sourceContentFingerprint="6b81a7d8f6edcf18" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Geometrisch gibt es nur ein Dreieck, das die Angaben erfüllt. Drei bekannte Seiten bestimmen ein eindeutiges Dreieck, sofern die Summe zweier Seiten stets größer als die dritte Seite ist. Diese Bedingung ist hier erfüllt.</target>
+							</segment>
+						</unit>
+						<unit id="part2">
+							<segment>
+								<source>Algebraically there is also only one solution. To find <ph id="c1" type="ui" subType="swi18n:inline-math"/> we apply the inverse cosine, which gives one solution in the triangle angle range from <ph id="c2" type="ui" subType="swi18n:inline-math"/> to <ph id="c3" type="ui" subType="swi18n:inline-math"/>.</source>
+								<target swi18n:sourceContentFingerprint="09cb96df977329b7" swi18n:sourceStructureFingerprint="29f4bdc3e3cb616a">Auch algebraisch gibt es nur eine Lösung. Um <ph id="c1" type="ui" subType="swi18n:inline-math"/> zu bestimmen, wenden wir den Arkuskosinus an, der im Winkelbereich eines Dreiecks von <ph id="c2" type="ui" subType="swi18n:inline-math"/> bis <ph id="c3" type="ui" subType="swi18n:inline-math"/> genau eine Lösung liefert.</target>
+							</segment>
+						</unit>
+					</group>
+				</group>
+				<group id="step4">
+					<unit id="problem">
+						<segment>
+							<source>Solve the equation for <ph id="c1" type="ui" subType="swi18n:inline-math"/> Use mathematical notation. You may leave functions such as sin, cos or tan in your answer.</source>
+							<target swi18n:sourceContentFingerprint="b1ed613cdc17137e" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Bestimme die Lösung der Gleichung für <ph id="c1" type="ui" subType="swi18n:inline-math"/> Verwende mathematische Schreibweise. Funktionen wie sin, cos oder tan dürfen im Ergebnis stehen bleiben.</target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>To find <ph id="c1" type="ui" subType="swi18n:inline-math"/> first isolate <ph id="c2" type="ui" subType="swi18n:inline-math"/> This gives <ph id="c3" type="ui" subType="swi18n:block-math"/> Then apply the inverse cosine to both sides. The result is <ph id="c4" type="ui" subType="swi18n:block-math"/> This is the requested angle. It corresponds to <ph id="c5" type="ui" subType="swi18n:inline-math"/> which agrees with the figure.</source>
+							<target swi18n:sourceContentFingerprint="8fe6760fd9c03a25" swi18n:sourceStructureFingerprint="bcf06a0b73b6343a">Um <ph id="c1" type="ui" subType="swi18n:inline-math"/> zu bestimmen, isolieren wir zunächst <ph id="c2" type="ui" subType="swi18n:inline-math"/> Das ergibt <ph id="c3" type="ui" subType="swi18n:block-math"/> Anschließend wenden wir auf beiden Seiten den Arkuskosinus an. Das Ergebnis lautet <ph id="c4" type="ui" subType="swi18n:block-math"/> Das ist der gesuchte Winkel. Er entspricht <ph id="c5" type="ui" subType="swi18n:inline-math"/>, was mit der Abbildung übereinstimmt.</target>
+						</segment>
+					</unit>
+				</group>
+			</group>
+			<group id="shared">
+				<group id="problem">
+					<unit id="numSolutionsInput">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:multiple-choice"><pc id="x1" type="other" subType="swi18n:slot" swi18n:name="choice-1">There are no solutions for <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</pc><pc id="x2" type="other" subType="swi18n:slot" swi18n:name="choice-2">There is one solution for <ph id="c3" type="ui" subType="swi18n:inline-math"/>.</pc><pc id="x3" type="other" subType="swi18n:slot" swi18n:name="choice-3">There are two solutions for <ph id="c4" type="ui" subType="swi18n:inline-math"/>.</pc></pc></source>
+							<target swi18n:sourceContentFingerprint="1b4d727c446fe7e2" swi18n:sourceStructureFingerprint="cc83642347c77a8b"><pc id="c1" type="ui" subType="swi18n:multiple-choice"><pc id="x1" type="other" subType="swi18n:slot" swi18n:name="choice-1">Es gibt keine Lösungen für <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</pc><pc id="x2" type="other" subType="swi18n:slot" swi18n:name="choice-2">Es gibt eine Lösung für <ph id="c3" type="ui" subType="swi18n:inline-math"/>.</pc><pc id="x3" type="other" subType="swi18n:slot" swi18n:name="choice-3">Es gibt zwei Lösungen für <ph id="c4" type="ui" subType="swi18n:inline-math"/>.</pc></pc></target>
+						</segment>
+					</unit>
+					<unit id="ruleInput">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:multiple-choice"><pc id="x1" type="other" subType="swi18n:slot" swi18n:name="choice-1">Use the sine rule.</pc><pc id="x2" type="other" subType="swi18n:slot" swi18n:name="choice-2">Use the cosine rule.</pc></pc></source>
+							<target swi18n:sourceContentFingerprint="52f9c73f5f871a27" swi18n:sourceStructureFingerprint="17e2e6282ef39ced"><pc id="c1" type="ui" subType="swi18n:multiple-choice"><pc id="x1" type="other" subType="swi18n:slot" swi18n:name="choice-1">Verwende den Sinussatz.</pc><pc id="x2" type="other" subType="swi18n:slot" swi18n:name="choice-2">Verwende den Kosinussatz.</pc></pc></target>
+						</segment>
+					</unit>
+				</group>
+				<group id="feedback">
+					<unit id="sineRuleCorrect">
+						<segment>
+							<source>Indeed, the sine rule relates the two sides and their opposite angles.</source>
+							<target swi18n:sourceContentFingerprint="2eb903f217e713e2" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Genau, der Sinussatz verknüpft die beiden Seiten und ihre gegenüberliegenden Winkel.</target>
+						</segment>
+					</unit>
+					<unit id="oneTriangleCorrect">
+						<segment>
+							<source>Indeed, only one triangle satisfies the given measurements.</source>
+							<target swi18n:sourceContentFingerprint="fdfd3a02afc4220d" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Genau, nur ein Dreieck erfüllt die gegebenen Maße.</target>
+						</segment>
+					</unit>
+					<unit id="twoTrianglesCorrect">
+						<segment>
+							<source>Indeed, a second triangle with the same given measurements is possible.</source>
+							<target swi18n:sourceContentFingerprint="be33c01596e2f23a" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Genau, ein zweites Dreieck mit denselben gegebenen Maßen ist möglich.</target>
+						</segment>
+					</unit>
+					<unit id="cosineRuleCorrect">
+						<segment>
+							<source>Indeed, all three sides of the triangle are involved.</source>
+							<target swi18n:sourceContentFingerprint="dff9958461c67751" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Genau, alle drei Seiten des Dreiecks sind beteiligt.</target>
+						</segment>
+					</unit>
+					<unit id="sineRuleFractions">
+						<segment>
+							<source>The sine rule relates two fractions, one on each side of the equation.</source>
+							<target swi18n:sourceContentFingerprint="7dad3699cc70c34e" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Der Sinussatz setzt zwei Brüche gleich, jeweils einen auf jeder Seite der Gleichung.</target>
+						</segment>
+					</unit>
+					<unit id="cosineRuleSquare">
+						<segment>
+							<source>The cosine rule contains the square of a side on one side of the equation.</source>
+							<target swi18n:sourceContentFingerprint="e4811306c127c152" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Der Kosinussatz enthält auf einer Seite der Gleichung das Quadrat einer Seitenlänge.</target>
+						</segment>
+					</unit>
+					<unit id="sineRuleIncorrect">
+						<segment>
+							<source>Check whether two angles and their corresponding sides are involved. The sine rule requires these pairs.</source>
+							<target swi18n:sourceContentFingerprint="4432fe55c396d444" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Überprüfe, ob zwei Winkel und ihre entsprechenden Seiten beteiligt sind. Der Sinussatz benötigt diese Paare.</target>
+						</segment>
+					</unit>
+					<unit id="cosineRuleIncorrect">
+						<segment>
+							<source>The cosine rule relates all three sides. Check whether those sides are involved in this problem.</source>
+							<target swi18n:sourceContentFingerprint="bc693303d8e58d32" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Der Kosinussatz verknüpft alle drei Seiten. Überprüfe, ob diese Seiten bei der Aufgabe beteiligt sind.</target>
+						</segment>
+					</unit>
+					<unit id="noTriangle">
+						<segment>
+							<source>The drawing shows a triangle that satisfies the given values.</source>
+							<target swi18n:sourceContentFingerprint="61071d4a87cd56c6" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Die Abbildung zeigt ein Dreieck, das die gegebenen Werte erfüllt.</target>
+						</segment>
+					</unit>
+					<unit id="twoTrianglesMissing">
+						<segment>
+							<source>Can you rotate the side opposite the given angle to make another triangle with the same measurements?</source>
+							<target swi18n:sourceContentFingerprint="df02bb1a7d7f529b" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Kannst du die Seite gegenüber dem gegebenen Winkel so drehen, dass ein zweites Dreieck mit denselben Maßen entsteht?</target>
+						</segment>
+					</unit>
+					<unit id="oneTriangleIncorrect">
+						<segment>
+							<source>Check whether another triangle can satisfy all the given measurements.</source>
+							<target swi18n:sourceContentFingerprint="8955b71676dfa6e7" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Überprüfe, ob ein weiteres Dreieck möglich ist, das alle gegebenen Maße erfüllt.</target>
+						</segment>
+					</unit>
+				</group>
+			</group>
+		</group>
+	</file>
+</xliff>

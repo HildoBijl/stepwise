@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" xmlns:swi18n="https://step-wise.com/ns/i18n" version="2.1" srcLang="en" trgLang="nl">
+	<file id="catalog">
+		<group id="practice">
+			<group id="applySimilarTrianglesGeneral">
+				<unit id="problem">
+					<segment>
+						<source>The triangle below with side <ph id="c1" type="ui" subType="swi18n:inline-math"/> is similar to a <ph id="c2" type="ui" subType="swi18n:inline-math"/> triangle. Find the unknown sides <ph id="c3" type="ui" subType="swi18n:inline-math"/> and <ph id="c4" type="ui" subType="swi18n:inline-math"/></source>
+						<target swi18n:sourceContentFingerprint="41bd09ae654e45fc" swi18n:sourceStructureFingerprint="a4ff746aab4adf45">De onderstaande driehoek met zijde <ph id="c1" type="ui" subType="swi18n:inline-math"/> is gelijkvormig met een <ph id="c2" type="ui" subType="swi18n:inline-math"/> driehoek. Vind de onbekende zijden <ph id="c3" type="ui" subType="swi18n:inline-math"/> en <ph id="c4" type="ui" subType="swi18n:inline-math"/></target>
+					</segment>
+				</unit>
+				<group id="step1">
+					<unit id="problem">
+						<segment>
+							<source>First consider side <ph id="c1" type="ui" subType="swi18n:inline-math"/> Set up an equation containing both the known side <ph id="c2" type="ui" subType="swi18n:inline-math"/> and the unknown side <ph id="c3" type="ui" subType="swi18n:inline-math"/>.</source>
+							<target swi18n:sourceContentFingerprint="0fa34e7d7873b96f" swi18n:sourceStructureFingerprint="29f4bdc3e3cb616a">Bekijk als eerste zijde <ph id="c1" type="ui" subType="swi18n:inline-math"/> Stel een vergelijking op waar zowel de bekende zijde <ph id="c2" type="ui" subType="swi18n:inline-math"/> als de onbekende zijde <ph id="c3" type="ui" subType="swi18n:inline-math"/> in voorkomen.</target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>Similarity means that the ratio of corresponding sides is constant. Considering the sides with lengths <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/> we obtain <ph id="c3" type="ui" subType="swi18n:block-math"/></source>
+							<target swi18n:sourceContentFingerprint="76878c68a147e88c" swi18n:sourceStructureFingerprint="48a11a365f442e35">Gelijkvormigheid betekent dat de verhouding tussen corresponderende zijden constant is. Als we kijken naar de zijden met <ph id="c1" type="ui" subType="swi18n:inline-math"/> en <ph id="c2" type="ui" subType="swi18n:inline-math"/> dan volgt <ph id="c3" type="ui" subType="swi18n:block-math"/></target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step2">
+					<unit id="problem">
+						<segment>
+							<source>Solve this equation for <ph id="c1" type="ui" subType="swi18n:inline-math"/></source>
+							<target swi18n:sourceContentFingerprint="5be1c594d420d4fd" swi18n:sourceStructureFingerprint="1d03ee5e29fb06e3">Los deze vergelijking op voor <ph id="c1" type="ui" subType="swi18n:inline-math"/></target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>The solution follows directly as <ph id="c1" type="ui" subType="swi18n:block-math"/></source>
+							<target swi18n:sourceContentFingerprint="d607ec3f1540505f" swi18n:sourceStructureFingerprint="ff571f3f8743b299">De oplossing volgt direct als <ph id="c1" type="ui" subType="swi18n:block-math"/></target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step3">
+					<unit id="problem">
+						<segment>
+							<source>Next consider side <ph id="c1" type="ui" subType="swi18n:inline-math"/> Set up an equation containing both the known side <ph id="c2" type="ui" subType="swi18n:inline-math"/> and the unknown side <ph id="c3" type="ui" subType="swi18n:inline-math"/>.</source>
+							<target swi18n:sourceContentFingerprint="8659a137b4652a66" swi18n:sourceStructureFingerprint="29f4bdc3e3cb616a">Bekijk vervolgens zijde <ph id="c1" type="ui" subType="swi18n:inline-math"/> Stel een vergelijking op waar zowel de bekende zijde <ph id="c2" type="ui" subType="swi18n:inline-math"/> als de onbekende zijde <ph id="c3" type="ui" subType="swi18n:inline-math"/> in voorkomen.</target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>Similarity means that the ratio of corresponding sides is constant. Considering the sides with lengths <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/> we obtain <ph id="c3" type="ui" subType="swi18n:block-math"/></source>
+							<target swi18n:sourceContentFingerprint="76878c68a147e88c" swi18n:sourceStructureFingerprint="48a11a365f442e35">Gelijkvormigheid betekent dat de verhouding tussen corresponderende zijden constant is. Als we kijken naar de zijden met <ph id="c1" type="ui" subType="swi18n:inline-math"/> en <ph id="c2" type="ui" subType="swi18n:inline-math"/> dan volgt <ph id="c3" type="ui" subType="swi18n:block-math"/></target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step4">
+					<unit id="problem">
+						<segment>
+							<source>Solve this equation for <ph id="c1" type="ui" subType="swi18n:inline-math"/></source>
+							<target swi18n:sourceContentFingerprint="5be1c594d420d4fd" swi18n:sourceStructureFingerprint="1d03ee5e29fb06e3">Los deze vergelijking op voor <ph id="c1" type="ui" subType="swi18n:inline-math"/></target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>The solution follows directly as <ph id="c1" type="ui" subType="swi18n:block-math"/></source>
+							<target swi18n:sourceContentFingerprint="d607ec3f1540505f" swi18n:sourceStructureFingerprint="ff571f3f8743b299">De oplossing volgt direct als <ph id="c1" type="ui" subType="swi18n:block-math"/></target>
+						</segment>
+					</unit>
+				</group>
+			</group>
+		</group>
+	</file>
+</xliff>

@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" xmlns:swi18n="https://step-wise.com/ns/i18n" version="2.1" srcLang="en" trgLang="nl">
+	<file id="catalog">
+		<group id="practice">
+			<group id="determine2DAnglesCircleSymmetry">
+				<unit id="problem">
+					<segment>
+						<source>Two intersecting lines are tangent to a circle on opposite sides. A line is drawn from one point of tangency through the center of the circle. The given angle at the center is <ph id="c1" type="ui" subType="swi18n:inline-math"/> Calculate angle <ph id="c2" type="ui" subType="swi18n:inline-math"/> in degrees.</source>
+						<target swi18n:sourceContentFingerprint="ddfa7b7e242ee18c" swi18n:sourceStructureFingerprint="98f3255e641e5524">Twee kruisende lijnen raken een cirkel aan weerszijden. We tekenen een lijn vanaf het ene raakpunt door het middelpunt van de cirkel. De gegeven hoek bij het middelpunt van de cirkel is <ph id="c1" type="ui" subType="swi18n:inline-math"/> Bereken hoek <ph id="c2" type="ui" subType="swi18n:inline-math"/> in graden.</target>
+					</segment>
+				</unit>
+				<group id="step1">
+					<unit id="problem">
+						<segment>
+							<source>Determine the angle <ph id="c1" type="ui" subType="swi18n:inline-math"/> in the figure below.</source>
+							<target swi18n:sourceContentFingerprint="09d3d4af4b57fc60" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Bepaal de hoek <ph id="c1" type="ui" subType="swi18n:inline-math"/> uit de onderstaande figuur.</target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>A tangent to a circle is always perpendicular to the radius at the point of contact. The angle must therefore be <ph id="c1" type="ui" subType="swi18n:inline-math"/>.</source>
+							<target swi18n:sourceContentFingerprint="39841677724b8c14" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Een raaklijn op een cirkel staat altijd loodrecht ten opzichte van de straal. Deze hoek moet dus <ph id="c1" type="ui" subType="swi18n:inline-math"/> zijn.</target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step2">
+					<unit id="problem">
+						<segment>
+							<source>Determine the angle <ph id="c1" type="ui" subType="swi18n:inline-math"/> in the figure below.</source>
+							<target swi18n:sourceContentFingerprint="09d3d4af4b57fc60" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Bepaal de hoek <ph id="c1" type="ui" subType="swi18n:inline-math"/> uit de onderstaande figuur.</target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>The angles of a triangle add up to <ph id="c1" type="ui" subType="swi18n:inline-math"/> This gives the equation <ph id="c2" type="ui" subType="swi18n:inline-math"/> Solving for <ph id="c3" type="ui" subType="swi18n:inline-math"/> gives <ph id="c4" type="ui" subType="swi18n:block-math"/></source>
+							<target swi18n:sourceContentFingerprint="ddd847a20c5d9e5d" swi18n:sourceStructureFingerprint="c349a010fef3c387">De som van de hoeken van een driehoek is <ph id="c1" type="ui" subType="swi18n:inline-math"/> Dit geeft de vergelijking <ph id="c2" type="ui" subType="swi18n:inline-math"/> Dit oplossen voor <ph id="c3" type="ui" subType="swi18n:inline-math"/> resulteert in <ph id="c4" type="ui" subType="swi18n:block-math"/></target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step3">
+					<unit id="problem">
+						<segment>
+							<source>Determine the angle <ph id="c1" type="ui" subType="swi18n:inline-math"/> in the figure below.</source>
+							<target swi18n:sourceContentFingerprint="09d3d4af4b57fc60" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Bepaal de hoek <ph id="c1" type="ui" subType="swi18n:inline-math"/> uit de onderstaande figuur.</target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>We can use symmetry. Relative to the center of the circle, the two tangents are mirror images, so the corresponding angles are equal. Therefore <ph id="c1" type="ui" subType="swi18n:block-math"/></source>
+							<target swi18n:sourceContentFingerprint="0dfbfd56e0fe7e09" swi18n:sourceStructureFingerprint="ff571f3f8743b299">Dit kunnen we bepalen vanuit symmetrie. Vanaf het middelpunt van de cirkel gezien zijn de twee raaklijnen identiek (slechts gespiegeld) en dus is de hoek tussen de betreffende lijnen ook hetzelfde. Er geldt dus dat <ph id="c1" type="ui" subType="swi18n:block-math"/></target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step4">
+					<unit id="problem">
+						<segment>
+							<source>Determine the angle <ph id="c1" type="ui" subType="swi18n:inline-math"/> in the figure below.</source>
+							<target swi18n:sourceContentFingerprint="09d3d4af4b57fc60" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Bepaal de hoek <ph id="c1" type="ui" subType="swi18n:inline-math"/> uit de onderstaande figuur.</target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>The angles of a triangle add up to <ph id="c1" type="ui" subType="swi18n:inline-math"/> For the large triangle with angle <ph id="c2" type="ui" subType="swi18n:inline-math"/> this gives the equation <ph id="c3" type="ui" subType="swi18n:block-math"/> Solving for <ph id="c4" type="ui" subType="swi18n:inline-math"/> gives <ph id="c5" type="ui" subType="swi18n:block-math"/></source>
+							<target swi18n:sourceContentFingerprint="a40453de0bf2edcf" swi18n:sourceStructureFingerprint="fb0baba4c16bb523">De som van de hoeken van een driehoek is <ph id="c1" type="ui" subType="swi18n:inline-math"/> Voor de grote driehoek met hoek <ph id="c2" type="ui" subType="swi18n:inline-math"/> geeft dit de vergelijking <ph id="c3" type="ui" subType="swi18n:block-math"/> Dit oplossen voor <ph id="c4" type="ui" subType="swi18n:inline-math"/> resulteert in <ph id="c5" type="ui" subType="swi18n:block-math"/></target>
+						</segment>
+					</unit>
+				</group>
+			</group>
+			<group id="determine2DAnglesTriangleX">
+				<unit id="problem">
+					<segment>
+						<source>Two intersecting lines bound two triangles. Calculate angle <ph id="c1" type="ui" subType="swi18n:inline-math"/> in degrees.</source>
+						<target swi18n:sourceContentFingerprint="e8bffbb1566ca190" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Twee kruisende lijnen begrenzen twee driehoeken. Bereken hoek <ph id="c1" type="ui" subType="swi18n:inline-math"/> in graden.</target>
+					</segment>
+				</unit>
+				<group id="step1">
+					<unit id="problem">
+						<segment>
+							<source>Determine the angle <ph id="c1" type="ui" subType="swi18n:inline-math"/> in the figure below.</source>
+							<target swi18n:sourceContentFingerprint="09d3d4af4b57fc60" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Bepaal de hoek <ph id="c1" type="ui" subType="swi18n:inline-math"/> uit de onderstaande figuur.</target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>The angles of a triangle add up to <ph id="c1" type="ui" subType="swi18n:inline-math"/> For the blue triangle this gives the equation <ph id="c2" type="ui" subType="swi18n:block-math"/> Solving for <ph id="c3" type="ui" subType="swi18n:inline-math"/> gives <ph id="c4" type="ui" subType="swi18n:block-math"/></source>
+							<target swi18n:sourceContentFingerprint="1b7c96abefb39491" swi18n:sourceStructureFingerprint="c57c59fd097cdcbd">De som van de hoeken van een driehoek is <ph id="c1" type="ui" subType="swi18n:inline-math"/> Voor de blauwe driehoek geeft dit de vergelijking <ph id="c2" type="ui" subType="swi18n:block-math"/> Dit oplossen voor <ph id="c3" type="ui" subType="swi18n:inline-math"/> resulteert in <ph id="c4" type="ui" subType="swi18n:block-math"/></target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step2">
+					<unit id="problem">
+						<segment>
+							<source>Determine the angle <ph id="c1" type="ui" subType="swi18n:inline-math"/> in the figure below.</source>
+							<target swi18n:sourceContentFingerprint="09d3d4af4b57fc60" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Bepaal de hoek <ph id="c1" type="ui" subType="swi18n:inline-math"/> uit de onderstaande figuur.</target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>Vertically opposite angles are equal, so <ph id="c1" type="ui" subType="swi18n:block-math"/></source>
+							<target swi18n:sourceContentFingerprint="0f18f0702c9b3613" swi18n:sourceStructureFingerprint="ff571f3f8743b299">Vanuit het principe van X-hoeken zien we dat <ph id="c1" type="ui" subType="swi18n:block-math"/></target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step3">
+					<unit id="problem">
+						<segment>
+							<source>Determine the angle <ph id="c1" type="ui" subType="swi18n:inline-math"/> in the figure below.</source>
+							<target swi18n:sourceContentFingerprint="09d3d4af4b57fc60" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Bepaal de hoek <ph id="c1" type="ui" subType="swi18n:inline-math"/> uit de onderstaande figuur.</target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>The angles of a triangle add up to <ph id="c1" type="ui" subType="swi18n:inline-math"/> For the red triangle this gives the equation <ph id="c2" type="ui" subType="swi18n:block-math"/> Solving for <ph id="c3" type="ui" subType="swi18n:inline-math"/> gives <ph id="c4" type="ui" subType="swi18n:block-math"/></source>
+							<target swi18n:sourceContentFingerprint="e55fbc9a6802ceb6" swi18n:sourceStructureFingerprint="c57c59fd097cdcbd">De som van de hoeken van een driehoek is <ph id="c1" type="ui" subType="swi18n:inline-math"/> Voor de rode driehoek geeft dit de vergelijking <ph id="c2" type="ui" subType="swi18n:block-math"/> Dit oplossen voor <ph id="c3" type="ui" subType="swi18n:inline-math"/> resulteert in <ph id="c4" type="ui" subType="swi18n:block-math"/></target>
+						</segment>
+					</unit>
+				</group>
+			</group>
+			<group id="determine2DAnglesTriangleZ">
+				<unit id="problem">
+					<segment>
+						<source>Two parallel lines enclose two triangles. Calculate angle <ph id="c1" type="ui" subType="swi18n:inline-math"/> in degrees.</source>
+						<target swi18n:sourceContentFingerprint="559aeaa9d4038c65" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Twee parallelle lijnen omsluiten twee driehoeken. Bereken hoek <ph id="c1" type="ui" subType="swi18n:inline-math"/> in graden.</target>
+					</segment>
+				</unit>
+				<group id="step1">
+					<unit id="problem">
+						<segment>
+							<source>Determine the angle <ph id="c1" type="ui" subType="swi18n:inline-math"/> in the figure below.</source>
+							<target swi18n:sourceContentFingerprint="09d3d4af4b57fc60" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Bepaal de hoek <ph id="c1" type="ui" subType="swi18n:inline-math"/> uit de onderstaande figuur.</target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>The angles of a triangle add up to <ph id="c1" type="ui" subType="swi18n:inline-math"/> For the blue triangle this gives the equation <ph id="c2" type="ui" subType="swi18n:block-math"/> Solving for <ph id="c3" type="ui" subType="swi18n:inline-math"/> gives <ph id="c4" type="ui" subType="swi18n:block-math"/></source>
+							<target swi18n:sourceContentFingerprint="1b7c96abefb39491" swi18n:sourceStructureFingerprint="c57c59fd097cdcbd">De som van de hoeken van een driehoek is <ph id="c1" type="ui" subType="swi18n:inline-math"/> Voor de blauwe driehoek geeft dit de vergelijking <ph id="c2" type="ui" subType="swi18n:block-math"/> Dit oplossen voor <ph id="c3" type="ui" subType="swi18n:inline-math"/> resulteert in <ph id="c4" type="ui" subType="swi18n:block-math"/></target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step2">
+					<unit id="problem">
+						<segment>
+							<source>Determine the angle <ph id="c1" type="ui" subType="swi18n:inline-math"/> in the figure below.</source>
+							<target swi18n:sourceContentFingerprint="09d3d4af4b57fc60" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Bepaal de hoek <ph id="c1" type="ui" subType="swi18n:inline-math"/> uit de onderstaande figuur.</target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>Alternate interior angles are equal, so <ph id="c1" type="ui" subType="swi18n:block-math"/></source>
+							<target swi18n:sourceContentFingerprint="65b3c4012222636b" swi18n:sourceStructureFingerprint="ff571f3f8743b299">Vanuit het principe van Z-hoeken zien we dat <ph id="c1" type="ui" subType="swi18n:block-math"/></target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step3">
+					<unit id="problem">
+						<segment>
+							<source>Determine the angle <ph id="c1" type="ui" subType="swi18n:inline-math"/> in the figure below.</source>
+							<target swi18n:sourceContentFingerprint="09d3d4af4b57fc60" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Bepaal de hoek <ph id="c1" type="ui" subType="swi18n:inline-math"/> uit de onderstaande figuur.</target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>The angles of a triangle add up to <ph id="c1" type="ui" subType="swi18n:inline-math"/> For the red triangle this gives the equation <ph id="c2" type="ui" subType="swi18n:block-math"/> Solving for <ph id="c3" type="ui" subType="swi18n:inline-math"/> gives <ph id="c4" type="ui" subType="swi18n:block-math"/></source>
+							<target swi18n:sourceContentFingerprint="e55fbc9a6802ceb6" swi18n:sourceStructureFingerprint="c57c59fd097cdcbd">De som van de hoeken van een driehoek is <ph id="c1" type="ui" subType="swi18n:inline-math"/> Voor de rode driehoek geeft dit de vergelijking <ph id="c2" type="ui" subType="swi18n:block-math"/> Dit oplossen voor <ph id="c3" type="ui" subType="swi18n:inline-math"/> resulteert in <ph id="c4" type="ui" subType="swi18n:block-math"/></target>
+						</segment>
+					</unit>
+				</group>
+			</group>
+		</group>
+	</file>
+</xliff>

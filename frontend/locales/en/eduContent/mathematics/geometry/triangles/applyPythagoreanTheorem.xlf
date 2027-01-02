@@ -3,7 +3,7 @@
 	<file id="catalog">
 		<group id="practice">
 			<group id="applyPythagoreanTheoremGeneral">
-				<unit id="mainProblem">
+				<unit id="problem">
 					<segment>
 						<source>Given the triangle below, determine the unknown side <ph id="c1" type="ui" subType="swi18n:inline-math"/>.</source>
 					</segment>
@@ -11,19 +11,19 @@
 				<group id="step1">
 					<unit id="problem">
 						<segment>
-							<source>Through the Pythagorean therom, set up an equation linking the three sides of the triangle. Use the values <ph id="c1" type="ui" subType="swi18n:inline-math"/>, <ph id="c2" type="ui" subType="swi18n:inline-math"/> and <ph id="c3" type="ui" subType="swi18n:inline-math"/>.</source>
+							<source>Through the Pythagorean theorem, set up an equation linking the three sides of the triangle. Use the values <ph id="c1" type="ui" subType="swi18n:inline-math"/>, <ph id="c2" type="ui" subType="swi18n:inline-math"/> and <ph id="c3" type="ui" subType="swi18n:inline-math"/>.</source>
 						</segment>
 					</unit>
 					<unit id="solution">
 						<segment>
-							<source>We have the two legs <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/> and the hypothenuse <ph id="c3" type="ui" subType="swi18n:inline-math"/>. The Pythagorean theorem now directly states that <ph id="c4" type="ui" subType="swi18n:block-math"/></source>
+							<source>We have the two legs <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/> and the hypotenuse <ph id="c3" type="ui" subType="swi18n:inline-math"/>. The Pythagorean theorem now directly states that <ph id="c4" type="ui" subType="swi18n:block-math"/></source>
 						</segment>
 					</unit>
 				</group>
 				<group id="step2">
 					<unit id="problem">
 						<segment>
-							<source>Solve these equation first for <ph id="c1" type="ui" subType="swi18n:inline-math"/>.</source>
+							<source>Solve this equation first for <ph id="c1" type="ui" subType="swi18n:inline-math"/>.</source>
 						</segment>
 					</unit>
 					<unit id="solution">

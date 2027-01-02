@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" xmlns:swi18n="https://step-wise.com/ns/i18n" version="2.1" srcLang="en" trgLang="nl">
+	<file id="catalog">
+		<group id="practice">
+			<group id="applySineCosineTangentSideAndAngle">
+				<unit id="problem">
+					<segment>
+						<source>Consider the triangle below with side <ph id="c1" type="ui" subType="swi18n:inline-math"/> and angle <ph id="c2" type="ui" subType="swi18n:inline-math"/> Calculate the unknown side <ph id="c3" type="ui" subType="swi18n:inline-math"/> Work in degrees and give your answer in mathematical notation.</source>
+						<target swi18n:sourceContentFingerprint="9d27b6c24dcb4583" swi18n:sourceStructureFingerprint="29f4bdc3e3cb616a">Gegeven is de onderstaande driehoek met zijde <ph id="c1" type="ui" subType="swi18n:inline-math"/> en hoek <ph id="c2" type="ui" subType="swi18n:inline-math"/> Bereken de onbekende zijde <ph id="c3" type="ui" subType="swi18n:inline-math"/> Werk in graden en geef je antwoord in wiskundige notatie.</target>
+					</segment>
+				</unit>
+				<group id="step1">
+					<unit id="problem">
+						<segment>
+							<source>Identify the given and requested sides relative to the angle. Use them to determine the appropriate rule.</source>
+							<target swi18n:sourceContentFingerprint="2be75668b6ce7207" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Bekijk, vanuit de hoek gezien, welke zijden gegeven/gevraagd zijn. Bepaal hiermee de te gebruiken regel.</target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step2">
+					<unit id="problem">
+						<segment>
+							<source>Apply the rule directly to the given triangle with unknown side <ph id="c1" type="ui" subType="swi18n:inline-math"/> Write down the equation.</source>
+							<target swi18n:sourceContentFingerprint="3950b15f85934197" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Pas de betreffende regel letterlijk toe op de gegeven driehoek met onbekende zijde <ph id="c1" type="ui" subType="swi18n:inline-math"/> Noteer de vergelijking.</target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>Applying the selected rule to the given triangle gives <ph id="c1" type="ui" subType="swi18n:block-math"/></source>
+							<target swi18n:sourceContentFingerprint="38a0231867894ae4" swi18n:sourceStructureFingerprint="ff571f3f8743b299">Toepassen van de gekozen regel op de gegeven driehoek geeft <ph id="c1" type="ui" subType="swi18n:block-math"/></target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step3">
+					<unit id="problem">
+						<segment>
+							<source>Solve the equation for <ph id="c1" type="ui" subType="swi18n:inline-math"/> Use mathematical notation. You may leave functions such as sin, cos or tan in your answer.</source>
+							<target swi18n:sourceContentFingerprint="b1ed613cdc17137e" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Los de vergelijking op voor <ph id="c1" type="ui" subType="swi18n:inline-math"/> Gebruik wiskundige notatie: je mag eventuele functies als sin/cos/tan in je antwoord laten staan.</target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>Rearranging the equation gives <ph id="c1" type="ui" subType="swi18n:block-math"/> <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">Optionally, simplify further to <ph id="c2" type="ui" subType="swi18n:block-math"/></pc><pc id="x3" type="other" subType="swi18n:condition-false"></pc></pc></source>
+							<target swi18n:sourceContentFingerprint="f7fbde85ef6aab55" swi18n:sourceStructureFingerprint="20c0b8ca25f668bd">Het herschrijven van de vergelijking geeft <ph id="c1" type="ui" subType="swi18n:block-math"/> <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">Eventueel kunnen we dit nog verder vereenvoudigen tot <ph id="c2" type="ui" subType="swi18n:block-math"/></pc><pc id="x3" type="other" subType="swi18n:condition-false"></pc></pc></target>
+						</segment>
+					</unit>
+				</group>
+			</group>
+			<group id="applySineCosineTangentTwoSides">
+				<unit id="problem">
+					<segment>
+						<source>Consider the triangle below with sides <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/> Calculate the angle <ph id="c3" type="ui" subType="swi18n:inline-math"/> Work in degrees and give your answer in mathematical notation.</source>
+						<target swi18n:sourceContentFingerprint="57e591cf2aac4109" swi18n:sourceStructureFingerprint="29f4bdc3e3cb616a">Gegeven is de onderstaande driehoek met zijden <ph id="c1" type="ui" subType="swi18n:inline-math"/> en <ph id="c2" type="ui" subType="swi18n:inline-math"/> Bereken de hoek <ph id="c3" type="ui" subType="swi18n:inline-math"/> Werk in graden en geef je antwoord in wiskundige notatie.</target>
+					</segment>
+				</unit>
+				<group id="step1">
+					<unit id="problem">
+						<segment>
+							<source>Identify the given sides relative to the angle. Use them to determine the appropriate rule.</source>
+							<target swi18n:sourceContentFingerprint="cadac9529d6bcee6" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Bekijk, vanuit de hoek gezien, welke zijden gegeven zijn. Bepaal hiermee de te gebruiken regel.</target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step2">
+					<unit id="problem">
+						<segment>
+							<source>Apply the rule directly to the given triangle with angle <ph id="c1" type="ui" subType="swi18n:inline-math"/> Write down the equation.</source>
+							<target swi18n:sourceContentFingerprint="ff51ee4d8ea74769" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Pas de betreffende regel letterlijk toe op de gegeven driehoek met hoek <ph id="c1" type="ui" subType="swi18n:inline-math"/> Noteer de vergelijking.</target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>Applying the selected rule to the given triangle gives <ph id="c1" type="ui" subType="swi18n:block-math"/></source>
+							<target swi18n:sourceContentFingerprint="38a0231867894ae4" swi18n:sourceStructureFingerprint="ff571f3f8743b299">Toepassen van de gekozen regel op de gegeven driehoek geeft <ph id="c1" type="ui" subType="swi18n:block-math"/></target>
+						</segment>
+					</unit>
+				</group>
+				<group id="step3">
+					<unit id="problem">
+						<segment>
+							<source>Solve the equation for <ph id="c1" type="ui" subType="swi18n:inline-math"/> Use mathematical notation. You may leave functions such as sin, cos or tan in your answer.</source>
+							<target swi18n:sourceContentFingerprint="b1ed613cdc17137e" swi18n:sourceStructureFingerprint="8c52ffd8f6d33b16">Los de vergelijking op voor <ph id="c1" type="ui" subType="swi18n:inline-math"/> Gebruik wiskundige notatie: je mag eventuele functies als sin/cos/tan in je antwoord laten staan.</target>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>To find <ph id="c1" type="ui" subType="swi18n:inline-math"/>, apply the inverse trigonometric function to both sides of the equation. This gives <ph id="c2" type="ui" subType="swi18n:block-math"/> <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">Optionally, simplify further to <ph id="c3" type="ui" subType="swi18n:block-math"/></pc><pc id="x3" type="other" subType="swi18n:condition-false"></pc></pc></source>
+							<target swi18n:sourceContentFingerprint="9a4d217988f12933" swi18n:sourceStructureFingerprint="e230c32a68f0fd7b">Om <ph id="c1" type="ui" subType="swi18n:inline-math"/> te vinden, nemen we van beide kanten de omgekeerde goniometrische functie. Dit geeft <ph id="c2" type="ui" subType="swi18n:block-math"/> <pc id="x1" type="other" subType="swi18n:condition" swi18n:variable="$condition1"><pc id="x2" type="other" subType="swi18n:condition-true">Eventueel kunnen we dit nog verder vereenvoudigen tot <ph id="c3" type="ui" subType="swi18n:block-math"/></pc><pc id="x3" type="other" subType="swi18n:condition-false"></pc></pc></target>
+						</segment>
+					</unit>
+				</group>
+			</group>
+			<group id="shared">
+				<group id="problem">
+					<unit id="ruleInput">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:multiple-choice"><pc id="x1" type="other" subType="swi18n:slot" swi18n:name="choice-1">Use sine (SOH: opposite over hypotenuse).</pc><pc id="x2" type="other" subType="swi18n:slot" swi18n:name="choice-2">Use cosine (CAH: adjacent over hypotenuse).</pc><pc id="x3" type="other" subType="swi18n:slot" swi18n:name="choice-3">Use tangent (TOA: opposite over adjacent).</pc></pc></source>
+							<target swi18n:sourceContentFingerprint="23afbd6c87ebacc6" swi18n:sourceStructureFingerprint="82d2cd4a059e94d5"><pc id="c1" type="ui" subType="swi18n:multiple-choice"><pc id="x1" type="other" subType="swi18n:slot" swi18n:name="choice-1">Gebruik de sinus (SOS: overstaande gedeeld door schuine zijde).</pc><pc id="x2" type="other" subType="swi18n:slot" swi18n:name="choice-2">Gebruik de cosinus (CAS: aanliggende gedeeld door schuine zijde).</pc><pc id="x3" type="other" subType="swi18n:slot" swi18n:name="choice-3">Gebruik de tangens (TOA: overstaande gedeeld door aanliggende zijde).</pc></pc></target>
+						</segment>
+					</unit>
+				</group>
+				<group id="feedback">
+					<unit id="trigRuleCorrect">
+						<segment>
+							<source>Indeed, this rule relates the two sides involved.</source>
+							<target swi18n:sourceContentFingerprint="58dbdfafd6039493" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Inderdaad, deze regel relateert de twee betrokken zijden.</target>
+						</segment>
+					</unit>
+					<unit id="missingTrigFunction">
+						<segment>
+							<source>A trigonometric function (sine, cosine or tangent) is expected here.</source>
+							<target swi18n:sourceContentFingerprint="813cb2c4115745f4" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Er wordt hier een goniometrische functie (sinus, cosinus of tangens) verwacht.</target>
+						</segment>
+					</unit>
+					<unit id="missingInverseTrigFunction">
+						<segment>
+							<source>Use an inverse trigonometric function to determine the angle.</source>
+							<target swi18n:sourceContentFingerprint="e1037a2d453bddc4" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Gebruik een omgekeerde goniometrische functie om de hoek te bepalen.</target>
+						</segment>
+					</unit>
+					<unit id="wrongTrigFunction">
+						<segment>
+							<source>Check which trigonometric function applies to the two sides involved.</source>
+							<target swi18n:sourceContentFingerprint="4c57432b54962c66" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Kijk goed welke goniometrische functie past bij de twee betrokken zijden.</target>
+						</segment>
+					</unit>
+					<unit id="wrongTrigArgument">
+						<segment>
+							<source>You used the right trigonometric function, but its argument is incorrect.</source>
+							<target swi18n:sourceContentFingerprint="0eeb37b95e07a794" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Je hebt de juiste goniometrische functie gebruikt, maar tussen de haakjes gaat iets mis.</target>
+						</segment>
+					</unit>
+					<unit id="wrongTrigRatio">
+						<segment>
+							<source>Check whether you divided the appropriate sides in the correct order.</source>
+							<target swi18n:sourceContentFingerprint="a99a99e1163b930b" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Kijk goed of je de juiste zijden in de juiste volgorde door elkaar hebt gedeeld.</target>
+						</segment>
+					</unit>
+					<unit id="missingGivenSide">
+						<segment>
+							<source>Check whether you used the given side length in your answer.</source>
+							<target swi18n:sourceContentFingerprint="4d89f7d186a76546" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Heb je de bekende zijde wel in je antwoord gebruikt?</target>
+						</segment>
+					</unit>
+					<unit id="expectedTrigFraction">
+						<segment>
+							<source>We expect a division here. Check how you rearranged the equation.</source>
+							<target swi18n:sourceContentFingerprint="0c441487e344d196" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Hier wordt een deling verwacht. Kijk goed hoe je de vergelijking hebt herschreven.</target>
+						</segment>
+					</unit>
+					<unit id="expectedTrigProduct">
+						<segment>
+							<source>We expect a multiplication here. Check how you rearranged the equation.</source>
+							<target swi18n:sourceContentFingerprint="a5d281dc38813123" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Hier wordt een vermenigvuldiging verwacht. Kijk goed hoe je de vergelijking hebt herschreven.</target>
+						</segment>
+					</unit>
+					<unit id="wrongTrigRearrangement">
+						<segment>
+							<source>Check how you rearranged the equation to solve for the unknown side.</source>
+							<target swi18n:sourceContentFingerprint="03b60cc5ccf4cf50" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Kijk goed hoe je de vergelijking hebt herschreven om de onbekende zijde te vinden.</target>
+						</segment>
+					</unit>
+					<unit id="trigRuleIncorrect">
+						<segment>
+							<source>Identify the opposite, adjacent and hypotenuse sides relative to the given angle, then choose the rule relating the two sides involved.</source>
+							<target swi18n:sourceContentFingerprint="45272ed4a5747f36" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">Bepaal vanuit de gegeven hoek de aanliggende, overstaande en schuine zijde. Kies daarna de regel die de twee betrokken zijden relateert.</target>
+						</segment>
+					</unit>
+				</group>
+				<group id="solution">
+					<unit id="sine">
+						<segment>
+							<source>The opposite side and the hypotenuse are involved, so use the sine.</source>
+							<target swi18n:sourceContentFingerprint="40a9a6416e655121" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">De overstaande en schuine zijde zijn betrokken, dus gebruiken we de sinus.</target>
+						</segment>
+					</unit>
+					<unit id="cosine">
+						<segment>
+							<source>The adjacent side and the hypotenuse are involved, so use the cosine.</source>
+							<target swi18n:sourceContentFingerprint="bc8a1d96346acc84" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">De aanliggende en schuine zijde zijn betrokken, dus gebruiken we de cosinus.</target>
+						</segment>
+					</unit>
+					<unit id="tangent">
+						<segment>
+							<source>The opposite and adjacent sides are involved, so use the tangent.</source>
+							<target swi18n:sourceContentFingerprint="0a07dfa165c293db" swi18n:sourceStructureFingerprint="5ecb3f106fbb7f40">De overstaande en aanliggende zijde zijn betrokken, dus gebruiken we de tangens.</target>
+						</segment>
+					</unit>
+				</group>
+			</group>
+		</group>
+	</file>
+</xliff>

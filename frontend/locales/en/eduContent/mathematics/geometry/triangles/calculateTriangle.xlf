@@ -1,0 +1,502 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" xmlns:swi18n="https://step-wise.com/ns/i18n" version="2.1" srcLang="en">
+	<file id="catalog">
+		<group id="practice">
+			<group id="calculateTriangleASAS">
+				<unit id="problem">
+					<segment>
+						<source>Consider a triangle with angles <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/> The side between these angles is <ph id="c3" type="ui" subType="swi18n:inline-math"/>. Calculate the length of side <ph id="c4" type="ui" subType="swi18n:inline-math"/> opposite the angle of <ph id="c5" type="ui" subType="swi18n:inline-math"/> Find all possible solutions and give your answer in mathematical notation.</source>
+					</segment>
+				</unit>
+				<group id="step1">
+					<unit id="problem">
+						<segment>
+							<source>Calculate the remaining angle <ph id="c1" type="ui" subType="swi18n:inline-math"/> of the triangle. Give your answer in degrees.</source>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>The angles of a triangle always add up to <ph id="c1" type="ui" subType="swi18n:inline-math"/> so <ph id="c2" type="ui" subType="swi18n:block-math"/> The solution for <ph id="c3" type="ui" subType="swi18n:inline-math"/> is <ph id="c4" type="ui" subType="swi18n:block-math"/></source>
+						</segment>
+					</unit>
+				</group>
+				<group id="step2">
+					<unit id="problem">
+						<segment>
+							<source>Determine which rule we can apply here.</source>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>Only two sides are involved. The third side is unknown and unnecessary. We therefore use the sine rule.</source>
+						</segment>
+					</unit>
+				</group>
+				<group id="step3">
+					<unit id="problem">
+						<segment>
+							<source>Apply the rule directly using the sides <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/> Write down the equation.</source>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>Apply the sine rule to sides <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/> Opposite side <ph id="c3" type="ui" subType="swi18n:inline-math"/> is angle <ph id="c4" type="ui" subType="swi18n:inline-math"/> Opposite side <ph id="c5" type="ui" subType="swi18n:inline-math"/> is angle <ph id="c6" type="ui" subType="swi18n:inline-math"/> The sine rule gives <ph id="c7" type="ui" subType="swi18n:block-math"/></source>
+						</segment>
+					</unit>
+				</group>
+				<group id="step4">
+					<unit id="problem">
+						<segment>
+							<source>Determine how many valid solutions this equation has.</source>
+						</segment>
+					</unit>
+					<group id="solution">
+						<unit id="part1">
+							<segment>
+								<source>Geometrically, only one triangle satisfies the data. Drawing rays at the given angles from the endpoints of the known side gives exactly one intersection. Hence only one triangle is possible.</source>
+							</segment>
+						</unit>
+						<unit id="part2">
+							<segment>
+								<source>Algebraically there is also only one solution. To find <ph id="c1" type="ui" subType="swi18n:inline-math"/> we need neither an inverse sine nor a quadratic equation. The equation is linear in <ph id="c2" type="ui" subType="swi18n:inline-math"/> Therefore there is exactly one solution for <ph id="c3" type="ui" subType="swi18n:inline-math"/></source>
+							</segment>
+						</unit>
+					</group>
+				</group>
+				<group id="step5">
+					<unit id="problem">
+						<segment>
+							<source>Solve the equation for <ph id="c1" type="ui" subType="swi18n:inline-math"/> Use mathematical notation. You may leave functions such as sin, cos or tan in your answer.</source>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>To find <ph id="c1" type="ui" subType="swi18n:inline-math"/> multiply both sides of the equation by <ph id="c2" type="ui" subType="swi18n:inline-math"/> This gives <ph id="c3" type="ui" subType="swi18n:block-math"/> This is the requested side length. It corresponds to <ph id="c4" type="ui" subType="swi18n:inline-math"/> which agrees with the figure.</source>
+						</segment>
+					</unit>
+				</group>
+			</group>
+			<group id="calculateTriangleASSA">
+				<unit id="problem">
+					<segment>
+						<source>Consider a triangle with sides <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/> The angle opposite the side of length <ph id="c3" type="ui" subType="swi18n:inline-math"/> is <ph id="c4" type="ui" subType="swi18n:inline-math"/> Calculate the angle <ph id="c5" type="ui" subType="swi18n:inline-math"/> between the two given sides. Find all possible solutions and give your answer in mathematical notation.</source>
+					</segment>
+				</unit>
+				<group id="step1">
+					<unit id="problem">
+						<segment>
+							<source>Find all possible values of the remaining angle <ph id="c1" type="ui" subType="swi18n:inline-math"/> of the triangle.</source>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>We can find angle <ph id="c1" type="ui" subType="swi18n:inline-math"/> directly using the sine rule applied to sides <ph id="c2" type="ui" subType="swi18n:inline-math"/> and <ph id="c3" type="ui" subType="swi18n:inline-math"/> Opposite side <ph id="c4" type="ui" subType="swi18n:inline-math"/> is angle <ph id="c5" type="ui" subType="swi18n:inline-math"/> Opposite side <ph id="c6" type="ui" subType="swi18n:inline-math"/> is angle <ph id="c7" type="ui" subType="swi18n:inline-math"/> The sine rule gives <ph id="c8" type="ui" subType="swi18n:block-math"/> To solve this equation, first isolate <ph id="c9" type="ui" subType="swi18n:inline-math"/> We obtain <ph id="c10" type="ui" subType="swi18n:block-math"/> Applying the inverse sine to both sides gives the first solution <ph id="c11" type="ui" subType="swi18n:block-math"/> In this case a second solution is also possible, namely <ph id="c12" type="ui" subType="swi18n:block-math"/> We have now found both solutions for <ph id="c13" type="ui" subType="swi18n:inline-math"/>.</source>
+						</segment>
+					</unit>
+				</group>
+				<group id="step2">
+					<unit id="problem">
+						<segment>
+							<source>For each possible value of <ph id="c1" type="ui" subType="swi18n:inline-math"/> determine the corresponding value of <ph id="c2" type="ui" subType="swi18n:inline-math"/></source>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>The angles of a triangle always add up to <ph id="c1" type="ui" subType="swi18n:inline-math"/> This lets us find <ph id="c2" type="ui" subType="swi18n:inline-math"/> and <ph id="c3" type="ui" subType="swi18n:inline-math"/> directly as <ph id="c4" type="ui" subType="swi18n:math-list"/> We can also evaluate these two solutions numerically. This gives <ph id="c5" type="ui" subType="swi18n:inline-math"/> and <ph id="c6" type="ui" subType="swi18n:inline-math"/> The figure in the problem is based on <ph id="c7" type="ui" subType="swi18n:inline-math"/> We can also construct a triangle using <ph id="c8" type="ui" subType="swi18n:inline-math"/> as shown below.</source>
+						</segment>
+					</unit>
+				</group>
+			</group>
+			<group id="calculateTriangleSASA">
+				<unit id="problem">
+					<segment>
+						<source>Consider a triangle with sides <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/> The angle between these sides is <ph id="c3" type="ui" subType="swi18n:inline-math"/> Calculate the angle <ph id="c4" type="ui" subType="swi18n:inline-math"/> opposite the side of length <ph id="c5" type="ui" subType="swi18n:inline-math"/> Find all possible solutions and give your answer in mathematical notation.</source>
+					</segment>
+				</unit>
+				<group id="step1">
+					<unit id="problem">
+						<segment>
+							<source>Determine the remaining side <ph id="c1" type="ui" subType="swi18n:inline-math"/></source>
+						</segment>
+					</unit>
+					<group id="solution">
+						<unit id="part1">
+							<segment>
+								<source>First note that only one triangle is possible. Knowing an angle and its two adjacent sides determines the entire triangle.</source>
+							</segment>
+						</unit>
+						<unit id="part2">
+							<segment>
+								<source>Side <ph id="c1" type="ui" subType="swi18n:inline-math"/> can then be found using the cosine rule, since all three sides are involved. We find <ph id="c2" type="ui" subType="swi18n:block-math"/> This simplifies to <ph id="c3" type="ui" subType="swi18n:block-math"/> Solve for <ph id="c4" type="ui" subType="swi18n:inline-math"/> by taking the square root of both sides. The result is <ph id="c5" type="ui" subType="swi18n:block-math"/></source>
+							</segment>
+						</unit>
+					</group>
+				</group>
+				<group id="step2">
+					<unit id="problem">
+						<segment>
+							<source>Express <ph id="c1" type="ui" subType="swi18n:inline-math"/> in terms of <ph id="c2" type="ui" subType="swi18n:inline-math"/> Solve for <ph id="c3" type="ui" subType="swi18n:inline-math"/> as if <ph id="c4" type="ui" subType="swi18n:inline-math"/> were known, but leave <ph id="c5" type="ui" subType="swi18n:inline-math"/> as a variable. Do <pc id="c6" type="ui" subType="swi18n:em" swi18n:slot="children">not</pc> substitute its previously calculated value yet.</source>
+						</segment>
+					</unit>
+					<group id="solution">
+						<unit id="part1">
+							<segment>
+								<source>We can use either the sine or cosine rule. The sine rule is less convenient because for angles greater than <ph id="c1" type="ui" subType="swi18n:inline-math"/> it can return the wrong angle. We would have to check whether <ph id="c2" type="ui" subType="swi18n:inline-math"/> is greater or less than <ph id="c3" type="ui" subType="swi18n:inline-math"/>. The cosine rule avoids this issue, so we use it.</source>
+							</segment>
+						</unit>
+						<unit id="part2">
+							<segment>
+								<source>The cosine rule states that <ph id="c1" type="ui" subType="swi18n:block-math"/> Simplifying gives <ph id="c2" type="ui" subType="swi18n:block-math"/> We want to solve for <ph id="c3" type="ui" subType="swi18n:inline-math"/> First isolate <ph id="c4" type="ui" subType="swi18n:inline-math"/> to obtain <ph id="c5" type="ui" subType="swi18n:block-math"/> Applying the inverse cosine then gives <ph id="c6" type="ui" subType="swi18n:block-math"/></source>
+							</segment>
+						</unit>
+					</group>
+				</group>
+				<group id="step3">
+					<unit id="problem">
+						<segment>
+							<source>Substitute the previously found solution for <ph id="c1" type="ui" subType="swi18n:inline-math"/>.</source>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>Substitute <ph id="c1" type="ui" subType="swi18n:inline-math"/> with <ph id="c2" type="ui" subType="swi18n:inline-math"/> The simplified result is <ph id="c3" type="ui" subType="swi18n:block-math"/> This corresponds to an angle of <ph id="c4" type="ui" subType="swi18n:inline-math"/> which agrees with the figure.</source>
+						</segment>
+					</unit>
+				</group>
+			</group>
+			<group id="calculateTriangleSASS">
+				<unit id="problem">
+					<segment>
+						<source>Consider a triangle with sides <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/> The angle between these sides is <ph id="c3" type="ui" subType="swi18n:inline-math"/> Calculate the length <ph id="c4" type="ui" subType="swi18n:inline-math"/> of the remaining side. Find all possible solutions and give your answer in mathematical notation.</source>
+					</segment>
+				</unit>
+				<group id="step1">
+					<unit id="problem">
+						<segment>
+							<source>Determine which rule we can apply here.</source>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>All three sides are involved: two known sides and one unknown side. Only one angle is given. The cosine rule can therefore give the remaining side directly.</source>
+						</segment>
+					</unit>
+				</group>
+				<group id="step2">
+					<unit id="problem">
+						<segment>
+							<source>Apply the rule directly using the angle of <ph id="c1" type="ui" subType="swi18n:inline-math"/> Write down the equation.</source>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>Apply the cosine rule relative to the angle of <ph id="c1" type="ui" subType="swi18n:inline-math"/> Opposite this angle is side <ph id="c2" type="ui" subType="swi18n:inline-math"/> The other sides are <ph id="c3" type="ui" subType="swi18n:inline-math"/> and <ph id="c4" type="ui" subType="swi18n:inline-math"/> The cosine rule gives <ph id="c5" type="ui" subType="swi18n:block-math"/> This can be simplified to <ph id="c6" type="ui" subType="swi18n:block-math"/></source>
+						</segment>
+					</unit>
+				</group>
+				<group id="step3">
+					<unit id="problem">
+						<segment>
+							<source>Determine how many valid solutions this equation has.</source>
+						</segment>
+					</unit>
+					<group id="solution">
+						<unit id="part1">
+							<segment>
+								<source>Geometrically, only one triangle satisfies the data. Drawing rays at the given angles from the endpoints of the known side gives exactly one intersection. Hence only one triangle is possible.</source>
+							</segment>
+						</unit>
+						<unit id="part2">
+							<segment>
+								<source>Algebraically there is also only one solution. To find <ph id="c1" type="ui" subType="swi18n:inline-math"/> we take a square root. This normally gives a second, negative solution, but a negative length is invalid. Hence there is only one suitable solution for <ph id="c2" type="ui" subType="swi18n:inline-math"/></source>
+							</segment>
+						</unit>
+					</group>
+				</group>
+				<group id="step4">
+					<unit id="problem">
+						<segment>
+							<source>Solve the equation for <ph id="c1" type="ui" subType="swi18n:inline-math"/> Use mathematical notation. You may leave functions such as sin, cos or tan in your answer.</source>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>To find <ph id="c1" type="ui" subType="swi18n:inline-math"/> take the square root of both sides. A plus/minus sign is unnecessary because the side length is positive. (Reflecting the triangle about the angle of <ph id="c2" type="ui" subType="swi18n:inline-math"/> does not give a new side length.) The result is <ph id="c3" type="ui" subType="swi18n:block-math"/> This is the requested side length. It corresponds to <ph id="c4" type="ui" subType="swi18n:inline-math"/> which agrees with the figure.</source>
+						</segment>
+					</unit>
+				</group>
+			</group>
+			<group id="calculateTriangleSSAA">
+				<unit id="problem">
+					<segment>
+						<source>Consider a triangle with sides <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/> The angle opposite the side of length <ph id="c3" type="ui" subType="swi18n:inline-math"/> is <ph id="c4" type="ui" subType="swi18n:inline-math"/> Calculate the angle <ph id="c5" type="ui" subType="swi18n:inline-math"/> opposite the side of length <ph id="c6" type="ui" subType="swi18n:inline-math"/> Find all possible solutions and give your answer in mathematical notation.</source>
+					</segment>
+				</unit>
+				<group id="step1">
+					<unit id="problem">
+						<segment>
+							<source>Determine which rule we can apply here.</source>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>Only two sides are involved. The third side is unknown and unnecessary. We therefore use the sine rule.</source>
+						</segment>
+					</unit>
+				</group>
+				<group id="step2">
+					<unit id="problem">
+						<segment>
+							<source>Apply the rule directly using the sides <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/> Write down the equation.</source>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>Apply the sine rule to sides <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/> Opposite side <ph id="c3" type="ui" subType="swi18n:inline-math"/> is angle <ph id="c4" type="ui" subType="swi18n:inline-math"/> Opposite side <ph id="c5" type="ui" subType="swi18n:inline-math"/> is angle <ph id="c6" type="ui" subType="swi18n:inline-math"/> The sine rule gives <ph id="c7" type="ui" subType="swi18n:block-math"/></source>
+						</segment>
+					</unit>
+				</group>
+				<group id="step3">
+					<unit id="problem">
+						<segment>
+							<source>Determine how many valid solutions this equation has.</source>
+						</segment>
+					</unit>
+					<group id="solution">
+						<unit id="part1">
+							<segment>
+								<source>Geometrically, two triangles satisfy the data. We know the sides of length <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/> and the angle of <ph id="c3" type="ui" subType="swi18n:inline-math"/> Rotating the side of length <ph id="c4" type="ui" subType="swi18n:inline-math"/> so that the remaining side becomes smaller gives a second triangle, also with an angle of <ph id="c5" type="ui" subType="swi18n:inline-math"/> Hence two triangles are possible.</source>
+							</segment>
+						</unit>
+						<unit id="part2">
+							<segment>
+								<source>Algebraically there are also two solutions. To solve for <ph id="c1" type="ui" subType="swi18n:inline-math"/> we apply the inverse sine. A second solution lies in the range from <ph id="c2" type="ui" subType="swi18n:inline-math"/> to <ph id="c3" type="ui" subType="swi18n:inline-math"/> Therefore there are two possible solutions.</source>
+							</segment>
+						</unit>
+					</group>
+				</group>
+				<group id="step4">
+					<unit id="problem">
+						<segment>
+							<source>Solve the equation for <ph id="c1" type="ui" subType="swi18n:inline-math"/> Use mathematical notation. You may leave functions such as sin, cos or tan in your answer.</source>
+						</segment>
+					</unit>
+					<group id="solution">
+						<unit id="part1">
+							<segment>
+								<source>To find <ph id="c1" type="ui" subType="swi18n:inline-math"/> first isolate <ph id="c2" type="ui" subType="swi18n:inline-math"/> This gives <ph id="c3" type="ui" subType="swi18n:block-math"/> Applying the inverse sine to both sides gives the first solution <ph id="c4" type="ui" subType="swi18n:block-math"/> In this case there is also a second solution, namely <ph id="c5" type="ui" subType="swi18n:block-math"/> We have now found both solutions.</source>
+							</segment>
+						</unit>
+						<unit id="part2">
+							<segment>
+								<source>We can also evaluate the two solutions numerically. This gives <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/> The figure in the problem is based on <ph id="c3" type="ui" subType="swi18n:inline-math"/> We can also construct a triangle using <ph id="c4" type="ui" subType="swi18n:inline-math"/> as shown below.</source>
+							</segment>
+						</unit>
+					</group>
+				</group>
+			</group>
+			<group id="calculateTriangleSSAS">
+				<unit id="problem">
+					<segment>
+						<source>Consider a triangle with sides <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/> The angle opposite the side of length <ph id="c3" type="ui" subType="swi18n:inline-math"/> is <ph id="c4" type="ui" subType="swi18n:inline-math"/> Calculate the length <ph id="c5" type="ui" subType="swi18n:inline-math"/> of the remaining side. Find all possible solutions and give your answer in mathematical notation.</source>
+					</segment>
+				</unit>
+				<group id="step1">
+					<unit id="problem">
+						<segment>
+							<source>Determine which rule we can apply here.</source>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>All three sides are involved: two known sides and one unknown side. Only one angle is given. The cosine rule can therefore give the remaining side directly.</source>
+						</segment>
+					</unit>
+				</group>
+				<group id="step2">
+					<unit id="problem">
+						<segment>
+							<source>Apply the rule directly using the angle of <ph id="c1" type="ui" subType="swi18n:inline-math"/> Write down the equation.</source>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>Apply the cosine rule relative to the angle of <ph id="c1" type="ui" subType="swi18n:inline-math"/> Opposite this angle is side <ph id="c2" type="ui" subType="swi18n:inline-math"/> The other sides are <ph id="c3" type="ui" subType="swi18n:inline-math"/> and <ph id="c4" type="ui" subType="swi18n:inline-math"/> The cosine rule gives <ph id="c5" type="ui" subType="swi18n:block-math"/> This can be simplified to <ph id="c6" type="ui" subType="swi18n:block-math"/></source>
+						</segment>
+					</unit>
+				</group>
+				<group id="step3">
+					<unit id="problem">
+						<segment>
+							<source>Determine how many valid solutions this equation has.</source>
+						</segment>
+					</unit>
+					<group id="solution">
+						<unit id="part1">
+							<segment>
+								<source>Geometrically, two triangles satisfy the data. We know the sides of length <ph id="c1" type="ui" subType="swi18n:inline-math"/> and <ph id="c2" type="ui" subType="swi18n:inline-math"/> and the angle of <ph id="c3" type="ui" subType="swi18n:inline-math"/> Rotating the side of length <ph id="c4" type="ui" subType="swi18n:inline-math"/> so that <ph id="c5" type="ui" subType="swi18n:inline-math"/> becomes smaller gives a second triangle, also with an angle of <ph id="c6" type="ui" subType="swi18n:inline-math"/> Hence two triangles are possible.</source>
+							</segment>
+						</unit>
+						<unit id="part2">
+							<segment>
+								<source>Algebraically there are also two solutions. The given equation is quadratic in <ph id="c1" type="ui" subType="swi18n:inline-math"/> Its discriminant is positive, so it has two solutions. Evaluating them shows that both are positive and thus valid.</source>
+							</segment>
+						</unit>
+					</group>
+				</group>
+				<group id="step4">
+					<unit id="problem">
+						<segment>
+							<source>Solve the equation for <ph id="c1" type="ui" subType="swi18n:inline-math"/> Use mathematical notation. You may leave functions such as sin, cos or tan in your answer.</source>
+						</segment>
+					</unit>
+					<group id="solution">
+						<unit id="part1">
+							<segment>
+								<source>To find <ph id="c1" type="ui" subType="swi18n:inline-math"/> first put the equation in standard form. This gives <ph id="c2" type="ui" subType="swi18n:block-math"/> Applying the quadratic formula gives the two solutions <ph id="c3" type="ui" subType="swi18n:math-list"/> We can also evaluate these numerically, obtaining <ph id="c4" type="ui" subType="swi18n:inline-math"/> and <ph id="c5" type="ui" subType="swi18n:inline-math"/> Both numbers are positive and therefore valid lengths.</source>
+							</segment>
+						</unit>
+						<unit id="part2">
+							<segment>
+								<source>The figure in the problem is based on <ph id="c1" type="ui" subType="swi18n:inline-math"/> We can also construct a triangle using <ph id="c2" type="ui" subType="swi18n:inline-math"/> as shown below.</source>
+							</segment>
+						</unit>
+					</group>
+				</group>
+			</group>
+			<group id="calculateTriangleSSSA">
+				<unit id="problem">
+					<segment>
+						<source>Consider a triangle with sides <ph id="c1" type="ui" subType="swi18n:inline-math"/> <ph id="c2" type="ui" subType="swi18n:inline-math"/> and <ph id="c3" type="ui" subType="swi18n:inline-math"/> Calculate the angle <ph id="c4" type="ui" subType="swi18n:inline-math"/> (in degrees) between the sides of length <ph id="c5" type="ui" subType="swi18n:inline-math"/> and <ph id="c6" type="ui" subType="swi18n:inline-math"/> Find all possible solutions and give your answer in mathematical notation.</source>
+					</segment>
+				</unit>
+				<group id="step1">
+					<unit id="problem">
+						<segment>
+							<source>Determine which rule we can apply here.</source>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>Three sides are given and no angles are known. The cosine rule can directly determine any required angle.</source>
+						</segment>
+					</unit>
+				</group>
+				<group id="step2">
+					<unit id="problem">
+						<segment>
+							<source>Apply the rule directly using angle <ph id="c1" type="ui" subType="swi18n:inline-math"/> Write down the equation.</source>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>Apply the cosine rule relative to angle <ph id="c1" type="ui" subType="swi18n:inline-math"/> Opposite this angle is side <ph id="c2" type="ui" subType="swi18n:inline-math"/> The other sides are <ph id="c3" type="ui" subType="swi18n:inline-math"/> and <ph id="c4" type="ui" subType="swi18n:inline-math"/> The cosine rule gives <ph id="c5" type="ui" subType="swi18n:block-math"/> This can be simplified to <ph id="c6" type="ui" subType="swi18n:block-math"/></source>
+						</segment>
+					</unit>
+				</group>
+				<group id="step3">
+					<unit id="problem">
+						<segment>
+							<source>Determine how many valid solutions this equation has.</source>
+						</segment>
+					</unit>
+					<group id="solution">
+						<unit id="part1">
+							<segment>
+								<source>Geometrically, only one triangle satisfies the data. Three known sides determine a unique triangle, provided the sum of any two sides is greater than the third. That condition is satisfied here.</source>
+							</segment>
+						</unit>
+						<unit id="part2">
+							<segment>
+								<source>Algebraically there is also only one solution. To find <ph id="c1" type="ui" subType="swi18n:inline-math"/> we apply the inverse cosine, which gives one solution in the triangle angle range from <ph id="c2" type="ui" subType="swi18n:inline-math"/> to <ph id="c3" type="ui" subType="swi18n:inline-math"/>.</source>
+							</segment>
+						</unit>
+					</group>
+				</group>
+				<group id="step4">
+					<unit id="problem">
+						<segment>
+							<source>Solve the equation for <ph id="c1" type="ui" subType="swi18n:inline-math"/> Use mathematical notation. You may leave functions such as sin, cos or tan in your answer.</source>
+						</segment>
+					</unit>
+					<unit id="solution">
+						<segment>
+							<source>To find <ph id="c1" type="ui" subType="swi18n:inline-math"/> first isolate <ph id="c2" type="ui" subType="swi18n:inline-math"/> This gives <ph id="c3" type="ui" subType="swi18n:block-math"/> Then apply the inverse cosine to both sides. The result is <ph id="c4" type="ui" subType="swi18n:block-math"/> This is the requested angle. It corresponds to <ph id="c5" type="ui" subType="swi18n:inline-math"/> which agrees with the figure.</source>
+						</segment>
+					</unit>
+				</group>
+			</group>
+			<group id="shared">
+				<group id="problem">
+					<unit id="numSolutionsInput">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:multiple-choice"><pc id="x1" type="other" subType="swi18n:slot" swi18n:name="choice-1">There are no solutions for <ph id="c2" type="ui" subType="swi18n:inline-math"/>.</pc><pc id="x2" type="other" subType="swi18n:slot" swi18n:name="choice-2">There is one solution for <ph id="c3" type="ui" subType="swi18n:inline-math"/>.</pc><pc id="x3" type="other" subType="swi18n:slot" swi18n:name="choice-3">There are two solutions for <ph id="c4" type="ui" subType="swi18n:inline-math"/>.</pc></pc></source>
+						</segment>
+					</unit>
+					<unit id="ruleInput">
+						<segment>
+							<source><pc id="c1" type="ui" subType="swi18n:multiple-choice"><pc id="x1" type="other" subType="swi18n:slot" swi18n:name="choice-1">Use the sine rule.</pc><pc id="x2" type="other" subType="swi18n:slot" swi18n:name="choice-2">Use the cosine rule.</pc></pc></source>
+						</segment>
+					</unit>
+				</group>
+				<group id="feedback">
+					<unit id="sineRuleCorrect">
+						<segment>
+							<source>Indeed, the sine rule relates the two sides and their opposite angles.</source>
+						</segment>
+					</unit>
+					<unit id="oneTriangleCorrect">
+						<segment>
+							<source>Indeed, only one triangle satisfies the given measurements.</source>
+						</segment>
+					</unit>
+					<unit id="twoTrianglesCorrect">
+						<segment>
+							<source>Indeed, a second triangle with the same given measurements is possible.</source>
+						</segment>
+					</unit>
+					<unit id="cosineRuleCorrect">
+						<segment>
+							<source>Indeed, all three sides of the triangle are involved.</source>
+						</segment>
+					</unit>
+					<unit id="sineRuleFractions">
+						<segment>
+							<source>The sine rule relates two fractions, one on each side of the equation.</source>
+						</segment>
+					</unit>
+					<unit id="cosineRuleSquare">
+						<segment>
+							<source>The cosine rule contains the square of a side on one side of the equation.</source>
+						</segment>
+					</unit>
+					<unit id="sineRuleIncorrect">
+						<segment>
+							<source>Check whether two angles and their corresponding sides are involved. The sine rule requires these pairs.</source>
+						</segment>
+					</unit>
+					<unit id="cosineRuleIncorrect">
+						<segment>
+							<source>The cosine rule relates all three sides. Check whether those sides are involved in this problem.</source>
+						</segment>
+					</unit>
+					<unit id="noTriangle">
+						<segment>
+							<source>The drawing shows a triangle that satisfies the given values.</source>
+						</segment>
+					</unit>
+					<unit id="twoTrianglesMissing">
+						<segment>
+							<source>Can you rotate the side opposite the given angle to make another triangle with the same measurements?</source>
+						</segment>
+					</unit>
+					<unit id="oneTriangleIncorrect">
+						<segment>
+							<source>Check whether another triangle can satisfy all the given measurements.</source>
+						</segment>
+					</unit>
+				</group>
+			</group>
+		</group>
+	</file>
+</xliff>
